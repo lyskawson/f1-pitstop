@@ -2,10 +2,17 @@ TASK S2 — Max Verstappen at Red Bull, specialist models and 2025 comparison
 
 Work in the current f1-pitstop checkout. Read AGENTS.md, PROJECT_STATE.md,
 docs/handoff/HANDOFF.md, docs/decisions.md and docs/contracts.md. Verify live
-main and PR checks before branching. Start after S1 acceptance. Read
-reports/single-driver-v2/S1.md, the cohort-audit Markdown and JSON, and
-docs/single-driver-v2.md. Use the existing verified data-v1 and tracked
-manifests/driver-team-v1.csv; work offline.
+Git and PR state before branching. The orchestrator has accepted S1's audit.
+Read reports/single-driver-v2/S1.md, the cohort-audit Markdown and JSON,
+and docs/single-driver-v2.md. Use the verified data-v1 and tracked
+manifests/driver-team-v1.csv. Work offline.
+
+Start local work on `codex/s2-verstappen`. Reuse the branch if already
+prepared. For a new branch, use updated main if PR #27 has merged, or the
+green PR #27 head if it is open. Record the base commit. After the S1
+squash merge, rebase only the S2 commits onto updated main and repeat the
+affected checks before opening the S2 PR against main. Human review of
+PR #27 can proceed while S2 is in local development.
 
 Use the chosen cohort `max-verstappen` / `red-bull`. Alek selected it after
 S1 because it has comparable training coverage and Red Bull entries in

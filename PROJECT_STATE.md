@@ -32,11 +32,12 @@ this file in each task PR before returning control or handing off work.
 
 - Branch `codex/single-driver-audit-state`. The orchestrator reproduced the
   tracked audit exactly and passed local acceptance on the reviewed PR head
-  `1c4be96defd6b6b0d013a37fc2bced03cd446ec1`. The expanded S2 card at
-  `a01a7d42d04e1831110b372e0f601c760d4e40a4` passed Linux CI. Team approval
-  and merge are pending. See the PR checks for the current head.
+  `1c4be96defd6b6b0d013a37fc2bced03cd446ec1`. The Verstappen card at
+  `ea451a47986a683bcd49b14374260d12cae8be23` passed Linux CI. GitHub showed
+  PR #27 open and mergeable, with human review and merge pending. S1
+  technical acceptance is complete. See the PR checks for the current head.
   [PR #27](https://github.com/lyskawson/f1-pitstop/pull/27) ·
-  [Expanded card CI](https://github.com/lyskawson/f1-pitstop/actions/runs/46743794305) ·
+  [Verstappen card CI](https://github.com/lyskawson/f1-pitstop/actions/runs/46745722609) ·
   [Current PR checks](https://github.com/lyskawson/f1-pitstop/pull/27/checks)
 - Verified data-v1 at `data/raw/v1/` (92 races, 101,290 rows). The versioned
   F1DB starting-grid projection covers all raw race/car keys. Training
@@ -78,11 +79,14 @@ this file in each task PR before returning control or handing off work.
 
 The next executor brief is
 [docs/handoff/prompts/S2-specialist-baseline.md](docs/handoff/prompts/S2-specialist-baseline.md).
-Launch it from updated main after PR #27 is merged. S2 ownership is pending.
+Use the separate branch `codex/s2-verstappen`. S2 may start from the green
+S1 revision while its PR awaits human review. After S1 merges, move only S2
+commits onto updated main before opening the S2 PR. S2 ownership is pending.
 
 ```text
-Work in the current f1-pitstop checkout on a new S2 branch from main after
-PR #27 is merged. Read AGENTS.md, PROJECT_STATE.md and docs/handoff/HANDOFF.md,
-then execute docs/handoff/prompts/S2-specialist-baseline.md with the verified
-data-v1 snapshot at data/raw/v1. The selected cohort is Max Verstappen at Red Bull.
+Work in the current f1-pitstop checkout on codex/s2-verstappen. Read AGENTS.md,
+PROJECT_STATE.md and docs/handoff/HANDOFF.md, then execute
+docs/handoff/prompts/S2-specialist-baseline.md with the verified snapshot at
+data/raw/v1. Begin local S2 work while PR #27 awaits merge. The selected cohort
+is Max Verstappen at Red Bull.
 ```
