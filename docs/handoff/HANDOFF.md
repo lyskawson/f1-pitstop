@@ -1,167 +1,225 @@
-# F1 Pitstop orchestrator handoff
+# F1 Pitstop handoff for a single-driver study
 
-Updated on 2026-11-26 by michalklamecki's orchestrator, continuing the
-2026-11-24 handoff. Application checkpoint:
-`1c76890244470588e5778fe38ad63579aca4f9d4` (T12b merged, main CI green).
-The T11 runs were produced at revision `f919147` (merged in `228f320`); their
-single test evaluation ran at `75b39bc` (merged in `19cfcb0`).
-Later documentation commits can contain this handoff. Inspect the live main
-and open PRs before starting work.
+Prepared on 2026-12-01 after Alek's consultation with the course supervisor.
+This brief supersedes conflicting priorities in the November handoffs.
+Use the receiving computer's actual paths and current remote state.
 
-## Start with T13a, the remaining dashboard views
+## First response and first task
 
-The locked test split has been evaluated once (T12, approval recorded in
-`reports/test-v1-freeze.json` and every final run's `metrics.json`). **Never
-evaluate it again**, and never change the frozen configs, models or
-thresholds.
+Act as the orchestrator. Speak Polish with the human and write executor
+briefs in English. The human launches executors in separate chats. Read `PROJECT_STATE.md` at repository root and the
+live main, then give a short status followed by a copyable launch instruction
+for `docs/handoff/prompts/S1-audit-driver-and-state.md`. All continuation
+material is tracked in this repository.
+Recommend high reasoning effort for this first task.
 
-The demo pack is committed in `demo/` (T12b: three test races, the seed-42
-run of each model). The next task is `prompts/T13a-dashboard-views.md`,
-relative to this file: field heatmap and model comparison views on that
-pack. If T13a is already merged, continue with T13 (deployment) and T14.
+The next task is the new study audit and cohort selection. T4c and T13a
+have already been completed. Check current state for intervening work.
+Do not resume an obsolete task solely because an old handoff names it.
 
-All 36 T11 run directories, including the T12 test predictions and metrics,
-are published as the
-[runs-v1 release](https://github.com/lyskawson/f1-pitstop/releases/tag/runs-v1)
-(SHA-256 `122b60c80561a9f32d361b2431c44b854ba16691b44d41e2acbb954bc94986f6`).
-On any computer, download and extract it into the repository root (see the
-runbook section "Frozen runs (runs-v1)"), next to `data/processed/v1` built
-from data-v1. Run `uv sync --locked --extra train --group app` after pulling.
+## Current human direction
 
-## Purpose and status
+The supervisor suggested specialising prediction to one driver in one team
+and exploiting positions, other drivers' stops, track conditions and other
+information available at prediction time. Alek wants to select a driver with
+the largest useful data coverage and try this direction.
 
-Predict whether a driver changes tyres on lap t+1 using information available
-at the end of lap t. Compare baseline models, MLP, GRU and a causal TCN, then
-present predictions in Streamlit. Neural Networks course; presentation on
-2027-01-17, demo before the winter break (docs/plan.md).
+This authorizes developing the single-driver study and examining additional
+causal features. The driver has not been chosen. Select the driver/team pair
+from data coverage, before comparing its model scores. Treat improved
+performance as a hypothesis to test.
 
-The data pipeline, all six models, the validation study, the single test
-evaluation, the Streamlit race view and the demo pack are merged. Remaining:
-dashboard views and deployment, final documentation and the report update.
+The existing target is a tyre change on lap t+1, predicted at the end of lap t.
+Keep that target for the first controlled comparison. Alek also wants a
+readable assessment of how many laps early or late an alert is. A direct
+time-to-stop target would be a further methodological choice to specify
+explicitly. Predicting an optimal strategy would require a separate objective.
 
-| Stage | Main commit | PR | Verification |
-| --- | --- | --- | --- |
-| T4c lap-count contract | b2f2db0c10ffa22e42ce2cf3fb819815c99ae0ed | [#9](https://github.com/lyskawson/f1-pitstop/pull/9) | 301 tests, [CI](https://github.com/lyskawson/f1-pitstop/actions/runs/45703896780) |
-| T4d feature rules (contract) | f1b36767b51e314852e9a8c66fe08032016b8d03 | [#10](https://github.com/lyskawson/f1-pitstop/pull/10) | 301 tests, [CI](https://github.com/lyskawson/f1-pitstop/actions/runs/45707319534) |
-| T4 features, windows, dataset | c4bde16bdf21d0db1e47863c728462a42c287f6d | [#11](https://github.com/lyskawson/f1-pitstop/pull/11) | 320 tests, [CI](https://github.com/lyskawson/f1-pitstop/actions/runs/45709235984) |
-| T6 trainer and baselines | 9859030f656d877f9fa3e059f5fa22faa6579f95 | [#12](https://github.com/lyskawson/f1-pitstop/pull/12) | 330 tests, [CI](https://github.com/lyskawson/f1-pitstop/actions/runs/45711757824) |
-| T8 MLP, shared torch loop | 2f97102b7e3b132506031748b9d2a0fa0175032f | [#13](https://github.com/lyskawson/f1-pitstop/pull/13) | 335 tests, [CI](https://github.com/lyskawson/f1-pitstop/actions/runs/45713176270) |
-| T5b evaluate git_dirty fix | ac26cf46702f46b3e33aedbda3c4fa9749035c7c | [#14](https://github.com/lyskawson/f1-pitstop/pull/14) | [CI](https://github.com/lyskawson/f1-pitstop/actions/runs/45713565148) |
-| T9 GRU | ad4ce2ab57d8b1d5958b139bdac996ced140b7ee | [#15](https://github.com/lyskawson/f1-pitstop/pull/15) | 341 tests, [CI](https://github.com/lyskawson/f1-pitstop/actions/runs/45715245934) |
-| T10 causal TCN | 67460cd6d6dbc9579fc101d175ebb2f6dd7f3833 | [#16](https://github.com/lyskawson/f1-pitstop/pull/16) | 348 tests, [CI](https://github.com/lyskawson/f1-pitstop/actions/runs/45716834011) |
-| T11 validation study | 228f3206e1c06712d6637e6f990c78803c2ea5ad | [#17](https://github.com/lyskawson/f1-pitstop/pull/17) | 352 tests, [CI](https://github.com/lyskawson/f1-pitstop/actions/runs/45778750918) |
-| T7 Streamlit race view | 38a17d3a134da87a7facb3f4abec600360966692 | [#19](https://github.com/lyskawson/f1-pitstop/pull/19) | 357 tests, [CI](https://github.com/lyskawson/f1-pitstop/actions/runs/45805458778) |
-| T12 locked test evaluation | 19cfcb01341da7d938cab5484e28415694778f39 | [#21](https://github.com/lyskawson/f1-pitstop/pull/21) | 359 tests, [CI](https://github.com/lyskawson/f1-pitstop/actions/runs/45825996850) |
-| T12b demo pack | 1c76890244470588e5778fe38ad63579aca4f9d4 | [#23](https://github.com/lyskawson/f1-pitstop/pull/23) | 363 tests, [CI](https://github.com/lyskawson/f1-pitstop/actions/runs/45828093141) |
+All three students have equal authority to propose and agree changes. A/B/C
+labels describe work areas. The current human directive takes precedence over
+historical workflow instructions. Align repository guidance with the agreed
+current process and retain scientific traceability.
 
-Earlier stages (T1, T1b, T0, T2, T2c, T3, T5, the first handoff #7 and the
-report submodule #8) are listed in git history and `reports/accepted-work.md`.
-That file also summarises the evidence for every stage above.
+## Repository verified for this handoff
 
-Validation result (T11, val split only; numbers from
-`reports/validation-v1.md`): MLP, GRU and TCN reach val AP 0.141–0.150 at a
-prevalence of 0.028, LightGBM 0.141, logreg 0.087. The networks are tied with
-LightGBM in 8 of 9 paired race-bootstrap comparisons. These val numbers are
-optimistically biased by selection.
+Application repository:
+https://github.com/lyskawson/f1-pitstop
 
-Test result (T12, numbers from `reports/test-v1.md`; 11 races, prevalence
-0.024): test AP MLP 0.115, GRU 0.113, LightGBM 0.109, TCN 0.105, logreg
-0.095, constant 0.024 (means over seeds 42–44). The networks are tied with
-LightGBM in 8 of 9 comparisons, logreg is tied with LightGBM at all three
-seeds, and only the constant baseline is clearly worse. No model ranking is
-claimed.
+Verified main on 2026-12-01:
+`f82a10e9eaf9cf7e1b5bf3d215d863b65d862f76`
+from 2026-11-26, T13a dashboard views, PR #25.
+There were no open PRs at the check. Main CI succeeded:
+https://github.com/lyskawson/f1-pitstop/actions/runs/45836040716
 
-## Shared data
+Source and reports were inspected for this handoff. A full local test run
+and independent code audit were left to the first executor task.
 
-Unchanged from the first handoff: the
-[data-v1 release](https://github.com/lyskawson/f1-pitstop/releases/tag/data-v1)
-holds 92 Race sessions (2022–2025, 101,290 raw lap rows), archive SHA-256
+Implemented work now includes raw acquisition/export/verification, labels
+and splits, causal features and windows, dataset construction, training,
+constant/logreg/LightGBM/MLP/GRU/TCN models, validation experiments, one final
+test evaluation, the demo pack and three Streamlit views.
+Deployment and final reproducibility/documentation still need verification.
+
+Read these current files:
+
+- `docs/contracts.md`, `docs/decisions.md`, `docs/fastf1-findings.md`.
+- `reports/validation-v1.md`, `reports/test-v1.md`,
+  `reports/test-v1-freeze.json`.
+- `src/pitstop/features.py`, `dataset.py`, `splits.py`, `labels.py`,
+  `predict.py`, `train.py`, `experiments.py`, `metrics.py`, `evaluate.py`.
+- Relevant tests, configs and `app/streamlit_app.py`.
+- The [November handoff](https://github.com/lyskawson/f1-pitstop/blob/f82a10e9eaf9cf7e1b5bf3d215d863b65d862f76/docs/handoff/HANDOFF.md)
+  for historical evidence, with live Git/PR state determining what remains.
+
+The v1 reports give test AP around 0.105–0.115 for the neural models versus
+0.109 for LightGBM, with substantial uncertainty. They describe all eligible
+drivers together. Compare a specialist against baselines on the same focal
+cohort when assessing v2.
+
+## Existing artifacts
+
+Raw data:
+https://github.com/lyskawson/f1-pitstop/releases/tag/data-v1
+
+Archive `v1.tar.gz`, SHA-256:
 `f30bff5fdaa6c280203483e878ca1e4c9189761e7471b6e8a83d74d93e09c410`.
+The archive covers 92 Race sessions from 2022–2025. Verify the manifest inside
+the extracted snapshot with the existing CLI.
 
-```sh
-uv sync --locked --extra train
-mkdir -p data/raw
-gh release download data-v1 --repo lyskawson/f1-pitstop --pattern 'v1.tar.gz*' --dir data/raw
-(cd data/raw && sha256sum -c v1.tar.gz.sha256) && test ! -e data/raw/v1 && tar -xzf data/raw/v1.tar.gz -C data/raw
-uv run --offline --no-sync pitstop verify-data --manifest data/raw/v1/manifest.json
-uv run --offline --no-sync pitstop build-dataset --config configs/data.yaml --snapshot v1
-```
+Frozen v1 runs:
+https://github.com/lyskawson/f1-pitstop/releases/tag/runs-v1
 
-The processed dataset has train 55,797 samples (1,706 positives, 53 races),
-val 10,415 (296, 10 races) and test 12,354 (301, 11 races). T11 runs used
-processed-data hash
-`36ee960d81516ad4c3a4b514686d13da667f393868d567b39c99557ea376f0f5`.
+Archive `runs-v1.tar.gz`, SHA-256:
+`122b60c80561a9f32d361b2431c44b854ba16691b44d41e2acbb954bc94986f6`.
+The runbook describes restoration. Preserve frozen results and assets.
 
-## Decisions added since the first handoff
+The report repository is https://github.com/lyskawson/f1-pitstop-report.
+It is also the application's `f1-pitstop-report` submodule. The inspected
+pointer is `ee556297d97b80db27220276171d3eb08082c331`.
+Resolve the live report remote before later edits.
 
-Read current AGENTS.md, docs/decisions.md and docs/contracts.md before
-editing; the first handoff's D2/D4/leakage notes still hold.
+## What the initial audit must settle
 
-- 2026-11-25 (T4d, approved by michalklamecki): `lap_time_rel = 0` while no
-  accurate lap allows a causal value (lap 1 is never IsAccurate in v1), and
-  the 11 D5 feature interpretations are contract rules in docs/contracts.md.
-- 2026-11-25: T11 compute budget at most 2 h CPU; CPU only, no GPU or CUDA
-  dependency. T11 selected configs by val AP at seed 42 (grid lr × hidden,
-  D6) and ran seeds 42–44; `configs/final/*.yaml` are the frozen configs.
-- Review policy chosen by michalklamecki for T4c–T11: every PR except the
-  small T5b fix received an independent reviewer pass before merge, and
-  fixes were mapped to findings in the PR body. Future process choices belong to the receiving human.
-- The CLI is fixed at seven commands by `tests/test_contracts.py`; T11 runs
-  as `python -m pitstop.experiments tune|final|summary` instead.
-- 2026-11-26 (michalklamecki): the team approved the single T12 test
-  evaluation; it ran once on michalklamecki's computer. Trained runs are
-  shared as GitHub release assets (runs-v1, like data-v1), not committed to
-  Git. The demo export is a separate task (T12b), and its small pack is
-  committed under `demo/` because D11 hosting reads it from the repository.
+The human suspects rushed code may contain quality problems. Investigate
+specific behaviours and demonstrate any defects. Preserve working code.
+A wholesale rewrite is unnecessary for starting this study.
 
-Open questions for the team: Streamlit Community Cloud deployment (T13, needs
-human authorization); the milestone dates in docs/plan.md.
+Confirmed documentation/state issues:
 
-## Workflow and acceptance
+- README still says the pipeline commands are stubs.
+- The historical handoff starts from completed T13a.
+- The inspected application checkpoint had no PROJECT_STATE.md. This
+  publication adds it at repository root and connects it to agent startup
+  and task-completion instructions.
+- Raw laps have race/driver numbers but lack explicit canonical driver/team
+  identity fields. A race-specific, sourced mapping is needed for this study.
 
-Follow AGENTS.md and the first handoff's workflow: one task, one branch
-(`codex/` prefix), one PR; contract edits in a dedicated PR; English in code
-and docs; offline tests; no data, runs or credentials in Git. The
-orchestrator checks the full head SHA, file scope and CI against the report;
-a human merges (squash), then local main is updated with `--ff-only`.
+Review risks relevant to v2 include feature availability at cutoff T,
+interpretation of gap proxies and lapped cars, tyre-label ambiguity,
+`stops_done = Stint - 1` despite penalty/transit Stint increases, train-only
+fitting, sample/array alignment and race-level evaluation.
+These are audit questions. They have not all been established as bugs.
 
-```sh
-uv run --offline --no-sync ruff check .
-uv run --offline --no-sync ruff format --check .
-uv run --offline --no-sync pytest
-```
+Current code already supports field-wide feature computation and a set of
+retained race/driver pairs. Preserve that separation. Experimental orchestration
+contains hard-coded v1 paths and final-config locations. Identify and isolate
+the v2 paths before writing new outputs.
 
-Environment notes: CPU is the reference device and training is seeded and
-deterministic. Known per-run times at 12 threads: MLP about 7 s, TCN about
-80 s, GRU about 115 s. On Debian/WSL LightGBM needs `libgomp1`
-(`sudo apt install libgomp1`). On macOS (Apple Silicon) a full `pytest` run
-segfaults in `test_train.py::...[lightgbm]` on clean main as well; use
-`pytest -k "not lightgbm"` locally and rely on Linux CI. lightgbm is imported before torch (see the
-first handoff's macOS note). Executors must not leave non-terminating
-background wait loops.
+## Cohort and information availability
 
-## Continue with T13a
+Choose a stable driver identity paired with a team. Resolve identity per race
+using sourced metadata, including team changes and naming changes.
+Do not treat a car number alone as the full identity or apply today's team
+membership retrospectively.
 
-| Task | Outcome and principal acceptance |
-| --- | --- |
-| T13a | Field heatmap (driver × lap) and model comparison views on the committed `demo/` pack; offline AppTest. Brief ready. |
-| T13 | Streamlit Community Cloud deployment of `app/` reading `demo/` (D11), under human authorization; local run as fallback. |
-| T14 | Final README/runbook, Colab and offline end-to-end reproduction. Every result number cites `runs/` or `reports/`. |
-| T1c | Align repository agent-workflow prose (AGENTS.md etc.) with the practice used. |
+Rank candidates using training data after current quality/exclusion and label
+rules. Report usable rows, independent races, positives, omissions, seasons,
+missingness and same-team continuity. Use training coverage and event counts
+for selection. Predefine tie-breaks and record the selected cohort before
+model tuning. Check future evaluation participation using roster metadata
+without consulting held-out outcomes.
 
-## Maintain and transfer the report
+The target samples can belong to one driver while context includes all
+drivers. Compute positions, rivals' stops, gaps and teammate context from
+the full time-bounded field, then select focal targets. Fit preprocessing
+only on the declared training rows. Retain the current raw data.
 
-The report lives in [f1-pitstop-report](https://github.com/lyskawson/f1-pitstop-report),
-also a submodule of this repository (pointer `ee556297d97b80db27220276171d3eb08082c331`).
-Report PR [#1](https://github.com/lyskawson/f1-pitstop-report/pull/1)
-updated the whole narrative through application `1c76890` (T12b), including
-the validation and test results. The team compiles the PDF in Overleaf by
-importing the report repository; no local TeX build exists, so the page count
-in report-state.json is filled in after an Overleaf compile. For later
-updates use `prompts/update-report.md`; integrate teammates' report edits
-first and update one shared narrative through the latest accepted main.
+Inventory each candidate feature's source, clock, availability, missing-data
+rule and intended benefit. Useful candidates include own tyre/stint history,
+relative pace, teammate and rival stops, gap/position changes, pit windows,
+SC/VSC and race phase, circuit and known special rules. Consider weather and
+other streams when their causal observations are actually available.
+Internal team plans and future observations remain unavailable.
 
-Before the next handoff, update this file: the task table, exact
-source/PR/CI references, open decisions and the next copyable executor
-prompt. Keep portable files free of local account paths, caches and
-credentials.
+Weather is absent from the shared v1 raw contract. Identify real metadata or
+data gaps before planning new collection. Work with the existing archive
+where sufficient and state what any extra acquisition would add.
+
+## Evaluation after seeing v1 test results
+
+The v1 test was evaluated once on 2026-11-26 and its results were shown to
+the supervisor. It has influenced the new direction. It cannot provide an
+untouched final estimate for a study designed in response to those results.
+
+Preserve the v1 benchmark and define v2's development/evaluation procedure
+before tuning. Historical reuse can be described as exploratory. Options for
+development include chronological race-blocked validation in the available
+training history. Any internal holdout must be excluded from fitting for all
+comparators. An existing v1 model trained on those rows is unsuitable as an
+independently evaluated comparator for that internal holdout.
+
+A genuinely unseen later period could support a new final evaluation if
+available and agreed. Progress on the audit, development and validation can
+continue while that final-evaluation choice is being settled.
+
+Measure useful prediction quality with class prevalence, AP, precision,
+recall, F1, false alarms per focal driver/race and race-level uncertainty.
+For timing, predefine how alert episodes map to stops using a reproducible
+causal rule. Report signed/absolute lap errors, misses and false alarms
+together. Choosing the closest alert after seeing the true stop would bias
+the timing result. Preserve the existing v1 metric definitions as history.
+
+Start with a same-cohort reference, a simple specialist baseline and an MLP.
+Then compare additional contextual features in controlled ablations. Expand
+model complexity when supported by validation evidence and course needs.
+Record a bounded compute/tuning budget before larger runs.
+
+## Shared PROJECT_STATE.md
+
+`PROJECT_STATE.md` is tracked at repository root. AGENTS.md requires startup
+reads and completion/interruption updates. S1 starts with the audit and cohort
+selection, then updates the existing state with its actual findings.
+
+Every agent must read it on startup, verify live Git and open PRs, and update
+it on task completion, interruption or handoff. Include active ownership,
+branch/PR, verified code/evidence, decisions, remaining issues, report coverage
+and the exact next executor prompt path. Commit the update with the task.
+
+Keep it concise and current. Record pending checks honestly. Resolve current
+HEAD from Git at startup. Refer to observed code/CI SHAs instead of inventing
+the future hash of a commit that will contain the state file.
+Open PR checks and ownership still matter when two students change machines.
+Keep executor briefs in docs/handoff/prompts/ and task reports, decisions
+and reproducible aggregate evidence in tracked reports/ or docs/ files.
+Reference large data/run artifacts through versioned releases and hashes.
+A receiving agent can continue from the repository alone. The orchestrator
+owns the next-action field.
+
+## Continue and report
+
+After S1, use its evidence to define the v2 protocol and smallest specialist
+baseline. Then add contextual features with leakage tests, run bounded
+comparisons, and assess event/timing behaviour. Update the existing dashboard
+and report with the actual study once results exist.
+
+Use the established orchestrator/executor pattern. Push checked task branches
+and open/update PRs through available tooling. Agree merge authorization with
+the current human. The November 24 review waiver is historical.
+Bring concrete decision changes and material gaps to the human after doing
+independent work that is already authorized.
+
+At the end of each work segment, update PROJECT_STATE.md and the shared
+report. Preserve the original study and describe the specialist study as
+an additional experiment. Use readable Polish and explain results in terms
+of detected stops, false alarms and timing. Keep hashes, commands and detailed
+implementation inventories in maintenance evidence.

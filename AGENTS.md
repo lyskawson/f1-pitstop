@@ -1,6 +1,8 @@
 # Agent instructions
 
-Read [decisions](docs/decisions.md), especially the
+Read [project state](PROJECT_STATE.md) and the
+[current handoff](docs/handoff/HANDOFF.md) at the start of every task.
+Then read [decisions](docs/decisions.md), especially the
 [Leakage rules](docs/decisions.md#leakage-rules-enforced-by-tests), and
 [contracts](docs/contracts.md) before editing.
 
@@ -12,6 +14,20 @@ uv run pytest
 uv run ruff check . && uv run ruff format --check .
 uv run pitstop --help
 ```
+
+## Shared state and handoffs
+
+- Verify live Git status and open PRs against PROJECT_STATE.md before editing.
+  Coordinate active ownership when teammates switch machines or agents.
+- Before completing, interrupting, or handing off a task, update PROJECT_STATE.md
+  with actual progress, branch/PR, observed code and CI references, checks,
+  decisions, unresolved issues, and the next tracked executor prompt.
+  Include the update in the task PR and distinguish pending checks from passed ones.
+- Keep executor prompts in docs/handoff/prompts/ and task reports and aggregate
+  evidence in tracked reports/ or docs/ files. Continuation must work from the
+  repository alone. Link large artifacts through versioned releases and hashes.
+- All three human teammates have equal decision authority. Owners below denote
+  work areas and may be reassigned by the team.
 
 ## Owners
 

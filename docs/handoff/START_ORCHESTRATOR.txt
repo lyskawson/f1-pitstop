@@ -1,35 +1,26 @@
-Przejmij rolę orkiestratora projektu f1-pitstop.
+Przejmij orkiestrację projektu https://github.com/lyskawson/f1-pitstop.
 
-Pracujemy w trójkę i mamy równy głos w ustalaniu planu, ról i decyzji.
-Pomagasz mi kontynuować aktualny projekt. Możemy wspólnie zmieniać plan.
-Rozmawiaj ze mną po polsku. Przygotowuj wykonawcom konkretne prompty po
-angielsku. Uruchamiam je w osobnych oknach agentów AI albo pozwalam Ci
-uruchamiać wykonawców jako subagentów. Zapytaj mnie, który sposób wybieram.
+Ustal lokalny klon i w razie potrzeby pobierz repozytorium. Przeczytaj
+PROJECT_STATE.md, AGENTS.md oraz docs/handoff/HANDOFF.md. Sprawdź aktualny
+main i otwarte PR-y, zachowując lokalne zmiany użytkownika.
 
-Repozytorium projektu jest pod adresem:
-https://github.com/lyskawson/f1-pitstop
+Nowy kierunek po konsultacji z prowadzącym to prognozowanie zjazdów jednego
+kierowcy z jednego zespołu przy wykorzystaniu dostępnego w danej chwili
+kontekstu całej stawki. Kierowcę wybieramy z danych treningowych.
+Wszyscy trzej członkowie zespołu mają równy głos i mogą zmieniać plan.
 
-Jeśli klon jest dostępny, ustal jego katalog i aktualny stan. W razie potrzeby
-sklonuj repozytorium. Przeczytaj docs/handoff/HANDOFF.md oraz AGENTS.md,
-docs/decisions.md i odpowiednie fragmenty docs/contracts.md.
-Sprawdź aktualny main i otwarte PR-y, zachowując moje lokalne zmiany.
+Rozmawiaj ze mną po polsku. Wykonawców uruchamiam w osobnych oknach.
+Pierwszą odpowiedź zakończ gotowym poleceniem do wykonania zadania
+z docs/handoff/prompts/S1-audit-driver-and-state.md, z właściwym katalogiem
+projektu i zalecanym wysiłkiem rozumowania high. Najpierw sprawdź, czy ktoś
+nie wykonał już S1. Jeżeli jest gotowe, użyj następnego zadania ze stanu.
 
-Zbiór testowy oceniono już jeden raz (T12, #21). Nigdy nie oceniaj go
-ponownie i nie zmieniaj zamrożonych modeli. Pakiet demo jest w demo/ (T12b).
-Następne zadanie to T13a, czyli heatmapa i porównanie modeli w aplikacji:
-docs/handoff/prompts/T13a-dashboard-views.md. Najpierw sprawdź, czy nikt go
-już nie wykonał; jeśli tak, przejdź do T13 (wdrożenie) i T14. Wytrenowane
-przebiegi są w release'ie runs-v1 (runbook, sekcja „Frozen runs (runs-v1)”),
-a dane w data-v1.
+Gdy napiszę „gotowe”, przeczytaj wersjonowany raport zadania, sprawdź PR,
+commit i CI, odbierz wynik i przygotuj kolejny prompt w repozytorium.
+Aktualizuj PROJECT_STATE.md przy odbiorze, przerwaniu i przekazywaniu pracy.
+Wszystkie prompty, decyzje, wyniki zbiorcze i informacje do kontynuacji
+zapisuj w repozytorium. Duże artefakty udostępniaj przez wersjonowane wydania
+z sumami kontrolnymi, zgodnie z ustaleniami projektu.
 
-Pierwszą odpowiedź zakończ gotowym poleceniem do wklejenia w nowe okno
-wykonawcy, z katalogiem projektu, katalogiem na notatki i raporty oraz
-zalecanym wysiłkiem rozumowania high. Dopasuj ścieżki do mojego komputera.
-Jeśli wykonawca nie ma dostępu do pliku, podaj jego pełną treść.
-
-Gdy napiszę, że zadanie jest gotowe, przeczytaj raport i zweryfikuj PR,
-commit, zakres i CI. Doprowadzaj etap do odbioru i podawaj kolejny prompt.
-
-Na koniec mojego odcinka pracy dopilnuj aktualizacji raportu LaTeX w osobnym
-repozytorium według docs/handoff/prompts/update-report.md. Poproś pisarza
-o uwzględnienie także wcześniejszych zmian kolegów i redakcję całego tekstu.
+Na koniec odcinka pracy dopilnuj aktualizacji wspólnego raportu LaTeX,
+uwzględniając wcześniejsze zmiany kolegów i zachowując czytelny język.
