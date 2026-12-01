@@ -16,13 +16,11 @@ before returning control or handing work to another agent.
 ## Verified checkpoint
 
 - Repository: https://github.com/lyskawson/f1-pitstop
-- Application checkpoint inspected: f82a10e9eaf9cf7e1b5bf3d215d863b65d862f76
-- Later documentation commits publish this shared state and current handoff.
-- Last change: T13a dashboard views, PR #25, 2026-11-26.
-- CI: https://github.com/lyskawson/f1-pitstop/actions/runs/45836040716
-- No open PRs at the 2026-12-01 snapshot.
-- Source/reports inspected for handoff. A fresh local test run and full
-  targeted quality audit remain part of S1.
+- Live main checked on 2026-12-01: `ca490e9b968b4d8c831f726ccb10f9cbc66ff51e`
+  (PR #26, shared state and single-driver handoff). No open PRs at that check.
+- Main CI passed: https://github.com/lyskawson/f1-pitstop/actions/runs/46731057714
+- Latest application change: T13a dashboard views, PR #25, 2026-11-26,
+  `f82a10e9eaf9cf7e1b5bf3d215d863b65d862f76`.
 
 ## Completed v1
 
@@ -35,11 +33,21 @@ before returning control or handing work to another agent.
 
 ## Active work
 
-- Shared-state setup: PROJECT_STATE.md, AGENTS.md startup/completion rules
-  and current orchestrator/executor entry points are delivered together.
 - Next task: S1 audit and training-only driver/team cohort.
-- Status: S1 brief prepared, implementation not started in this snapshot.
-- Owner, branch, PR: to be filled from actual work.
+- S1 preparation on local branch `codex/single-driver-audit-state`. Executor
+  ownership, coverage and correctness audits, and the task PR are pending.
+- The `data-v1` release archive was restored to ignored `data/raw/v1/` in
+  this checkout. Archive SHA-256 matches the handoff, the manifest matches
+  `manifests/data.json`, and all five payload sizes and hashes match.
+- `uv sync --locked --extra train --group app` succeeded. Offline
+  `pitstop verify-data --manifest data/raw/v1/manifest.json` passed (92 races,
+  101,290 raw rows), as did `pitstop --help`, Ruff lint and Ruff format check.
+- On this Mac, default `uv --no-cache run --offline --no-sync pytest` exited
+  139 in LightGBM's prediction code on the application baseline. The isolated
+  `test_run_directory_and_predictions[lightgbm]` passed. The full baseline
+  suite passed with `OMP_NUM_THREADS=1 uv --no-cache run --offline --no-sync
+  pytest` (367 passed, 12 warnings). Repeat acceptance checks on S1 changes
+  before opening the task PR.
 - Driver/team: not selected.
 - New features and v2 validation protocol: not yet frozen.
 
