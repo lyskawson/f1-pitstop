@@ -13,7 +13,7 @@ and selection rule.
 | --- | --- | --- |
 | 2022 | Fit all comparators and preprocessing | 17 / 29 |
 | 2023 | Early stopping and model-specific threshold freeze | 17 / 30 |
-| 2024 | Score the frozen comparison once and report exploratory results | 18 / 32 |
+| 2024 | Score the frozen baselines and teammate ablation together once | 18 / 32 |
 
 Blocks apply to every driver used by the reference. Assign each entire race
 to one block and publish an exact race list and input hashes before fitting.
@@ -38,33 +38,59 @@ Any change of driver or team is a separate research decision.
 
 Run one fixed CPU configuration each for train-prevalence constant, all-driver
 logistic regression scored on the focal cohort, focal-only logistic regression,
-and focal-only MLP. Fit the reference scaler on all admitted 2022 reference
-rows and the specialist scalers on admitted 2022 focal rows. Hold features,
-race blocks, labels and scored keys fixed. The two logistic models isolate
-specialization and the focal MLP tests a nonlinear model on the same features.
+and focal-only MLP with the 15 v1 numerical inputs. Repeat the two focal models
+with the teammate block defined below. Fit the reference scaler on all admitted
+2022 reference rows and the specialist scalers on admitted 2022 focal rows.
+Hold race blocks, labels and scored keys fixed. The original two logistic fits
+isolate specialization. Each expanded focal fit is compared to its original
+counterpart to estimate the effect of teammate context.
 Use the existing unweighted logistic settings and a single MLP with
 `[32, 16]` hidden units, dropout `0.2`, BCE, AdamW learning rate `0.001`,
 weight decay `0.0001`, batch size 128, seed 42, at most 50 epochs and
-patience 8 on 2023 AP. Budget four fits, one seed each, with no search
-grid or new feature block in S2. Use reserved `configs/v2/`,
+patience 8 on 2023 AP. Budget six fits, one seed each. The two expanded fits
+use the same settings, with the MLP input size adjusted to the feature order.
+Use reserved `configs/v2/`,
 `data/processed/v2/`, `runs/v2/` and `reports/single-driver-v2/` paths.
 Use explicit config and artifact paths since the v1 experiment runner
 writes under fixed v1 locations.
 
-The first comparison uses the 15 v1 numerical inputs with their implemented
-meanings. Correct the special-rule flag in v2 metadata before using rule
+Retain the implemented meanings of the 15 shared inputs. Correct the
+special-rule flag in v2 metadata before using rule
 subgroup results. It is not among the 15 inputs. Freeze row selection and
 data, split, roster, scaler, array and model identities. Require producer
 hashes to match before scoring a frozen comparison. Refer to the
 [S1 defect reproductions](../reports/single-driver-v2/S1.md#correctness-audit).
 
-## Feature availability for follow-up ablations
+## Teammate pit context in S2
+
+Join the race roster to real laps for the full field. At Pérez's cutoff T,
+consider other cars assigned to his team for that race. Append two unscaled
+binary inputs to the v2 experiment bundle in this order:
+
+1. `teammate_pit_2` is 1 if a teammate's `PitInTime` falls in `(T(t−2), T]`
+   and that real in-lap has a finite `Time <= T`. Use an unbounded lower
+   limit for t ≤ 2 and the existing v1 missing-cutoff rule thereafter.
+2. `teammate_history_available` is 1 if at least one teammate has a real lap
+   with finite `Time <= T`. With no observed teammate history, both inputs
+   are 0. A completed teammate lap without a qualifying entry gives 0 and 1.
+
+These inputs describe observed pit entries. Keep the existing field-wide
+`rival_pits_2` input so the new block supplies teammate identity. No lap
+filtering or scaling change is needed for either binary input. Use a separate
+experiment artifact and explicit feature order for the 17-column variants.
+Check lower and upper time boundaries, future or generated in-laps,
+other teams, unavailable teammate history and truncated field prefixes.
+Freeze both expanded models and their 2023 thresholds together with the four
+baseline fits before opening 2024 scores. A later model choice based on the
+2024 results makes any reuse of that season exploratory follow-up.
+
+## Feature availability
 
 | Candidate | Source and clock | Known at cutoff and missing rule | Intended value |
 | --- | --- | --- | --- |
 | Own tyre, pace and stint | Raw completed lap fields at `Time(t)` | Retain v1 fill/accuracy rules for the baseline. For a tyre-change counter, require an observed exit and corroborating tyre evidence by T. Track unresolved visits separately | Measure wear, pace loss and stop history |
 | Field-relative pace and position change | Completed field laps and current `Position` at `Time ≤ T` | Same timestamp boundary as the existing median. Difference against the driver's earlier observed position. Mask unobserved delta | Detect undercut pressure and position changes |
-| Teammate and rival pit entries | Race roster plus raw pit-in times and completed in-laps | Require entry and in-lap end by T. Use roster membership for teammate. Distinguish no observed entry from unavailable history | Identify responses to another driver's stop |
+| Teammate and rival pit entries | Race roster plus raw pit-in times and completed in-laps | Apply the fixed S2 block above. The existing field-wide count remains in both variants | Identify responses to a teammate's stop |
 | Gap, lapped status and pit window | Crossing times, lap counts and current order at T | Current crossing proxies use fixed lap numbers and a 60 s cap/default. Test latest completed lap and lap deficit, with an explicit missing flag, before interpreting a gap as physical proximity. Estimate pit loss from earlier races only | Estimate rejoin traffic and viable stop windows |
 | SC/VSC and race phase | Lap status, session-time track status and lap-count updates | Use updates with timestamp ≤ T. Leave unobserved state explicitly missing until the first usable update. Verify alignment with lap T | Measure neutralization and distance remaining |
 | Circuit and known tyre rules | Pre-race event metadata and published rule notes | Map circuit by event. Use rules whose announcement precedes T and flag unknown rule provenance separately | Capture track and regulatory differences |
@@ -73,8 +99,7 @@ hashes to match before scoring a frozen comparison. Refer to the
 Team strategy intentions and future observations are unavailable. For each
 addition define its clock, nominal availability and missing rule before fitting.
 Check full-field truncation on representative cutoffs and fit any learned
-transforms on 2022 only. Use a single feature block per ablation and the same
-frozen evaluation rows.
+transforms on 2022 only. Use the same frozen evaluation rows across S2 models.
 
 ## Alert and timing measures
 
