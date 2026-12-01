@@ -100,9 +100,9 @@ Resolve the live report remote before later edits.
 
 ## What the initial audit must settle
 
-The human suspects rushed code may contain quality problems. Investigate
-specific behaviours and demonstrate any defects. Preserve working code.
-A wholesale rewrite is unnecessary for starting this study.
+Start the new study with a targeted correctness and data-quality audit.
+Investigate specific behaviours and demonstrate defects with reproducible
+cases. Reuse working code as the foundation for the specialist experiment.
 
 Confirmed documentation/state issues:
 
