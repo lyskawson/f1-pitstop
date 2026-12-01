@@ -29,8 +29,13 @@ this file in each task PR before returning control or handing off work.
 ## S1 audit
 
 - Branch `codex/single-driver-audit-state`, based on Alek's preparation
-  commit `cb22ad1c39b83eb2ac2efbcb275b58cff1fbf1fa`. The current executor
-  owns S1 through its task PR and CI. Task PR and CI are pending publication.
+  commit `cb22ad1c39b83eb2ac2efbcb275b58cff1fbf1fa`. The S1 executor
+  completed the audit and opened the task PR for team acceptance.
+  The audited code revision `0797a0ee720f42211b82d1357f3568d78ff76efb`
+  passed Linux CI. See the PR checks for the current head.
+  [PR #27](https://github.com/lyskawson/f1-pitstop/pull/27) ·
+  [Audited revision CI](https://github.com/lyskawson/f1-pitstop/actions/runs/46741896700) ·
+  [Current PR checks](https://github.com/lyskawson/f1-pitstop/pull/27/checks)
 - Verified data-v1 at `data/raw/v1/` (92 races, 101,290 rows). The versioned
   F1DB starting-grid projection covers all raw race/car keys. Training
   selection uses the existing D2/D3 rules and keeps the full field for
