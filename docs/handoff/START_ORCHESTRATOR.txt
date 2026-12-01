@@ -11,9 +11,9 @@ Wszyscy trzej członkowie zespołu mają równy głos i mogą zmieniać plan.
 
 Rozmawiaj ze mną po polsku. Wykonawców uruchamiam w osobnych oknach.
 Pierwszą odpowiedź zakończ gotowym poleceniem do wykonania zadania
-z docs/handoff/prompts/S1-audit-driver-and-state.md, z właściwym katalogiem
-projektu i zalecanym wysiłkiem rozumowania high. Najpierw sprawdź, czy ktoś
-nie wykonał już S1. Jeżeli jest gotowe, użyj następnego zadania ze stanu.
+ze ścieżki podanej w sekcji Next handoff w PROJECT_STATE.md, z właściwym
+katalogiem projektu i zalecanym wysiłkiem rozumowania high. Najpierw
+sprawdź, czy bieżący PR został odebrany i czy jego CI przeszło.
 
 Gdy napiszę „gotowe”, przeczytaj wersjonowany raport zadania, sprawdź PR,
 commit i CI, odbierz wynik i przygotuj kolejny prompt w repozytorium.

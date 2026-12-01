@@ -1,0 +1,2961 @@
+{
+  "schema_version": 1,
+  "inputs": {
+    "data_manifest_sha256": "36ee960d81516ad4c3a4b514686d13da667f393868d567b39c99557ea376f0f5",
+    "splits_sha256": "05efbae6fd27b2aad08daa7da4ac70bc55f502556e91e1b2bd574e1afbeab6a6",
+    "roster_sha256": "307c6d754a9f8335d4f34d50443b442c828dda6073e706885803b5d806819fce",
+    "f1db_archive_sha256": "81141123c1df97c65a3fa676eff090599125dbf6dfb0e35978607a5cc5c65bad"
+  },
+  "roster_coverage": {
+    "races": 92,
+    "grid_entries": 1837,
+    "matched_manifest_race_car_keys": 1826,
+    "grid_only_race_car_keys": [
+      [
+        "2022_02_R",
+        "22"
+      ],
+      [
+        "2023_14_R",
+        "22"
+      ],
+      [
+        "2023_17_R",
+        "55"
+      ],
+      [
+        "2023_20_R",
+        "16"
+      ],
+      [
+        "2024_12_R",
+        "10"
+      ],
+      [
+        "2024_21_R",
+        "18"
+      ],
+      [
+        "2024_21_R",
+        "23"
+      ],
+      [
+        "2025_09_R",
+        "18"
+      ],
+      [
+        "2025_11_R",
+        "55"
+      ],
+      [
+        "2025_12_R",
+        "43"
+      ],
+      [
+        "2025_16_R",
+        "27"
+      ]
+    ]
+  },
+  "ranking": [
+    "usable_races descending",
+    "positive_stops descending",
+    "usable_rows descending",
+    "stable driver_id, team_id"
+  ],
+  "train_races": 68,
+  "train_raw_rows": 74601,
+  "train_retained_races": 53,
+  "train_retained_real_feature_rows": 56964,
+  "train_usable_rows": 55797,
+  "train_positive_stops": 1706,
+  "recommended": {
+    "driver_id": "sergio-perez",
+    "team_id": "red-bull"
+  },
+  "v1_held_out_grid_participation_only": {
+    "val": [],
+    "test": []
+  },
+  "context_checks": {
+    "focal_training_cutoffs_checked": 200,
+    "seed": 42,
+    "absolute_tolerance": 1e-06,
+    "focal_usable_rows_changed_by_driver_only_input": {
+      "lap_time_rel": 2742,
+      "gap_ahead": 2657,
+      "gap_behind": 2745,
+      "rival_pits_2": 1369
+    },
+    "feature_columns_checked": [
+      "tyre_age",
+      "compound_soft",
+      "compound_medium",
+      "compound_hard",
+      "stops_done",
+      "laps_remaining",
+      "mandatory_done",
+      "lap_time_rel",
+      "stint_deg",
+      "position",
+      "gap_ahead",
+      "gap_behind",
+      "sc",
+      "vsc",
+      "rival_pits_2"
+    ]
+  },
+  "candidates": [
+    {
+      "driver_id": "sergio-perez",
+      "team_id": "red-bull",
+      "grid_entries": 68,
+      "other_team_grid_entries": 0,
+      "constructors": [
+        "red-bull"
+      ],
+      "raw_pairs": 68,
+      "raw_rows": 3669,
+      "omitted_d3_pairs": 15,
+      "omitted_d3_rows": 769,
+      "race_exclusions": {
+        "red_flag": 10,
+        "wet": 9
+      },
+      "pair_exclusions_in_retained_races": {},
+      "omitted_generated_rows_after_d3": 5,
+      "label_omissions": {
+        "missing_exit_lap": 2,
+        "missing_target_lap": 52,
+        "unconfirmed_continuous_tyres": 4
+      },
+      "usable_rows": 2837,
+      "usable_races": 52,
+      "positive_stops": 91,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 37
+      },
+      "usable_inaccurate_rows": 376,
+      "positive_rows_with_pit_marker_at_t": 2,
+      "seasons": {
+        "2022": {
+          "grid_entries": 22,
+          "usable_races": 17,
+          "usable_rows": 898,
+          "positive_stops": 29
+        },
+        "2023": {
+          "grid_entries": 22,
+          "usable_races": 17,
+          "usable_rows": 918,
+          "positive_stops": 30
+        },
+        "2024": {
+          "grid_entries": 24,
+          "usable_races": 18,
+          "usable_rows": 1021,
+          "positive_stops": 32
+        }
+      },
+      "usable_race_ids": [
+        "2022_01_R",
+        "2022_02_R",
+        "2022_03_R",
+        "2022_05_R",
+        "2022_06_R",
+        "2022_08_R",
+        "2022_09_R",
+        "2022_11_R",
+        "2022_12_R",
+        "2022_13_R",
+        "2022_14_R",
+        "2022_15_R",
+        "2022_16_R",
+        "2022_19_R",
+        "2022_20_R",
+        "2022_21_R",
+        "2022_22_R",
+        "2023_01_R",
+        "2023_02_R",
+        "2023_04_R",
+        "2023_05_R",
+        "2023_07_R",
+        "2023_08_R",
+        "2023_09_R",
+        "2023_10_R",
+        "2023_11_R",
+        "2023_12_R",
+        "2023_14_R",
+        "2023_15_R",
+        "2023_16_R",
+        "2023_17_R",
+        "2023_18_R",
+        "2023_21_R",
+        "2023_22_R",
+        "2024_01_R",
+        "2024_02_R",
+        "2024_03_R",
+        "2024_05_R",
+        "2024_06_R",
+        "2024_07_R",
+        "2024_10_R",
+        "2024_11_R",
+        "2024_13_R",
+        "2024_14_R",
+        "2024_15_R",
+        "2024_16_R",
+        "2024_17_R",
+        "2024_18_R",
+        "2024_19_R",
+        "2024_20_R",
+        "2024_22_R",
+        "2024_23_R"
+      ]
+    },
+    {
+      "driver_id": "george-russell",
+      "team_id": "mercedes",
+      "grid_entries": 68,
+      "other_team_grid_entries": 0,
+      "constructors": [
+        "mercedes"
+      ],
+      "raw_pairs": 68,
+      "raw_rows": 3920,
+      "omitted_d3_pairs": 16,
+      "omitted_d3_rows": 883,
+      "race_exclusions": {
+        "red_flag": 10,
+        "wet": 9
+      },
+      "pair_exclusions_in_retained_races": {
+        "missing_Compound": 1
+      },
+      "omitted_generated_rows_after_d3": 2,
+      "label_omissions": {
+        "missing_exit_lap": 1,
+        "missing_target_lap": 52,
+        "unconfirmed_continuous_tyres": 3
+      },
+      "usable_rows": 2979,
+      "usable_races": 52,
+      "positive_stops": 90,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 37
+      },
+      "usable_inaccurate_rows": 376,
+      "positive_rows_with_pit_marker_at_t": 0,
+      "seasons": {
+        "2022": {
+          "grid_entries": 22,
+          "usable_races": 16,
+          "usable_rows": 941,
+          "positive_stops": 32
+        },
+        "2023": {
+          "grid_entries": 22,
+          "usable_races": 17,
+          "usable_rows": 939,
+          "positive_stops": 28
+        },
+        "2024": {
+          "grid_entries": 24,
+          "usable_races": 19,
+          "usable_rows": 1099,
+          "positive_stops": 30
+        }
+      },
+      "usable_race_ids": [
+        "2022_01_R",
+        "2022_02_R",
+        "2022_03_R",
+        "2022_05_R",
+        "2022_06_R",
+        "2022_08_R",
+        "2022_09_R",
+        "2022_12_R",
+        "2022_13_R",
+        "2022_14_R",
+        "2022_15_R",
+        "2022_16_R",
+        "2022_19_R",
+        "2022_20_R",
+        "2022_21_R",
+        "2022_22_R",
+        "2023_01_R",
+        "2023_02_R",
+        "2023_04_R",
+        "2023_05_R",
+        "2023_07_R",
+        "2023_08_R",
+        "2023_09_R",
+        "2023_10_R",
+        "2023_11_R",
+        "2023_12_R",
+        "2023_14_R",
+        "2023_15_R",
+        "2023_16_R",
+        "2023_17_R",
+        "2023_18_R",
+        "2023_21_R",
+        "2023_22_R",
+        "2024_01_R",
+        "2024_02_R",
+        "2024_03_R",
+        "2024_05_R",
+        "2024_06_R",
+        "2024_07_R",
+        "2024_10_R",
+        "2024_11_R",
+        "2024_13_R",
+        "2024_14_R",
+        "2024_15_R",
+        "2024_16_R",
+        "2024_17_R",
+        "2024_18_R",
+        "2024_19_R",
+        "2024_20_R",
+        "2024_22_R",
+        "2024_23_R",
+        "2024_24_R"
+      ]
+    },
+    {
+      "driver_id": "lando-norris",
+      "team_id": "mclaren",
+      "grid_entries": 68,
+      "other_team_grid_entries": 0,
+      "constructors": [
+        "mclaren"
+      ],
+      "raw_pairs": 68,
+      "raw_rows": 3966,
+      "omitted_d3_pairs": 16,
+      "omitted_d3_rows": 1007,
+      "race_exclusions": {
+        "red_flag": 10,
+        "wet": 9
+      },
+      "pair_exclusions_in_retained_races": {
+        "missing_Compound": 1,
+        "missing_TyreLife": 1
+      },
+      "omitted_generated_rows_after_d3": 3,
+      "label_omissions": {
+        "missing_exit_lap": 1,
+        "missing_target_lap": 52,
+        "unconfirmed_continuous_tyres": 4
+      },
+      "usable_rows": 2899,
+      "usable_races": 52,
+      "positive_stops": 89,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 22
+      },
+      "usable_inaccurate_rows": 363,
+      "positive_rows_with_pit_marker_at_t": 0,
+      "seasons": {
+        "2022": {
+          "grid_entries": 22,
+          "usable_races": 16,
+          "usable_rows": 901,
+          "positive_stops": 29
+        },
+        "2023": {
+          "grid_entries": 22,
+          "usable_races": 17,
+          "usable_rows": 906,
+          "positive_stops": 32
+        },
+        "2024": {
+          "grid_entries": 24,
+          "usable_races": 19,
+          "usable_rows": 1092,
+          "positive_stops": 28
+        }
+      },
+      "usable_race_ids": [
+        "2022_01_R",
+        "2022_02_R",
+        "2022_03_R",
+        "2022_05_R",
+        "2022_06_R",
+        "2022_08_R",
+        "2022_09_R",
+        "2022_12_R",
+        "2022_13_R",
+        "2022_14_R",
+        "2022_15_R",
+        "2022_16_R",
+        "2022_19_R",
+        "2022_20_R",
+        "2022_21_R",
+        "2022_22_R",
+        "2023_01_R",
+        "2023_02_R",
+        "2023_04_R",
+        "2023_05_R",
+        "2023_07_R",
+        "2023_08_R",
+        "2023_09_R",
+        "2023_10_R",
+        "2023_11_R",
+        "2023_12_R",
+        "2023_14_R",
+        "2023_15_R",
+        "2023_16_R",
+        "2023_17_R",
+        "2023_18_R",
+        "2023_21_R",
+        "2023_22_R",
+        "2024_01_R",
+        "2024_02_R",
+        "2024_03_R",
+        "2024_05_R",
+        "2024_06_R",
+        "2024_07_R",
+        "2024_10_R",
+        "2024_11_R",
+        "2024_13_R",
+        "2024_14_R",
+        "2024_15_R",
+        "2024_16_R",
+        "2024_17_R",
+        "2024_18_R",
+        "2024_19_R",
+        "2024_20_R",
+        "2024_22_R",
+        "2024_23_R",
+        "2024_24_R"
+      ]
+    },
+    {
+      "driver_id": "lance-stroll",
+      "team_id": "aston-martin",
+      "grid_entries": 67,
+      "other_team_grid_entries": 0,
+      "constructors": [
+        "aston-martin"
+      ],
+      "raw_pairs": 66,
+      "raw_rows": 3667,
+      "omitted_d3_pairs": 14,
+      "omitted_d3_rows": 836,
+      "race_exclusions": {
+        "red_flag": 9,
+        "wet": 8
+      },
+      "pair_exclusions_in_retained_races": {},
+      "omitted_generated_rows_after_d3": 4,
+      "label_omissions": {
+        "missing_exit_lap": 5,
+        "missing_target_lap": 52,
+        "unconfirmed_continuous_tyres": 2
+      },
+      "usable_rows": 2768,
+      "usable_races": 52,
+      "positive_stops": 89,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 23
+      },
+      "usable_inaccurate_rows": 357,
+      "positive_rows_with_pit_marker_at_t": 1,
+      "seasons": {
+        "2022": {
+          "grid_entries": 22,
+          "usable_races": 17,
+          "usable_rows": 949,
+          "positive_stops": 31
+        },
+        "2023": {
+          "grid_entries": 21,
+          "usable_races": 16,
+          "usable_rows": 826,
+          "positive_stops": 27
+        },
+        "2024": {
+          "grid_entries": 24,
+          "usable_races": 19,
+          "usable_rows": 993,
+          "positive_stops": 31
+        }
+      },
+      "usable_race_ids": [
+        "2022_01_R",
+        "2022_02_R",
+        "2022_03_R",
+        "2022_05_R",
+        "2022_06_R",
+        "2022_08_R",
+        "2022_09_R",
+        "2022_11_R",
+        "2022_12_R",
+        "2022_13_R",
+        "2022_14_R",
+        "2022_15_R",
+        "2022_16_R",
+        "2022_19_R",
+        "2022_20_R",
+        "2022_21_R",
+        "2022_22_R",
+        "2023_01_R",
+        "2023_02_R",
+        "2023_04_R",
+        "2023_05_R",
+        "2023_07_R",
+        "2023_08_R",
+        "2023_09_R",
+        "2023_10_R",
+        "2023_11_R",
+        "2023_12_R",
+        "2023_14_R",
+        "2023_16_R",
+        "2023_17_R",
+        "2023_18_R",
+        "2023_21_R",
+        "2023_22_R",
+        "2024_01_R",
+        "2024_02_R",
+        "2024_03_R",
+        "2024_05_R",
+        "2024_06_R",
+        "2024_07_R",
+        "2024_10_R",
+        "2024_11_R",
+        "2024_13_R",
+        "2024_14_R",
+        "2024_15_R",
+        "2024_16_R",
+        "2024_17_R",
+        "2024_18_R",
+        "2024_19_R",
+        "2024_20_R",
+        "2024_22_R",
+        "2024_23_R",
+        "2024_24_R"
+      ]
+    },
+    {
+      "driver_id": "max-verstappen",
+      "team_id": "red-bull",
+      "grid_entries": 68,
+      "other_team_grid_entries": 0,
+      "constructors": [
+        "red-bull"
+      ],
+      "raw_pairs": 68,
+      "raw_rows": 3988,
+      "omitted_d3_pairs": 16,
+      "omitted_d3_rows": 1010,
+      "race_exclusions": {
+        "red_flag": 10,
+        "wet": 9
+      },
+      "pair_exclusions_in_retained_races": {
+        "missing_TyreLife": 1
+      },
+      "omitted_generated_rows_after_d3": 1,
+      "label_omissions": {
+        "missing_exit_lap": 2,
+        "missing_target_lap": 52,
+        "unconfirmed_continuous_tyres": 4
+      },
+      "usable_rows": 2919,
+      "usable_races": 52,
+      "positive_stops": 88,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 50
+      },
+      "usable_inaccurate_rows": 376,
+      "positive_rows_with_pit_marker_at_t": 0,
+      "seasons": {
+        "2022": {
+          "grid_entries": 22,
+          "usable_races": 16,
+          "usable_rows": 916,
+          "positive_stops": 30
+        },
+        "2023": {
+          "grid_entries": 22,
+          "usable_races": 17,
+          "usable_rows": 957,
+          "positive_stops": 30
+        },
+        "2024": {
+          "grid_entries": 24,
+          "usable_races": 19,
+          "usable_rows": 1046,
+          "positive_stops": 28
+        }
+      },
+      "usable_race_ids": [
+        "2022_01_R",
+        "2022_02_R",
+        "2022_03_R",
+        "2022_05_R",
+        "2022_06_R",
+        "2022_08_R",
+        "2022_09_R",
+        "2022_12_R",
+        "2022_13_R",
+        "2022_14_R",
+        "2022_15_R",
+        "2022_16_R",
+        "2022_19_R",
+        "2022_20_R",
+        "2022_21_R",
+        "2022_22_R",
+        "2023_01_R",
+        "2023_02_R",
+        "2023_04_R",
+        "2023_05_R",
+        "2023_07_R",
+        "2023_08_R",
+        "2023_09_R",
+        "2023_10_R",
+        "2023_11_R",
+        "2023_12_R",
+        "2023_14_R",
+        "2023_15_R",
+        "2023_16_R",
+        "2023_17_R",
+        "2023_18_R",
+        "2023_21_R",
+        "2023_22_R",
+        "2024_01_R",
+        "2024_02_R",
+        "2024_03_R",
+        "2024_05_R",
+        "2024_06_R",
+        "2024_07_R",
+        "2024_10_R",
+        "2024_11_R",
+        "2024_13_R",
+        "2024_14_R",
+        "2024_15_R",
+        "2024_16_R",
+        "2024_17_R",
+        "2024_18_R",
+        "2024_19_R",
+        "2024_20_R",
+        "2024_22_R",
+        "2024_23_R",
+        "2024_24_R"
+      ]
+    },
+    {
+      "driver_id": "guanyu-zhou",
+      "team_id": "sauber",
+      "grid_entries": 68,
+      "other_team_grid_entries": 0,
+      "constructors": [
+        "alfa-romeo",
+        "kick-sauber"
+      ],
+      "raw_pairs": 68,
+      "raw_rows": 3653,
+      "omitted_d3_pairs": 16,
+      "omitted_d3_rows": 798,
+      "race_exclusions": {
+        "red_flag": 10,
+        "wet": 9
+      },
+      "pair_exclusions_in_retained_races": {
+        "missing_TyreLife": 1
+      },
+      "omitted_generated_rows_after_d3": 2,
+      "label_omissions": {
+        "missing_exit_lap": 5,
+        "missing_target_lap": 52,
+        "unconfirmed_continuous_tyres": 6
+      },
+      "usable_rows": 2790,
+      "usable_races": 52,
+      "positive_stops": 88,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 23
+      },
+      "usable_inaccurate_rows": 378,
+      "positive_rows_with_pit_marker_at_t": 1,
+      "seasons": {
+        "2022": {
+          "grid_entries": 22,
+          "usable_races": 16,
+          "usable_rows": 810,
+          "positive_stops": 26
+        },
+        "2023": {
+          "grid_entries": 22,
+          "usable_races": 17,
+          "usable_rows": 933,
+          "positive_stops": 33
+        },
+        "2024": {
+          "grid_entries": 24,
+          "usable_races": 19,
+          "usable_rows": 1047,
+          "positive_stops": 29
+        }
+      },
+      "usable_race_ids": [
+        "2022_01_R",
+        "2022_02_R",
+        "2022_03_R",
+        "2022_05_R",
+        "2022_06_R",
+        "2022_08_R",
+        "2022_09_R",
+        "2022_12_R",
+        "2022_13_R",
+        "2022_14_R",
+        "2022_15_R",
+        "2022_16_R",
+        "2022_19_R",
+        "2022_20_R",
+        "2022_21_R",
+        "2022_22_R",
+        "2023_01_R",
+        "2023_02_R",
+        "2023_04_R",
+        "2023_05_R",
+        "2023_07_R",
+        "2023_08_R",
+        "2023_09_R",
+        "2023_10_R",
+        "2023_11_R",
+        "2023_12_R",
+        "2023_14_R",
+        "2023_15_R",
+        "2023_16_R",
+        "2023_17_R",
+        "2023_18_R",
+        "2023_21_R",
+        "2023_22_R",
+        "2024_01_R",
+        "2024_02_R",
+        "2024_03_R",
+        "2024_05_R",
+        "2024_06_R",
+        "2024_07_R",
+        "2024_10_R",
+        "2024_11_R",
+        "2024_13_R",
+        "2024_14_R",
+        "2024_15_R",
+        "2024_16_R",
+        "2024_17_R",
+        "2024_18_R",
+        "2024_19_R",
+        "2024_20_R",
+        "2024_22_R",
+        "2024_23_R",
+        "2024_24_R"
+      ]
+    },
+    {
+      "driver_id": "charles-leclerc",
+      "team_id": "ferrari",
+      "grid_entries": 68,
+      "other_team_grid_entries": 0,
+      "constructors": [
+        "ferrari"
+      ],
+      "raw_pairs": 67,
+      "raw_rows": 3753,
+      "omitted_d3_pairs": 15,
+      "omitted_d3_rows": 820,
+      "race_exclusions": {
+        "red_flag": 9,
+        "wet": 9
+      },
+      "pair_exclusions_in_retained_races": {
+        "missing_TyreLife": 1
+      },
+      "omitted_generated_rows_after_d3": 2,
+      "label_omissions": {
+        "missing_exit_lap": 1,
+        "missing_or_invalid_pit_exit": 1,
+        "missing_target_lap": 52,
+        "unconfirmed_continuous_tyres": 4
+      },
+      "usable_rows": 2873,
+      "usable_races": 52,
+      "positive_stops": 83,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 41
+      },
+      "usable_inaccurate_rows": 365,
+      "positive_rows_with_pit_marker_at_t": 0,
+      "seasons": {
+        "2022": {
+          "grid_entries": 22,
+          "usable_races": 16,
+          "usable_rows": 833,
+          "positive_stops": 28
+        },
+        "2023": {
+          "grid_entries": 22,
+          "usable_races": 17,
+          "usable_rows": 939,
+          "positive_stops": 27
+        },
+        "2024": {
+          "grid_entries": 24,
+          "usable_races": 19,
+          "usable_rows": 1101,
+          "positive_stops": 28
+        }
+      },
+      "usable_race_ids": [
+        "2022_01_R",
+        "2022_02_R",
+        "2022_03_R",
+        "2022_05_R",
+        "2022_06_R",
+        "2022_08_R",
+        "2022_09_R",
+        "2022_12_R",
+        "2022_13_R",
+        "2022_14_R",
+        "2022_15_R",
+        "2022_16_R",
+        "2022_19_R",
+        "2022_20_R",
+        "2022_21_R",
+        "2022_22_R",
+        "2023_01_R",
+        "2023_02_R",
+        "2023_04_R",
+        "2023_05_R",
+        "2023_07_R",
+        "2023_08_R",
+        "2023_09_R",
+        "2023_10_R",
+        "2023_11_R",
+        "2023_12_R",
+        "2023_14_R",
+        "2023_15_R",
+        "2023_16_R",
+        "2023_17_R",
+        "2023_18_R",
+        "2023_21_R",
+        "2023_22_R",
+        "2024_01_R",
+        "2024_02_R",
+        "2024_03_R",
+        "2024_05_R",
+        "2024_06_R",
+        "2024_07_R",
+        "2024_10_R",
+        "2024_11_R",
+        "2024_13_R",
+        "2024_14_R",
+        "2024_15_R",
+        "2024_16_R",
+        "2024_17_R",
+        "2024_18_R",
+        "2024_19_R",
+        "2024_20_R",
+        "2024_22_R",
+        "2024_23_R",
+        "2024_24_R"
+      ]
+    },
+    {
+      "driver_id": "valtteri-bottas",
+      "team_id": "sauber",
+      "grid_entries": 68,
+      "other_team_grid_entries": 0,
+      "constructors": [
+        "alfa-romeo",
+        "kick-sauber"
+      ],
+      "raw_pairs": 68,
+      "raw_rows": 3731,
+      "omitted_d3_pairs": 16,
+      "omitted_d3_rows": 939,
+      "race_exclusions": {
+        "red_flag": 10,
+        "wet": 9
+      },
+      "pair_exclusions_in_retained_races": {
+        "missing_Compound": 1,
+        "missing_TyreLife": 1
+      },
+      "omitted_generated_rows_after_d3": 7,
+      "label_omissions": {
+        "missing_exit_lap": 3,
+        "missing_target_lap": 52,
+        "unconfirmed_continuous_tyres": 2
+      },
+      "usable_rows": 2728,
+      "usable_races": 51,
+      "positive_stops": 81,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 19
+      },
+      "usable_inaccurate_rows": 344,
+      "positive_rows_with_pit_marker_at_t": 0,
+      "seasons": {
+        "2022": {
+          "grid_entries": 22,
+          "usable_races": 15,
+          "usable_rows": 815,
+          "positive_stops": 22
+        },
+        "2023": {
+          "grid_entries": 22,
+          "usable_races": 17,
+          "usable_rows": 892,
+          "positive_stops": 29
+        },
+        "2024": {
+          "grid_entries": 24,
+          "usable_races": 19,
+          "usable_rows": 1021,
+          "positive_stops": 30
+        }
+      },
+      "usable_race_ids": [
+        "2022_01_R",
+        "2022_02_R",
+        "2022_03_R",
+        "2022_05_R",
+        "2022_06_R",
+        "2022_08_R",
+        "2022_09_R",
+        "2022_12_R",
+        "2022_13_R",
+        "2022_15_R",
+        "2022_16_R",
+        "2022_19_R",
+        "2022_20_R",
+        "2022_21_R",
+        "2022_22_R",
+        "2023_01_R",
+        "2023_02_R",
+        "2023_04_R",
+        "2023_05_R",
+        "2023_07_R",
+        "2023_08_R",
+        "2023_09_R",
+        "2023_10_R",
+        "2023_11_R",
+        "2023_12_R",
+        "2023_14_R",
+        "2023_15_R",
+        "2023_16_R",
+        "2023_17_R",
+        "2023_18_R",
+        "2023_21_R",
+        "2023_22_R",
+        "2024_01_R",
+        "2024_02_R",
+        "2024_03_R",
+        "2024_05_R",
+        "2024_06_R",
+        "2024_07_R",
+        "2024_10_R",
+        "2024_11_R",
+        "2024_13_R",
+        "2024_14_R",
+        "2024_15_R",
+        "2024_16_R",
+        "2024_17_R",
+        "2024_18_R",
+        "2024_19_R",
+        "2024_20_R",
+        "2024_22_R",
+        "2024_23_R",
+        "2024_24_R"
+      ]
+    },
+    {
+      "driver_id": "alexander-albon",
+      "team_id": "williams",
+      "grid_entries": 67,
+      "other_team_grid_entries": 0,
+      "constructors": [
+        "williams"
+      ],
+      "raw_pairs": 66,
+      "raw_rows": 3397,
+      "omitted_d3_pairs": 15,
+      "omitted_d3_rows": 619,
+      "race_exclusions": {
+        "red_flag": 9,
+        "wet": 8
+      },
+      "pair_exclusions_in_retained_races": {
+        "missing_Compound": 1,
+        "missing_TyreLife": 1
+      },
+      "omitted_generated_rows_after_d3": 2,
+      "label_omissions": {
+        "missing_exit_lap": 5,
+        "missing_target_lap": 50,
+        "unconfirmed_continuous_tyres": 5
+      },
+      "usable_rows": 2716,
+      "usable_races": 50,
+      "positive_stops": 91,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 22
+      },
+      "usable_inaccurate_rows": 368,
+      "positive_rows_with_pit_marker_at_t": 1,
+      "seasons": {
+        "2022": {
+          "grid_entries": 21,
+          "usable_races": 15,
+          "usable_rows": 879,
+          "positive_stops": 31
+        },
+        "2023": {
+          "grid_entries": 22,
+          "usable_races": 17,
+          "usable_rows": 903,
+          "positive_stops": 29
+        },
+        "2024": {
+          "grid_entries": 24,
+          "usable_races": 18,
+          "usable_rows": 934,
+          "positive_stops": 31
+        }
+      },
+      "usable_race_ids": [
+        "2022_01_R",
+        "2022_02_R",
+        "2022_03_R",
+        "2022_05_R",
+        "2022_06_R",
+        "2022_08_R",
+        "2022_09_R",
+        "2022_12_R",
+        "2022_13_R",
+        "2022_14_R",
+        "2022_15_R",
+        "2022_19_R",
+        "2022_20_R",
+        "2022_21_R",
+        "2022_22_R",
+        "2023_01_R",
+        "2023_02_R",
+        "2023_04_R",
+        "2023_05_R",
+        "2023_07_R",
+        "2023_08_R",
+        "2023_09_R",
+        "2023_10_R",
+        "2023_11_R",
+        "2023_12_R",
+        "2023_14_R",
+        "2023_15_R",
+        "2023_16_R",
+        "2023_17_R",
+        "2023_18_R",
+        "2023_21_R",
+        "2023_22_R",
+        "2024_01_R",
+        "2024_02_R",
+        "2024_03_R",
+        "2024_05_R",
+        "2024_06_R",
+        "2024_07_R",
+        "2024_10_R",
+        "2024_11_R",
+        "2024_13_R",
+        "2024_14_R",
+        "2024_15_R",
+        "2024_16_R",
+        "2024_17_R",
+        "2024_18_R",
+        "2024_19_R",
+        "2024_22_R",
+        "2024_23_R",
+        "2024_24_R"
+      ]
+    },
+    {
+      "driver_id": "kevin-magnussen",
+      "team_id": "haas",
+      "grid_entries": 66,
+      "other_team_grid_entries": 0,
+      "constructors": [
+        "haas"
+      ],
+      "raw_pairs": 66,
+      "raw_rows": 3546,
+      "omitted_d3_pairs": 15,
+      "omitted_d3_rows": 696,
+      "race_exclusions": {
+        "red_flag": 9,
+        "wet": 8
+      },
+      "pair_exclusions_in_retained_races": {
+        "missing_Compound": 1,
+        "missing_TyreLife": 1
+      },
+      "omitted_generated_rows_after_d3": 4,
+      "label_omissions": {
+        "missing_exit_lap": 3,
+        "missing_target_lap": 50,
+        "unconfirmed_continuous_tyres": 4
+      },
+      "usable_rows": 2789,
+      "usable_races": 50,
+      "positive_stops": 87,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 26
+      },
+      "usable_inaccurate_rows": 346,
+      "positive_rows_with_pit_marker_at_t": 2,
+      "seasons": {
+        "2022": {
+          "grid_entries": 22,
+          "usable_races": 15,
+          "usable_rows": 825,
+          "positive_stops": 25
+        },
+        "2023": {
+          "grid_entries": 22,
+          "usable_races": 17,
+          "usable_rows": 927,
+          "positive_stops": 32
+        },
+        "2024": {
+          "grid_entries": 22,
+          "usable_races": 18,
+          "usable_rows": 1037,
+          "positive_stops": 30
+        }
+      },
+      "usable_race_ids": [
+        "2022_01_R",
+        "2022_02_R",
+        "2022_03_R",
+        "2022_05_R",
+        "2022_06_R",
+        "2022_08_R",
+        "2022_09_R",
+        "2022_12_R",
+        "2022_13_R",
+        "2022_14_R",
+        "2022_15_R",
+        "2022_16_R",
+        "2022_19_R",
+        "2022_20_R",
+        "2022_22_R",
+        "2023_01_R",
+        "2023_02_R",
+        "2023_04_R",
+        "2023_05_R",
+        "2023_07_R",
+        "2023_08_R",
+        "2023_09_R",
+        "2023_10_R",
+        "2023_11_R",
+        "2023_12_R",
+        "2023_14_R",
+        "2023_15_R",
+        "2023_16_R",
+        "2023_17_R",
+        "2023_18_R",
+        "2023_21_R",
+        "2023_22_R",
+        "2024_01_R",
+        "2024_02_R",
+        "2024_03_R",
+        "2024_05_R",
+        "2024_06_R",
+        "2024_07_R",
+        "2024_10_R",
+        "2024_11_R",
+        "2024_13_R",
+        "2024_14_R",
+        "2024_15_R",
+        "2024_16_R",
+        "2024_18_R",
+        "2024_19_R",
+        "2024_20_R",
+        "2024_22_R",
+        "2024_23_R",
+        "2024_24_R"
+      ]
+    },
+    {
+      "driver_id": "lewis-hamilton",
+      "team_id": "mercedes",
+      "grid_entries": 68,
+      "other_team_grid_entries": 0,
+      "constructors": [
+        "mercedes"
+      ],
+      "raw_pairs": 68,
+      "raw_rows": 3864,
+      "omitted_d3_pairs": 16,
+      "omitted_d3_rows": 1008,
+      "race_exclusions": {
+        "red_flag": 10,
+        "wet": 9
+      },
+      "pair_exclusions_in_retained_races": {
+        "missing_TyreLife": 1
+      },
+      "omitted_generated_rows_after_d3": 4,
+      "label_omissions": {
+        "missing_exit_lap": 1,
+        "missing_target_lap": 50,
+        "unconfirmed_continuous_tyres": 5
+      },
+      "usable_rows": 2796,
+      "usable_races": 49,
+      "positive_stops": 79,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 28
+      },
+      "usable_inaccurate_rows": 352,
+      "positive_rows_with_pit_marker_at_t": 0,
+      "seasons": {
+        "2022": {
+          "grid_entries": 22,
+          "usable_races": 15,
+          "usable_rows": 893,
+          "positive_stops": 24
+        },
+        "2023": {
+          "grid_entries": 22,
+          "usable_races": 16,
+          "usable_rows": 901,
+          "positive_stops": 28
+        },
+        "2024": {
+          "grid_entries": 24,
+          "usable_races": 18,
+          "usable_rows": 1002,
+          "positive_stops": 27
+        }
+      },
+      "usable_race_ids": [
+        "2022_01_R",
+        "2022_02_R",
+        "2022_03_R",
+        "2022_05_R",
+        "2022_06_R",
+        "2022_08_R",
+        "2022_09_R",
+        "2022_12_R",
+        "2022_13_R",
+        "2022_15_R",
+        "2022_16_R",
+        "2022_19_R",
+        "2022_20_R",
+        "2022_21_R",
+        "2022_22_R",
+        "2023_01_R",
+        "2023_02_R",
+        "2023_04_R",
+        "2023_05_R",
+        "2023_07_R",
+        "2023_08_R",
+        "2023_09_R",
+        "2023_10_R",
+        "2023_11_R",
+        "2023_12_R",
+        "2023_14_R",
+        "2023_15_R",
+        "2023_16_R",
+        "2023_18_R",
+        "2023_21_R",
+        "2023_22_R",
+        "2024_01_R",
+        "2024_02_R",
+        "2024_03_R",
+        "2024_05_R",
+        "2024_06_R",
+        "2024_07_R",
+        "2024_10_R",
+        "2024_11_R",
+        "2024_13_R",
+        "2024_14_R",
+        "2024_15_R",
+        "2024_16_R",
+        "2024_17_R",
+        "2024_18_R",
+        "2024_20_R",
+        "2024_22_R",
+        "2024_23_R",
+        "2024_24_R"
+      ]
+    },
+    {
+      "driver_id": "esteban-ocon",
+      "team_id": "alpine",
+      "grid_entries": 67,
+      "other_team_grid_entries": 0,
+      "constructors": [
+        "alpine"
+      ],
+      "raw_pairs": 67,
+      "raw_rows": 3597,
+      "omitted_d3_pairs": 16,
+      "omitted_d3_rows": 880,
+      "race_exclusions": {
+        "red_flag": 10,
+        "wet": 9
+      },
+      "pair_exclusions_in_retained_races": {
+        "missing_Compound": 1,
+        "missing_TyreLife": 1
+      },
+      "omitted_generated_rows_after_d3": 2,
+      "label_omissions": {
+        "missing_exit_lap": 5,
+        "missing_target_lap": 50,
+        "unconfirmed_continuous_tyres": 4
+      },
+      "usable_rows": 2656,
+      "usable_races": 49,
+      "positive_stops": 75,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 24
+      },
+      "usable_inaccurate_rows": 333,
+      "positive_rows_with_pit_marker_at_t": 1,
+      "seasons": {
+        "2022": {
+          "grid_entries": 22,
+          "usable_races": 16,
+          "usable_rows": 938,
+          "positive_stops": 26
+        },
+        "2023": {
+          "grid_entries": 22,
+          "usable_races": 16,
+          "usable_rows": 741,
+          "positive_stops": 21
+        },
+        "2024": {
+          "grid_entries": 23,
+          "usable_races": 17,
+          "usable_rows": 977,
+          "positive_stops": 28
+        }
+      },
+      "usable_race_ids": [
+        "2022_01_R",
+        "2022_02_R",
+        "2022_03_R",
+        "2022_05_R",
+        "2022_06_R",
+        "2022_08_R",
+        "2022_09_R",
+        "2022_12_R",
+        "2022_13_R",
+        "2022_14_R",
+        "2022_15_R",
+        "2022_16_R",
+        "2022_19_R",
+        "2022_20_R",
+        "2022_21_R",
+        "2022_22_R",
+        "2023_01_R",
+        "2023_02_R",
+        "2023_04_R",
+        "2023_05_R",
+        "2023_07_R",
+        "2023_08_R",
+        "2023_09_R",
+        "2023_10_R",
+        "2023_12_R",
+        "2023_14_R",
+        "2023_15_R",
+        "2023_16_R",
+        "2023_17_R",
+        "2023_18_R",
+        "2023_21_R",
+        "2023_22_R",
+        "2024_01_R",
+        "2024_02_R",
+        "2024_03_R",
+        "2024_05_R",
+        "2024_06_R",
+        "2024_07_R",
+        "2024_10_R",
+        "2024_11_R",
+        "2024_13_R",
+        "2024_14_R",
+        "2024_15_R",
+        "2024_16_R",
+        "2024_17_R",
+        "2024_18_R",
+        "2024_19_R",
+        "2024_20_R",
+        "2024_22_R"
+      ]
+    },
+    {
+      "driver_id": "carlos-sainz-jr",
+      "team_id": "ferrari",
+      "grid_entries": 67,
+      "other_team_grid_entries": 0,
+      "constructors": [
+        "ferrari"
+      ],
+      "raw_pairs": 66,
+      "raw_rows": 3630,
+      "omitted_d3_pairs": 16,
+      "omitted_d3_rows": 859,
+      "race_exclusions": {
+        "red_flag": 10,
+        "wet": 9
+      },
+      "pair_exclusions_in_retained_races": {
+        "missing_Compound": 1,
+        "missing_TyreLife": 1
+      },
+      "omitted_generated_rows_after_d3": 3,
+      "label_omissions": {
+        "missing_exit_lap": 2,
+        "missing_target_lap": 50,
+        "unconfirmed_continuous_tyres": 3
+      },
+      "usable_rows": 2713,
+      "usable_races": 48,
+      "positive_stops": 76,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 24
+      },
+      "usable_inaccurate_rows": 324,
+      "positive_rows_with_pit_marker_at_t": 0,
+      "seasons": {
+        "2022": {
+          "grid_entries": 22,
+          "usable_races": 14,
+          "usable_rows": 786,
+          "positive_stops": 27
+        },
+        "2023": {
+          "grid_entries": 22,
+          "usable_races": 16,
+          "usable_rows": 877,
+          "positive_stops": 24
+        },
+        "2024": {
+          "grid_entries": 23,
+          "usable_races": 18,
+          "usable_rows": 1050,
+          "positive_stops": 25
+        }
+      },
+      "usable_race_ids": [
+        "2022_01_R",
+        "2022_02_R",
+        "2022_05_R",
+        "2022_06_R",
+        "2022_08_R",
+        "2022_09_R",
+        "2022_12_R",
+        "2022_13_R",
+        "2022_14_R",
+        "2022_15_R",
+        "2022_16_R",
+        "2022_20_R",
+        "2022_21_R",
+        "2022_22_R",
+        "2023_01_R",
+        "2023_02_R",
+        "2023_04_R",
+        "2023_05_R",
+        "2023_07_R",
+        "2023_08_R",
+        "2023_09_R",
+        "2023_10_R",
+        "2023_11_R",
+        "2023_12_R",
+        "2023_14_R",
+        "2023_15_R",
+        "2023_16_R",
+        "2023_18_R",
+        "2023_21_R",
+        "2023_22_R",
+        "2024_01_R",
+        "2024_03_R",
+        "2024_05_R",
+        "2024_06_R",
+        "2024_07_R",
+        "2024_10_R",
+        "2024_11_R",
+        "2024_13_R",
+        "2024_14_R",
+        "2024_15_R",
+        "2024_16_R",
+        "2024_17_R",
+        "2024_18_R",
+        "2024_19_R",
+        "2024_20_R",
+        "2024_22_R",
+        "2024_23_R",
+        "2024_24_R"
+      ]
+    },
+    {
+      "driver_id": "yuki-tsunoda",
+      "team_id": "racing-bulls",
+      "grid_entries": 68,
+      "other_team_grid_entries": 0,
+      "constructors": [
+        "alphatauri",
+        "rb"
+      ],
+      "raw_pairs": 66,
+      "raw_rows": 3558,
+      "omitted_d3_pairs": 17,
+      "omitted_d3_rows": 1049,
+      "race_exclusions": {
+        "red_flag": 10,
+        "wet": 9
+      },
+      "pair_exclusions_in_retained_races": {
+        "missing_Compound": 1,
+        "missing_TyreLife": 2
+      },
+      "omitted_generated_rows_after_d3": 4,
+      "label_omissions": {
+        "missing_exit_lap": 6,
+        "missing_target_lap": 47,
+        "unconfirmed_continuous_tyres": 3
+      },
+      "usable_rows": 2449,
+      "usable_races": 47,
+      "positive_stops": 83,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 21
+      },
+      "usable_inaccurate_rows": 318,
+      "positive_rows_with_pit_marker_at_t": 0,
+      "seasons": {
+        "2022": {
+          "grid_entries": 22,
+          "usable_races": 15,
+          "usable_rows": 773,
+          "positive_stops": 30
+        },
+        "2023": {
+          "grid_entries": 22,
+          "usable_races": 14,
+          "usable_rows": 769,
+          "positive_stops": 27
+        },
+        "2024": {
+          "grid_entries": 24,
+          "usable_races": 18,
+          "usable_rows": 907,
+          "positive_stops": 26
+        }
+      },
+      "usable_race_ids": [
+        "2022_01_R",
+        "2022_03_R",
+        "2022_05_R",
+        "2022_06_R",
+        "2022_08_R",
+        "2022_09_R",
+        "2022_12_R",
+        "2022_13_R",
+        "2022_14_R",
+        "2022_15_R",
+        "2022_16_R",
+        "2022_19_R",
+        "2022_20_R",
+        "2022_21_R",
+        "2022_22_R",
+        "2023_01_R",
+        "2023_02_R",
+        "2023_04_R",
+        "2023_05_R",
+        "2023_07_R",
+        "2023_09_R",
+        "2023_10_R",
+        "2023_11_R",
+        "2023_12_R",
+        "2023_16_R",
+        "2023_17_R",
+        "2023_18_R",
+        "2023_21_R",
+        "2023_22_R",
+        "2024_01_R",
+        "2024_02_R",
+        "2024_03_R",
+        "2024_05_R",
+        "2024_06_R",
+        "2024_07_R",
+        "2024_10_R",
+        "2024_11_R",
+        "2024_13_R",
+        "2024_14_R",
+        "2024_15_R",
+        "2024_16_R",
+        "2024_17_R",
+        "2024_18_R",
+        "2024_19_R",
+        "2024_22_R",
+        "2024_23_R",
+        "2024_24_R"
+      ]
+    },
+    {
+      "driver_id": "nico-hulkenberg",
+      "team_id": "haas",
+      "grid_entries": 46,
+      "other_team_grid_entries": 2,
+      "constructors": [
+        "haas"
+      ],
+      "raw_pairs": 46,
+      "raw_rows": 2556,
+      "omitted_d3_pairs": 10,
+      "omitted_d3_rows": 552,
+      "race_exclusions": {
+        "red_flag": 7,
+        "wet": 5
+      },
+      "pair_exclusions_in_retained_races": {},
+      "omitted_generated_rows_after_d3": 4,
+      "label_omissions": {
+        "missing_target_lap": 36,
+        "unconfirmed_continuous_tyres": 3
+      },
+      "usable_rows": 1961,
+      "usable_races": 36,
+      "positive_stops": 62,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 14
+      },
+      "usable_inaccurate_rows": 233,
+      "positive_rows_with_pit_marker_at_t": 0,
+      "seasons": {
+        "2023": {
+          "grid_entries": 22,
+          "usable_races": 17,
+          "usable_rows": 885,
+          "positive_stops": 33
+        },
+        "2024": {
+          "grid_entries": 24,
+          "usable_races": 19,
+          "usable_rows": 1076,
+          "positive_stops": 29
+        }
+      },
+      "usable_race_ids": [
+        "2023_01_R",
+        "2023_02_R",
+        "2023_04_R",
+        "2023_05_R",
+        "2023_07_R",
+        "2023_08_R",
+        "2023_09_R",
+        "2023_10_R",
+        "2023_11_R",
+        "2023_12_R",
+        "2023_14_R",
+        "2023_15_R",
+        "2023_16_R",
+        "2023_17_R",
+        "2023_18_R",
+        "2023_21_R",
+        "2023_22_R",
+        "2024_01_R",
+        "2024_02_R",
+        "2024_03_R",
+        "2024_05_R",
+        "2024_06_R",
+        "2024_07_R",
+        "2024_10_R",
+        "2024_11_R",
+        "2024_13_R",
+        "2024_14_R",
+        "2024_15_R",
+        "2024_16_R",
+        "2024_17_R",
+        "2024_18_R",
+        "2024_19_R",
+        "2024_20_R",
+        "2024_22_R",
+        "2024_23_R",
+        "2024_24_R"
+      ]
+    },
+    {
+      "driver_id": "fernando-alonso",
+      "team_id": "aston-martin",
+      "grid_entries": 46,
+      "other_team_grid_entries": 22,
+      "constructors": [
+        "aston-martin"
+      ],
+      "raw_pairs": 46,
+      "raw_rows": 2674,
+      "omitted_d3_pairs": 10,
+      "omitted_d3_rows": 646,
+      "race_exclusions": {
+        "red_flag": 7,
+        "wet": 5
+      },
+      "pair_exclusions_in_retained_races": {},
+      "omitted_generated_rows_after_d3": 0,
+      "label_omissions": {
+        "missing_exit_lap": 2,
+        "missing_target_lap": 36,
+        "unconfirmed_continuous_tyres": 2
+      },
+      "usable_rows": 1988,
+      "usable_races": 36,
+      "positive_stops": 61,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 18
+      },
+      "usable_inaccurate_rows": 224,
+      "positive_rows_with_pit_marker_at_t": 1,
+      "seasons": {
+        "2023": {
+          "grid_entries": 22,
+          "usable_races": 17,
+          "usable_rows": 949,
+          "positive_stops": 29
+        },
+        "2024": {
+          "grid_entries": 24,
+          "usable_races": 19,
+          "usable_rows": 1039,
+          "positive_stops": 32
+        }
+      },
+      "usable_race_ids": [
+        "2023_01_R",
+        "2023_02_R",
+        "2023_04_R",
+        "2023_05_R",
+        "2023_07_R",
+        "2023_08_R",
+        "2023_09_R",
+        "2023_10_R",
+        "2023_11_R",
+        "2023_12_R",
+        "2023_14_R",
+        "2023_15_R",
+        "2023_16_R",
+        "2023_17_R",
+        "2023_18_R",
+        "2023_21_R",
+        "2023_22_R",
+        "2024_01_R",
+        "2024_02_R",
+        "2024_03_R",
+        "2024_05_R",
+        "2024_06_R",
+        "2024_07_R",
+        "2024_10_R",
+        "2024_11_R",
+        "2024_13_R",
+        "2024_14_R",
+        "2024_15_R",
+        "2024_16_R",
+        "2024_17_R",
+        "2024_18_R",
+        "2024_19_R",
+        "2024_20_R",
+        "2024_22_R",
+        "2024_23_R",
+        "2024_24_R"
+      ]
+    },
+    {
+      "driver_id": "oscar-piastri",
+      "team_id": "mclaren",
+      "grid_entries": 46,
+      "other_team_grid_entries": 0,
+      "constructors": [
+        "mclaren"
+      ],
+      "raw_pairs": 46,
+      "raw_rows": 2630,
+      "omitted_d3_pairs": 10,
+      "omitted_d3_rows": 669,
+      "race_exclusions": {
+        "red_flag": 7,
+        "wet": 5
+      },
+      "pair_exclusions_in_retained_races": {},
+      "omitted_generated_rows_after_d3": 2,
+      "label_omissions": {
+        "missing_exit_lap": 2,
+        "missing_target_lap": 35,
+        "unconfirmed_continuous_tyres": 3
+      },
+      "usable_rows": 1919,
+      "usable_races": 35,
+      "positive_stops": 54,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 17
+      },
+      "usable_inaccurate_rows": 220,
+      "positive_rows_with_pit_marker_at_t": 0,
+      "seasons": {
+        "2023": {
+          "grid_entries": 22,
+          "usable_races": 16,
+          "usable_rows": 818,
+          "positive_stops": 24
+        },
+        "2024": {
+          "grid_entries": 24,
+          "usable_races": 19,
+          "usable_rows": 1101,
+          "positive_stops": 30
+        }
+      },
+      "usable_race_ids": [
+        "2023_01_R",
+        "2023_02_R",
+        "2023_04_R",
+        "2023_05_R",
+        "2023_07_R",
+        "2023_08_R",
+        "2023_09_R",
+        "2023_10_R",
+        "2023_11_R",
+        "2023_14_R",
+        "2023_15_R",
+        "2023_16_R",
+        "2023_17_R",
+        "2023_18_R",
+        "2023_21_R",
+        "2023_22_R",
+        "2024_01_R",
+        "2024_02_R",
+        "2024_03_R",
+        "2024_05_R",
+        "2024_06_R",
+        "2024_07_R",
+        "2024_10_R",
+        "2024_11_R",
+        "2024_13_R",
+        "2024_14_R",
+        "2024_15_R",
+        "2024_16_R",
+        "2024_17_R",
+        "2024_18_R",
+        "2024_19_R",
+        "2024_20_R",
+        "2024_22_R",
+        "2024_23_R",
+        "2024_24_R"
+      ]
+    },
+    {
+      "driver_id": "pierre-gasly",
+      "team_id": "alpine",
+      "grid_entries": 46,
+      "other_team_grid_entries": 22,
+      "constructors": [
+        "alpine"
+      ],
+      "raw_pairs": 45,
+      "raw_rows": 2511,
+      "omitted_d3_pairs": 9,
+      "omitted_d3_rows": 617,
+      "race_exclusions": {
+        "red_flag": 7,
+        "wet": 4
+      },
+      "pair_exclusions_in_retained_races": {},
+      "omitted_generated_rows_after_d3": 1,
+      "label_omissions": {
+        "missing_exit_lap": 3,
+        "missing_target_lap": 36,
+        "unconfirmed_continuous_tyres": 3
+      },
+      "usable_rows": 1851,
+      "usable_races": 34,
+      "positive_stops": 56,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 11
+      },
+      "usable_inaccurate_rows": 224,
+      "positive_rows_with_pit_marker_at_t": 0,
+      "seasons": {
+        "2023": {
+          "grid_entries": 22,
+          "usable_races": 16,
+          "usable_rows": 880,
+          "positive_stops": 28
+        },
+        "2024": {
+          "grid_entries": 24,
+          "usable_races": 18,
+          "usable_rows": 971,
+          "positive_stops": 28
+        }
+      },
+      "usable_race_ids": [
+        "2023_01_R",
+        "2023_02_R",
+        "2023_04_R",
+        "2023_05_R",
+        "2023_07_R",
+        "2023_08_R",
+        "2023_09_R",
+        "2023_10_R",
+        "2023_12_R",
+        "2023_14_R",
+        "2023_15_R",
+        "2023_16_R",
+        "2023_17_R",
+        "2023_18_R",
+        "2023_21_R",
+        "2023_22_R",
+        "2024_01_R",
+        "2024_03_R",
+        "2024_05_R",
+        "2024_06_R",
+        "2024_07_R",
+        "2024_10_R",
+        "2024_11_R",
+        "2024_13_R",
+        "2024_14_R",
+        "2024_15_R",
+        "2024_16_R",
+        "2024_17_R",
+        "2024_18_R",
+        "2024_19_R",
+        "2024_20_R",
+        "2024_22_R",
+        "2024_23_R",
+        "2024_24_R"
+      ]
+    },
+    {
+      "driver_id": "logan-sargeant",
+      "team_id": "williams",
+      "grid_entries": 36,
+      "other_team_grid_entries": 0,
+      "constructors": [
+        "williams"
+      ],
+      "raw_pairs": 36,
+      "raw_rows": 1917,
+      "omitted_d3_pairs": 9,
+      "omitted_d3_rows": 493,
+      "race_exclusions": {
+        "red_flag": 6,
+        "wet": 4
+      },
+      "pair_exclusions_in_retained_races": {},
+      "omitted_generated_rows_after_d3": 3,
+      "label_omissions": {
+        "missing_exit_lap": 3,
+        "missing_target_lap": 27,
+        "unconfirmed_continuous_tyres": 2
+      },
+      "usable_rows": 1389,
+      "usable_races": 27,
+      "positive_stops": 46,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 13
+      },
+      "usable_inaccurate_rows": 162,
+      "positive_rows_with_pit_marker_at_t": 0,
+      "seasons": {
+        "2023": {
+          "grid_entries": 22,
+          "usable_races": 17,
+          "usable_rows": 833,
+          "positive_stops": 28
+        },
+        "2024": {
+          "grid_entries": 14,
+          "usable_races": 10,
+          "usable_rows": 556,
+          "positive_stops": 18
+        }
+      },
+      "usable_race_ids": [
+        "2023_01_R",
+        "2023_02_R",
+        "2023_04_R",
+        "2023_05_R",
+        "2023_07_R",
+        "2023_08_R",
+        "2023_09_R",
+        "2023_10_R",
+        "2023_11_R",
+        "2023_12_R",
+        "2023_14_R",
+        "2023_15_R",
+        "2023_16_R",
+        "2023_17_R",
+        "2023_18_R",
+        "2023_21_R",
+        "2023_22_R",
+        "2024_01_R",
+        "2024_02_R",
+        "2024_05_R",
+        "2024_06_R",
+        "2024_07_R",
+        "2024_10_R",
+        "2024_11_R",
+        "2024_13_R",
+        "2024_14_R",
+        "2024_15_R"
+      ]
+    },
+    {
+      "driver_id": "daniel-ricciardo",
+      "team_id": "racing-bulls",
+      "grid_entries": 25,
+      "other_team_grid_entries": 22,
+      "constructors": [
+        "alphatauri",
+        "rb"
+      ],
+      "raw_pairs": 25,
+      "raw_rows": 1414,
+      "omitted_d3_pairs": 6,
+      "omitted_d3_rows": 339,
+      "race_exclusions": {
+        "red_flag": 4,
+        "wet": 2
+      },
+      "pair_exclusions_in_retained_races": {},
+      "omitted_generated_rows_after_d3": 0,
+      "label_omissions": {
+        "missing_exit_lap": 1,
+        "missing_target_lap": 19
+      },
+      "usable_rows": 1055,
+      "usable_races": 19,
+      "positive_stops": 31,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 7
+      },
+      "usable_inaccurate_rows": 109,
+      "positive_rows_with_pit_marker_at_t": 0,
+      "seasons": {
+        "2023": {
+          "grid_entries": 7,
+          "usable_races": 5,
+          "usable_rows": 271,
+          "positive_stops": 9
+        },
+        "2024": {
+          "grid_entries": 18,
+          "usable_races": 14,
+          "usable_rows": 784,
+          "positive_stops": 22
+        }
+      },
+      "usable_race_ids": [
+        "2023_11_R",
+        "2023_12_R",
+        "2023_18_R",
+        "2023_21_R",
+        "2023_22_R",
+        "2024_01_R",
+        "2024_02_R",
+        "2024_03_R",
+        "2024_05_R",
+        "2024_06_R",
+        "2024_07_R",
+        "2024_10_R",
+        "2024_11_R",
+        "2024_13_R",
+        "2024_14_R",
+        "2024_15_R",
+        "2024_16_R",
+        "2024_17_R",
+        "2024_18_R"
+      ]
+    },
+    {
+      "driver_id": "fernando-alonso",
+      "team_id": "alpine",
+      "grid_entries": 22,
+      "other_team_grid_entries": 46,
+      "constructors": [
+        "alpine"
+      ],
+      "raw_pairs": 22,
+      "raw_rows": 1121,
+      "omitted_d3_pairs": 5,
+      "omitted_d3_rows": 171,
+      "race_exclusions": {
+        "red_flag": 3,
+        "wet": 4
+      },
+      "pair_exclusions_in_retained_races": {},
+      "omitted_generated_rows_after_d3": 2,
+      "label_omissions": {
+        "missing_exit_lap": 2,
+        "missing_or_unknown_tyre_evidence": 2,
+        "missing_target_lap": 17,
+        "unconfirmed_continuous_tyres": 1
+      },
+      "usable_rows": 926,
+      "usable_races": 17,
+      "positive_stops": 27,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 1,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 13
+      },
+      "usable_inaccurate_rows": 140,
+      "positive_rows_with_pit_marker_at_t": 0,
+      "seasons": {
+        "2022": {
+          "grid_entries": 22,
+          "usable_races": 17,
+          "usable_rows": 926,
+          "positive_stops": 27
+        }
+      },
+      "usable_race_ids": [
+        "2022_01_R",
+        "2022_02_R",
+        "2022_03_R",
+        "2022_05_R",
+        "2022_06_R",
+        "2022_08_R",
+        "2022_09_R",
+        "2022_11_R",
+        "2022_12_R",
+        "2022_13_R",
+        "2022_14_R",
+        "2022_15_R",
+        "2022_16_R",
+        "2022_19_R",
+        "2022_20_R",
+        "2022_21_R",
+        "2022_22_R"
+      ]
+    },
+    {
+      "driver_id": "nicholas-latifi",
+      "team_id": "williams",
+      "grid_entries": 22,
+      "other_team_grid_entries": 0,
+      "constructors": [
+        "williams"
+      ],
+      "raw_pairs": 22,
+      "raw_rows": 1157,
+      "omitted_d3_pairs": 6,
+      "omitted_d3_rows": 260,
+      "race_exclusions": {
+        "red_flag": 3,
+        "wet": 4
+      },
+      "pair_exclusions_in_retained_races": {
+        "missing_Compound": 1,
+        "missing_TyreLife": 1
+      },
+      "omitted_generated_rows_after_d3": 1,
+      "label_omissions": {
+        "missing_exit_lap": 2,
+        "missing_target_lap": 16,
+        "unconfirmed_continuous_tyres": 2
+      },
+      "usable_rows": 876,
+      "usable_races": 16,
+      "positive_stops": 34,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 11
+      },
+      "usable_inaccurate_rows": 156,
+      "positive_rows_with_pit_marker_at_t": 0,
+      "seasons": {
+        "2022": {
+          "grid_entries": 22,
+          "usable_races": 16,
+          "usable_rows": 876,
+          "positive_stops": 34
+        }
+      },
+      "usable_race_ids": [
+        "2022_01_R",
+        "2022_02_R",
+        "2022_03_R",
+        "2022_05_R",
+        "2022_06_R",
+        "2022_08_R",
+        "2022_09_R",
+        "2022_12_R",
+        "2022_13_R",
+        "2022_14_R",
+        "2022_15_R",
+        "2022_16_R",
+        "2022_19_R",
+        "2022_20_R",
+        "2022_21_R",
+        "2022_22_R"
+      ]
+    },
+    {
+      "driver_id": "pierre-gasly",
+      "team_id": "racing-bulls",
+      "grid_entries": 22,
+      "other_team_grid_entries": 46,
+      "constructors": [
+        "alphatauri"
+      ],
+      "raw_pairs": 22,
+      "raw_rows": 1238,
+      "omitted_d3_pairs": 6,
+      "omitted_d3_rows": 309,
+      "race_exclusions": {
+        "red_flag": 3,
+        "wet": 4
+      },
+      "pair_exclusions_in_retained_races": {
+        "missing_Compound": 1,
+        "missing_TyreLife": 1
+      },
+      "omitted_generated_rows_after_d3": 1,
+      "label_omissions": {
+        "missing_exit_lap": 1,
+        "missing_target_lap": 16,
+        "unconfirmed_continuous_tyres": 1
+      },
+      "usable_rows": 910,
+      "usable_races": 16,
+      "positive_stops": 28,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 15
+      },
+      "usable_inaccurate_rows": 149,
+      "positive_rows_with_pit_marker_at_t": 0,
+      "seasons": {
+        "2022": {
+          "grid_entries": 22,
+          "usable_races": 16,
+          "usable_rows": 910,
+          "positive_stops": 28
+        }
+      },
+      "usable_race_ids": [
+        "2022_01_R",
+        "2022_02_R",
+        "2022_03_R",
+        "2022_05_R",
+        "2022_06_R",
+        "2022_08_R",
+        "2022_09_R",
+        "2022_12_R",
+        "2022_13_R",
+        "2022_14_R",
+        "2022_15_R",
+        "2022_16_R",
+        "2022_19_R",
+        "2022_20_R",
+        "2022_21_R",
+        "2022_22_R"
+      ]
+    },
+    {
+      "driver_id": "daniel-ricciardo",
+      "team_id": "mclaren",
+      "grid_entries": 22,
+      "other_team_grid_entries": 25,
+      "constructors": [
+        "mclaren"
+      ],
+      "raw_pairs": 22,
+      "raw_rows": 1198,
+      "omitted_d3_pairs": 6,
+      "omitted_d3_rows": 335,
+      "race_exclusions": {
+        "red_flag": 3,
+        "wet": 4
+      },
+      "pair_exclusions_in_retained_races": {
+        "missing_Compound": 1,
+        "missing_TyreLife": 1
+      },
+      "omitted_generated_rows_after_d3": 2,
+      "label_omissions": {
+        "missing_exit_lap": 1,
+        "missing_target_lap": 15,
+        "unconfirmed_continuous_tyres": 1
+      },
+      "usable_rows": 844,
+      "usable_races": 15,
+      "positive_stops": 27,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 9
+      },
+      "usable_inaccurate_rows": 128,
+      "positive_rows_with_pit_marker_at_t": 0,
+      "seasons": {
+        "2022": {
+          "grid_entries": 22,
+          "usable_races": 15,
+          "usable_rows": 844,
+          "positive_stops": 27
+        }
+      },
+      "usable_race_ids": [
+        "2022_01_R",
+        "2022_02_R",
+        "2022_03_R",
+        "2022_05_R",
+        "2022_06_R",
+        "2022_08_R",
+        "2022_09_R",
+        "2022_12_R",
+        "2022_13_R",
+        "2022_14_R",
+        "2022_15_R",
+        "2022_16_R",
+        "2022_19_R",
+        "2022_20_R",
+        "2022_22_R"
+      ]
+    },
+    {
+      "driver_id": "mick-schumacher",
+      "team_id": "haas",
+      "grid_entries": 21,
+      "other_team_grid_entries": 0,
+      "constructors": [
+        "haas"
+      ],
+      "raw_pairs": 21,
+      "raw_rows": 1144,
+      "omitted_d3_pairs": 6,
+      "omitted_d3_rows": 295,
+      "race_exclusions": {
+        "red_flag": 3,
+        "wet": 4
+      },
+      "pair_exclusions_in_retained_races": {
+        "missing_Compound": 1,
+        "missing_TyreLife": 1
+      },
+      "omitted_generated_rows_after_d3": 1,
+      "label_omissions": {
+        "missing_target_lap": 15,
+        "unconfirmed_continuous_tyres": 1
+      },
+      "usable_rows": 832,
+      "usable_races": 15,
+      "positive_stops": 26,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 8
+      },
+      "usable_inaccurate_rows": 138,
+      "positive_rows_with_pit_marker_at_t": 0,
+      "seasons": {
+        "2022": {
+          "grid_entries": 21,
+          "usable_races": 15,
+          "usable_rows": 832,
+          "positive_stops": 26
+        }
+      },
+      "usable_race_ids": [
+        "2022_01_R",
+        "2022_03_R",
+        "2022_05_R",
+        "2022_06_R",
+        "2022_08_R",
+        "2022_09_R",
+        "2022_12_R",
+        "2022_13_R",
+        "2022_14_R",
+        "2022_15_R",
+        "2022_16_R",
+        "2022_19_R",
+        "2022_20_R",
+        "2022_21_R",
+        "2022_22_R"
+      ]
+    },
+    {
+      "driver_id": "sebastian-vettel",
+      "team_id": "aston-martin",
+      "grid_entries": 20,
+      "other_team_grid_entries": 0,
+      "constructors": [
+        "aston-martin"
+      ],
+      "raw_pairs": 20,
+      "raw_rows": 1103,
+      "omitted_d3_pairs": 6,
+      "omitted_d3_rows": 336,
+      "race_exclusions": {
+        "red_flag": 3,
+        "wet": 4
+      },
+      "pair_exclusions_in_retained_races": {
+        "missing_Compound": 1,
+        "missing_TyreLife": 1
+      },
+      "omitted_generated_rows_after_d3": 2,
+      "label_omissions": {
+        "missing_exit_lap": 1,
+        "missing_target_lap": 14,
+        "unconfirmed_continuous_tyres": 1
+      },
+      "usable_rows": 749,
+      "usable_races": 14,
+      "positive_stops": 20,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 11
+      },
+      "usable_inaccurate_rows": 113,
+      "positive_rows_with_pit_marker_at_t": 0,
+      "seasons": {
+        "2022": {
+          "grid_entries": 20,
+          "usable_races": 14,
+          "usable_rows": 749,
+          "positive_stops": 20
+        }
+      },
+      "usable_race_ids": [
+        "2022_03_R",
+        "2022_05_R",
+        "2022_06_R",
+        "2022_08_R",
+        "2022_09_R",
+        "2022_12_R",
+        "2022_13_R",
+        "2022_14_R",
+        "2022_15_R",
+        "2022_16_R",
+        "2022_19_R",
+        "2022_20_R",
+        "2022_21_R",
+        "2022_22_R"
+      ]
+    },
+    {
+      "driver_id": "liam-lawson",
+      "team_id": "racing-bulls",
+      "grid_entries": 11,
+      "other_team_grid_entries": 0,
+      "constructors": [
+        "alphatauri",
+        "rb"
+      ],
+      "raw_pairs": 11,
+      "raw_rows": 651,
+      "omitted_d3_pairs": 2,
+      "omitted_d3_rows": 141,
+      "race_exclusions": {
+        "red_flag": 2,
+        "wet": 2
+      },
+      "pair_exclusions_in_retained_races": {},
+      "omitted_generated_rows_after_d3": 2,
+      "label_omissions": {
+        "missing_target_lap": 9,
+        "unconfirmed_continuous_tyres": 4
+      },
+      "usable_rows": 495,
+      "usable_races": 9,
+      "positive_stops": 16,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 6
+      },
+      "usable_inaccurate_rows": 70,
+      "positive_rows_with_pit_marker_at_t": 0,
+      "seasons": {
+        "2023": {
+          "grid_entries": 5,
+          "usable_races": 4,
+          "usable_rows": 216,
+          "positive_stops": 8
+        },
+        "2024": {
+          "grid_entries": 6,
+          "usable_races": 5,
+          "usable_rows": 279,
+          "positive_stops": 8
+        }
+      },
+      "usable_race_ids": [
+        "2023_14_R",
+        "2023_15_R",
+        "2023_16_R",
+        "2023_17_R",
+        "2024_19_R",
+        "2024_20_R",
+        "2024_22_R",
+        "2024_23_R",
+        "2024_24_R"
+      ]
+    },
+    {
+      "driver_id": "nyck-de-vries",
+      "team_id": "racing-bulls",
+      "grid_entries": 10,
+      "other_team_grid_entries": 1,
+      "constructors": [
+        "alphatauri"
+      ],
+      "raw_pairs": 10,
+      "raw_rows": 563,
+      "omitted_d3_pairs": 2,
+      "omitted_d3_rows": 134,
+      "race_exclusions": {
+        "red_flag": 1,
+        "wet": 1
+      },
+      "pair_exclusions_in_retained_races": {},
+      "omitted_generated_rows_after_d3": 1,
+      "label_omissions": {
+        "missing_target_lap": 8,
+        "unconfirmed_continuous_tyres": 1
+      },
+      "usable_rows": 419,
+      "usable_races": 8,
+      "positive_stops": 12,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 0
+      },
+      "usable_inaccurate_rows": 50,
+      "positive_rows_with_pit_marker_at_t": 0,
+      "seasons": {
+        "2023": {
+          "grid_entries": 10,
+          "usable_races": 8,
+          "usable_rows": 419,
+          "positive_stops": 12
+        }
+      },
+      "usable_race_ids": [
+        "2023_01_R",
+        "2023_02_R",
+        "2023_04_R",
+        "2023_05_R",
+        "2023_07_R",
+        "2023_08_R",
+        "2023_09_R",
+        "2023_10_R"
+      ]
+    },
+    {
+      "driver_id": "franco-colapinto",
+      "team_id": "williams",
+      "grid_entries": 9,
+      "other_team_grid_entries": 0,
+      "constructors": [
+        "williams"
+      ],
+      "raw_pairs": 9,
+      "raw_rows": 398,
+      "omitted_d3_pairs": 1,
+      "omitted_d3_rows": 30,
+      "race_exclusions": {
+        "red_flag": 1,
+        "wet": 1
+      },
+      "pair_exclusions_in_retained_races": {},
+      "omitted_generated_rows_after_d3": 1,
+      "label_omissions": {
+        "missing_exit_lap": 1,
+        "missing_target_lap": 7
+      },
+      "usable_rows": 359,
+      "usable_races": 7,
+      "positive_stops": 8,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 1
+      },
+      "usable_inaccurate_rows": 33,
+      "positive_rows_with_pit_marker_at_t": 0,
+      "seasons": {
+        "2024": {
+          "grid_entries": 9,
+          "usable_races": 7,
+          "usable_rows": 359,
+          "positive_stops": 8
+        }
+      },
+      "usable_race_ids": [
+        "2024_16_R",
+        "2024_17_R",
+        "2024_18_R",
+        "2024_19_R",
+        "2024_20_R",
+        "2024_22_R",
+        "2024_24_R"
+      ]
+    },
+    {
+      "driver_id": "nico-hulkenberg",
+      "team_id": "aston-martin",
+      "grid_entries": 2,
+      "other_team_grid_entries": 46,
+      "constructors": [
+        "aston-martin"
+      ],
+      "raw_pairs": 2,
+      "raw_rows": 107,
+      "omitted_d3_pairs": 0,
+      "omitted_d3_rows": 0,
+      "race_exclusions": {},
+      "pair_exclusions_in_retained_races": {},
+      "omitted_generated_rows_after_d3": 0,
+      "label_omissions": {
+        "missing_target_lap": 2
+      },
+      "usable_rows": 105,
+      "usable_races": 2,
+      "positive_stops": 4,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 3
+      },
+      "usable_inaccurate_rows": 22,
+      "positive_rows_with_pit_marker_at_t": 0,
+      "seasons": {
+        "2022": {
+          "grid_entries": 2,
+          "usable_races": 2,
+          "usable_rows": 105,
+          "positive_stops": 4
+        }
+      },
+      "usable_race_ids": [
+        "2022_01_R",
+        "2022_02_R"
+      ]
+    },
+    {
+      "driver_id": "jack-doohan",
+      "team_id": "alpine",
+      "grid_entries": 1,
+      "other_team_grid_entries": 0,
+      "constructors": [
+        "alpine"
+      ],
+      "raw_pairs": 1,
+      "raw_rows": 57,
+      "omitted_d3_pairs": 0,
+      "omitted_d3_rows": 0,
+      "race_exclusions": {},
+      "pair_exclusions_in_retained_races": {},
+      "omitted_generated_rows_after_d3": 0,
+      "label_omissions": {
+        "missing_target_lap": 1
+      },
+      "usable_rows": 56,
+      "usable_races": 1,
+      "positive_stops": 1,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 0
+      },
+      "usable_inaccurate_rows": 5,
+      "positive_rows_with_pit_marker_at_t": 0,
+      "seasons": {
+        "2024": {
+          "grid_entries": 1,
+          "usable_races": 1,
+          "usable_rows": 56,
+          "positive_stops": 1
+        }
+      },
+      "usable_race_ids": [
+        "2024_24_R"
+      ]
+    },
+    {
+      "driver_id": "nyck-de-vries",
+      "team_id": "williams",
+      "grid_entries": 1,
+      "other_team_grid_entries": 10,
+      "constructors": [
+        "williams"
+      ],
+      "raw_pairs": 1,
+      "raw_rows": 53,
+      "omitted_d3_pairs": 0,
+      "omitted_d3_rows": 0,
+      "race_exclusions": {},
+      "pair_exclusions_in_retained_races": {},
+      "omitted_generated_rows_after_d3": 0,
+      "label_omissions": {
+        "missing_target_lap": 1
+      },
+      "usable_rows": 52,
+      "usable_races": 1,
+      "positive_stops": 1,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 0
+      },
+      "usable_inaccurate_rows": 10,
+      "positive_rows_with_pit_marker_at_t": 0,
+      "seasons": {
+        "2022": {
+          "grid_entries": 1,
+          "usable_races": 1,
+          "usable_rows": 52,
+          "positive_stops": 1
+        }
+      },
+      "usable_race_ids": [
+        "2022_16_R"
+      ]
+    },
+    {
+      "driver_id": "oliver-bearman",
+      "team_id": "haas",
+      "grid_entries": 2,
+      "other_team_grid_entries": 1,
+      "constructors": [
+        "haas"
+      ],
+      "raw_pairs": 2,
+      "raw_rows": 120,
+      "omitted_d3_pairs": 1,
+      "omitted_d3_rows": 69,
+      "race_exclusions": {
+        "red_flag": 1,
+        "wet": 1
+      },
+      "pair_exclusions_in_retained_races": {},
+      "omitted_generated_rows_after_d3": 0,
+      "label_omissions": {
+        "missing_target_lap": 1
+      },
+      "usable_rows": 50,
+      "usable_races": 1,
+      "positive_stops": 1,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 0
+      },
+      "usable_inaccurate_rows": 4,
+      "positive_rows_with_pit_marker_at_t": 0,
+      "seasons": {
+        "2024": {
+          "grid_entries": 2,
+          "usable_races": 1,
+          "usable_rows": 50,
+          "positive_stops": 1
+        }
+      },
+      "usable_race_ids": [
+        "2024_17_R"
+      ]
+    },
+    {
+      "driver_id": "oliver-bearman",
+      "team_id": "ferrari",
+      "grid_entries": 1,
+      "other_team_grid_entries": 2,
+      "constructors": [
+        "ferrari"
+      ],
+      "raw_pairs": 1,
+      "raw_rows": 50,
+      "omitted_d3_pairs": 0,
+      "omitted_d3_rows": 0,
+      "race_exclusions": {},
+      "pair_exclusions_in_retained_races": {},
+      "omitted_generated_rows_after_d3": 0,
+      "label_omissions": {
+        "missing_target_lap": 1
+      },
+      "usable_rows": 49,
+      "usable_races": 1,
+      "positive_stops": 1,
+      "missing_raw_on_usable_rows": {
+        "Stint": 0,
+        "Compound": 0,
+        "TyreLife": 0,
+        "Position": 0,
+        "TrackStatus": 0,
+        "LapTime": 1
+      },
+      "usable_inaccurate_rows": 4,
+      "positive_rows_with_pit_marker_at_t": 0,
+      "seasons": {
+        "2024": {
+          "grid_entries": 1,
+          "usable_races": 1,
+          "usable_rows": 49,
+          "positive_stops": 1
+        }
+      },
+      "usable_race_ids": [
+        "2024_02_R"
+      ]
+    }
+  ]
+}

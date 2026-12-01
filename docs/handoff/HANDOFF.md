@@ -7,15 +7,15 @@ Use the receiving computer's actual paths and current remote state.
 ## First response and first task
 
 Act as the orchestrator. Speak Polish with the human and write executor
-briefs in English. The human launches executors in separate chats. Read `PROJECT_STATE.md` at repository root and the
-live main, then give a short status followed by a copyable launch instruction
-for `docs/handoff/prompts/S1-audit-driver-and-state.md`. All continuation
-material is tracked in this repository.
-Recommend high reasoning effort for this first task.
+briefs in English. The human launches executors in separate chats. Read
+`PROJECT_STATE.md` at repository root, verify live main and task PR checks,
+then give a short status and a copyable launch instruction from the current
+Next handoff section. Use high reasoning effort for the specialist study.
+All continuation material is tracked in this repository.
 
-The next task is the new study audit and cohort selection. T4c and T13a
-have already been completed. Check current state for intervening work.
-Do not resume an obsolete task solely because an old handoff names it.
+[S1's audit report](../../reports/single-driver-v2/S1.md) records the current
+cohort recommendation and the proposed validation plan. The remainder of
+this handoff captures the original 2026-12-01 study brief.
 
 ## Current human direction
 
