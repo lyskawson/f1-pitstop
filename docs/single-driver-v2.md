@@ -1,37 +1,40 @@
 # Single-driver v2 study plan
 
-S1 recommends Sergio Pérez at Red Bull using training coverage, with labels
-and exclusions as implemented for v1. The target stays a tyre change on lap
+Alek selected Max Verstappen at Red Bull for S2 on 2026-12-01. He has 52 usable
+races, 88 labelled tyre changes and 2,919 usable laps in the S1 coverage
+audit. His Red Bull entries in both 2025 blocks make a later-season
+comparison possible. S1's coverage ranking put Pérez first with 91 changes
+in 52 races. Pérez has no same-team entry in 2025. The S2 choice uses the
+coverage audit and 2025 roster participation. [S1 ranking and coverage](../reports/single-driver-v2/cohort-audit.json) · [Race roster](../manifests/driver-team-v1.csv)
+
+Retain the v1 target and eligibility rules. Predict a tyre change on lap
 `t+1` at cutoff `T = Time(t)`. Keep all drivers' causal observations when
-deriving features and use the race-specific roster to identify target rows.
-The [cohort audit](../reports/single-driver-v2/cohort-audit.md) records the data
-and selection rule.
+deriving features and select target rows by race-specific roster identity.
 
 ## Proposed validation for S2
 
-| Race block | Use | Pérez races / positives |
+| Race block | Use | S1 coverage or roster participation |
 | --- | --- | --- |
-| 2022 | Fit all comparators and preprocessing | 17 / 29 |
-| 2023 | Early stopping and model-specific threshold freeze | 17 / 30 |
-| 2024 | Score the frozen baselines and teammate ablation together once | 18 / 32 |
+| 2022–2023 | Fit all comparators and preprocessing | 33 usable races, 60 labelled changes |
+| 2024 | Early stopping and model-specific threshold selection | 19 usable races, 28 labelled changes |
+| 2025 rounds 1–12 | Score all six frozen fits together once | 12 Red Bull grid entries before eligibility filtering |
+| 2025 rounds 13–24 | Locked v1 test, outside S2 | 12 Red Bull grid entries |
 
 Blocks apply to every driver used by the reference. Assign each entire race
 to one block and publish an exact race list and input hashes before fitting.
-All comparators are evaluated on identical Pérez keys in each scoring block.
-Never fit preprocessing, weights or model priors on 2023 or 2024. The 2024
-block informs the S1 cohort selection through coverage and event counts,
-so its results estimate performance conditional on this selection and are
-exploratory. Freeze choices before opening 2024 scores. S2 should follow
-the team-approved v2 protocol before tuning or opening its comparison block.
-The table counts come from the [S1 aggregate](../reports/single-driver-v2/cohort-audit.json).
+All comparators are evaluated on identical Verstappen keys in each scoring
+block. Fit preprocessing, weights and model priors on 2022–2023 only. Choose
+stopping points and thresholds on 2024. Freeze all choices before opening
+2025 scores. Record agreement on the v2 protocol before the comparison.
+Report which 2025 races and rows pass v1 eligibility when the block is
+opened. [S1 per-season coverage](../reports/single-driver-v2/cohort-audit.json) · [Race roster](../manifests/driver-team-v1.csv)
 
 V1's final test was evaluated on 2026-11-26 under its original approval.
-That result helped motivate this study. Keep the v1 reports and freeze record
-as the original benchmark. Any reuse of a 2025 outcome would be exploratory
-and would need separate authorization where the locked split is involved.
-The roster shows no Pérez–Red Bull entry in 2025. A new final estimate would
-require team agreement and unseen eligible races for this driver/team.
-Any change of driver or team is a separate research decision.
+That result helped motivate this study. Rounds 1–12 of 2025 supplied v1
+validation, so S2 uses them as a historical comparison on a later period.
+Keep the v1 reports and freeze record as the original benchmark. Rounds
+13–24 remain locked and any evaluation needs separate human approval.
+A new untouched final estimate requires unseen eligible races and team agreement.
 [V1 test and approval](../reports/test-v1.md) · [Frozen artifacts](../reports/test-v1-freeze.json)
 
 ## Initial model comparison
@@ -40,14 +43,14 @@ Run one fixed CPU configuration each for train-prevalence constant, all-driver
 logistic regression scored on the focal cohort, focal-only logistic regression,
 and focal-only MLP with the 15 v1 numerical inputs. Repeat the two focal models
 with the teammate block defined below. Fit the reference scaler on all admitted
-2022 reference rows and the specialist scalers on admitted 2022 focal rows.
+2022–2023 reference rows and the specialist scalers on admitted 2022–2023 focal rows.
 Hold race blocks, labels and scored keys fixed. The original two logistic fits
 isolate specialization. Each expanded focal fit is compared to its original
 counterpart to estimate the effect of teammate context.
 Use the existing unweighted logistic settings and a single MLP with
 `[32, 16]` hidden units, dropout `0.2`, BCE, AdamW learning rate `0.001`,
 weight decay `0.0001`, batch size 128, seed 42, at most 50 epochs and
-patience 8 on 2023 AP. Budget six fits, one seed each. The two expanded fits
+patience 8 on 2024 AP. Budget six fits, one seed each. The two expanded fits
 use the same settings, with the MLP input size adjusted to the feature order.
 Use reserved `configs/v2/`,
 `data/processed/v2/`, `runs/v2/` and `reports/single-driver-v2/` paths.
@@ -63,9 +66,11 @@ hashes to match before scoring a frozen comparison. Refer to the
 
 ## Teammate pit context in S2
 
-Join the race roster to real laps for the full field. At Pérez's cutoff T,
-consider other cars assigned to his team for that race. Append two unscaled
-binary inputs to the v2 experiment bundle in this order:
+Join the race roster to real laps for the full field. At Verstappen's cutoff T,
+consider other cars assigned to his team for that race. The comparison roster
+includes Liam Lawson and Yuki Tsunoda as Verstappen's teammates in different
+races. Append two unscaled binary inputs to the v2 experiment bundle in this
+order. [Race roster](../manifests/driver-team-v1.csv)
 
 1. `teammate_pit_2` is 1 if a teammate's `PitInTime` falls in `(T(t−2), T]`
    and that real in-lap has a finite `Time <= T`. Use an unbounded lower
@@ -80,9 +85,9 @@ filtering or scaling change is needed for either binary input. Use a separate
 experiment artifact and explicit feature order for the 17-column variants.
 Check lower and upper time boundaries, future or generated in-laps,
 other teams, unavailable teammate history and truncated field prefixes.
-Freeze both expanded models and their 2023 thresholds together with the four
-baseline fits before opening 2024 scores. A later model choice based on the
-2024 results makes any reuse of that season exploratory follow-up.
+Freeze both expanded models and their 2024 thresholds together with the four
+baseline fits before opening 2025 scores. Any later model choice using the
+2025 results makes reuse of that evaluation block exploratory follow-up.
 
 ## Feature availability
 
@@ -99,13 +104,13 @@ baseline fits before opening 2024 scores. A later model choice based on the
 Team strategy intentions and future observations are unavailable. For each
 addition define its clock, nominal availability and missing rule before fitting.
 Check full-field truncation on representative cutoffs and fit any learned
-transforms on 2022 only. Use the same frozen evaluation rows across S2 models.
+transforms on 2022–2023 only. Use the same frozen evaluation rows across S2 models.
 
 ## Alert and timing measures
 
 Report coverage, prevalence, AP, precision, recall and F1. Choose each
-threshold by maximum 2023 lap F1, breaking ties toward the larger threshold.
-Freeze it for 2024. Report v1's asymmetric k=1 and k=2 event metrics as
+threshold by maximum 2024 lap F1, breaking ties toward the larger threshold.
+Freeze it for the 2025 comparison. Report v1's asymmetric k=1 and k=2 event metrics as
 continuity references, with paired 95% race-bootstrap intervals (1,000
 draws, seed 42). Give raw denominators and undefined groups.
 

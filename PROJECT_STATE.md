@@ -9,6 +9,8 @@ this file in each task PR before returning control or handing off work.
 - Investigate one driver in one team from training coverage, with causal context
   from the full field. Keep the next-lap tyre-change target for the first
   controlled comparison.
+- Alek selected Max Verstappen at Red Bull on 2026-12-01 to make a later-season
+  comparison possible.
 - Report detected stops, false alarms and timing error alongside ranking metrics.
 
 ## Verified checkpoint
@@ -30,10 +32,11 @@ this file in each task PR before returning control or handing off work.
 
 - Branch `codex/single-driver-audit-state`. The orchestrator reproduced the
   tracked audit exactly and passed local acceptance on the reviewed PR head
-  `1c4be96defd6b6b0d013a37fc2bced03cd446ec1`. That revision passed Linux CI.
-  Team approval and merge are pending. See the PR checks for the current head.
+  `1c4be96defd6b6b0d013a37fc2bced03cd446ec1`. The expanded S2 card at
+  `a01a7d42d04e1831110b372e0f601c760d4e40a4` passed Linux CI. Team approval
+  and merge are pending. See the PR checks for the current head.
   [PR #27](https://github.com/lyskawson/f1-pitstop/pull/27) ·
-  [Reviewed revision CI](https://github.com/lyskawson/f1-pitstop/actions/runs/46742166089) ·
+  [Expanded card CI](https://github.com/lyskawson/f1-pitstop/actions/runs/46743794305) ·
   [Current PR checks](https://github.com/lyskawson/f1-pitstop/pull/27/checks)
 - Verified data-v1 at `data/raw/v1/` (92 races, 101,290 rows). The versioned
   F1DB starting-grid projection covers all raw race/car keys. Training
@@ -55,16 +58,17 @@ this file in each task PR before returning control or handing off work.
 
 - At Alek's request, use larger task cards with grouped, related deliverables.
   [S2](docs/single-driver-v2.md) combines the four baseline configurations and
-  two teammate-pit variants. Fit on 2022, choose stopping points and thresholds
-  on 2023, then score all six frozen fits together on 2024. The comparison is
-  exploratory because 2024 coverage informed cohort selection. Record team
-  agreement before opening its scores.
+  two teammate-pit variants. The selected cohort has 52 usable races, 88
+  labelled changes and 2,919 usable laps in 2022–2024 and 24 Red Bull grid
+  entries in 2025. Fit on 2022–2023 and choose stopping points and thresholds
+  on 2024. Score all six frozen fits on 2025 rounds 1–12, a historical block
+  used for v1 validation. Record team agreement before opening its scores.
 - Separate v2 artifacts from the frozen v1 outputs. Fix v2 rule metadata and
   bind prediction inputs to their producing hashes. Keep target eligibility
   fixed for the initial comparison.
-- A genuinely unseen evaluation for Pérez at Red Bull needs eligible
-  future inputs and a team decision. Historical test reuse is exploratory
-  and the locked test still requires explicit human approval.
+- Rounds 13–24 of 2025 remain the locked v1 test and require explicit human
+  approval for any evaluation. An untouched final estimate requires unseen
+  eligible races and a team decision.
 - The [shared report](https://github.com/lyskawson/f1-pitstop-report) submodule
   is at `ee556297d97b80db27220276171d3eb08082c331`. It covers v1. Reconcile
   teammates' edits before integrating v2 results. Deployment remains
@@ -80,5 +84,5 @@ Launch it from updated main after PR #27 is merged. S2 ownership is pending.
 Work in the current f1-pitstop checkout on a new S2 branch from main after
 PR #27 is merged. Read AGENTS.md, PROJECT_STATE.md and docs/handoff/HANDOFF.md,
 then execute docs/handoff/prompts/S2-specialist-baseline.md with the verified
-data-v1 snapshot at data/raw/v1.
+data-v1 snapshot at data/raw/v1. The selected cohort is Max Verstappen at Red Bull.
 ```

@@ -5,9 +5,9 @@ He ties for the most usable races (52) and has the most labelled tyre
 changes among the tied candidates (91 across 2,837 usable laps).
 He has 68 Red Bull grid entries and zero other-team entries in 2022–2024.
 The roster shows zero Pérez–Red Bull entries in both 2025 evaluation blocks.
-Proceed with a historical study in 2022–2024 using the proposed chronological
-protocol. A later evaluation for the same driver/team needs a new, eligible
-period.
+For S2, Alek selected Max Verstappen at Red Bull to support a later-season
+comparison. This table records the original coverage ranking.
+[S2 decision and protocol](../../docs/single-driver-v2.md)
 
 ## Inputs and reproduction
 
