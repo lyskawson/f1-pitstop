@@ -1,7 +1,7 @@
 TASK S2 — Max Verstappen at Red Bull, specialist models and 2025 comparison
 
 Work in the current f1-pitstop checkout. Read AGENTS.md, PROJECT_STATE.md,
-docs/handoff/HANDOFF.md, docs/decisions.md and docs/contracts.md. Verify live
+docs/decisions.md and docs/contracts.md. Verify live
 Git and PR state before branching. The orchestrator has accepted S1's audit.
 Read reports/single-driver-v2/S1.md, the cohort-audit Markdown and JSON,
 and docs/single-driver-v2.md. Use the verified data-v1 and tracked

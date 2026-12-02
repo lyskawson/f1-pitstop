@@ -11,7 +11,7 @@ shared PROJECT_STATE.md with actual findings. Recommend a driver/team cohort usi
 training data. Produce a reproducible coverage audit and a concrete v2 plan.
 Keep this first task focused on evidence and shared state.
 
-Read PROJECT_STATE.md, docs/handoff/HANDOFF.md, current source decisions/contracts, the v1
+Read AGENTS.md, PROJECT_STATE.md, current source decisions/contracts, the v1
 validation/test reports and freeze record, feature/dataset/label/split code,
 prediction/training/experiment interfaces, and relevant tests.
 The human has approved investigating specialisation to one driver/team with

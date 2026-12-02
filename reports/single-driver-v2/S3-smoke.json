@@ -1,0 +1,13 @@
+{
+  "model": "history_mlp",
+  "max_epochs": 2,
+  "fit_rows": 1873,
+  "selection_rows": 1046,
+  "finite_scores": true,
+  "resources": {
+    "elapsed_seconds": 2.96,
+    "peak_rss_mib": 389.1,
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "processor": "arm64"
+  }
+}

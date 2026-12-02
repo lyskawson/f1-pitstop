@@ -1,6 +1,6 @@
 TASK S3 — Verstappen tyre-change history and nearby rival pit context
 
-Read AGENTS.md, PROJECT_STATE.md, the handoff, decisions and contracts. Read
+Read AGENTS.md, PROJECT_STATE.md, decisions and contracts. Read
 the S2 protocol, report and tracked evidence in reports/single-driver-v2/.
 Verify live Git, PR state and the accepted data-v1 snapshot before editing.
 Reuse the prepared `codex/s3-verstappen-context` branch if present. Otherwise
@@ -74,5 +74,5 @@ Predict a tyre change on lap t+1 using data known at Verstappen's lap-end T.
   and update PROJECT_STATE.md with real checks, refs and the next prompt.
 
 If measured runtime or memory makes a later run impractical on this
-machine, use the [compute handoff](../HANDOFF.md#compute-handoff). Save
+machine, use the [compute handoff](../COMPUTE.md). Save
 completed work before transferring the remaining run.

@@ -12,13 +12,14 @@ this file in each task PR before returning control or handing off work.
 - Alek selected Max Verstappen at Red Bull on 2026-12-01 to make a later-season
   comparison possible.
 - Report detected stops, false alarms and timing error alongside ranking metrics.
+- On 2026-12-02 Alek authorized squash merging verified task PRs with green
+  CI without separate collaborator approval. [D12](docs/decisions.md#d12--working-with-ai-agents)
 
 ## Verified checkpoint
 
 - [Application repository](https://github.com/lyskawson/f1-pitstop).
-  Live main at S1 review was `ca490e9b968b4d8c831f726ccb10f9cbc66ff51e`
-  (PR #26), with only S1 PR #27 open.
-  [Passed main CI](https://github.com/lyskawson/f1-pitstop/actions/runs/46731057714)
+  The verified base for S3 publication is the S2 squash merge on main,
+  `c3d3f9478b709ec19d98d92caa0ad255bdf2f21a` (PR #28).
 - Latest dashboard change was T13a (PR #25),
   `f82a10e9eaf9cf7e1b5bf3d215d863b65d862f76`.
 - V1 includes the offline data pipeline, six models, tuning, the completed
@@ -85,7 +86,39 @@ this file in each task PR before returning control or handing off work.
 - S2 was rebased onto the S1 squash merge. The rebased experiment tree
   `00adba8` matches the original S2 tree before this state update. All
   frozen source, input, model and historical prediction hashes passed
-  after rebase. Observe S2 PR CI before merging.
+  after rebase. All 381 tests, Ruff and CLI checks passed locally. PR #28
+  passed Linux CI and was squash merged on 2026-12-02.
+  [PR #28](https://github.com/lyskawson/f1-pitstop/pull/28) ·
+  [S2 CI](https://github.com/lyskawson/f1-pitstop/actions/runs/46867207510)
+
+## S3 context ablations
+
+- S3 branch `codex/s3-verstappen-context` was rebased onto the S2 squash
+  merge. Rebased revision `f447e9e` matches the original experiment files.
+  All frozen source, input, fit and 2024 prediction hashes passed after
+  rebase. The S3 PR records the current publication and CI status.
+  [S3 pull request](https://github.com/lyskawson/f1-pitstop/pulls?q=is%3Apr+head%3Acodex%2Fs3-verstappen-context)
+  [S3 report](reports/single-driver-v2/S3.md) · [Frozen protocol](reports/single-driver-v2/S3-protocol.md)
+- Producer code `ed237f1d`. Inputs, coverage, visit audit and cutoff checks
+  frozen at `e837e2eb` before fitting. Four fits and the 2024 comparison
+  frozen at `82ca09e0`. These are local pre-rebase SHAs. The S3 input hashes
+  cover the S2 code files, both v2 configs, the tracked S2 JSON copies and
+  `uv.lock`. If main changes any of them, replay fails and `prepare`/`fit`
+  must run again into clean S3 output paths.
+- Results on the 2024 development keys: history inputs changed little.
+  Traffic inputs raised timely alerts from 3 to 7 for both model families,
+  detecting 9 of 28 changes, with 2 and 1 false alarms in 19 races. All
+  four paired AP and F1 intervals include zero. No D8 alarm fired.
+- Passed offline snapshot verification, S2 provenance checks, 200 seeded
+  full-field cutoffs for 21 inputs, a saved-prediction cross-check, Ruff
+  lint/format, CLI help, `git diff --check` and 386 tests with
+  `OMP_NUM_THREADS=1` on macOS. CPU fits took 13.93 s and 404.0 MiB, so no
+  compute handoff is needed.
+- The orchestrator reviewed `a4cd01af64a71416a764079b754acee82b91ddd0`.
+  All six tracked JSON files match the saved artifacts byte-for-byte. Source,
+  input and fit hashes passed. Saved scores reproduce the four model thresholds,
+  AP, lap F1 and alert counts on the same 1,046 S2 development keys. Ruff and
+  386 tests passed again locally.
 
 ## Decisions and open work
 
@@ -99,13 +132,17 @@ this file in each task PR before returning control or handing off work.
 - Rounds 13–24 of 2025 remain the locked v1 test and require explicit human
   approval for any evaluation. An untouched final estimate requires unseen
   eligible races and a team decision.
-- S3 groups two feature blocks in one task: confirmed tyre-change history
-  and position changes/nearby rival pit activity. It compares four new CPU
-  fits with frozen S2 predictions on the same 2024 development keys.
+- S3 grouped two feature blocks in one task: confirmed tyre-change history
+  and position changes/nearby rival pit activity. It compared four new CPU
+  fits with frozen S2 predictions on the same 2024 development keys. Before
+  any unseen evaluation the team must decide the items listed in the
+  [S3 report](reports/single-driver-v2/S3.md#before-a-genuinely-unseen-evaluation).
 - At Alek's direction, hand off later runs that exceed local capacity via
   the repository and a short message to a teammate. Record measured needs,
   the exact command and the remaining work before changing machines.
-  [Compute handoff](docs/handoff/HANDOFF.md#compute-handoff)
+  [Compute handoff](docs/handoff/COMPUTE.md)
+- Executors start from this state and their selected task brief. The
+  orchestrator uses the role-specific [handoff](docs/handoff/HANDOFF.md).
 - The [shared report](https://github.com/lyskawson/f1-pitstop-report) submodule
   is at `ee556297d97b80db27220276171d3eb08082c331`. It covers v1. Reconcile
   teammates' edits before integrating v2 results. Deployment remains
@@ -113,17 +150,13 @@ this file in each task PR before returning control or handing off work.
 
 ## Next handoff
 
-Publish the rebased S2 branch in one PR with the
-[S2 report](reports/single-driver-v2/S2.md) as its body. Verify CI, then
-squash merge it. Reuse the saved comparison evidence.
-
-S3 implementation can start on a separate local branch from the verified
-S2 head while S2 publication is pending. The next executor brief is
-[docs/handoff/prompts/S3-causal-stop-history.md](docs/handoff/prompts/S3-causal-stop-history.md).
-Open the S3 PR after integrating S2 into main. S3 implementation is pending.
+After the S3 PR merges, integrate the published specialist results into the
+shared LaTeX report using [the report brief](docs/handoff/prompts/update-report.md).
+The team can then decide the primary alert metric, the candidate to freeze
+and the eligible races for an unseen evaluation.
 
 ```text
-Work in the f1-pitstop checkout on codex/s2-verstappen. Read AGENTS.md and
-PROJECT_STATE.md. Publish the rebased branch with reports/single-driver-v2/S2.md
-as the PR body. Verify CI, then squash merge the PR.
+Read AGENTS.md and PROJECT_STATE.md in the application checkout. Verify S3
+is on main, then execute docs/handoff/prompts/update-report.md in the shared
+report repository. Use the saved S2 and S3 reports and their exact evidence.
 ```
