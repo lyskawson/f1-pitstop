@@ -1,6 +1,6 @@
 # Project state
 
-Updated on 2026-12-01. Read on startup, verify live Git and PRs, and update
+Updated on 2026-12-02. Read on startup, verify live Git and PRs, and update
 this file in each task PR before returning control or handing off work.
 
 ## Human direction
@@ -77,9 +77,15 @@ this file in each task PR before returning control or handing off work.
   CLI help, frozen hash verification and a cross-check on all saved
   probabilities. No D8 aggregate or subgroup alarm fired. The corrected
   tyre-rule metadata and strict scoring provenance are v2-only.
-- Publication is pending the human merge of S1 PR #27, which still shows
-  open with green CI. S2 PR creation, post-rebase checks and S2 GitHub CI
-  are pending. Keep the local S2 branch for publication.
+- On 2026-12-02 the orchestrator reviewed `ccb12169eb83111f3ad9808166f2a8900b482ecb`.
+  The four tracked JSON files match the saved artifacts byte-for-byte. Source,
+  input, model and prediction hashes passed. The 2024 thresholds and 2025 AP,
+  lap F1 and episode counts were reproduced from saved predictions on common
+  keys. Ruff lint/format and all 381 tests passed locally.
+- GitHub still showed S1 PR #27 open and mergeable, with green CI on
+  `91f3d6f617979de5a865b25b16f455fe04556332` and human review pending.
+  After the S1 merge, rebase the local S2 branch and repeat affected checks.
+  S2 PR creation and S2 GitHub CI are pending.
 
 ## Decisions and open work
 
