@@ -1,0 +1,253 @@
+{
+  "blocks": {
+    "fit": {
+      "full_field": {
+        "visits": 1779,
+        "confirmed_changes": 1557,
+        "unresolved": 222,
+        "change_evidence_without_finite_lap_times": 0,
+        "by_reason": {
+          "compound_change": 1217,
+          "missing_exit_lap": 63,
+          "missing_or_invalid_pit_exit": 1,
+          "missing_or_unknown_tyre_evidence": 49,
+          "same_compound_age_discontinuity": 340,
+          "unconfirmed_continuous_tyres": 109
+        },
+        "stint_advanced_without_confirmation": 151,
+        "entry_to_confirmation_seconds": {
+          "0.0": 88.67599999999948,
+          "0.5": 119.6969999999983,
+          "1.0": 7755.500999999999
+        }
+      },
+      "focal": {
+        "visits": 63,
+        "confirmed_changes": 60,
+        "unresolved": 3,
+        "change_evidence_without_finite_lap_times": 0,
+        "by_reason": {
+          "compound_change": 48,
+          "missing_exit_lap": 1,
+          "same_compound_age_discontinuity": 12,
+          "unconfirmed_continuous_tyres": 2
+        },
+        "stint_advanced_without_confirmation": 2,
+        "entry_to_confirmation_seconds": {
+          "0.0": 89.60399999999936,
+          "0.5": 116.5915,
+          "1.0": 184.41200000000026
+        }
+      }
+    },
+    "selection": {
+      "full_field": {
+        "visits": 849,
+        "confirmed_changes": 775,
+        "unresolved": 74,
+        "change_evidence_without_finite_lap_times": 0,
+        "by_reason": {
+          "compound_change": 595,
+          "missing_exit_lap": 25,
+          "same_compound_age_discontinuity": 180,
+          "unconfirmed_continuous_tyres": 49
+        },
+        "stint_advanced_without_confirmation": 49,
+        "entry_to_confirmation_seconds": {
+          "0.0": 88.51999999999953,
+          "0.5": 118.3789999999999,
+          "1.0": 2534.7070000000003
+        }
+      },
+      "focal": {
+        "visits": 31,
+        "confirmed_changes": 28,
+        "unresolved": 3,
+        "change_evidence_without_finite_lap_times": 0,
+        "by_reason": {
+          "compound_change": 25,
+          "missing_exit_lap": 1,
+          "same_compound_age_discontinuity": 3,
+          "unconfirmed_continuous_tyres": 2
+        },
+        "stint_advanced_without_confirmation": 2,
+        "entry_to_confirmation_seconds": {
+          "0.0": 90.73400000000038,
+          "0.5": 117.8479999999995,
+          "1.0": 190.3069999999998
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "race_id": "2022_02_R",
+      "driver_number": "24",
+      "in_lap": 27,
+      "reason_code": "unconfirmed_continuous_tyres",
+      "confirmed": false,
+      "race_control": [
+        {
+          "lap": 25,
+          "message": "FIA STEWARDS: INCIDENT INVOLVING CAR 24 (ZHO) UNDER INVESTIGATION - PENALTY NOT SERVED"
+        },
+        {
+          "lap": 27,
+          "message": "FIA STEWARDS: DRIVE THROUGH PENALTY FOR CAR 24 (ZHO) - PENALTY NOT SERVED"
+        }
+      ],
+      "timeline": [
+        {
+          "lap": 26,
+          "time": 6521.494,
+          "stint": 2.0,
+          "stops_done_from_stint": 1.0,
+          "compound": "HARD",
+          "tyre_life": 10.0,
+          "confirmed_changes": 1.0,
+          "laps_since_change": 10.0
+        },
+        {
+          "lap": 27,
+          "time": 6620.154,
+          "stint": 2.0,
+          "stops_done_from_stint": 1.0,
+          "compound": "HARD",
+          "tyre_life": 11.0,
+          "confirmed_changes": 1.0,
+          "laps_since_change": 11.0
+        },
+        {
+          "lap": 28,
+          "time": 6728.605,
+          "stint": 3.0,
+          "stops_done_from_stint": 2.0,
+          "compound": "HARD",
+          "tyre_life": 12.0,
+          "confirmed_changes": 1.0,
+          "laps_since_change": 12.0
+        },
+        {
+          "lap": 29,
+          "time": 6823.777,
+          "stint": 3.0,
+          "stops_done_from_stint": 2.0,
+          "compound": "HARD",
+          "tyre_life": 13.0,
+          "confirmed_changes": 1.0,
+          "laps_since_change": 13.0
+        }
+      ]
+    },
+    {
+      "race_id": "2024_23_R",
+      "driver_number": "4",
+      "in_lap": 45,
+      "reason_code": "unconfirmed_continuous_tyres",
+      "confirmed": false,
+      "race_control": [
+        {
+          "lap": 44,
+          "message": "FIA STEWARDS: 10 SECOND STOP/GO PENALTY FOR CAR 4 (NOR) - FAILING TO SLOW UNDER YELLOW FLAGS"
+        }
+      ],
+      "timeline": [
+        {
+          "lap": 44,
+          "time": 7673.402,
+          "stint": 4.0,
+          "stops_done_from_stint": 3.0,
+          "compound": "HARD",
+          "tyre_life": 9.0,
+          "confirmed_changes": 1.0,
+          "laps_since_change": 9.0
+        },
+        {
+          "lap": 45,
+          "time": 7761.068,
+          "stint": 4.0,
+          "stops_done_from_stint": 3.0,
+          "compound": "HARD",
+          "tyre_life": 10.0,
+          "confirmed_changes": 1.0,
+          "laps_since_change": 10.0
+        },
+        {
+          "lap": 46,
+          "time": 7873.745,
+          "stint": 5.0,
+          "stops_done_from_stint": 4.0,
+          "compound": "HARD",
+          "tyre_life": 11.0,
+          "confirmed_changes": 1.0,
+          "laps_since_change": 11.0
+        },
+        {
+          "lap": 47,
+          "time": 7956.681,
+          "stint": 5.0,
+          "stops_done_from_stint": 4.0,
+          "compound": "HARD",
+          "tyre_life": 12.0,
+          "confirmed_changes": 1.0,
+          "laps_since_change": 12.0
+        }
+      ]
+    },
+    {
+      "race_id": "2024_23_R",
+      "driver_number": "44",
+      "in_lap": 47,
+      "reason_code": "unconfirmed_continuous_tyres",
+      "confirmed": false,
+      "race_control": [
+        {
+          "lap": 47,
+          "message": "FIA STEWARDS: DRIVE THROUGH PENALTY FOR CAR 44 (HAM) - SPEEDING IN THE PIT LANE"
+        }
+      ],
+      "timeline": [
+        {
+          "lap": 46,
+          "time": 7856.113,
+          "stint": 4.0,
+          "stops_done_from_stint": 3.0,
+          "compound": "HARD",
+          "tyre_life": 12.0,
+          "confirmed_changes": 1.0,
+          "laps_since_change": 12.0
+        },
+        {
+          "lap": 47,
+          "time": 7946.067,
+          "stint": 4.0,
+          "stops_done_from_stint": 3.0,
+          "compound": "HARD",
+          "tyre_life": 13.0,
+          "confirmed_changes": 1.0,
+          "laps_since_change": 13.0
+        },
+        {
+          "lap": 48,
+          "time": 8048.477,
+          "stint": 5.0,
+          "stops_done_from_stint": 4.0,
+          "compound": "HARD",
+          "tyre_life": 14.0,
+          "confirmed_changes": 1.0,
+          "laps_since_change": 14.0
+        },
+        {
+          "lap": 49,
+          "time": 8133.573,
+          "stint": 5.0,
+          "stops_done_from_stint": 4.0,
+          "compound": "HARD",
+          "tyre_life": 15.0,
+          "confirmed_changes": 1.0,
+          "laps_since_change": 15.0
+        }
+      ]
+    }
+  ]
+}
