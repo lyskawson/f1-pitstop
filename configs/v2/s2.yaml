@@ -1,0 +1,64 @@
+seed: 42
+paths:
+  raw: data/raw/v1
+  accepted_manifest: manifests/data.json
+  roster: manifests/driver-team-v1.csv
+  v1_splits: manifests/splits.json
+  protocol: reports/single-driver-v2/S2-protocol.md
+  processed: data/processed/v2/s2
+  runs: runs/v2/s2
+cohort:
+  driver_id: max-verstappen
+  team_id: red-bull
+blocks:
+  fit_seasons: [2022, 2023]
+  selection_season: 2024
+  historical_season: 2025
+  historical_rounds: [1, 12]
+  locked_rounds: [13, 24]
+rule_events:
+  - [2023, Qatar Grand Prix]
+  - [2025, Monaco Grand Prix]
+  - [2025, Qatar Grand Prix]
+models:
+  constant: {model: constant, bundle: focal15}
+  all_driver_logreg: {model: logreg, bundle: reference15}
+  focal_logreg: {model: logreg, bundle: focal15}
+  focal_mlp: {model: mlp, bundle: focal15}
+  teammate_logreg: {model: logreg, bundle: focal17}
+  teammate_mlp: {model: mlp, bundle: focal17}
+parameters:
+  constant:
+    strategy: train_prevalence
+  logreg:
+    C: 1.0
+    penalty: l2
+    solver: lbfgs
+    max_iter: 1000
+    fit_intercept: true
+    class_weight: null
+architecture:
+  hidden_sizes: [32, 16]
+  output_size: 1
+  activation: relu
+  dropout: 0.2
+  output_bias: train_log_odds
+training:
+  optimizer: adamw
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  loss: bce_with_logits
+  pos_weight: 1.0
+  batch_size: 128
+  max_epochs: 50
+  patience: 8
+  gradient_clip_norm: null
+  device: cpu
+selection:
+  block: selection
+  stopping_metric: average_precision
+  threshold_metric: f1
+  tie_break: largest
+bootstrap:
+  samples: 1000
+  seed: 42

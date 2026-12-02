@@ -1,6 +1,6 @@
 # Project state
 
-Updated on 2026-12-01. Read on startup, verify live Git and PRs, and update
+Updated on 2026-12-02. Read on startup, verify live Git and PRs, and update
 this file in each task PR before returning control or handing off work.
 
 ## Human direction
@@ -34,8 +34,8 @@ this file in each task PR before returning control or handing off work.
   tracked audit exactly and passed local acceptance on the reviewed PR head
   `1c4be96defd6b6b0d013a37fc2bced03cd446ec1`. The Verstappen card at
   `ea451a47986a683bcd49b14374260d12cae8be23` passed Linux CI. GitHub showed
-  PR #27 open and mergeable, with human review and merge pending. S1
-  technical acceptance is complete. See the PR checks for the current head.
+  PR #27 green before the squash merge into main at
+  `df49a9e7d4e2833b51231745068d15a1d6c9962d` on 2026-12-02.
   [PR #27](https://github.com/lyskawson/f1-pitstop/pull/27) ·
   [Verstappen card CI](https://github.com/lyskawson/f1-pitstop/actions/runs/46745722609) ·
   [Current PR checks](https://github.com/lyskawson/f1-pitstop/pull/27/checks)
@@ -55,21 +55,57 @@ this file in each task PR before returning control or handing off work.
   transitions as tyre stops. Timestamped weather/true intervals and
   exact tyre-set confirmations are absent. [Audit and reproductions](reports/single-driver-v2/S1.md)
 
+## S2 specialist comparison
+
+- The local `codex/s2-verstappen` executor completed the comparison from
+  S1 head `91f3d6f617979de5a865b25b16f455fe04556332`. S2 code produced the
+  inputs at `0059939b3f5340b253e2e5215825ed223706d56a`. Race lists and input
+  identities were committed at `4248c09ba93adf5a2dc2ec2131749c6db661c88a`
+  before fitting. All six models and their 2024 thresholds were frozen at
+  `1aeb39bb3aa99d345622daac0eb92a5290a1e465` before historical scoring.
+  [S1 base CI](https://github.com/lyskawson/f1-pitstop/actions/runs/46746583722) ·
+  [S2 report](reports/single-driver-v2/S2.md)
+- Alek confirmed team agreement on the protocol in the S2 executor chat on
+  2026-12-01. The historical comparison used eight eligible races, 482
+  rows and 15 labelled changes. The focal MLP led AP at 0.207 and matched
+  zero episodes. Each teammate variant detected one timely stop. All
+  three paired AP and F1 intervals include zero.
+  [Protocol](reports/single-driver-v2/S2-protocol.md) ·
+  [Historical evidence](reports/single-driver-v2/S2-historical.json)
+- Passed offline lock sync, snapshot verification, all 200 Verstappen
+  cutoffs for 17 features, 381 tests with `OMP_NUM_THREADS=1`, Ruff,
+  CLI help, frozen hash verification and a cross-check on all saved
+  probabilities. No D8 aggregate or subgroup alarm fired. The corrected
+  tyre-rule metadata and strict scoring provenance are v2-only.
+- On 2026-12-02 the orchestrator reviewed `ccb12169eb83111f3ad9808166f2a8900b482ecb`.
+  The four tracked JSON files match the saved artifacts byte-for-byte. Source,
+  input, model and prediction hashes passed. The 2024 thresholds and 2025 AP,
+  lap F1 and episode counts were reproduced from saved predictions on common
+  keys. Ruff lint/format and all 381 tests passed locally.
+- S2 was rebased onto the S1 squash merge. The rebased experiment tree
+  `00adba8` matches the original S2 tree before this state update. All
+  frozen source, input, model and historical prediction hashes passed
+  after rebase. Observe S2 PR CI before merging.
+
 ## Decisions and open work
 
 - At Alek's request, use larger task cards with grouped, related deliverables.
   [S2](docs/single-driver-v2.md) combines the four baseline configurations and
   two teammate-pit variants. The selected cohort has 52 usable races, 88
   labelled changes and 2,919 usable laps in 2022–2024 and 24 Red Bull grid
-  entries in 2025. Fit on 2022–2023 and choose stopping points and thresholds
-  on 2024. Score all six frozen fits on 2025 rounds 1–12, a historical block
-  used for v1 validation. Record team agreement before opening its scores.
-- Separate v2 artifacts from the frozen v1 outputs. Fix v2 rule metadata and
-  bind prediction inputs to their producing hashes. Keep target eligibility
-  fixed for the initial comparison.
+  entries in 2025. The initial comparison kept D2 targets and D3 eligibility.
+  Its score block was the historical 2025 rounds 1–12, previously used for
+  v1 validation.
 - Rounds 13–24 of 2025 remain the locked v1 test and require explicit human
   approval for any evaluation. An untouched final estimate requires unseen
   eligible races and a team decision.
+- S3 groups two feature blocks in one task: confirmed tyre-change history
+  and position changes/nearby rival pit activity. It compares four new CPU
+  fits with frozen S2 predictions on the same 2024 development keys.
+- At Alek's direction, hand off later runs that exceed local capacity via
+  the repository and a short message to a teammate. Record measured needs,
+  the exact command and the remaining work before changing machines.
+  [Compute handoff](docs/handoff/HANDOFF.md#compute-handoff)
 - The [shared report](https://github.com/lyskawson/f1-pitstop-report) submodule
   is at `ee556297d97b80db27220276171d3eb08082c331`. It covers v1. Reconcile
   teammates' edits before integrating v2 results. Deployment remains
@@ -77,16 +113,17 @@ this file in each task PR before returning control or handing off work.
 
 ## Next handoff
 
-The next executor brief is
-[docs/handoff/prompts/S2-specialist-baseline.md](docs/handoff/prompts/S2-specialist-baseline.md).
-Use the separate branch `codex/s2-verstappen`. S2 may start from the green
-S1 revision while its PR awaits human review. After S1 merges, move only S2
-commits onto updated main before opening the S2 PR. S2 ownership is pending.
+Publish the rebased S2 branch in one PR with the
+[S2 report](reports/single-driver-v2/S2.md) as its body. Verify CI, then
+squash merge it. Reuse the saved comparison evidence.
+
+S3 implementation can start on a separate local branch from the verified
+S2 head while S2 publication is pending. The next executor brief is
+[docs/handoff/prompts/S3-causal-stop-history.md](docs/handoff/prompts/S3-causal-stop-history.md).
+Open the S3 PR after integrating S2 into main. S3 implementation is pending.
 
 ```text
-Work in the current f1-pitstop checkout on codex/s2-verstappen. Read AGENTS.md,
-PROJECT_STATE.md and docs/handoff/HANDOFF.md, then execute
-docs/handoff/prompts/S2-specialist-baseline.md with the verified snapshot at
-data/raw/v1. Begin local S2 work while PR #27 awaits merge. The selected cohort
-is Max Verstappen at Red Bull.
+Work in the f1-pitstop checkout on codex/s2-verstappen. Read AGENTS.md and
+PROJECT_STATE.md. Publish the rebased branch with reports/single-driver-v2/S2.md
+as the PR body. Verify CI, then squash merge the PR.
 ```
