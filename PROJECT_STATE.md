@@ -99,6 +99,13 @@ this file in each task PR before returning control or handing off work.
 - Rounds 13–24 of 2025 remain the locked v1 test and require explicit human
   approval for any evaluation. An untouched final estimate requires unseen
   eligible races and a team decision.
+- S3 groups two feature blocks in one task: confirmed tyre-change history
+  and position changes/nearby rival pit activity. It compares four new CPU
+  fits with frozen S2 predictions on the same 2024 development keys.
+- At Alek's direction, hand off later runs that exceed local capacity via
+  the repository and a short message to a teammate. Record measured needs,
+  the exact command and the remaining work before changing machines.
+  [Compute handoff](docs/handoff/HANDOFF.md#compute-handoff)
 - The [shared report](https://github.com/lyskawson/f1-pitstop-report) submodule
   is at `ee556297d97b80db27220276171d3eb08082c331`. It covers v1. Reconcile
   teammates' edits before integrating v2 results. Deployment remains
@@ -112,8 +119,10 @@ the commits after `91f3d6f617979de5a865b25b16f455fe04556332` onto current
 open one PR with the [S2 report](reports/single-driver-v2/S2.md) as its body.
 Observe CI. Reuse the saved comparison evidence.
 
-After S2 merges and the team assigns ownership, use the next executor brief
+S3 implementation can start on a separate local branch from the verified
+S2 head while S2 publication is pending. The next executor brief is
 [docs/handoff/prompts/S3-causal-stop-history.md](docs/handoff/prompts/S3-causal-stop-history.md).
+Open the S3 PR after integrating S2 into main. S3 implementation is pending.
 
 ```text
 Work in the f1-pitstop checkout on codex/s2-verstappen. Read AGENTS.md,
