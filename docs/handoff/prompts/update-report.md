@@ -18,6 +18,13 @@ authorized this report update and publication after the checks below. Use the
 tracked reports and aggregate evidence. No local model run or raw data is
 needed to complete the report.
 
+Keep the original all-driver v1 study in the same report. Preserve its
+method, six-model comparison, original split, validation and final test
+results, and limitations. Add the single-driver study as a clearly named
+second experiment. Update the abstract and conclusions to cover both
+studies. Identify each result's evaluation block and population so readers
+can interpret the historical v1 and v2 numbers separately.
+
 Update the actual LaTeX sources, build/check the PDF and publish the checked
 sources. The audience is the three students and their course supervisor.
 Write in Polish so that one reading explains what was built, how it works,

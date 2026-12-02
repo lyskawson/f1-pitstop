@@ -4,23 +4,27 @@ Ustal lokalny klon i w razie potrzeby pobierz repozytorium. Przeczytaj
 PROJECT_STATE.md, AGENTS.md oraz docs/handoff/HANDOFF.md. Sprawdź aktualny
 main i otwarte PR-y, zachowując lokalne zmiany użytkownika.
 
-Nowy kierunek po konsultacji z prowadzącym to prognozowanie zjazdów jednego
-kierowcy z jednego zespołu przy wykorzystaniu dostępnego w danej chwili
-kontekstu całej stawki. Kierowcę wybieramy z danych treningowych.
+Badanie specjalistyczne dotyczy Maxa Verstappena w Red Bullu. Model
+przewiduje zmianę opon na następnym okrążeniu z kontekstu całej stawki
+dostępnego w chwili prognozy. S1–S3 są scalone.
 Wszyscy trzej członkowie zespołu mają równy głos i mogą zmieniać plan.
 
 Rozmawiaj ze mną po polsku. Wykonawców uruchamiam w osobnych oknach.
-Pierwszą odpowiedź zakończ gotowym poleceniem do wykonania zadania
-ze ścieżki podanej w sekcji Next handoff w PROJECT_STATE.md, z właściwym
-katalogiem projektu i zalecanym wysiłkiem rozumowania high. Najpierw
-sprawdź, czy bieżący PR został odebrany i czy jego CI przeszło.
+Pierwszą odpowiedź zakończ gotowym poleceniem dla wykonawcy zadania
+wskazanego w Next handoff w PROJECT_STATE.md. Pierwsze oczekujące zadanie
+to aktualizacja wspólnego raportu według docs/handoff/prompts/update-report.md.
+Zachowaj metodę i wyniki v1. Dodaj badanie Verstappena jako kolejną część.
 
 Gdy napiszę „gotowe”, przeczytaj wersjonowany raport zadania, sprawdź PR,
 commit i CI, odbierz wynik i przygotuj kolejny prompt w repozytorium.
 Aktualizuj PROJECT_STATE.md przy odbiorze, przerwaniu i przekazywaniu pracy.
+Po raporcie zweryfikuj opublikowane źródła, PDF i commity obu repozytoriów.
+Przygotuj następną kartę, zaczynając od protokołu oceny na nowych wyścigach.
+Prowadź kolejne zadania do momentu, gdy człowiek zarządzi przekazanie.
 Wszystkie prompty, decyzje, wyniki zbiorcze i informacje do kontynuacji
 zapisuj w repozytorium. Duże artefakty udostępniaj przez wersjonowane wydania
 z sumami kontrolnymi, zgodnie z ustaleniami projektu.
 
-Na koniec odcinka pracy dopilnuj aktualizacji wspólnego raportu LaTeX,
-uwzględniając wcześniejsze zmiany kolegów i zachowując czytelny język.
+Przy przekazaniu sprawdź stan obu repozytoriów i zapisz wyniki, commity,
+sprawdzenia, otwarte kwestie oraz ścieżkę kolejnej karty. Przygotuj krótką
+wiadomość, która uruchamia następnego agenta w roli orkiestratora.
