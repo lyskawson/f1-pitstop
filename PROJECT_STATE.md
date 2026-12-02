@@ -109,6 +109,11 @@ this file in each task PR before returning control or handing off work.
   lint/format, CLI help, `git diff --check` and 386 tests with
   `OMP_NUM_THREADS=1` on macOS. CPU fits took 13.93 s and 404.0 MiB, so no
   compute handoff is needed.
+- The orchestrator reviewed `a4cd01af64a71416a764079b754acee82b91ddd0`.
+  All six tracked JSON files match the saved artifacts byte-for-byte. Source,
+  input and fit hashes passed. Saved scores reproduce the four model thresholds,
+  AP, lap F1 and alert counts on the same 1,046 S2 development keys. Ruff and
+  386 tests passed again locally. GitHub still lists only S1 PR #27 as open.
 
 ## Decisions and open work
 
@@ -130,7 +135,9 @@ this file in each task PR before returning control or handing off work.
 - At Alek's direction, hand off later runs that exceed local capacity via
   the repository and a short message to a teammate. Record measured needs,
   the exact command and the remaining work before changing machines.
-  [Compute handoff](docs/handoff/HANDOFF.md#compute-handoff)
+  [Compute handoff](docs/handoff/COMPUTE.md)
+- Executors start from this state and their selected task brief. The
+  orchestrator uses the role-specific [handoff](docs/handoff/HANDOFF.md).
 - The [shared report](https://github.com/lyskawson/f1-pitstop-report) submodule
   is at `ee556297d97b80db27220276171d3eb08082c331`. It covers v1. Reconcile
   teammates' edits before integrating v2 results. Deployment remains
@@ -149,14 +156,15 @@ onto main, repeat the affected checks and open one S3 PR with the
 steps of [the S3 brief](docs/handoff/prompts/S3-causal-stop-history.md).
 
 ```text
-Work in the f1-pitstop checkout on codex/s2-verstappen. Read AGENTS.md and
-PROJECT_STATE.md. Publish the rebased branch with reports/single-driver-v2/S2.md
-as the PR body. Verify CI, then squash merge the PR.
+Work in the f1-pitstop checkout on codex/s2-verstappen. Read AGENTS.md
+and PROJECT_STATE.md. Confirm PR #27 has merged,
+rebase only S2 commits onto updated main, repeat the affected checks and
+open one S2 PR with reports/single-driver-v2/S2.md as its body. Observe CI.
 ```
 
 ```text
 Work in the f1-pitstop checkout on codex/s3-verstappen-context. Read
-AGENTS.md, PROJECT_STATE.md and docs/handoff/HANDOFF.md. Confirm the S2 PR
+AGENTS.md and PROJECT_STATE.md. Confirm the S2 PR
 has merged, rebase only the S3 commits after f4cf188 onto updated main,
 verify the S3 frozen hashes, repeat the affected checks and open one S3 PR
 with reports/single-driver-v2/S3.md as its body. Observe CI.

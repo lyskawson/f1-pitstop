@@ -1,7 +1,8 @@
 # Agent instructions
 
-Read [project state](PROJECT_STATE.md) and the
-[current handoff](docs/handoff/HANDOFF.md) at the start of every task.
+Read [project state](PROJECT_STATE.md) at the start of every task. For
+execution, read the assigned [task brief](docs/handoff/prompts/). For
+orchestration, read the [orchestrator handoff](docs/handoff/HANDOFF.md).
 Then read [decisions](docs/decisions.md), especially the
 [Leakage rules](docs/decisions.md#leakage-rules-enforced-by-tests), and
 [contracts](docs/contracts.md) before editing.
