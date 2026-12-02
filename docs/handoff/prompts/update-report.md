@@ -10,6 +10,14 @@ but use the receiving human's actual checkout or clone the existing remote.
 Preserve teammates' edits and integrate the report remote before writing.
 The current report repository contains the template, title page and logo.
 
+Current assignment: integrate the merged S1–S3 Verstappen study. Start from
+`PROJECT_STATE.md` in the application repo. At handoff the study checkpoint was
+`ba12e3224b6594db70d1f78af4bd88f9f5c3cbb0`; the report main was
+`ee556297d97b80db27220276171d3eb08082c331`. Verify both live refs. Alek already
+authorized this report update and publication after the checks below. Use the
+tracked reports and aggregate evidence. No local model run or raw data is
+needed to complete the report.
+
 Update the actual LaTeX sources, build/check the PDF and publish the checked
 sources. The audience is the three students and their course supervisor.
 Write in Polish so that one reading explains what was built, how it works,
@@ -28,8 +36,8 @@ Establish the evidence:
   windows, T6 baselines, T8–T10 MLP/GRU/TCN, the T11 validation study
   (reports/validation-v1.md), the T7 Streamlit race view and the single T12
   locked test evaluation (reports/test-v1.md) to T2c, data-v1, T3 and T5. The
-  report still documents T2. Later work counts as completed only when present
-  in the accepted main you inspect. Trained runs are in the runs-v1 release.
+  report documented T2 at that earlier handoff. Count later work as complete
+  when it is on accepted main. Trained v1 runs are in the runs-v1 release.
   Current source checkpoint and baseline evidence are in docs/handoff/.
 - Keep producing revisions and data limitations accurate. Existing sources
   may have unknown acquisition dates with documented explanations. The shared
@@ -103,6 +111,6 @@ Finish:
 - Commit and push the verified sources to the existing report remote under
   the user's publication authorization. Preserve concurrent work and use
   ordinary Git operations. Report actual publication and compilation status.
-- Record a concise update report in the human's notes directory. Return
-  the report commit, covered application commit, PDF and source ZIP paths,
+- Record a concise update summary and source links in the report repository.
+  Return the report commit, covered application commit, PDF and source ZIP paths,
   build/visual results, actual page count and substantive remaining gaps.

@@ -14,12 +14,16 @@ this file in each task PR before returning control or handing off work.
 - Report detected stops, false alarms and timing error alongside ranking metrics.
 - On 2026-12-02 Alek authorized squash merging verified task PRs with green
   CI without separate collaborator approval. [D12](docs/decisions.md#d12--working-with-ai-agents)
+- Alek approved the report continuation at this checkpoint, including
+  publication after the brief's checks.
 
 ## Verified checkpoint
 
-- [Application repository](https://github.com/lyskawson/f1-pitstop).
-  The verified base for S3 publication is the S2 squash merge on main,
-  `c3d3f9478b709ec19d98d92caa0ad255bdf2f21a` (PR #28).
+- The application study checkpoint is main `ba12e3224b6594db70d1f78af4bd88f9f5c3cbb0`
+  (S3, PR #29). S1–S3 are merged and there were no open PRs at the 2026-12-02
+  handoff check. Later documentation can build on this exact evidence revision.
+  [Application repository](https://github.com/lyskawson/f1-pitstop) ·
+  [Passed checkpoint CI](https://github.com/lyskawson/f1-pitstop/actions/runs/46867836272)
 - Latest dashboard change was T13a (PR #25),
   `f82a10e9eaf9cf7e1b5bf3d215d863b65d862f76`.
 - V1 includes the offline data pipeline, six models, tuning, the completed
@@ -87,7 +91,7 @@ this file in each task PR before returning control or handing off work.
   `00adba8` matches the original S2 tree before this state update. All
   frozen source, input, model and historical prediction hashes passed
   after rebase. All 381 tests, Ruff and CLI checks passed locally. PR #28
-  passed Linux CI and was squash merged on 2026-12-02.
+  passed Linux CI and was squash merged at `c3d3f9478b709ec19d98d92caa0ad255bdf2f21a`.
   [PR #28](https://github.com/lyskawson/f1-pitstop/pull/28) ·
   [S2 CI](https://github.com/lyskawson/f1-pitstop/actions/runs/46867207510)
 
@@ -96,8 +100,9 @@ this file in each task PR before returning control or handing off work.
 - S3 branch `codex/s3-verstappen-context` was rebased onto the S2 squash
   merge. Rebased revision `f447e9e` matches the original experiment files.
   All frozen source, input, fit and 2024 prediction hashes passed after
-  rebase. The S3 PR records the current publication and CI status.
-  [S3 pull request](https://github.com/lyskawson/f1-pitstop/pulls?q=is%3Apr+head%3Acodex%2Fs3-verstappen-context)
+  rebase. PR #29 passed Linux CI and was squash merged on 2026-12-02.
+  [PR #29](https://github.com/lyskawson/f1-pitstop/pull/29) ·
+  [S3 PR CI](https://github.com/lyskawson/f1-pitstop/actions/runs/46867637308) ·
   [S3 report](reports/single-driver-v2/S3.md) · [Frozen protocol](reports/single-driver-v2/S3-protocol.md)
 - Producer code `ed237f1d`. Inputs, coverage, visit audit and cutoff checks
   frozen at `e837e2eb` before fitting. Four fits and the 2024 comparison
@@ -143,20 +148,22 @@ this file in each task PR before returning control or handing off work.
   [Compute handoff](docs/handoff/COMPUTE.md)
 - Executors start from this state and their selected task brief. The
   orchestrator uses the role-specific [handoff](docs/handoff/HANDOFF.md).
-- The [shared report](https://github.com/lyskawson/f1-pitstop-report) submodule
-  is at `ee556297d97b80db27220276171d3eb08082c331`. It covers v1. Reconcile
-  teammates' edits before integrating v2 results. Deployment remains
-  unverified.
+- The [shared report](https://github.com/lyskawson/f1-pitstop-report) live main
+  matched the application submodule pointer `ee556297d97b80db27220276171d3eb08082c331`
+  at handoff, with no open report PRs. It covers v1. Recheck the live report
+  before integrating v2 results. Deployment remains unverified.
 
 ## Next handoff
 
-After the S3 PR merges, integrate the published specialist results into the
+The next task is to integrate the published specialist results into the
 shared LaTeX report using [the report brief](docs/handoff/prompts/update-report.md).
-The team can then decide the primary alert metric, the candidate to freeze
-and the eligible races for an unseen evaluation.
+S1–S3 evidence is tracked in the application repo. The report update can use
+these files directly on any machine. After the report, record the primary
+alert metric, candidate to freeze and eligible unseen evaluation races.
 
 ```text
-Read AGENTS.md and PROJECT_STATE.md in the application checkout. Verify S3
-is on main, then execute docs/handoff/prompts/update-report.md in the shared
-report repository. Use the saved S2 and S3 reports and their exact evidence.
+Use the latest main of lyskawson/f1-pitstop. Read AGENTS.md and
+PROJECT_STATE.md, then execute docs/handoff/prompts/update-report.md in
+lyskawson/f1-pitstop-report. Use the merged S1–S3 evidence. Build and verify
+the PDF, publish the checked sources and record both repository revisions.
 ```
