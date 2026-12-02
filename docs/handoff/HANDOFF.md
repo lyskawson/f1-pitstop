@@ -7,15 +7,16 @@ Use the receiving computer's actual paths and current remote state.
 ## First response and first task
 
 Act as the orchestrator. Speak Polish with the human and write executor
-briefs in English. The human launches executors in separate chats. Read `PROJECT_STATE.md` at repository root and the
-live main, then give a short status followed by a copyable launch instruction
-for `docs/handoff/prompts/S1-audit-driver-and-state.md`. All continuation
-material is tracked in this repository.
-Recommend high reasoning effort for this first task.
+briefs in English. The human launches executors in separate chats. Read
+`PROJECT_STATE.md` at repository root, verify live main and task PR checks,
+then give a short status and a copyable launch instruction from the current
+Next handoff section. Use high reasoning effort for the specialist study.
+All continuation material is tracked in this repository.
 
-The next task is the new study audit and cohort selection. T4c and T13a
-have already been completed. Check current state for intervening work.
-Do not resume an obsolete task solely because an old handoff names it.
+[S1's audit report](../../reports/single-driver-v2/S1.md) records the coverage
+ranking. The [S2 plan](../single-driver-v2.md) records Alek's selection of
+Max Verstappen at Red Bull and the later-season comparison. The remainder
+of this handoff includes the original 2026-12-01 study brief.
 
 ## Current human direction
 
@@ -25,9 +26,9 @@ information available at prediction time. Alek wants to select a driver with
 the largest useful data coverage and try this direction.
 
 This authorizes developing the single-driver study and examining additional
-causal features. The driver has not been chosen. Select the driver/team pair
-from data coverage, before comparing its model scores. Treat improved
-performance as a hypothesis to test.
+causal features. Alek selected Max Verstappen at Red Bull from the coverage
+audit and 2025 roster participation before comparing model scores. Treat
+improved performance as a hypothesis to test.
 
 The existing target is a tyre change on lap t+1, predicted at the end of lap t.
 Keep that target for the first controlled comparison. Alek also wants a
