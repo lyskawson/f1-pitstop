@@ -24,6 +24,9 @@ this file in each task PR before returning control or handing off work.
   handoff check. Later documentation can build on this exact evidence revision.
   [Application repository](https://github.com/lyskawson/f1-pitstop) ·
   [Passed checkpoint CI](https://github.com/lyskawson/f1-pitstop/actions/runs/46867836272)
+- The initial report handoff merged in PR #30 at `6fd83f61638925e3a25eb77674d6f3b053164608`.
+  [PR #30](https://github.com/lyskawson/f1-pitstop/pull/30) ·
+  [Handoff CI](https://github.com/lyskawson/f1-pitstop/actions/runs/46897767769)
 - Latest dashboard change was T13a (PR #25),
   `f82a10e9eaf9cf7e1b5bf3d215d863b65d862f76`.
 - V1 includes the offline data pipeline, six models, tuning, the completed
@@ -155,15 +158,14 @@ this file in each task PR before returning control or handing off work.
 
 ## Next handoff
 
-The next task is to integrate the published specialist results into the
-shared LaTeX report using [the report brief](docs/handoff/prompts/update-report.md).
-S1–S3 evidence is tracked in the application repo. The report update can use
-these files directly on any machine. After the report, record the primary
-alert metric, candidate to freeze and eligible unseen evaluation races.
+The receiving teammate takes over ongoing orchestration. Start with
+[START_ORCHESTRATOR.txt](docs/handoff/START_ORCHESTRATOR.txt). The first
+executor task is to extend the existing LaTeX report with the specialist
+study while preserving the original v1 methods and results. Use the tracked
+S1–S3 evidence and [the report brief](docs/handoff/prompts/update-report.md).
 
-```text
-Use the latest main of lyskawson/f1-pitstop. Read AGENTS.md and
-PROJECT_STATE.md, then execute docs/handoff/prompts/update-report.md in
-lyskawson/f1-pitstop-report. Use the merged S1–S3 evidence. Build and verify
-the PDF, publish the checked sources and record both repository revisions.
-```
+After the report, verify its published revision and PDF and update this
+state. Prepare the next tracked executor brief for unseen evaluation readiness.
+Specify the candidate and comparator, primary alert metric, frozen threshold
+and eligibility of unseen races from recorded evidence before scoring.
+Continue coordinating subsequent tasks until the receiving human hands off.

@@ -13,7 +13,12 @@ briefs in English. The human launches executors in separate chats. Read
 then give a short status and a copyable launch instruction from the current
 Next handoff section. Use high reasoning effort for the specialist study.
 All continuation material is tracked in this repository. S1–S3 are merged.
-The current executor brief updates the shared report from the saved evidence.
+The first executor brief updates the shared report from the saved evidence.
+The receiving orchestrator owns the sequence after the report as well.
+Verify its published revision and output, update shared state, and issue the
+next tracked brief. At transfer, record exact refs, checks, open decisions
+and the next action. Give the human a short launch message pointing to
+`START_ORCHESTRATOR.txt` for the incoming teammate.
 [Current project state](../../PROJECT_STATE.md#next-handoff)
 
 [S1's audit report](../../reports/single-driver-v2/S1.md) records the coverage
