@@ -87,6 +87,29 @@ this file in each task PR before returning control or handing off work.
   frozen source, input, model and historical prediction hashes passed
   after rebase. Observe S2 PR CI before merging.
 
+## S3 context ablations
+
+- Local branch `codex/s3-verstappen-context` from the S2 head
+  `f4cf18896f12c6a4a971e02ea31d0f1854a54825`, which `codex/s2-verstappen`
+  still points to. On 2026-12-02 S1 PR #27 was still open, so S2 and S3
+  were not yet on main. No S3 PR or S3 GitHub CI exists yet.
+  [S3 report](reports/single-driver-v2/S3.md) · [Frozen protocol](reports/single-driver-v2/S3-protocol.md)
+- Producer code `ed237f1d`. Inputs, coverage, visit audit and cutoff checks
+  frozen at `e837e2eb` before fitting. Four fits and the 2024 comparison
+  frozen at `82ca09e0`. These are local pre-rebase SHAs. The S3 input hashes
+  cover the S2 code files, both v2 configs, the tracked S2 JSON copies and
+  `uv.lock`. If main changes any of them, replay fails and `prepare`/`fit`
+  must run again into clean S3 output paths.
+- Results on the 2024 development keys: history inputs changed little.
+  Traffic inputs raised timely alerts from 3 to 7 for both model families,
+  detecting 9 of 28 changes, with 2 and 1 false alarms in 19 races. All
+  four paired AP and F1 intervals include zero. No D8 alarm fired.
+- Passed offline snapshot verification, S2 provenance checks, 200 seeded
+  full-field cutoffs for 21 inputs, a saved-prediction cross-check, Ruff
+  lint/format, CLI help, `git diff --check` and 386 tests with
+  `OMP_NUM_THREADS=1` on macOS. CPU fits took 13.93 s and 404.0 MiB, so no
+  compute handoff is needed.
+
 ## Decisions and open work
 
 - At Alek's request, use larger task cards with grouped, related deliverables.
@@ -99,9 +122,11 @@ this file in each task PR before returning control or handing off work.
 - Rounds 13–24 of 2025 remain the locked v1 test and require explicit human
   approval for any evaluation. An untouched final estimate requires unseen
   eligible races and a team decision.
-- S3 groups two feature blocks in one task: confirmed tyre-change history
-  and position changes/nearby rival pit activity. It compares four new CPU
-  fits with frozen S2 predictions on the same 2024 development keys.
+- S3 grouped two feature blocks in one task: confirmed tyre-change history
+  and position changes/nearby rival pit activity. It compared four new CPU
+  fits with frozen S2 predictions on the same 2024 development keys. Before
+  any unseen evaluation the team must decide the items listed in the
+  [S3 report](reports/single-driver-v2/S3.md#before-a-genuinely-unseen-evaluation).
 - At Alek's direction, hand off later runs that exceed local capacity via
   the repository and a short message to a teammate. Record measured needs,
   the exact command and the remaining work before changing machines.
@@ -117,13 +142,22 @@ Publish the rebased S2 branch in one PR with the
 [S2 report](reports/single-driver-v2/S2.md) as its body. Verify CI, then
 squash merge it. Reuse the saved comparison evidence.
 
-S3 implementation can start on a separate local branch from the verified
-S2 head while S2 publication is pending. The next executor brief is
-[docs/handoff/prompts/S3-causal-stop-history.md](docs/handoff/prompts/S3-causal-stop-history.md).
-Open the S3 PR after integrating S2 into main. S3 implementation is pending.
+S3 implementation is complete locally on `codex/s3-verstappen-context`.
+After S2 merges, rebase only the S3 commits after `f4cf18896f12c6a4a971e02ea31d0f1854a54825`
+onto main, repeat the affected checks and open one S3 PR with the
+[S3 report](reports/single-driver-v2/S3.md) as its body, following the last
+steps of [the S3 brief](docs/handoff/prompts/S3-causal-stop-history.md).
 
 ```text
 Work in the f1-pitstop checkout on codex/s2-verstappen. Read AGENTS.md and
 PROJECT_STATE.md. Publish the rebased branch with reports/single-driver-v2/S2.md
 as the PR body. Verify CI, then squash merge the PR.
+```
+
+```text
+Work in the f1-pitstop checkout on codex/s3-verstappen-context. Read
+AGENTS.md, PROJECT_STATE.md and docs/handoff/HANDOFF.md. Confirm the S2 PR
+has merged, rebase only the S3 commits after f4cf188 onto updated main,
+verify the S3 frozen hashes, repeat the affected checks and open one S3 PR
+with reports/single-driver-v2/S3.md as its body. Observe CI.
 ```
