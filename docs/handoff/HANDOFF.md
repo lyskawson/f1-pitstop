@@ -12,7 +12,9 @@ briefs in English. The human launches executors in separate chats. Read
 `PROJECT_STATE.md` at repository root, verify live main and task PR checks,
 then give a short status and a copyable launch instruction from the current
 Next handoff section. Use high reasoning effort for the specialist study.
-All continuation material is tracked in this repository.
+All continuation material is tracked in this repository. S1–S3 are merged.
+The current executor brief updates the shared report from the saved evidence.
+[Current project state](../../PROJECT_STATE.md#next-handoff)
 
 [S1's audit report](../../reports/single-driver-v2/S1.md) records the coverage
 ranking. The [S2 plan](../single-driver-v2.md) records Alek's selection of
