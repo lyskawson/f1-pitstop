@@ -12,13 +12,14 @@ this file in each task PR before returning control or handing off work.
 - Alek selected Max Verstappen at Red Bull on 2026-12-01 to make a later-season
   comparison possible.
 - Report detected stops, false alarms and timing error alongside ranking metrics.
+- On 2026-12-02 Alek authorized squash merging verified task PRs with green
+  CI without separate collaborator approval. [D12](docs/decisions.md#d12--working-with-ai-agents)
 
 ## Verified checkpoint
 
 - [Application repository](https://github.com/lyskawson/f1-pitstop).
-  Live main at S1 review was `ca490e9b968b4d8c831f726ccb10f9cbc66ff51e`
-  (PR #26), with only S1 PR #27 open.
-  [Passed main CI](https://github.com/lyskawson/f1-pitstop/actions/runs/46731057714)
+  The verified base for S3 publication is the S2 squash merge on main,
+  `c3d3f9478b709ec19d98d92caa0ad255bdf2f21a` (PR #28).
 - Latest dashboard change was T13a (PR #25),
   `f82a10e9eaf9cf7e1b5bf3d215d863b65d862f76`.
 - V1 includes the offline data pipeline, six models, tuning, the completed
@@ -85,14 +86,18 @@ this file in each task PR before returning control or handing off work.
 - S2 was rebased onto the S1 squash merge. The rebased experiment tree
   `00adba8` matches the original S2 tree before this state update. All
   frozen source, input, model and historical prediction hashes passed
-  after rebase. Observe S2 PR CI before merging.
+  after rebase. All 381 tests, Ruff and CLI checks passed locally. PR #28
+  passed Linux CI and was squash merged on 2026-12-02.
+  [PR #28](https://github.com/lyskawson/f1-pitstop/pull/28) ·
+  [S2 CI](https://github.com/lyskawson/f1-pitstop/actions/runs/46867207510)
 
 ## S3 context ablations
 
-- Local branch `codex/s3-verstappen-context` from the S2 head
-  `f4cf18896f12c6a4a971e02ea31d0f1854a54825`, which `codex/s2-verstappen`
-  still points to. On 2026-12-02 S1 PR #27 was still open, so S2 and S3
-  were not yet on main. No S3 PR or S3 GitHub CI exists yet.
+- S3 branch `codex/s3-verstappen-context` was rebased onto the S2 squash
+  merge. Rebased revision `f447e9e` matches the original experiment files.
+  All frozen source, input, fit and 2024 prediction hashes passed after
+  rebase. The S3 PR records the current publication and CI status.
+  [S3 pull request](https://github.com/lyskawson/f1-pitstop/pulls?q=is%3Apr+head%3Acodex%2Fs3-verstappen-context)
   [S3 report](reports/single-driver-v2/S3.md) · [Frozen protocol](reports/single-driver-v2/S3-protocol.md)
 - Producer code `ed237f1d`. Inputs, coverage, visit audit and cutoff checks
   frozen at `e837e2eb` before fitting. Four fits and the 2024 comparison
@@ -113,7 +118,7 @@ this file in each task PR before returning control or handing off work.
   All six tracked JSON files match the saved artifacts byte-for-byte. Source,
   input and fit hashes passed. Saved scores reproduce the four model thresholds,
   AP, lap F1 and alert counts on the same 1,046 S2 development keys. Ruff and
-  386 tests passed again locally. GitHub still lists only S1 PR #27 as open.
+  386 tests passed again locally.
 
 ## Decisions and open work
 
@@ -145,27 +150,13 @@ this file in each task PR before returning control or handing off work.
 
 ## Next handoff
 
-Publish the rebased S2 branch in one PR with the
-[S2 report](reports/single-driver-v2/S2.md) as its body. Verify CI, then
-squash merge it. Reuse the saved comparison evidence.
-
-S3 implementation is complete locally on `codex/s3-verstappen-context`.
-After S2 merges, rebase only the S3 commits after `f4cf18896f12c6a4a971e02ea31d0f1854a54825`
-onto main, repeat the affected checks and open one S3 PR with the
-[S3 report](reports/single-driver-v2/S3.md) as its body, following the last
-steps of [the S3 brief](docs/handoff/prompts/S3-causal-stop-history.md).
+After the S3 PR merges, integrate the published specialist results into the
+shared LaTeX report using [the report brief](docs/handoff/prompts/update-report.md).
+The team can then decide the primary alert metric, the candidate to freeze
+and the eligible races for an unseen evaluation.
 
 ```text
-Work in the f1-pitstop checkout on codex/s2-verstappen. Read AGENTS.md
-and PROJECT_STATE.md. Confirm PR #27 has merged,
-rebase only S2 commits onto updated main, repeat the affected checks and
-open one S2 PR with reports/single-driver-v2/S2.md as its body. Observe CI.
-```
-
-```text
-Work in the f1-pitstop checkout on codex/s3-verstappen-context. Read
-AGENTS.md and PROJECT_STATE.md. Confirm the S2 PR
-has merged, rebase only the S3 commits after f4cf188 onto updated main,
-verify the S3 frozen hashes, repeat the affected checks and open one S3 PR
-with reports/single-driver-v2/S3.md as its body. Observe CI.
+Read AGENTS.md and PROJECT_STATE.md in the application checkout. Verify S3
+is on main, then execute docs/handoff/prompts/update-report.md in the shared
+report repository. Use the saved S2 and S3 reports and their exact evidence.
 ```

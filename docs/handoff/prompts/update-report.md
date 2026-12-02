@@ -78,6 +78,14 @@ For an update through T5, cover the concrete additions:
 For later updates, apply the same approach to the newly merged work and remove
 obsolete limitations. The same prompt serves the teammate after their tasks.
 
+For the specialist update, use `reports/single-driver-v2/S2.md` and `S3.md`
+with their tracked evidence. Explain the Verstappen cohort, full-field cutoff,
+comparison to the all-driver reference, and the difference between S2's
+2025 historical results and S3's 2024 development results. Report timely
+alerts, missed changes and false alarms alongside AP and uncertainty.
+Preserve the original v1 benchmark and record the open decisions for a new
+unseen evaluation. Use the saved results without re-running either study.
+
 Retain the course requirements in a coherent account: project description,
 implementation, technologies and their roles, tests and conclusions, possible
 applications, and degree of achievement. Preserve substantive author content

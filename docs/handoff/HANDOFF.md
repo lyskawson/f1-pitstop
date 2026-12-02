@@ -215,8 +215,8 @@ comparisons, and assess event/timing behaviour. Update the existing dashboard
 and report with the actual study once results exist.
 
 Use the established orchestrator/executor pattern. Push checked task branches
-and open/update PRs through available tooling. Agree merge authorization with
-the current human. The November 24 review waiver is historical.
+and open/update PRs through available tooling. Verify acceptance and CI, then
+squash merge under the standing project authorization in D12.
 Bring concrete decision changes and material gaps to the human after doing
 independent work that is already authorized.
 
