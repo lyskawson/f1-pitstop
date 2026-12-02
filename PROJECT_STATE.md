@@ -34,8 +34,8 @@ this file in each task PR before returning control or handing off work.
   tracked audit exactly and passed local acceptance on the reviewed PR head
   `1c4be96defd6b6b0d013a37fc2bced03cd446ec1`. The Verstappen card at
   `ea451a47986a683bcd49b14374260d12cae8be23` passed Linux CI. GitHub showed
-  PR #27 open and mergeable, with human review and merge pending. S1
-  technical acceptance is complete. See the PR checks for the current head.
+  PR #27 green before the squash merge into main at
+  `df49a9e7d4e2833b51231745068d15a1d6c9962d` on 2026-12-02.
   [PR #27](https://github.com/lyskawson/f1-pitstop/pull/27) ·
   [Verstappen card CI](https://github.com/lyskawson/f1-pitstop/actions/runs/46745722609) ·
   [Current PR checks](https://github.com/lyskawson/f1-pitstop/pull/27/checks)
@@ -82,10 +82,10 @@ this file in each task PR before returning control or handing off work.
   input, model and prediction hashes passed. The 2024 thresholds and 2025 AP,
   lap F1 and episode counts were reproduced from saved predictions on common
   keys. Ruff lint/format and all 381 tests passed locally.
-- GitHub still showed S1 PR #27 open and mergeable, with green CI on
-  `91f3d6f617979de5a865b25b16f455fe04556332` and human review pending.
-  After the S1 merge, rebase the local S2 branch and repeat affected checks.
-  S2 PR creation and S2 GitHub CI are pending.
+- S2 was rebased onto the S1 squash merge. The rebased experiment tree
+  `00adba8` matches the original S2 tree before this state update. All
+  frozen source, input, model and historical prediction hashes passed
+  after rebase. Observe S2 PR CI before merging.
 
 ## Decisions and open work
 
@@ -113,11 +113,9 @@ this file in each task PR before returning control or handing off work.
 
 ## Next handoff
 
-Finish S2 publication on the prepared branch after S1 merges. Rebase only
-the commits after `91f3d6f617979de5a865b25b16f455fe04556332` onto current
-`origin/main`. Repeat local acceptance, confirm frozen source hashes and
-open one PR with the [S2 report](reports/single-driver-v2/S2.md) as its body.
-Observe CI. Reuse the saved comparison evidence.
+Publish the rebased S2 branch in one PR with the
+[S2 report](reports/single-driver-v2/S2.md) as its body. Verify CI, then
+squash merge it. Reuse the saved comparison evidence.
 
 S3 implementation can start on a separate local branch from the verified
 S2 head while S2 publication is pending. The next executor brief is
@@ -125,8 +123,7 @@ S2 head while S2 publication is pending. The next executor brief is
 Open the S3 PR after integrating S2 into main. S3 implementation is pending.
 
 ```text
-Work in the f1-pitstop checkout on codex/s2-verstappen. Read AGENTS.md,
-PROJECT_STATE.md and docs/handoff/HANDOFF.md. Confirm PR #27 has merged,
-rebase only S2 commits onto updated main, repeat the affected checks and
-open one S2 PR with reports/single-driver-v2/S2.md as its body. Observe CI.
+Work in the f1-pitstop checkout on codex/s2-verstappen. Read AGENTS.md and
+PROJECT_STATE.md. Publish the rebased branch with reports/single-driver-v2/S2.md
+as the PR body. Verify CI, then squash merge the PR.
 ```
