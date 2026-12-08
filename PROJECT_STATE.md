@@ -206,8 +206,8 @@ this file in each task PR before returning control or handing off work.
   The 2026 acquisition draft was withdrawn. Scoring still needs explicit
   D4 approval at gate e. The report must state that the v1 test results
   on these races were seen before the study.
-- Decisions still awaiting team agreement (gate a), with the U1
-  recommendations: (1) primary measure timely rate under at most 0.5 false
+- **Gate a recorded 2026-12-08:** arkregiel accepted the U1
+  recommendations without further amendment: (1) primary measure timely rate under at most 0.5 false
   alarms per race, two comparisons at 97.5%; (2) candidate traffic
   logistic vs S2 focal logistic and all-driver logistic; (3) keep the
   frozen fits and 2024 thresholds; (5) keep the D2 omission of unresolved
@@ -215,9 +215,11 @@ this file in each task PR before returning control or handing off work.
 
 ## Next handoff
 
-Record team agreement on U1 decisions 1, 2, 3 and 5 here (gate a), then
-issue the [U2 freeze brief](docs/handoff/prompts/U2-freeze-protocol.md)
-(gate b). After the freeze, U3 builds the single-run test runner and
-timely-rate bootstrap without reading test data. Scoring 2025 rounds 13–24
-requires a separate explicit human approval (D4). Continue coordinating
-subsequent tasks until the receiving human hands off.
+Next executor brief: [U2 freeze](docs/handoff/prompts/U2-freeze-protocol.md)
+(gate b). It marks the amended U1 protocol AGREED, writes `U2-freeze.json`
+with the candidate, comparators, thresholds and hashes and verifies them
+against the saved S2/S3 artifacts. It reads no test data. After the freeze
+merges, U3 builds the single-run test runner and timely-rate bootstrap
+without reading test data. Scoring 2025 rounds 13–24 requires a separate
+explicit human approval (D4). Continue coordinating subsequent tasks until
+the receiving human hands off.
