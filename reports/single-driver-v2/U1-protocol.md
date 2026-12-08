@@ -157,7 +157,7 @@ entries that the 2026 roster will show. It is unknown.
 
 Expected eligible races ≈ 0.67N–0.76N, expected changes ≈ 1.1N–1.4N. For
 illustration only, N = 24 (his 2024 grid entries, [cohort-audit.json](cohort-audit.json))
-gives about 16–18 races and 27–35 changes. Single recorded seasons ranged
+gives about 16–18 races and 27–34 changes. Single recorded seasons ranged
 from 16 to 19 eligible races and 28 to 30 changes.
 
 **Minimum to proceed: at least 12 eligible races and 20 labelled changes.**

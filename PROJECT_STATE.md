@@ -178,9 +178,12 @@ this file in each task PR before returning control or handing off work.
   and S3.md.
 - Report gaps: no v2 dashboard view, unverified deployment, no T14
   reproduction/Colab work and no unseen evaluation of experiment 2.
-- Locally, `uv run pitstop --help` fails with `ModuleNotFoundError` after
-  `uv sync --offline` on this macOS checkout. CI is unaffected. Check the
-  editable install before the next code task on this machine.
+- The local `ModuleNotFoundError` for `pitstop` was not a code defect.
+  `~/Documents` on this Mac is synced by iCloud Drive, which sets the
+  `hidden` flag on dot-paths, and Python skips hidden `.pth` files. On
+  2026-12-08 `.venv` was replaced by a symlink to `~/.venvs/f1-pitstop`
+  outside iCloud (listed in `.git/info/exclude`). Tests need
+  `uv sync --locked --extra train --group app`, as in CI.
 - PR #32 CI attempt 1 failed in `test_manifest_archive_roundtrip_and_cache_independence`:
   the subprocess printed a valid result and then aborted at exit
   (`terminate called without an active exception`, return code -6). A
@@ -201,8 +204,7 @@ this file in each task PR before returning control or handing off work.
   [Freeze draft](docs/handoff/prompts/U2-freeze-protocol.md)
 - Local checks on macOS (passed): `uv sync --locked --extra train --group app`,
   Ruff lint/format, `git diff --check`, `pitstop --help` and 386 tests with
-  `OMP_NUM_THREADS=1`. After the full locked sync, `pitstop --help` works
-  on this machine, which resolves the earlier `ModuleNotFoundError` note.
+  `OMP_NUM_THREADS=1`.
 - Decisions awaiting all three teammates (gate a), each with options in the
   protocol. The recommendations are:
   1. Primary measure: timely rate (offset −1 or 0) under at most 0.5
