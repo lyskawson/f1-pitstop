@@ -7,9 +7,10 @@ Read AGENTS.md, PROJECT_STATE.md, the agreed
 team's recorded amendments, and the S2/S3 model records. Verify live Git
 and open PRs. Create the branch `codex/u2-freeze` from updated main.
 
-This task records gate b. It fits, scores and downloads nothing and reads
-no 2026 data. Rounds 13–24 of 2025 stay locked. The rationale may cite only
-tracked 2022–2025 evidence.
+This task records gate b. It fits, scores and downloads nothing. The test
+block is 2025 rounds 13–24 (the v1 test split). It stays locked: read no
+test labels, predictions or metrics. The rationale may cite only 2022–2024
+and 2025 rounds 1–12 evidence.
 
 ## Deliverables
 
@@ -23,13 +24,15 @@ tracked 2022–2025 evidence.
      input-bundle hashes copied from `S3-models.json`, `S3-inputs.json`,
      `S2-models.json` and `S2-inputs.json`;
    - the primary measure, false-alarm limit, comparisons, interval level,
-     bootstrap draws and seed, success/tie/failure rules, minimum counts
-     and the stop/pooling rule, exactly as agreed.
+     bootstrap draws and seed, success/tie/failure rules, the fixed test
+     race list from `manifests/splits.json` and the no-extension rule,
+     exactly as agreed.
 3. A script check, run before committing, that recomputes the listed hashes
    from the saved local S2/S3 artifacts and matches the tracked copies.
    Record its output. If the local artifacts are missing, stop and report.
 4. Update PROJECT_STATE.md: gate b recorded, freeze file hash, and the next
-   briefs (U-code-2026, then [U-acquire-2026](U-acquire-2026.md)).
+   brief (U3: the single-run test runner and timely-rate bootstrap, tested
+   without test data; scoring needs a separate D4 approval).
 
 ## Allowed changes and acceptance
 
