@@ -31,15 +31,17 @@ from pitstop.s3_data import (
 
 CONFIG = ROOT / "configs/v2/s3.yaml"
 PROTOCOL = "reports/single-driver-v2/S3-protocol.md"
-TRACKED_S2 = {
-    "inputs": "reports/single-driver-v2/S2-inputs.json",
-    "models": "reports/single-driver-v2/S2-models.json",
-}
 CODE_FILES = (
     "src/pitstop/s3.py",
     "src/pitstop/s3_data.py",
     *s2.CODE_FILES,
 )
+
+
+def load_config(path=CONFIG):
+    """Read an S3 config and remember its repository path for the source hashes."""
+    path = ROOT / path
+    return yaml.safe_load(path.read_text()) | {"config_file": str(path.relative_to(ROOT))}
 
 
 def _s2_config(config):
@@ -49,13 +51,13 @@ def _s2_config(config):
     return s2_config
 
 
-def _s2_artifacts(s2_config):
-    """Bind the consumed S2 inputs and frozen models to their tracked byte copies."""
+def _s2_artifacts(s2_config, record):
+    """Bind the consumed S2 inputs and frozen models to the tracked byte copies in the config."""
     inputs = ROOT / s2_config["paths"]["processed"] / "inputs.json"
     frozen = ROOT / s2_config["paths"]["runs"] / "frozen"
     for path, tracked in (
-        (inputs, TRACKED_S2["inputs"]),
-        (frozen / "models.json", TRACKED_S2["models"]),
+        (inputs, record["inputs"]),
+        (frozen / "models.json", record["models"]),
     ):
         if digest(path) != digest(ROOT / tracked):
             raise ValueError(f"S2 artifact differs from its tracked copy: {path}")
@@ -66,10 +68,10 @@ def _s2_artifacts(s2_config):
 
 def _source_hashes(config):
     files = [
-        str(CONFIG.relative_to(ROOT)),
+        config["config_file"],
         config["s2_config"],
         PROTOCOL,
-        *TRACKED_S2.values(),
+        *config["s2_record"].values(),
         *CODE_FILES,
     ]
     return {file: digest(ROOT / file) for file in files}
@@ -251,7 +253,7 @@ def prepare(config):
     import pandas as pd
 
     s2_config = _s2_config(config)
-    _s2_artifacts(s2_config)
+    _s2_artifacts(s2_config, config["s2_record"])
     s2_frozen, s2_bundles = s2._verified_inputs(s2_config)
     samples, matrix = s2_bundles["focal15"]
     paths = s2_config["paths"]
@@ -449,7 +451,7 @@ def fit(config):
 
     start = time.perf_counter()
     s2_config, bundles = _verified_inputs(config)
-    s2_frozen, s2_lock = _s2_artifacts(s2_config)
+    s2_frozen, s2_lock = _s2_artifacts(s2_config, config["s2_record"])
     processed = ROOT / config["paths"]["processed"]
     predictions, thresholds, pairs = {}, {}, {}
     for spec in config["models"].values():
@@ -525,9 +527,10 @@ def fit(config):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("phase", choices=("prepare", "smoke", "fit"))
+    parser.add_argument("--config", default=str(CONFIG.relative_to(ROOT)))
     args = parser.parse_args()
     action = {"prepare": prepare, "smoke": smoke, "fit": fit}[args.phase]
-    print(action(yaml.safe_load(CONFIG.read_text())))
+    print(action(load_config(args.config)))
 
 
 if __name__ == "__main__":

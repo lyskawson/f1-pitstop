@@ -1,0 +1,26 @@
+seed: 42
+s2_config: configs/v2/s2.yaml
+# U2: the S2 artifacts reproduced on 2026-12-08, as tracked byte copies.
+s2_record:
+  inputs: reports/single-driver-v2/U2/S2-inputs.json
+  models: reports/single-driver-v2/U2/S2-models.json
+paths:
+  race_control: data/raw/v1/race_control.parquet
+  processed: data/processed/v2/s3
+  runs: runs/v2/s3
+# Each S3 fit appends one block to the S2 focal15 inputs. Its comparator is the frozen S2 fit
+# with the same model family, scored on identical 2024 keys. Settings come from s2_config.
+models:
+  history_logreg: {model: logreg, bundle: history17, baseline: focal_logreg}
+  history_mlp: {model: mlp, bundle: history17, baseline: focal_mlp}
+  traffic_logreg: {model: logreg, bundle: traffic17, baseline: focal_logreg}
+  traffic_mlp: {model: mlp, bundle: traffic17, baseline: focal_mlp}
+smoke:
+  model: history_mlp
+  max_epochs: 2
+# Stint advances without an established tyre change: S1's 2024 Qatar penalty transits and a
+# 2022–2023 fit-block drive-through. Race-control messages are descriptive context only.
+visit_examples:
+  - [2022_02_R, "24", 27]
+  - [2024_23_R, "4", 45]
+  - [2024_23_R, "44", 47]
