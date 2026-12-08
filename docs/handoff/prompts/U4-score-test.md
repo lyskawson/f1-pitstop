@@ -1,8 +1,8 @@
-TASK U4 (DRAFT) — Score the locked experiment 2 test block once
+TASK U4 — Score the locked experiment 2 test block once
 
-**Do not start without explicit human approval under D4.** This draft
-becomes active only after a human has committed the approval file below
-through a merged PR. An executor never writes or edits that file.
+**Approved under D4.** arkregiel approved a single run on 2026-12-08. The
+approval file `reports/single-driver-v2/U4-approval.json` is on main.
+An executor never writes or edits that file.
 
 Read AGENTS.md, PROJECT_STATE.md, decisions D2–D4 and D8, the AGREED
 [U1 protocol](../../../reports/single-driver-v2/U1-protocol.md),
