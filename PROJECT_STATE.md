@@ -191,7 +191,7 @@ this file in each task PR before returning control or handing off work.
   treat the test as flaky at interpreter shutdown and investigate if it
   recurs. [Run 48125658029](https://github.com/lyskawson/f1-pitstop/actions/runs/48125658029)
 
-## U1 evaluation protocol (PROPOSED, amended)
+## U1 evaluation protocol (AGREED at U2, amended)
 
 - U1 merged in [PR #33](https://github.com/lyskawson/f1-pitstop/pull/33)
   as `9894009`; main CI [48130022108](https://github.com/lyskawson/f1-pitstop/actions/runs/48130022108)
@@ -213,7 +213,7 @@ this file in each task PR before returning control or handing off work.
   frozen fits and 2024 thresholds; (5) keep the D2 omission of unresolved
   continuous-tyre visits and report them.
 
-## U2 blocked: S2/S3 artifacts not shared
+## U2 blocker (resolved by the U2 reproduction below)
 
 - On 2026-12-08 the U2 executor stopped before any change, as its brief
   requires. `runs/v2/s2/`, `runs/v2/s3/`, `data/processed/v2/s2/` and
@@ -289,12 +289,21 @@ this file in each task PR before returning control or handing off work.
   help. PR CI passed on `b312686` ([run 48137786190](https://github.com/lyskawson/f1-pitstop/actions/runs/48137786190)).
   Pending: CI on this state-only update, team review and merge, and
   publication of the archive.
+- After the squash merge the orchestrator records the merge SHA (the
+  `application_code_sha` `1054acb` is a branch commit) and checks that
+  main's `s3.py`, `configs/v2/s3.yaml`, `configs/v2/s3-u2.yaml` and the
+  `U2/` copies still match `source_hashes` in `data/processed/v2/s3/inputs.json`,
+  the durable binding. Tag the release on the merge commit.
 
 ## Next handoff
 
 Next executor brief: U3, the single-run test runner and timely-rate
 paired bootstrap (97.5%), tested on fixtures and non-test blocks only, with
-the single-run lock, D4 approval check and unresolved-visit counts. The
+the single-run lock, D4 approval check and unresolved-visit counts. S2/S3
+verification hashes `s2.CODE_FILES` (including `metrics.py`,
+`s2_metrics.py` and `train.py`) and the S3 files; editing any of them in
+place makes the frozen artifacts fail `_verified_inputs`, so new code goes
+in new modules or keeps those files byte-stable. The
 orchestrator writes it to `docs/handoff/prompts/` after U2 merges and the
 archive is published. Scoring the test block requires a separate explicit
 human approval (D4). Continue coordinating subsequent tasks until the
