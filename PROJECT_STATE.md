@@ -234,6 +234,15 @@ this file in each task PR before returning control or handing off work.
   hash with the tracked records and then freezes. Exact hash matches prove
   reproduction. If only bits differ, the reproduced files may be frozen
   only when thresholds, 2024 metrics and episode counts agree.
+- First U2 attempt (2026-12-08, main `323bbf3`, no branch or PR): S2
+  `prepare`/`fit`/`historical` reproduced. All 12 input payloads match
+  byte for byte. 18 of 31 frozen payloads differ by floating-point noise:
+  threshold differences up to 3.0e-4, AP up to 9.8e-5, all counts
+  identical and every reported three-decimal value unchanged. S3 refused by
+  design because `src/pitstop/s3.py` binds to byte-identical tracked S2
+  copies. The orchestrator re-issued U2 with a config-bound S2 record and a
+  three-decimal/identical-count acceptance rule. The outputs stay local
+  (ignored) for reuse.
 - Gate a rests on arkregiel's acceptance; arkregiel chose to proceed. The
   other two teammates can still object on the U2 PR before it merges.
 
