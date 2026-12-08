@@ -339,9 +339,14 @@ this file in each task PR before returning control or handing off work.
   selection block, not evidence.
 - Local checks passed: offline locked sync, 406 tests with
   `OMP_NUM_THREADS=1` (20.9 s), Ruff lint and format, `git diff --check`,
-  CLI help. Score runs: 2024 34.1 s / 384 MiB; rounds 1–12 27.5 s / 420 MiB.
+  CLI help. Score runs (in-process, from the tracked JSON): 2024
+  31.75 s / 372.3 MiB; rounds 1–12 25.52 s / 419.8 MiB.
+  The approved test path ran end to end once in a scratch directory on
+  2024 races with a stubbed approval, and matched the frozen scores. The
+  locked race list resolved to the 12 freeze races without reading laps.
   PR CI passed on `86b7a56` ([run 48142422445](https://github.com/lyskawson/f1-pitstop/actions/runs/48142422445)).
-  Pending: CI on this state-only update, review and merge.
+  CI on `af23d00` also passed ([run 48142626010](https://github.com/lyskawson/f1-pitstop/actions/runs/48142626010)).
+  Pending: CI on the final documentation commit, review and merge.
 
 ## Next handoff
 
