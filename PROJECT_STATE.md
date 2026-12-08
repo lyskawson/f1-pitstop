@@ -248,8 +248,8 @@ this file in each task PR before returning control or handing off work.
 
 ## U2 reproduction and freeze (gate b, PR pending merge)
 
-- Branch `codex/u2-freeze` from main `c33000e`, PR opened after this
-  update (see the PR list). Code commit `1054acb225a0d75880e423dd35ae2357ce4fcdcc`
+- Branch `codex/u2-freeze` from main `c33000e`,
+  [PR #39](https://github.com/lyskawson/f1-pitstop/pull/39). Code commit `1054acb225a0d75880e423dd35ae2357ce4fcdcc`
   binds S3 to an S2 record from its config (`s2_record`, default the
   tracked S2 files) and adds `--config`; two new tests in `tests/test_s3.py`.
   `configs/v2/s3-u2.yaml` points at byte copies of the reproduced S2 records
@@ -286,7 +286,9 @@ this file in each task PR before returning control or handing off work.
   or computed. Processed S2/S3 data contain no rounds 13–24 rows.
 - Checks passed locally: offline locked sync, 388 tests with
   `OMP_NUM_THREADS=1` (20.7 s), Ruff lint/format, `git diff --check`, CLI
-  help. Pending: PR CI.
+  help. PR CI passed on `b312686` ([run 48137786190](https://github.com/lyskawson/f1-pitstop/actions/runs/48137786190)).
+  Pending: CI on this state-only update, team review and merge, and
+  publication of the archive.
 
 ## Next handoff
 
