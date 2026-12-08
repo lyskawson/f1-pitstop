@@ -310,7 +310,8 @@ this file in each task PR before returning control or handing off work.
 
 ## U3 test runner (PR pending merge)
 
-- Branch `codex/u3-test-runner` from main `ff4dc2e`. Code commit
+- Branch `codex/u3-test-runner` from main `ff4dc2e`,
+  [PR #41](https://github.com/lyskawson/f1-pitstop/pull/41). Code commit
   `1ba393b9b2770abe60859dfc50d497ac36be57fa` adds `src/pitstop/u3.py`,
   `src/pitstop/u3_metrics.py`, `configs/v2/u3.yaml` and 18 fixture tests in
   `tests/test_u3.py`. No frozen S2/S3 code, config, contract or decision
@@ -339,7 +340,8 @@ this file in each task PR before returning control or handing off work.
 - Local checks passed: offline locked sync, 406 tests with
   `OMP_NUM_THREADS=1` (20.9 s), Ruff lint and format, `git diff --check`,
   CLI help. Score runs: 2024 34.1 s / 384 MiB; rounds 1–12 27.5 s / 420 MiB.
-  Pending: PR CI, review and merge.
+  PR CI passed on `86b7a56` ([run 48142422445](https://github.com/lyskawson/f1-pitstop/actions/runs/48142422445)).
+  Pending: CI on this state-only update, review and merge.
 
 ## Next handoff
 
