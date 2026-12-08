@@ -1,5 +1,9 @@
 seed: 42
 s2_config: configs/v2/s2.yaml
+# Tracked byte copies of the S2 inputs and frozen models that S3 consumes.
+s2_record:
+  inputs: reports/single-driver-v2/S2-inputs.json
+  models: reports/single-driver-v2/S2-models.json
 paths:
   race_control: data/raw/v1/race_control.parquet
   processed: data/processed/v2/s3

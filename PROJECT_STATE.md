@@ -191,7 +191,7 @@ this file in each task PR before returning control or handing off work.
   treat the test as flaky at interpreter shutdown and investigate if it
   recurs. [Run 48125658029](https://github.com/lyskawson/f1-pitstop/actions/runs/48125658029)
 
-## U1 evaluation protocol (PROPOSED, amended)
+## U1 evaluation protocol (AGREED at U2, amended)
 
 - U1 merged in [PR #33](https://github.com/lyskawson/f1-pitstop/pull/33)
   as `9894009`; main CI [48130022108](https://github.com/lyskawson/f1-pitstop/actions/runs/48130022108)
@@ -213,7 +213,7 @@ this file in each task PR before returning control or handing off work.
   frozen fits and 2024 thresholds; (5) keep the D2 omission of unresolved
   continuous-tyre visits and report them.
 
-## U2 blocked: S2/S3 artifacts not shared
+## U2 blocker (resolved by the U2 reproduction below)
 
 - On 2026-12-08 the U2 executor stopped before any change, as its brief
   requires. `runs/v2/s2/`, `runs/v2/s3/`, `data/processed/v2/s2/` and
@@ -246,13 +246,65 @@ this file in each task PR before returning control or handing off work.
 - Gate a rests on arkregiel's acceptance; arkregiel chose to proceed. The
   other two teammates can still object on the U2 PR before it merges.
 
+## U2 reproduction and freeze (gate b, PR pending merge)
+
+- Branch `codex/u2-freeze` from main `c33000e`,
+  [PR #39](https://github.com/lyskawson/f1-pitstop/pull/39). Code commit `1054acb225a0d75880e423dd35ae2357ce4fcdcc`
+  binds S3 to an S2 record from its config (`s2_record`, default the
+  tracked S2 files) and adds `--config`; two new tests in `tests/test_s3.py`.
+  `configs/v2/s3-u2.yaml` points at byte copies of the reproduced S2 records
+  in `reports/single-driver-v2/U2/`.
+- S2 artifacts reuse the first attempt (producer `323bbf3`). S3
+  `prepare`/`smoke`/`fit` ran offline with `OMP_NUM_THREADS=1` on
+  `configs/v2/s3-u2.yaml` at `1054acb`: prepare 24.1 s / 290 MiB max RSS,
+  smoke 4.5 s / 462 MiB, fit 16.0 s / 464 MiB (macOS arm64). No D8 alarm.
+- **Reproduction accepted** ([U2-reproduction.json](reports/single-driver-v2/U2-reproduction.json)):
+  S2 inputs 12/12 and S3 inputs 9/9 payloads byte-identical, as are
+  `S3-coverage.json` and `S3-visits.json`. Every count, episode count,
+  race block and key hash is identical. Refitted payloads differ (S2 frozen
+  13/31 match, S2 historical predictions 1/6, S3 frozen 8/21). Thresholds,
+  AP and F1 agree at three decimals; largest threshold difference 3.0e-4
+  (`teammate_logreg`), largest float difference 1.27e-3 in a bootstrap
+  bound. Four descriptive interval bounds differ at the third decimal; none
+  appears in S2.md, S3.md or the report sources.
+- Gate b: [U1 protocol](reports/single-driver-v2/U1-protocol.md) is AGREED
+  (SHA-256 `2857bad6166c8b1b8a8ff3eee14a9b30ab542714c734398ce567c4efd08ce439`).
+  [U2-freeze.json](reports/single-driver-v2/U2-freeze.json) freezes
+  `traffic_logreg` (0.26827672123908997) against `focal_logreg`
+  (0.17744383215904236) and `all_driver_logreg` (0.17519813776016235),
+  with config, model, scaler and input-bundle hashes, the measure, limit,
+  97.5% Bonferroni intervals, 1,000 draws seed 42, the rules and the 12
+  test races. The frozen thresholds are the reproduced values.
+- Archive (not published): `runs-v2-s2s3.tar.gz`, SHA-256
+  `748321fbe9f036e1c4eb6c8dbde8792becb57c48d6f58c5d9e7ecd703c6b2f79`,
+  85 files, kept on arkregiel's machine at `~/f1-pitstop-releases/`.
+  Extracted and re-verified against all 79 recorded payload hashes. A
+  human publishes it as release `runs-v2-s2s3` with its `.sha256` file.
+- Disclosure: S3 `prepare` loads the whole raw `race_control.parquet`,
+  which includes messages for 2025 rounds 13–24. It uses only the 2022 and
+  2024 visit examples; no test labels, predictions or metrics were read
+  or computed. Processed S2/S3 data contain no rounds 13–24 rows.
+- Checks passed locally: offline locked sync, 388 tests with
+  `OMP_NUM_THREADS=1` (20.7 s), Ruff lint/format, `git diff --check`, CLI
+  help. PR CI passed on `b312686` ([run 48137786190](https://github.com/lyskawson/f1-pitstop/actions/runs/48137786190)).
+  Pending: CI on this state-only update, team review and merge, and
+  publication of the archive.
+- After the squash merge the orchestrator records the merge SHA (the
+  `application_code_sha` `1054acb` is a branch commit) and checks that
+  main's `s3.py`, `configs/v2/s3.yaml`, `configs/v2/s3-u2.yaml` and the
+  `U2/` copies still match `source_hashes` in `data/processed/v2/s3/inputs.json`,
+  the durable binding. Tag the release on the merge commit.
+
 ## Next handoff
 
-Next executor brief: [U2 reproduce and freeze](docs/handoff/prompts/U2-freeze-protocol.md).
-It regenerates the S2/S3 artifacts offline, writes `U2-reproduction.json`
-and, if the checks agree, `U2-freeze.json`, and packages the artifacts as
-`runs-v2-s2s3.tar.gz` for a human-published release. It reads no 2025
-rounds 13–24 data. After the freeze merges, U3 builds the single-run test
-runner and timely-rate bootstrap without reading test data. Scoring the
-test block requires a separate explicit human approval (D4). Continue
-coordinating subsequent tasks until the receiving human hands off.
+Next executor brief: U3, the single-run test runner and timely-rate
+paired bootstrap (97.5%), tested on fixtures and non-test blocks only, with
+the single-run lock, D4 approval check and unresolved-visit counts. S2/S3
+verification hashes `s2.CODE_FILES` (including `metrics.py`,
+`s2_metrics.py` and `train.py`) and the S3 files; editing any of them in
+place makes the frozen artifacts fail `_verified_inputs`, so new code goes
+in new modules or keeps those files byte-stable. The
+orchestrator writes it to `docs/handoff/prompts/` after U2 merges and the
+archive is published. Scoring the test block requires a separate explicit
+human approval (D4). Continue coordinating subsequent tasks until the
+receiving human hands off.

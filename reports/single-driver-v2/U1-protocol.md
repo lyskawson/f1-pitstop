@@ -1,4 +1,4 @@
-Status: PROPOSED
+Status: AGREED
 
 # U1 · Protocol for an unseen Verstappen evaluation
 
@@ -136,6 +136,20 @@ The freeze task copies every model, threshold, config, scaler and input
 bundle hash from those records into one freeze file, together with the code
 SHA and the SHA-256 of this protocol. No threshold uses test data. Scaling
 stays the frozen 2022–2023 recipes ([S3 inputs](S3-inputs.json)).
+
+**Frozen values (U2, 2026-12-08).** The original S2/S3 artifacts were never
+shared, so U2 regenerated them offline with unchanged S2 code. All inputs
+matched byte for byte; refitted weights differ by floating-point noise, with
+identical counts and thresholds, AP and F1 equal at three decimals
+([U2 reproduction](U2-reproduction.json)). The frozen thresholds are the
+reproduced values recorded in [U2-freeze.json](U2-freeze.json). The table
+above keeps the original S2/S3 values as history.
+
+| Model | Frozen threshold (exact, reproduced) | Model file SHA-256 |
+| --- | --- | --- |
+| Traffic logistic | 0.26827672123908997 | `2f31e4ea038d9a1a89998197ba0181770a9d8744d19c29e8ce2804fa626cf4ab` |
+| Focal logistic | 0.17744383215904236 | `3b80602f9311308d0535c1229527eb02e4ab6148719cf8e0700da5665a892fef` |
+| All-driver logistic | 0.17519813776016235 | `4bfd65f38a669ebcdb7407c0e5f2ccc1dfafe27e42f7140515394b744c2efe15` |
 
 ## 4. Test block and eligibility
 

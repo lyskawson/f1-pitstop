@@ -1,9 +1,11 @@
 import numpy as np
 import pandas as pd
 import pytest
+import yaml
 
+from pitstop import s3
 from pitstop.contracts import FEATURES, KEY
-from pitstop.ingest import write_json
+from pitstop.ingest import ROOT, write_json
 from pitstop.s2_data import digest
 from pitstop.s3 import comparison
 from pitstop.s3_data import (
@@ -290,3 +292,40 @@ def test_comparison_requires_identical_keys_and_pairs_each_variant():
     shifted = predictions | {"history_logreg": predictions["history_logreg"].assign(y=0)}
     with pytest.raises(ValueError, match="identical focal keys"):
         comparison(shifted, thresholds, {"history_logreg": "focal_logreg"}, bootstrap)
+
+
+def test_s2_record_comes_from_the_config_and_mismatches_are_refused(tmp_path, monkeypatch):
+    monkeypatch.setattr(s3, "ROOT", tmp_path)
+    s2_config = {"paths": {"processed": "processed", "runs": "runs"}}
+    for folder in ("processed", "runs/frozen", "record"):
+        (tmp_path / folder).mkdir(parents=True)
+    write_json(tmp_path / "processed/inputs.json", {"producer_commit": "a"})
+    write_json(tmp_path / "runs/frozen/models.json", {"payloads": {}})
+    write_json(tmp_path / "record/inputs.json", {"producer_commit": "a"})
+    write_json(tmp_path / "record/models.json", {"payloads": {}})
+    record = {"inputs": "record/inputs.json", "models": "record/models.json"}
+    frozen, lock = s3._s2_artifacts(s2_config, record)
+    assert frozen == tmp_path / "runs/frozen" and lock == {"payloads": {}}
+
+    write_json(tmp_path / "record/inputs.json", {"producer_commit": "b"})
+    with pytest.raises(ValueError, match="differs from its tracked copy"):
+        s3._s2_artifacts(s2_config, record)
+
+
+def test_u2_config_differs_from_s3_only_in_its_s2_record():
+    default = s3.load_config()
+    u2 = s3.load_config("configs/v2/s3-u2.yaml")
+    assert default["config_file"] == "configs/v2/s3.yaml"
+    assert u2["config_file"] == "configs/v2/s3-u2.yaml"
+    assert default["s2_record"] == {
+        "inputs": "reports/single-driver-v2/S2-inputs.json",
+        "models": "reports/single-driver-v2/S2-models.json",
+    }
+    assert u2["s2_record"]["inputs"] != default["s2_record"]["inputs"]
+    ignored = ("config_file", "s2_record")
+    assert {k: v for k, v in u2.items() if k not in ignored} == {
+        k: v for k, v in default.items() if k not in ignored
+    }
+    assert set(yaml.safe_load((ROOT / "configs/v2/s3.yaml").read_text())) == set(default) - {
+        "config_file"
+    }
