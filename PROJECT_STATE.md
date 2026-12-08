@@ -304,9 +304,7 @@ this file in each task PR before returning control or handing off work.
   match. No run or processed parquet holds a 2025 rounds 13–24 row
   (latest `2025_10_R`). The archive holds only models, configs, metrics
   and derived features, with no local paths or credentials.
-- Release `runs-v2-s2s3` is **not yet published**: the orchestrator's
-  `gh release create` was blocked by local permissions. arkregiel publishes
-  it from `~/f1-pitstop-releases/` with the target `b0d88b4b`.
+- Release `runs-v2-s2s3` was published later; see the U4 section.
 
 ## U3 test runner (PR pending merge)
 
@@ -360,8 +358,7 @@ this file in each task PR before returning control or handing off work.
   [Approval file](reports/single-driver-v2/U4-approval.json), bound to
   `U2-freeze.json` SHA-256 `814814b3…4dbc`. It names arkregiel alone. The
   other two teammates did not sign it.
-- Release `runs-v2-s2s3` is still unpublished. The archive and its hash are
-  on arkregiel's machine.
+- Release `runs-v2-s2s3` was published later; see the U4 section.
 
 ## U4 experiment 2 test result (scored once, PR pending merge)
 
@@ -389,10 +386,25 @@ this file in each task PR before returning control or handing off work.
   CI, team review and
   merge.
 
+- U4 accepted by the orchestrator and squash merged as `118441d` (PR #43).
+  `U4-test.json` and `U4-test-started.json` are byte copies of the runner
+  outputs. The single-run marker remains in place. The report numbers match
+  the result file, and there was no D8 alarm.
+
+- Release [`runs-v2-s2s3`](https://github.com/lyskawson/f1-pitstop/releases/tag/runs-v2-s2s3)
+  was published by arkregiel on 2026-12-08, targeting `118441d2332115e30babe48d569a14020bf33d56`.
+  It holds `runs-v2-s2s3.tar.gz` (SHA-256 `748321fbe9f036e1c4eb6c8dbde8792becb57c48d6f58c5d9e7ecd703c6b2f79`,
+  the U2 freeze archive) and `runs-v2-u3.tar.gz` (SHA-256
+  `e7c1cf38cfd4ce24a2891d9d66c7b9c378d381bd2c4de61afc33fddee3b826be`,
+  the U3 selection/historical outputs, the U4 test run and its marker).
+  Both had SHA-256 files. The orchestrator downloaded both and verified
+  them against those files.
+
 ## Next handoff
 
-Next: review and merge the U4 PR. Then update the shared report with the
-experiment 2 test result: ties on both comparisons, the residual
-contamination risk and the single-approver note. Release `runs-v2-s2s3` is
-still unpublished. Continue coordinating subsequent tasks until the
-receiving human hands off.
+Next executor brief: [report update with the experiment 2 test](docs/handoff/prompts/update-report-u4.md).
+It adds the U1–U4 evaluation to the shared LaTeX report (report main
+`3ae6c62`) and publishes it. After that, the orchestrator verifies the
+report commit and PDF and moves the application's report submodule
+pointer. Continue coordinating subsequent
+tasks until the receiving human hands off.
