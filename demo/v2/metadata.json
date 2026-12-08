@@ -1,0 +1,40 @@
+{
+  "candidate": "traffic_logreg",
+  "event_names": {
+    "2025_14_R": "Hungarian Grand Prix",
+    "2025_15_R": "Dutch Grand Prix",
+    "2025_16_R": "Italian Grand Prix",
+    "2025_17_R": "Azerbaijan Grand Prix",
+    "2025_18_R": "Singapore Grand Prix",
+    "2025_19_R": "United States Grand Prix",
+    "2025_20_R": "Mexico City Grand Prix",
+    "2025_21_R": "S\u00e3o Paulo Grand Prix",
+    "2025_22_R": "Las Vegas Grand Prix",
+    "2025_23_R": "Qatar Grand Prix",
+    "2025_24_R": "Abu Dhabi Grand Prix"
+  },
+  "export_git_commit": "1f0c7d077f687b96fc6f71a6e809ee780d73440b",
+  "models": [
+    "traffic_logreg",
+    "focal_logreg",
+    "all_driver_logreg",
+    "constant"
+  ],
+  "payload_sha256": {
+    "episodes.parquet": "97fb491aff46d64cd65e95713b4c7053ded1d5a6daba71ae8af9ddd64244b80a",
+    "metrics.json": "bcc675ea63636986b52b4b5a03224fb79894df2830a785e5f5ee027554ea88dd",
+    "predictions.parquet": "ca87292b266804d243a2d2b081912e629b602152f90542ea377c8ccc14efdb8e",
+    "thresholds.json": "7bcf3f2a3862dac5cbb491564a3e95193e9229f6e36c2de649a5a91e19ae2602"
+  },
+  "release_archive": {
+    "asset": "runs-v2-u3.tar.gz",
+    "release": "runs-v2-s2s3",
+    "sha256": "e7c1cf38cfd4ce24a2891d9d66c7b9c378d381bd2c4de61afc33fddee3b826be",
+    "verified": true
+  },
+  "source": "single approved U4 test run, 2025 rounds 13-24 (Verstappen, Red Bull)",
+  "source_sha256": {
+    "U2-freeze.json": "814814b37d690d829dc55b5cc0602d08a5e38fb928a2445d201dbd6fc99b4dbc",
+    "U4-test.json": "b83fa17e48b38213cf50f04b31e2bcd330818f3b5dd4f1a6cc30b5f8ab1385d6"
+  }
+}
