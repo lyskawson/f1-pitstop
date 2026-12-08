@@ -420,7 +420,7 @@ this file in each task PR before returning control or handing off work.
 
 ## T13b experiment 2 dashboard tab (PR pending merge)
 
-- Branch `codex/t13b-dashboard-v2`, one PR. Report: [T13b](reports/T13b.md),
+- Branch `codex/t13b-dashboard-v2`, [PR #47](https://github.com/lyskawson/f1-pitstop/pull/47). Report: [T13b](reports/T13b.md),
   screenshots in `reports/T13b/` (United States GP, Qatar GP).
 - New `src/pitstop/demo_v2.py` exports the committed `demo/v2/` pack (about
   56 KB) from the single U4 test run. It copies values and per-race episodes
@@ -437,7 +437,9 @@ this file in each task PR before returning control or handing off work.
 
   A missing or inconsistent v2 pack only affects this tab.
 - Checks: local `pytest` passed (414 tests, `OMP_NUM_THREADS=1`), Ruff lint
-  and format, and `git diff --check`. CI is pending until the PR runs.
+  and format, and `git diff --check`. CI [run 48156393746](https://github.com/lyskawson/f1-pitstop/actions/runs/48156393746)
+  passed on `b28d8d1` (414 tests). CI on this state update and team review
+  are pending.
 - No change to contracts, `docs/contracts.md`, S2/S3/U3 code or the U4
   files. The test block was not rerun.
 
@@ -467,7 +469,7 @@ for the brief:
 
 ## Next handoff
 
-Current task: T13b, PR pending CI and merge (see above). After acceptance the
+Current task: T13b, PR #47 awaiting review and merge (see above). After acceptance the
 orchestrator writes the race replay brief (fast variant above). Other open
 options: T14 reproduction, deployment verification, and the U4 approval
 co-signatures. Continue coordinating subsequent tasks until the receiving
