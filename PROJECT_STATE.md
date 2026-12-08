@@ -389,10 +389,17 @@ this file in each task PR before returning control or handing off work.
   CI, team review and
   merge.
 
+- U4 accepted by the orchestrator and squash merged as `118441d` (PR #43).
+  `U4-test.json` and `U4-test-started.json` are byte copies of the runner
+  outputs. The single-run marker remains in place. The report numbers match
+  the result file, and there was no D8 alarm.
+
 ## Next handoff
 
-Next: review and merge the U4 PR. Then update the shared report with the
-experiment 2 test result: ties on both comparisons, the residual
-contamination risk and the single-approver note. Release `runs-v2-s2s3` is
-still unpublished. Continue coordinating subsequent tasks until the
-receiving human hands off.
+Next executor brief: [report update with the experiment 2 test](docs/handoff/prompts/update-report-u4.md).
+It adds the U1–U4 evaluation to the shared LaTeX report (report main
+`3ae6c62`) and publishes it. After that, the orchestrator verifies the
+report commit and PDF and moves the application's report submodule
+pointer. Release `runs-v2-s2s3` is still unpublished; include the
+`runs/v2/u3/` outputs when publishing. Continue coordinating subsequent
+tasks until the receiving human hands off.
