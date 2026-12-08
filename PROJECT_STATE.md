@@ -1,6 +1,6 @@
 # Project state
 
-Updated on 2026-12-02. Read on startup, verify live Git and PRs, and update
+Updated on 2026-12-08. Read on startup, verify live Git and PRs, and update
 this file in each task PR before returning control or handing off work.
 
 ## Human direction
@@ -151,21 +151,53 @@ this file in each task PR before returning control or handing off work.
   [Compute handoff](docs/handoff/COMPUTE.md)
 - Executors start from this state and their selected task brief. The
   orchestrator uses the role-specific [handoff](docs/handoff/HANDOFF.md).
-- The [shared report](https://github.com/lyskawson/f1-pitstop-report) live main
-  matched the application submodule pointer `ee556297d97b80db27220276171d3eb08082c331`
-  at handoff, with no open report PRs. It covers v1. Recheck the live report
-  before integrating v2 results. Deployment remains unverified.
+- Orchestration was taken over on 2026-12-08 by arkregiel's session from
+  application main `eaa4cd867e12ec9fb662b637cbbbd415fb240a13` (main CI
+  [46900292378](https://github.com/lyskawson/f1-pitstop/actions/runs/46900292378) passed).
+
+## Shared report with experiment 2
+
+- The report update was pushed directly to report main as
+  `3ae6c621441a8168d34c2634f4fef25bbeddfe45` on 2026-12-08, covering
+  application `eaa4cd8` (study checkpoint `ba12e32`). The report repository
+  has no CI or open PRs. The application submodule pointer now names it.
+  [Report commit](https://github.com/lyskawson/f1-pitstop-report/commit/3ae6c621441a8168d34c2634f4fef25bbeddfe45)
+- The orchestrator rebuilt the PDF from a clean `git archive` of that commit
+  with pdfLaTeX/BibTeX: 18 pages, no errors, LaTeX/BibTeX warnings or
+  overfull boxes. This machine's TEXMFHOME holds `xurl` and `abbrvurl.bst`,
+  so Overleaf compilation is assumed from standard packages, not tested.
+- The PDF and source ZIP are local build outputs (`build/` is ignored) and
+  are not hosted in a release. Executor build SHA-256: PDF
+  `29c8bb7e3f65157466cd1d0de60b26d08cd2440393ef5ec4ae2ecd9033954d83`,
+  ZIP `ab5f0549068791d73ab2247f5fe92ab47b03c5316ad00bf31df97a7c7cefa8b1`.
+  A rebuilt PDF differs in hash because pdfLaTeX embeds the build time.
+- Review: v1 result numbers are unchanged. The only v1 correction is the
+  description of the Qatar 2023 special-rule metadata (a training race, so
+  v1 results are unaffected). Every value in the experiment 2 tables, the
+  paired-bootstrap table, the abstract and the discussion matches S2.md
+  and S3.md.
+- Report gaps: no v2 dashboard view, unverified deployment, no T14
+  reproduction/Colab work and no unseen evaluation of experiment 2.
+- Locally, `uv run pitstop --help` fails with `ModuleNotFoundError` after
+  `uv sync --offline` on this macOS checkout. CI is unaffected. Check the
+  editable install before the next code task on this machine.
+- PR #32 CI attempt 1 failed in `test_manifest_archive_roundtrip_and_cache_independence`:
+  the subprocess printed a valid result and then aborted at exit
+  (`terminate called without an active exception`, return code -6). A
+  rerun of the unchanged commit passed. This change touches no code, so
+  treat the test as flaky at interpreter shutdown and investigate if it
+  recurs. [Run 48125658029](https://github.com/lyskawson/f1-pitstop/actions/runs/48125658029)
 
 ## Next handoff
 
-The receiving teammate takes over ongoing orchestration. Start with
-[START_ORCHESTRATOR.txt](docs/handoff/START_ORCHESTRATOR.txt). The first
-executor task is to extend the existing LaTeX report with the specialist
-study while preserving the original v1 methods and results. Use the tracked
-S1–S3 evidence and [the report brief](docs/handoff/prompts/update-report.md).
+Next executor brief: [U1 unseen evaluation protocol](docs/handoff/prompts/U1-unseen-evaluation-protocol.md).
+It drafts a PROPOSED protocol for an unseen 2026 Verstappen evaluation
+with options and one recommendation for each open S3 decision, ordered
+gates and a human acquisition plan. It fits, scores and downloads nothing.
+2025 rounds 13–24 stay locked and are not unseen for experiment 2.
 
-After the report, verify its published revision and PDF and update this
-state. Prepare the next tracked executor brief for unseen evaluation readiness.
-Specify the candidate and comparator, primary alert metric, frozen threshold
-and eligibility of unseen races from recorded evidence before scoring.
-Continue coordinating subsequent tasks until the receiving human hands off.
+After U1, the three teammates agree or amend the protocol. The orchestrator
+records the agreement here, then issues a freeze task (candidate,
+comparators, fits, thresholds and hashes) before any 2026 data is acquired
+or scored. Continue coordinating subsequent tasks until the receiving human
+hands off.
