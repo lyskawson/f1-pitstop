@@ -1,0 +1,6 @@
+{
+  "block": "test",
+  "reference": "Artur Kręgiel (arkregiel) approved a single scoring of the frozen experiment 2 models on 2025 rounds 13-24 in the orchestrator session on 2026-12-08, after reviewing U3 (PR #41). Recorded by the orchestrator under D4.",
+  "freeze_sha256": "814814b37d690d829dc55b5cc0602d08a5e38fb928a2445d201dbd6fc99b4dbc",
+  "approved_by": ["Artur Kręgiel (arkregiel)"]
+}

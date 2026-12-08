@@ -348,12 +348,25 @@ this file in each task PR before returning control or handing off work.
   CI on `af23d00` also passed ([run 48142626010](https://github.com/lyskawson/f1-pitstop/actions/runs/48142626010)).
   Pending: CI on the final documentation commit, review and merge.
 
+## U3 test runner (merged) and U4 approval
+
+- U3 merged as `20fae91` (PR #41). The orchestrator confirmed that no
+  frozen S2/S3 file changed, that the 18 U3 tests pass locally, and that no
+  test output or marker exists. Equivalence: 2024 4/4 and 2025 rounds 1–12
+  3/3 prediction frames and summary records equal the frozen ones.
+  [U3 report](reports/single-driver-v2/U3.md)
+- **D4 approval 2026-12-08:** arkregiel approved a single scoring of the
+  frozen models on 2025 rounds 13–24.
+  [Approval file](reports/single-driver-v2/U4-approval.json), bound to
+  `U2-freeze.json` SHA-256 `814814b3…4dbc`. It names arkregiel alone. The
+  other two teammates did not sign it.
+- Release `runs-v2-s2s3` is still unpublished. The archive and its hash are
+  on arkregiel's machine.
+
 ## Next handoff
 
-Next step: **explicit human approval under D4** for U4. The team commits
-`reports/single-driver-v2/U4-approval.json` through a merged PR, in the
-format in the draft [U4 brief](docs/handoff/prompts/U4-score-test.md).
-Only then does an executor run `pitstop.u3 score --block test` once. The
-`runs-v2-s2s3` release is still unpublished; arkregiel publishes it from
-`~/f1-pitstop-releases/` with the target `b0d88b4b`. Continue
+Next executor brief: [U4 score the test block once](docs/handoff/prompts/U4-score-test.md).
+Run `check` and then `score --block test` exactly once with the approval
+file, and report every outcome under the U1 rules, including ties. After
+U4, update the shared report with the experiment 2 test result. Continue
 coordinating subsequent tasks until the receiving human hands off.
