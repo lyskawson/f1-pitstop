@@ -178,9 +178,12 @@ this file in each task PR before returning control or handing off work.
   and S3.md.
 - Report gaps: no v2 dashboard view, unverified deployment, no T14
   reproduction/Colab work and no unseen evaluation of experiment 2.
-- Locally, `uv run pitstop --help` fails with `ModuleNotFoundError` after
-  `uv sync --offline` on this macOS checkout. CI is unaffected. Check the
-  editable install before the next code task on this machine.
+- The local `ModuleNotFoundError` for `pitstop` was not a code defect.
+  `~/Documents` on this Mac is synced by iCloud Drive, which sets the
+  `hidden` flag on dot-paths, and Python skips hidden `.pth` files. On
+  2026-12-08 `.venv` was replaced by a symlink to `~/.venvs/f1-pitstop`
+  outside iCloud (listed in `.git/info/exclude`). Tests need
+  `uv sync --locked --extra train --group app`, as in CI.
 - PR #32 CI attempt 1 failed in `test_manifest_archive_roundtrip_and_cache_independence`:
   the subprocess printed a valid result and then aborted at exit
   (`terminate called without an active exception`, return code -6). A
@@ -188,16 +191,44 @@ this file in each task PR before returning control or handing off work.
   treat the test as flaky at interpreter shutdown and investigate if it
   recurs. [Run 48125658029](https://github.com/lyskawson/f1-pitstop/actions/runs/48125658029)
 
+## U1 unseen evaluation protocol (PROPOSED)
+
+- Branch `codex/u1-unseen-protocol` from main `8b876a8`,
+  [PR #33](https://github.com/lyskawson/f1-pitstop/pull/33). Linux CI passed
+  on `3db0dc1` (Ruff, 386 tests):
+  [run 48128669666](https://github.com/lyskawson/f1-pitstop/actions/runs/48128669666).
+  CI on this state update is pending at commit time. The protocol fits,
+  scores and downloads nothing and used no 2026 information.
+  [Protocol](reports/single-driver-v2/U1-protocol.md) ·
+  [Acquisition draft](docs/handoff/prompts/U-acquire-2026.md) ·
+  [Freeze draft](docs/handoff/prompts/U2-freeze-protocol.md)
+- Local checks on macOS (passed): `uv sync --locked --extra train --group app`,
+  Ruff lint/format, `git diff --check`, `pitstop --help` and 386 tests with
+  `OMP_NUM_THREADS=1`.
+- Decisions awaiting all three teammates (gate a), each with options in the
+  protocol. The recommendations are:
+  1. Primary measure: timely rate (offset −1 or 0) under at most 0.5
+     unmatched alerts per race. Two comparisons, Bonferroni, 97.5% paired
+     race-bootstrap intervals, predefined success/tie/failure.
+  2. Candidate: traffic logistic. Comparators: S2 focal logistic (primary)
+     and all-driver logistic. The constant is descriptive only.
+  3. Fits: keep the frozen S2/S3 fits and 2024 thresholds, no refit.
+  4. Period: the whole 2026 season. Roster eligibility from a newer F1DB
+     release, then D3/D2 in the frozen run. Minimum 12 eligible races and
+     20 labelled changes, otherwise pool with 2027 without an interim look.
+     Includes regulation unsuitability checks.
+  5. Unresolved continuous-tyre visits: keep the D2 omission and S3 history
+     rule, and report the omitted visits and broken alert runs.
+- Future code tasks before acquisition: a 2026 fetch/snapshot/roster
+  (U-code-2026), a timely-rate paired bootstrap at 97.5% and a U-runner
+  with a count gate and single-run lock.
+
 ## Next handoff
 
-Next executor brief: [U1 unseen evaluation protocol](docs/handoff/prompts/U1-unseen-evaluation-protocol.md).
-It drafts a PROPOSED protocol for an unseen 2026 Verstappen evaluation
-with options and one recommendation for each open S3 decision, ordered
-gates and a human acquisition plan. It fits, scores and downloads nothing.
-2025 rounds 13–24 stay locked and are not unseen for experiment 2.
-
-After U1, the three teammates agree or amend the protocol. The orchestrator
-records the agreement here, then issues a freeze task (candidate,
-comparators, fits, thresholds and hashes) before any 2026 data is acquired
-or scored. Continue coordinating subsequent tasks until the receiving human
-hands off.
+U1 can merge only as PROPOSED. The three teammates agree or amend
+the [U1 protocol](reports/single-driver-v2/U1-protocol.md). The orchestrator
+records their decisions here (gate a), then issues the
+[U2 freeze brief](docs/handoff/prompts/U2-freeze-protocol.md) (gate b).
+U-code-2026 and the human [acquisition](docs/handoff/prompts/U-acquire-2026.md)
+follow only after the freeze. 2025 rounds 13–24 stay locked. Continue
+coordinating subsequent tasks until the receiving human hands off.
