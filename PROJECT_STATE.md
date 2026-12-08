@@ -246,7 +246,7 @@ this file in each task PR before returning control or handing off work.
 - Gate a rests on arkregiel's acceptance; arkregiel chose to proceed. The
   other two teammates can still object on the U2 PR before it merges.
 
-## U2 reproduction and freeze (gate b, PR pending merge)
+## U2 reproduction and freeze (gate b, merged)
 
 - Branch `codex/u2-freeze` from main `c33000e`,
   [PR #39](https://github.com/lyskawson/f1-pitstop/pull/39). Code commit `1054acb225a0d75880e423dd35ae2357ce4fcdcc`
@@ -295,16 +295,26 @@ this file in each task PR before returning control or handing off work.
   `U2/` copies still match `source_hashes` in `data/processed/v2/s3/inputs.json`,
   the durable binding. Tag the release on the merge commit.
 
+- Accepted by the orchestrator on 2026-12-08 and squash merged as
+  `b0d88b4b` (PR #39). The orchestrator re-checked the four `U2/` copies
+  against the local reproduced S2 files (byte-identical), the frozen
+  thresholds and file hashes of the three protocol models against
+  `U2-freeze.json`, the protocol SHA-256, and the archive SHA-256. On main
+  `b0d88b4`, all 22 `source_hashes` in `data/processed/v2/s3/inputs.json`
+  match. No run or processed parquet holds a 2025 rounds 13–24 row
+  (latest `2025_10_R`). The archive holds only models, configs, metrics
+  and derived features, with no local paths or credentials.
+- Release `runs-v2-s2s3` is **not yet published**: the orchestrator's
+  `gh release create` was blocked by local permissions. arkregiel publishes
+  it from `~/f1-pitstop-releases/` with the target `b0d88b4b`.
+
 ## Next handoff
 
-Next executor brief: U3, the single-run test runner and timely-rate
-paired bootstrap (97.5%), tested on fixtures and non-test blocks only, with
-the single-run lock, D4 approval check and unresolved-visit counts. S2/S3
-verification hashes `s2.CODE_FILES` (including `metrics.py`,
-`s2_metrics.py` and `train.py`) and the S3 files; editing any of them in
-place makes the frozen artifacts fail `_verified_inputs`, so new code goes
-in new modules or keeps those files byte-stable. The
-orchestrator writes it to `docs/handoff/prompts/` after U2 merges and the
-archive is published. Scoring the test block requires a separate explicit
+Next executor brief: [U3 test runner](docs/handoff/prompts/U3-test-runner.md).
+It builds a single-run runner in new modules (frozen S2/S3 files stay
+byte-stable), a timely-rate paired bootstrap at 97.5%, the outcome rules,
+the approval check and lock, and unresolved-visit counts. It verifies them on
+2024 and 2025 rounds 1–12 against the frozen predictions and never scores
+the test block. Scoring 2025 rounds 13–24 (U4) requires a separate explicit
 human approval (D4). Continue coordinating subsequent tasks until the
 receiving human hands off.
