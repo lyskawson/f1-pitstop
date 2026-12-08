@@ -1,0 +1,29 @@
+freeze: reports/single-driver-v2/U2-freeze.json
+s2_config: configs/v2/s2.yaml
+s3_config: configs/v2/s3-u2.yaml
+paths:
+  runs: runs/v2/u3
+  # Created once, before any test data is read, and never removed.
+  test_marker: runs/v2/u3/test.started.json
+  constant: runs/v2/s2/frozen/constant
+candidate: traffic_logreg
+comparisons:
+  - [traffic_logreg, focal_logreg]
+  - [traffic_logreg, all_driver_logreg]
+# Runner block -> S2 race block and the models scored there. The candidate was never scored on
+# 2025 rounds 1-12 and U1 proposes no further scoring of seen blocks, so `historical` scores only
+# the three S2 models whose frozen predictions it reproduces.
+blocks:
+  selection:
+    race_block: selection
+    models: [traffic_logreg, focal_logreg, all_driver_logreg, constant]
+  historical:
+    race_block: historical
+    models: [focal_logreg, all_driver_logreg, constant]
+  test:
+    race_block: locked
+    models: [traffic_logreg, focal_logreg, all_driver_logreg, constant]
+cutoff_audit:
+  samples: 200
+  seed: 42
+  atol: 1.0e-6

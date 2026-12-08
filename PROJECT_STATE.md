@@ -308,13 +308,52 @@ this file in each task PR before returning control or handing off work.
   `gh release create` was blocked by local permissions. arkregiel publishes
   it from `~/f1-pitstop-releases/` with the target `b0d88b4b`.
 
+## U3 test runner (PR pending merge)
+
+- Branch `codex/u3-test-runner` from main `ff4dc2e`,
+  [PR #41](https://github.com/lyskawson/f1-pitstop/pull/41). Code commit
+  `1ba393b9b2770abe60859dfc50d497ac36be57fa` adds `src/pitstop/u3.py`,
+  `src/pitstop/u3_metrics.py`, `configs/v2/u3.yaml` and 18 fixture tests in
+  `tests/test_u3.py`. No frozen S2/S3 code, config, contract or decision
+  changed (empty diff against main).
+  [Report](reports/single-driver-v2/U3.md)
+- **The test block was not scored.** No test labels, predictions or metrics
+  were computed. `check --block test` without approval was refused before
+  any data was read. No `runs/v2/u3/test*` marker or output exists.
+- **Equivalence passed exactly** at `1ba393b`
+  ([2024](reports/single-driver-v2/U3-selection.json),
+  [2025 rounds 1–12](reports/single-driver-v2/U3-historical.json)).
+  Rebuilt keys, labels, flags and scaled inputs equal the frozen bundles.
+  All prediction frames equal the frozen ones (2024: 4 models; rounds 1–12:
+  the 3 S2 models). Each whole summary record, with thresholds, AP, F1,
+  intervals and episode counts, equals the frozen record. Counts: 2024 has
+  19 races, 1,046 laps and 28 changes; rounds 1–12 have 8 races, 482 laps
+  and 15 changes. The 200-row cutoff audits passed on both blocks, and no
+  D8 alarm fired.
+- The runner passes C-ordered arrays. Fortran-ordered inputs from pandas
+  changed logistic scores by one float32 ulp and flipped one 2024
+  `traffic_logreg` alert at its threshold.
+- Judgment call: `historical` scores only the S2 models. U1 proposes no new
+  scoring of the candidate on seen blocks. The 2024 rule outputs (success
+  against focal, tie against all-driver) are a code-path check on the
+  selection block, not evidence.
+- Local checks passed: offline locked sync, 406 tests with
+  `OMP_NUM_THREADS=1` (20.9 s), Ruff lint and format, `git diff --check`,
+  CLI help. Score runs (in-process, from the tracked JSON): 2024
+  31.75 s / 372.3 MiB; rounds 1–12 25.52 s / 419.8 MiB.
+  The approved test path ran end to end once in a scratch directory on
+  2024 races with a stubbed approval, and matched the frozen scores. The
+  locked race list resolved to the 12 freeze races without reading laps.
+  PR CI passed on `86b7a56` ([run 48142422445](https://github.com/lyskawson/f1-pitstop/actions/runs/48142422445)).
+  CI on `af23d00` also passed ([run 48142626010](https://github.com/lyskawson/f1-pitstop/actions/runs/48142626010)).
+  Pending: CI on the final documentation commit, review and merge.
+
 ## Next handoff
 
-Next executor brief: [U3 test runner](docs/handoff/prompts/U3-test-runner.md).
-It builds a single-run runner in new modules (frozen S2/S3 files stay
-byte-stable), a timely-rate paired bootstrap at 97.5%, the outcome rules,
-the approval check and lock, and unresolved-visit counts. It verifies them on
-2024 and 2025 rounds 1–12 against the frozen predictions and never scores
-the test block. Scoring 2025 rounds 13–24 (U4) requires a separate explicit
-human approval (D4). Continue coordinating subsequent tasks until the
-receiving human hands off.
+Next step: **explicit human approval under D4** for U4. The team commits
+`reports/single-driver-v2/U4-approval.json` through a merged PR, in the
+format in the draft [U4 brief](docs/handoff/prompts/U4-score-test.md).
+Only then does an executor run `pitstop.u3 score --block test` once. The
+`runs-v2-s2s3` release is still unpublished; arkregiel publishes it from
+`~/f1-pitstop-releases/` with the target `b0d88b4b`. Continue
+coordinating subsequent tasks until the receiving human hands off.
