@@ -1,0 +1,450 @@
+{
+  "task": "U2",
+  "status": "FROZEN at gate b, pending PR merge",
+  "frozen_on": "2026-12-08",
+  "protocol": {
+    "path": "reports/single-driver-v2/U1-protocol.md",
+    "status": "AGREED",
+    "sha256": "2857bad6166c8b1b8a8ff3eee14a9b30ab542714c734398ce567c4efd08ce439"
+  },
+  "application_code_sha": "1054acb225a0d75880e423dd35ae2357ce4fcdcc",
+  "code_note": "Commit that produced the S3 inputs and fits (S3 producer_commit). S2 was produced at 323bbf3ed75358da12965174dca729d6f4373b27; every S2 source hash equals the tracked S2 record, so S2 code, configs and uv.lock are unchanged.",
+  "reproduction": {
+    "path": "reports/single-driver-v2/U2-reproduction.json",
+    "sha256": "96a817aed9443021f32f4be7fbffdd169a0da6be822b483526d70cfc70b15829",
+    "accepted": true
+  },
+  "target": "D2 tyre change on lap t+1, Max Verstappen at Red Bull, cutoff T = Time(t)",
+  "models": {
+    "traffic_logreg": {
+      "role": "candidate",
+      "study": "S3",
+      "model_dir": "runs/v2/s3/frozen/traffic_logreg",
+      "threshold": 0.26827672123908997,
+      "threshold_chosen_on": "selection",
+      "config": {
+        "model": "logreg",
+        "bundle": "traffic17",
+        "baseline": "focal_logreg",
+        "seed": 42,
+        "parameters": {
+          "C": 1.0,
+          "penalty": "l2",
+          "solver": "lbfgs",
+          "max_iter": 1000,
+          "fit_intercept": true,
+          "class_weight": null
+        }
+      },
+      "files_sha256": {
+        "config.json": "ac719db2af37981ca5cd9a08409a1ab4799846abb5b804679077b57fa4daa2af",
+        "threshold.json": "48926400189c172017b22d2a4de2a7600db6fd42512fc3e5006c71aa5ac96320",
+        "model.pkl": "2f31e4ea038d9a1a89998197ba0181770a9d8744d19c29e8ce2804fa626cf4ab",
+        "history.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "input_bundle": {
+        "bundle": "traffic17",
+        "processed_dir": "data/processed/v2/s3",
+        "files_sha256": {
+          "traffic17/samples.parquet": "50845b9192a789f781f88ae50ab3b67f1ba626b0d4f205724ee0204485591b34",
+          "traffic17/tabular.npz": "9ca7534d04ddf89b4b2c548677f104e224d3c61770e4028a096e8e5393d93086",
+          "traffic17/preprocess.json": "07c7dddc1d181a357e9ef4ab676fcf328c7313ef9e50b53787b7f7c6b0fc1683"
+        },
+        "scaler_sha256": "07c7dddc1d181a357e9ef4ab676fcf328c7313ef9e50b53787b7f7c6b0fc1683",
+        "scaler": {
+          "feature_order": [
+            "tyre_age",
+            "compound_soft",
+            "compound_medium",
+            "compound_hard",
+            "stops_done",
+            "laps_remaining",
+            "mandatory_done",
+            "lap_time_rel",
+            "stint_deg",
+            "position",
+            "gap_ahead",
+            "gap_behind",
+            "sc",
+            "vsc",
+            "rival_pits_2",
+            "position_gain",
+            "nearby_rival_pits_2"
+          ],
+          "base_bundle": "focal15",
+          "fit_block": "fit",
+          "fit_rows": 1873,
+          "fit_row_ids_sha256": "008f12e284e0f72ff423fee68f34c37054759bc4a345e9581620c1fe9b2acdf7",
+          "fit_keys_and_labels_sha256": "8c7a9427cf18612501c59a55fb1de7be4c783dc7fe5c248f9e5fe9987ea524cf",
+          "scaling": {
+            "columns": [
+              "position_gain",
+              "nearby_rival_pits_2"
+            ],
+            "mean": [
+              0.02829684997330486,
+              0.17138280832888414
+            ],
+            "scale": [
+              0.6976048822822206,
+              0.4802484888741438
+            ],
+            "ddof": 0
+          }
+        },
+        "features_sha256": "9e2775eb755c11e9b7f42fdf1030c178c0b50e4f9c34f405b19f679527581cf9",
+        "base_bundle": {
+          "bundle": "focal15",
+          "processed_dir": "data/processed/v2/s2",
+          "files_sha256": {
+            "focal15/samples.parquet": "1ee1302b208c6c6900b1f569192fbbf6e7901163d0c5205fde3e7deccd027f2b",
+            "focal15/tabular.npz": "f67bc438a2070ab8490d22357caec9ef21e978bf02cf6b5aa86a9e6e407c40a2",
+            "focal15/preprocess.json": "eb84a95e493923436dffca8da570c868b0cfad460fe7101879d949e28ba31931"
+          },
+          "scaler_sha256": "eb84a95e493923436dffca8da570c868b0cfad460fe7101879d949e28ba31931",
+          "scaler": {
+            "feature_order": [
+              "tyre_age",
+              "compound_soft",
+              "compound_medium",
+              "compound_hard",
+              "stops_done",
+              "laps_remaining",
+              "mandatory_done",
+              "lap_time_rel",
+              "stint_deg",
+              "position",
+              "gap_ahead",
+              "gap_behind",
+              "sc",
+              "vsc",
+              "rival_pits_2"
+            ],
+            "fit_block": "fit",
+            "fit_rows": 1873,
+            "fit_row_ids_sha256": "008f12e284e0f72ff423fee68f34c37054759bc4a345e9581620c1fe9b2acdf7",
+            "fit_keys_and_labels_sha256": "8c7a9427cf18612501c59a55fb1de7be4c783dc7fe5c248f9e5fe9987ea524cf",
+            "scaling": {
+              "columns": [
+                "tyre_age",
+                "stops_done",
+                "laps_remaining",
+                "lap_time_rel",
+                "stint_deg",
+                "position",
+                "gap_ahead",
+                "gap_behind",
+                "rival_pits_2"
+              ],
+              "mean": [
+                12.8398291510945,
+                0.98505072076882,
+                30.121195942338495,
+                -0.01944118570047774,
+                0.4414647624132409,
+                2.2498665242925786,
+                38.38221302722905,
+                8.184943406300048,
+                1.191671115856914
+              ],
+              "scale": [
+                8.583621795694135,
+                0.8736461328821954,
+                17.55211123846464,
+                0.010009856848573048,
+                0.5120160695260069,
+                2.6778503051160816,
+                27.80303094160377,
+                9.385140076141608,
+                1.936000863373545
+              ],
+              "ddof": 0
+            }
+          }
+        },
+        "note": "traffic17 keeps the scaled S2 focal15 columns and scales the two traffic inputs on the 2022-2023 fit rows."
+      },
+      "inputs_record_sha256": "1debaff213d778119fe224304eb66a5168238938b15e07baed18b9455b46ce93",
+      "models_record_sha256": "4c8635bb1cc3158a5519a0f39ef1718c967a048781cdc69e563f2bc55e6888a2"
+    },
+    "focal_logreg": {
+      "role": "primary comparator",
+      "study": "S2",
+      "model_dir": "runs/v2/s2/frozen/focal_logreg",
+      "threshold": 0.17744383215904236,
+      "threshold_chosen_on": "selection",
+      "config": {
+        "model": "logreg",
+        "bundle": "focal15",
+        "seed": 42,
+        "parameters": {
+          "C": 1.0,
+          "penalty": "l2",
+          "solver": "lbfgs",
+          "max_iter": 1000,
+          "fit_intercept": true,
+          "class_weight": null
+        }
+      },
+      "files_sha256": {
+        "config.json": "f562b7a2c4f42816a1ed6be349259d20d1da460dc71c66aff99cbeb8f657eb99",
+        "threshold.json": "ce64bdefb5c9ae0e5cbefb5247d985734ff5eaab3f7967f3ff96f740527a3d68",
+        "model.pkl": "3b80602f9311308d0535c1229527eb02e4ab6148719cf8e0700da5665a892fef",
+        "history.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "input_bundle": {
+        "bundle": "focal15",
+        "processed_dir": "data/processed/v2/s2",
+        "files_sha256": {
+          "focal15/samples.parquet": "1ee1302b208c6c6900b1f569192fbbf6e7901163d0c5205fde3e7deccd027f2b",
+          "focal15/tabular.npz": "f67bc438a2070ab8490d22357caec9ef21e978bf02cf6b5aa86a9e6e407c40a2",
+          "focal15/preprocess.json": "eb84a95e493923436dffca8da570c868b0cfad460fe7101879d949e28ba31931"
+        },
+        "scaler_sha256": "eb84a95e493923436dffca8da570c868b0cfad460fe7101879d949e28ba31931",
+        "scaler": {
+          "feature_order": [
+            "tyre_age",
+            "compound_soft",
+            "compound_medium",
+            "compound_hard",
+            "stops_done",
+            "laps_remaining",
+            "mandatory_done",
+            "lap_time_rel",
+            "stint_deg",
+            "position",
+            "gap_ahead",
+            "gap_behind",
+            "sc",
+            "vsc",
+            "rival_pits_2"
+          ],
+          "fit_block": "fit",
+          "fit_rows": 1873,
+          "fit_row_ids_sha256": "008f12e284e0f72ff423fee68f34c37054759bc4a345e9581620c1fe9b2acdf7",
+          "fit_keys_and_labels_sha256": "8c7a9427cf18612501c59a55fb1de7be4c783dc7fe5c248f9e5fe9987ea524cf",
+          "scaling": {
+            "columns": [
+              "tyre_age",
+              "stops_done",
+              "laps_remaining",
+              "lap_time_rel",
+              "stint_deg",
+              "position",
+              "gap_ahead",
+              "gap_behind",
+              "rival_pits_2"
+            ],
+            "mean": [
+              12.8398291510945,
+              0.98505072076882,
+              30.121195942338495,
+              -0.01944118570047774,
+              0.4414647624132409,
+              2.2498665242925786,
+              38.38221302722905,
+              8.184943406300048,
+              1.191671115856914
+            ],
+            "scale": [
+              8.583621795694135,
+              0.8736461328821954,
+              17.55211123846464,
+              0.010009856848573048,
+              0.5120160695260069,
+              2.6778503051160816,
+              27.80303094160377,
+              9.385140076141608,
+              1.936000863373545
+            ],
+            "ddof": 0
+          }
+        }
+      },
+      "inputs_record_sha256": "50c7ad874988bfce5dd2de8ff680a2e19f34b9be072dc77b109699ca50f86ff3",
+      "models_record_sha256": "c34ea5e88dcd0daa4bd20875f4041262ac1214218b733bcebd5b3245ba85631d"
+    },
+    "all_driver_logreg": {
+      "role": "secondary comparator",
+      "study": "S2",
+      "model_dir": "runs/v2/s2/frozen/all_driver_logreg",
+      "threshold": 0.17519813776016235,
+      "threshold_chosen_on": "selection",
+      "config": {
+        "model": "logreg",
+        "bundle": "reference15",
+        "seed": 42,
+        "parameters": {
+          "C": 1.0,
+          "penalty": "l2",
+          "solver": "lbfgs",
+          "max_iter": 1000,
+          "fit_intercept": true,
+          "class_weight": null
+        }
+      },
+      "files_sha256": {
+        "config.json": "aa9645cd35a0e7da562c0545dd5f5a55bc4052b059e2eaa01eb464bed4c6dca6",
+        "threshold.json": "87c58541bee01a2e346ba580187ef4d20dfd4e18c9f2c00840c88c2b8bca4065",
+        "model.pkl": "4bfd65f38a669ebcdb7407c0e5f2ccc1dfafe27e42f7140515394b744c2efe15",
+        "history.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "input_bundle": {
+        "bundle": "reference15",
+        "processed_dir": "data/processed/v2/s2",
+        "files_sha256": {
+          "reference15/samples.parquet": "8efb9c8417495ac8df3eae0293243e6f83d7c0ac2fe7296280667b8b2fae77a7",
+          "reference15/tabular.npz": "e02dafd910fb1f860d71313dc27681a3b03079a87d38649c530e0164720d746f",
+          "reference15/preprocess.json": "2d552d6020f5acc73c43ace56bc9303dc42a71d1934b9b6bf9725dcfa8e49267"
+        },
+        "scaler_sha256": "2d552d6020f5acc73c43ace56bc9303dc42a71d1934b9b6bf9725dcfa8e49267",
+        "scaler": {
+          "feature_order": [
+            "tyre_age",
+            "compound_soft",
+            "compound_medium",
+            "compound_hard",
+            "stops_done",
+            "laps_remaining",
+            "mandatory_done",
+            "lap_time_rel",
+            "stint_deg",
+            "position",
+            "gap_ahead",
+            "gap_behind",
+            "sc",
+            "vsc",
+            "rival_pits_2"
+          ],
+          "fit_block": "fit",
+          "fit_rows": 35150,
+          "fit_row_ids_sha256": "45ddf45a4fe149ca6f21d3e7cfb006e6ab00d529d66a43d358a443dd837bcd9d",
+          "fit_keys_and_labels_sha256": "28b1f18099bf72c849b1af8b98ef41905de2bdd4e170002dee7e038a0b84cea8",
+          "scaling": {
+            "columns": [
+              "tyre_age",
+              "stops_done",
+              "laps_remaining",
+              "lap_time_rel",
+              "stint_deg",
+              "position",
+              "gap_ahead",
+              "gap_behind",
+              "rival_pits_2"
+            ],
+            "mean": [
+              13.081507823613087,
+              1.0432432432432432,
+              30.616728307254622,
+              -0.006125283788981444,
+              0.5216520625889046,
+              9.821251778093883,
+              7.457182332859174,
+              8.283280597439544,
+              1.176728307254623
+            ],
+            "scale": [
+              8.962811550991544,
+              0.8960839454406807,
+              17.548019518211493,
+              0.013070858975228288,
+              0.5848139026641401,
+              5.431754076249968,
+              13.966203922901087,
+              15.373845586475706,
+              1.9096830727306797
+            ],
+            "ddof": 0
+          }
+        }
+      },
+      "inputs_record_sha256": "50c7ad874988bfce5dd2de8ff680a2e19f34b9be072dc77b109699ca50f86ff3",
+      "models_record_sha256": "c34ea5e88dcd0daa4bd20875f4041262ac1214218b733bcebd5b3245ba85631d"
+    }
+  },
+  "descriptive_only": {
+    "constant": {
+      "role": "descriptive floor, outside the comparison count",
+      "threshold": 0.03203416978109984,
+      "files_sha256": {
+        "config.json": "441084c5dba74df29e7cbd53ef0b9ad12448e9570782b310c0e142db2638a8eb",
+        "threshold.json": "c8cd9b4ebc270e636f7942c1ff6b5ba25717338e46be099e0635014365079f2f",
+        "model.json": "3b31aacb51d68d037ad55f66cf026635aca32e2a9b95d82855c5c187c1f5805f"
+      }
+    }
+  },
+  "primary_measure": {
+    "name": "timely rate",
+    "definition": "timely matches (offset -1 or 0 in the S2 one-to-one episode matching) / labelled changes, pooled over the races of a draw, at each model's frozen threshold",
+    "false_alarm_limit_per_eligible_race": 0.5,
+    "false_alarm_limit_applies_to": "candidate"
+  },
+  "comparisons": [
+    {
+      "name": "traffic_logreg minus focal_logreg",
+      "kind": "primary"
+    },
+    {
+      "name": "traffic_logreg minus all_driver_logreg",
+      "kind": "secondary"
+    }
+  ],
+  "multiplicity": {
+    "method": "Bonferroni",
+    "comparisons": 2,
+    "two_sided_alpha": 0.025
+  },
+  "interval": {
+    "level": 0.975,
+    "method": "percentile"
+  },
+  "bootstrap": {
+    "unit": "race",
+    "paired": true,
+    "draws": 1000,
+    "seed": 42,
+    "zero_change_draws": "omitted and counted (omit_per_metric)"
+  },
+  "outcome_rules": {
+    "success": "lower bound of the 97.5% interval strictly above 0, candidate false alarms <= 0.5 per race, no D8 alarm",
+    "tie": "interval contains 0, including an exact 0 bound, and false alarms within the limit",
+    "failure": "upper bound below 0, or candidate false alarms above 0.5 per race",
+    "halt": "any AP or F1 above 0.6 triggers the D8 leakage audit before any report"
+  },
+  "secondary_measures": "descriptive with 95% intervals, decide nothing: AP, lap F1, k=1/k=2 event metrics, detected and missed stops, false alarms per race, early (-2) and late (+1) matches, signed and absolute lap error",
+  "test_block": {
+    "source": "manifests/splits.json",
+    "source_sha256": "05efbae6fd27b2aad08daa7da4ac70bc55f502556e91e1b2bd574e1afbeab6a6",
+    "split": "test",
+    "races": [
+      "2025_13_R",
+      "2025_14_R",
+      "2025_15_R",
+      "2025_16_R",
+      "2025_17_R",
+      "2025_18_R",
+      "2025_19_R",
+      "2025_20_R",
+      "2025_21_R",
+      "2025_22_R",
+      "2025_23_R",
+      "2025_24_R"
+    ],
+    "eligibility": "D3 and D2 inside the frozen scoring run; special-rule races stay in, flagged and reported separately",
+    "no_extension": "No minimum and no extension. The block is scored once whatever its size; nothing is added, removed or re-scored after the counts are seen.",
+    "unresolved_visits": "D2 omission kept; report counts, omitted rows and broken alert runs",
+    "scoring_requires": "explicit human D4 approval at gate e"
+  },
+  "artifacts": {
+    "archive": "runs-v2-s2s3.tar.gz",
+    "archive_sha256": "748321fbe9f036e1c4eb6c8dbde8792becb57c48d6f58c5d9e7ecd703c6b2f79",
+    "contents": [
+      "data/processed/v2/s2/",
+      "data/processed/v2/s3/",
+      "runs/v2/s2/",
+      "runs/v2/s3/"
+    ],
+    "proposed_release_tag": "runs-v2-s2s3",
+    "published": false
+  }
+}

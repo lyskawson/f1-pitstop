@@ -1,0 +1,3547 @@
+{
+  "task": "U2",
+  "method": "S2 prepare/fit/historical and S3 prepare/smoke/fit were rerun offline with OMP_NUM_THREADS=1 from unchanged S2 code. Every tracked payload hash is compared with the reproduced one. Each tracked JSON record is walked leaf by leaf: producer_commit, source_hashes, payload hash maps, resources and prediction hashes are compared in the tables instead; every other non-float leaf must be identical; threshold, average_precision and f1 floats must agree at three decimals.",
+  "acceptance_rule": "Inputs match byte for byte except producer_commit and fields derived from changed code hashes; every count and key is identical; thresholds, AP and F1 agree when rounded to three decimals (U2 brief, replaces the 1e-6 rule).",
+  "u2_record_copies": {
+    "reports/single-driver-v2/U2/S2-inputs.json": "data/processed/v2/s2/inputs.json",
+    "reports/single-driver-v2/U2/S2-models.json": "runs/v2/s2/frozen/models.json",
+    "reports/single-driver-v2/U2/S2-validation.json": "runs/v2/s2/frozen/selection.json",
+    "reports/single-driver-v2/U2/S2-historical.json": "runs/v2/s2/historical/comparison.json"
+  },
+  "checks": {
+    "inputs_byte_identical": true,
+    "counts_and_structure_identical": true,
+    "keys_identical": true,
+    "thresholds_ap_f1_same_at_3_decimals": true,
+    "max_abs_float_difference": 0.0012671723592221906
+  },
+  "accepted": true,
+  "key_hashes": {
+    "s2_selection_keys_sha256": [
+      "ad75623517dff0ee09221e1c639ff57e9f111972d4b8e405b70786121f277706",
+      "ad75623517dff0ee09221e1c639ff57e9f111972d4b8e405b70786121f277706"
+    ],
+    "s2_historical_keys_and_labels_sha256": [
+      "4de52d9f3dfc59b939557c197772bfbf9f87d2fa8f0a92eda7431f5b610dfac9",
+      "4de52d9f3dfc59b939557c197772bfbf9f87d2fa8f0a92eda7431f5b610dfac9"
+    ]
+  },
+  "record_files": {
+    "S2-inputs.json": {
+      "reproduced_path": "data/processed/v2/s2/inputs.json",
+      "tracked": "7660eb2ac7c04431662597b4d4fe2305a9e320f4238b5e712e71598cf48b49fe",
+      "reproduced": "50c7ad874988bfce5dd2de8ff680a2e19f34b9be072dc77b109699ca50f86ff3",
+      "match": false
+    },
+    "S2-models.json": {
+      "reproduced_path": "runs/v2/s2/frozen/models.json",
+      "tracked": "20c825175d905f8f8a4bdb594aec160ac97969a8bbfd800361a7730a4ff14988",
+      "reproduced": "c34ea5e88dcd0daa4bd20875f4041262ac1214218b733bcebd5b3245ba85631d",
+      "match": false
+    },
+    "S2-validation.json": {
+      "reproduced_path": "runs/v2/s2/frozen/selection.json",
+      "tracked": "32b51f57f1e5afa5d3e49efa0b7d5f8ab860d9d00b97f9291ff9b35d34fc9b69",
+      "reproduced": "37af11e0ec25df64a31ed79fc3b2c2f1f7ec9d402fe6c85cb97c9fbe46a42df7",
+      "match": false
+    },
+    "S2-historical.json": {
+      "reproduced_path": "runs/v2/s2/historical/comparison.json",
+      "tracked": "f89f58ee76e29c22b3e92645aa7ca39b18dc5141ce59ee8d8ec9f6ed45344bf0",
+      "reproduced": "18161322e5fd5bfd7e4dfd9cd73686bcda2ac185356f1709277e2550f3d866d3",
+      "match": false
+    },
+    "S3-inputs.json": {
+      "reproduced_path": "data/processed/v2/s3/inputs.json",
+      "tracked": "b65656caaa0578965289f6261fa21e5ca934e6f52499a52dbc00110ad706a36b",
+      "reproduced": "1debaff213d778119fe224304eb66a5168238938b15e07baed18b9455b46ce93",
+      "match": false
+    },
+    "S3-coverage.json": {
+      "reproduced_path": "data/processed/v2/s3/coverage.json",
+      "tracked": "3b23f4483d65a93fd97ead3bf36cafed2335d82155082c20d7efb1b8509e8296",
+      "reproduced": "3b23f4483d65a93fd97ead3bf36cafed2335d82155082c20d7efb1b8509e8296",
+      "match": true
+    },
+    "S3-visits.json": {
+      "reproduced_path": "data/processed/v2/s3/visits.json",
+      "tracked": "aa21eba31a4c52c5ab1488fb6aba2cfa32a981d324da849027e9b8eba541172c",
+      "reproduced": "aa21eba31a4c52c5ab1488fb6aba2cfa32a981d324da849027e9b8eba541172c",
+      "match": true
+    },
+    "S3-models.json": {
+      "reproduced_path": "runs/v2/s3/frozen/models.json",
+      "tracked": "0f0c53564693ccd276b002aaee42793c310eddf8a6d0abf859c18f0508e0690b",
+      "reproduced": "4c8635bb1cc3158a5519a0f39ef1718c967a048781cdc69e563f2bc55e6888a2",
+      "match": false
+    },
+    "S3-selection.json": {
+      "reproduced_path": "runs/v2/s3/frozen/selection.json",
+      "tracked": "576a620180486e84ca8a42321afaa5886371ac7596575b60917530cfb75865a8",
+      "reproduced": "ca9c66e8eba4f8b4eaf8fab7277363bf84bf98e7b9a6f58ac9a7c4e86207c62d",
+      "match": false
+    },
+    "S3-smoke.json": {
+      "reproduced_path": "runs/v2/s3/smoke/smoke.json",
+      "tracked": "d73b46831cd61fb5e09be26e06113fc520cc80448618c62f5342f2c454b80fe9",
+      "reproduced": "bd1f56b6fc14a75b7a19e9079ce158114aa64a1695794c151781b94365d3e6b4",
+      "match": false
+    }
+  },
+  "payloads": {
+    "s2_inputs": {
+      "payloads": 12,
+      "matching": 12,
+      "rows": {
+        "coverage.json": {
+          "tracked": "25e0d242be9b2564b3ae4523ae6ddf228adb6c304c419b2c6973a991ca4dd633",
+          "reproduced": "25e0d242be9b2564b3ae4523ae6ddf228adb6c304c419b2c6973a991ca4dd633",
+          "match": true
+        },
+        "events-v2.json": {
+          "tracked": "b8583dc992dc28dbc306ad25027383efe5a99718ae9084d8dd28d77757e9a284",
+          "reproduced": "b8583dc992dc28dbc306ad25027383efe5a99718ae9084d8dd28d77757e9a284",
+          "match": true
+        },
+        "focal15/preprocess.json": {
+          "tracked": "eb84a95e493923436dffca8da570c868b0cfad460fe7101879d949e28ba31931",
+          "reproduced": "eb84a95e493923436dffca8da570c868b0cfad460fe7101879d949e28ba31931",
+          "match": true
+        },
+        "focal15/samples.parquet": {
+          "tracked": "1ee1302b208c6c6900b1f569192fbbf6e7901163d0c5205fde3e7deccd027f2b",
+          "reproduced": "1ee1302b208c6c6900b1f569192fbbf6e7901163d0c5205fde3e7deccd027f2b",
+          "match": true
+        },
+        "focal15/tabular.npz": {
+          "tracked": "f67bc438a2070ab8490d22357caec9ef21e978bf02cf6b5aa86a9e6e407c40a2",
+          "reproduced": "f67bc438a2070ab8490d22357caec9ef21e978bf02cf6b5aa86a9e6e407c40a2",
+          "match": true
+        },
+        "focal17/preprocess.json": {
+          "tracked": "f4e183f7d66cabaec1f218def8cf039e9ee7d12c0c920e85d697e3629500a01b",
+          "reproduced": "f4e183f7d66cabaec1f218def8cf039e9ee7d12c0c920e85d697e3629500a01b",
+          "match": true
+        },
+        "focal17/samples.parquet": {
+          "tracked": "1ee1302b208c6c6900b1f569192fbbf6e7901163d0c5205fde3e7deccd027f2b",
+          "reproduced": "1ee1302b208c6c6900b1f569192fbbf6e7901163d0c5205fde3e7deccd027f2b",
+          "match": true
+        },
+        "focal17/tabular.npz": {
+          "tracked": "7560643fe3e548c75e73be0354c2c20287cd149470a36c3158b4df7cf702cad4",
+          "reproduced": "7560643fe3e548c75e73be0354c2c20287cd149470a36c3158b4df7cf702cad4",
+          "match": true
+        },
+        "reference15/preprocess.json": {
+          "tracked": "2d552d6020f5acc73c43ace56bc9303dc42a71d1934b9b6bf9725dcfa8e49267",
+          "reproduced": "2d552d6020f5acc73c43ace56bc9303dc42a71d1934b9b6bf9725dcfa8e49267",
+          "match": true
+        },
+        "reference15/samples.parquet": {
+          "tracked": "8efb9c8417495ac8df3eae0293243e6f83d7c0ac2fe7296280667b8b2fae77a7",
+          "reproduced": "8efb9c8417495ac8df3eae0293243e6f83d7c0ac2fe7296280667b8b2fae77a7",
+          "match": true
+        },
+        "reference15/tabular.npz": {
+          "tracked": "e02dafd910fb1f860d71313dc27681a3b03079a87d38649c530e0164720d746f",
+          "reproduced": "e02dafd910fb1f860d71313dc27681a3b03079a87d38649c530e0164720d746f",
+          "match": true
+        },
+        "unscaled.parquet": {
+          "tracked": "e5e20b5286a7e790471a46b64255ef7cda56b7050ae83eb03464b9e0df0abbc2",
+          "reproduced": "e5e20b5286a7e790471a46b64255ef7cda56b7050ae83eb03464b9e0df0abbc2",
+          "match": true
+        }
+      }
+    },
+    "s2_frozen": {
+      "payloads": 31,
+      "matching": 13,
+      "rows": {
+        "all_driver_logreg/config.json": {
+          "tracked": "aa9645cd35a0e7da562c0545dd5f5a55bc4052b059e2eaa01eb464bed4c6dca6",
+          "reproduced": "aa9645cd35a0e7da562c0545dd5f5a55bc4052b059e2eaa01eb464bed4c6dca6",
+          "match": true
+        },
+        "all_driver_logreg/history.json": {
+          "tracked": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "reproduced": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "match": true
+        },
+        "all_driver_logreg/model.pkl": {
+          "tracked": "de7ac77887a6141c32b61f3889035dd67ec94478449a2e60321f0a2e367c9555",
+          "reproduced": "4bfd65f38a669ebcdb7407c0e5f2ccc1dfafe27e42f7140515394b744c2efe15",
+          "match": false
+        },
+        "all_driver_logreg/selection.parquet": {
+          "tracked": "c743cad2f703a0775419a5749c9eee74826448b209f34df995e75af1166f4da6",
+          "reproduced": "8167c13cfc8c8e10baa0264f43a20a4eaac00fe833bd690fc27d8d2994f2c478",
+          "match": false
+        },
+        "all_driver_logreg/threshold.json": {
+          "tracked": "76c51f12f264e0de8798859b87916ce23b5377c01c8f4937b75450cd9c405b8d",
+          "reproduced": "87c58541bee01a2e346ba580187ef4d20dfd4e18c9f2c00840c88c2b8bca4065",
+          "match": false
+        },
+        "constant/config.json": {
+          "tracked": "441084c5dba74df29e7cbd53ef0b9ad12448e9570782b310c0e142db2638a8eb",
+          "reproduced": "441084c5dba74df29e7cbd53ef0b9ad12448e9570782b310c0e142db2638a8eb",
+          "match": true
+        },
+        "constant/history.json": {
+          "tracked": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "reproduced": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "match": true
+        },
+        "constant/model.json": {
+          "tracked": "3b31aacb51d68d037ad55f66cf026635aca32e2a9b95d82855c5c187c1f5805f",
+          "reproduced": "3b31aacb51d68d037ad55f66cf026635aca32e2a9b95d82855c5c187c1f5805f",
+          "match": true
+        },
+        "constant/selection.parquet": {
+          "tracked": "d6f1ff41243c53175021145839038ba1b7afc867a12ac0d963d9db97f9d748c3",
+          "reproduced": "d6f1ff41243c53175021145839038ba1b7afc867a12ac0d963d9db97f9d748c3",
+          "match": true
+        },
+        "constant/threshold.json": {
+          "tracked": "c8cd9b4ebc270e636f7942c1ff6b5ba25717338e46be099e0635014365079f2f",
+          "reproduced": "c8cd9b4ebc270e636f7942c1ff6b5ba25717338e46be099e0635014365079f2f",
+          "match": true
+        },
+        "focal_logreg/config.json": {
+          "tracked": "f562b7a2c4f42816a1ed6be349259d20d1da460dc71c66aff99cbeb8f657eb99",
+          "reproduced": "f562b7a2c4f42816a1ed6be349259d20d1da460dc71c66aff99cbeb8f657eb99",
+          "match": true
+        },
+        "focal_logreg/history.json": {
+          "tracked": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "reproduced": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "match": true
+        },
+        "focal_logreg/model.pkl": {
+          "tracked": "d09b3e8190f2dc015cabaadecf4512cc9c07e9703de85dde10c53a0405beb0e5",
+          "reproduced": "3b80602f9311308d0535c1229527eb02e4ab6148719cf8e0700da5665a892fef",
+          "match": false
+        },
+        "focal_logreg/selection.parquet": {
+          "tracked": "b97da4d6bfb1095abe08d570b012660c47a86aa8c5396849abbd0259cfad9898",
+          "reproduced": "cde2b8d086095a75b5ed071dc221cff7e13528bf80aef43920def08ef12d3609",
+          "match": false
+        },
+        "focal_logreg/threshold.json": {
+          "tracked": "2f3874c16bb91140a02ee2889a445950d1cbbf8d9766128cd664c178576f1b08",
+          "reproduced": "ce64bdefb5c9ae0e5cbefb5247d985734ff5eaab3f7967f3ff96f740527a3d68",
+          "match": false
+        },
+        "focal_mlp/config.json": {
+          "tracked": "ee9c42a2746b3caef2552218877ecf95a2f38d85e1e5b5a4bf1cd99eb0834194",
+          "reproduced": "ee9c42a2746b3caef2552218877ecf95a2f38d85e1e5b5a4bf1cd99eb0834194",
+          "match": true
+        },
+        "focal_mlp/history.json": {
+          "tracked": "c8cde80a486a1e6c4aaf72c1d3de700a6f6560bf427798c0d9df571405b8334d",
+          "reproduced": "54bcff863778542f2dcb7954d7b5e9c0bf57a19bb45c9e25e41bac3376a9c4bc",
+          "match": false
+        },
+        "focal_mlp/model.pt": {
+          "tracked": "12325b2bdb8d3517e4a14714ee5d93923b7227cfbbb030051cf1f2c3eccc255b",
+          "reproduced": "e28528da3b396de7eb3ad81572effc780616220e65d20d0718379ed1e6d78f05",
+          "match": false
+        },
+        "focal_mlp/selection.parquet": {
+          "tracked": "6bb82ef3d2fb6a55c33e8c95965c936779fb9106691ddf8235d64638130929d0",
+          "reproduced": "f83353fa20ac6d7938b60597c6c0207c0c193660c58b46c3032b4770a1cc7e56",
+          "match": false
+        },
+        "focal_mlp/threshold.json": {
+          "tracked": "ce1f8a1b289947a8c0933ccf7ae67d72d9c2ad2452912862d6026180895f9c87",
+          "reproduced": "e99df76ef180096002f2e0c7e051212c318a658a443b88f91f59463140019b78",
+          "match": false
+        },
+        "selection.json": {
+          "tracked": "32b51f57f1e5afa5d3e49efa0b7d5f8ab860d9d00b97f9291ff9b35d34fc9b69",
+          "reproduced": "37af11e0ec25df64a31ed79fc3b2c2f1f7ec9d402fe6c85cb97c9fbe46a42df7",
+          "match": false
+        },
+        "teammate_logreg/config.json": {
+          "tracked": "e89a5748086b6ef1e528b2667fe7c11c3f3115962df53d022c9925ef898af6d4",
+          "reproduced": "e89a5748086b6ef1e528b2667fe7c11c3f3115962df53d022c9925ef898af6d4",
+          "match": true
+        },
+        "teammate_logreg/history.json": {
+          "tracked": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "reproduced": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "match": true
+        },
+        "teammate_logreg/model.pkl": {
+          "tracked": "2319f9f1ad2fa696aa38fa329b4ea6f385c36bf36442af32043226206a2c9087",
+          "reproduced": "376c365af29a54980363fdf6bf6e7c7d2a9cb2f7854ba5c852ac3c9f475f7436",
+          "match": false
+        },
+        "teammate_logreg/selection.parquet": {
+          "tracked": "5395c545df2491410548d37f5d49182e1e6d6905b5f2f144c089bb9f7d062e50",
+          "reproduced": "2fa869e94bb5236657fa540a264a01dcb198c8e440a7d9054634f2eb270cd840",
+          "match": false
+        },
+        "teammate_logreg/threshold.json": {
+          "tracked": "9352a186b0a3ef7ca69d75b5e0e945cc13085d2009f27ff00038c3fe9ae99afd",
+          "reproduced": "52701c02b8d1739703ac2fb8466cd4801fe36b22a527a9f35ac1d724a46ed2b0",
+          "match": false
+        },
+        "teammate_mlp/config.json": {
+          "tracked": "13400ab49a06c53fb37de64df1bd1ac02a6f7dfff6f7abac6f46c84141bc3899",
+          "reproduced": "13400ab49a06c53fb37de64df1bd1ac02a6f7dfff6f7abac6f46c84141bc3899",
+          "match": true
+        },
+        "teammate_mlp/history.json": {
+          "tracked": "702bfbeeaac6ab9b4c587966d067276e629afccba818544aafc7849596b4cbf2",
+          "reproduced": "6c0b779ba8c6cbd8e046975c6653f0d275206225d76fd745ddaf80004363e82f",
+          "match": false
+        },
+        "teammate_mlp/model.pt": {
+          "tracked": "b1a5d2ceadfbe71eac91617de28846c4f1138969a3f7ae08260489ac32ce5bd4",
+          "reproduced": "444fd759f3b2180a25028211695d1539f427dab3df67af6aa2335912458c5677",
+          "match": false
+        },
+        "teammate_mlp/selection.parquet": {
+          "tracked": "514338138a5e4caa650a7cdff7385f9682a42b9ae26b1c505b98d80d779571c4",
+          "reproduced": "b055a19495ff07f97e8b66f790ade8efcef5f396907cfd6ae6107b369468ed28",
+          "match": false
+        },
+        "teammate_mlp/threshold.json": {
+          "tracked": "ddf5da325b31c198a4f6a334b1b13e8eeb248cdaf52e87dfd87ed1de06e01244",
+          "reproduced": "1e04135ea24ab3ff9085e484c7a92da64a0c0f6f158227e27e9f1a5efcfd7f13",
+          "match": false
+        }
+      }
+    },
+    "s2_historical_predictions": {
+      "payloads": 6,
+      "matching": 1,
+      "rows": {
+        "all_driver_logreg.parquet": {
+          "tracked": "02f215191072cac53c3bc01cd0c9c25a06e176e23d7f7f3d6c3c09da4b88170a",
+          "reproduced": "db9809a1d8b699c6cb9f824bd64c0c06751339a0d956daa6a5a4ddaded535ee3",
+          "match": false
+        },
+        "constant.parquet": {
+          "tracked": "8ec217e6f4faf26a6d5b6d917cba2ca29d8f950d0bdef8f589fe220847dc9418",
+          "reproduced": "8ec217e6f4faf26a6d5b6d917cba2ca29d8f950d0bdef8f589fe220847dc9418",
+          "match": true
+        },
+        "focal_logreg.parquet": {
+          "tracked": "1536d7d39dafb59c24cdb1b6d45d8a3fed81e99cdf1ff195334764402a44989a",
+          "reproduced": "8e38ee54f33cd703339f50de55b668be141d659f417bc1c712a50542f41e55b4",
+          "match": false
+        },
+        "focal_mlp.parquet": {
+          "tracked": "124d88272cc3b6951989abc1b40b349b6cb35ae6d148e9120b82472aa2ed4c5d",
+          "reproduced": "a9ee5658458a2b6fabf3c454b693f65e35ffc00ba2674466abe3fe98638f413f",
+          "match": false
+        },
+        "teammate_logreg.parquet": {
+          "tracked": "d94503765fda118ec6356af8824205db0a04030f0c3c38bdfccb2808d84f27bb",
+          "reproduced": "51c08aa190336ed12b5b2e71d7cdbc476b9341c4e01974d82387ad5cdd677225",
+          "match": false
+        },
+        "teammate_mlp.parquet": {
+          "tracked": "4f442910e2bff4b4ae138a35dd1f20f01673dceabeacee0727221d82815ca921",
+          "reproduced": "7e07a3b4c412c77eca169f6628bc99647f38a7f88892840657dec5b6348a8a63",
+          "match": false
+        }
+      }
+    },
+    "s3_inputs": {
+      "payloads": 9,
+      "matching": 9,
+      "rows": {
+        "coverage.json": {
+          "tracked": "3b23f4483d65a93fd97ead3bf36cafed2335d82155082c20d7efb1b8509e8296",
+          "reproduced": "3b23f4483d65a93fd97ead3bf36cafed2335d82155082c20d7efb1b8509e8296",
+          "match": true
+        },
+        "features.parquet": {
+          "tracked": "9e2775eb755c11e9b7f42fdf1030c178c0b50e4f9c34f405b19f679527581cf9",
+          "reproduced": "9e2775eb755c11e9b7f42fdf1030c178c0b50e4f9c34f405b19f679527581cf9",
+          "match": true
+        },
+        "history17/preprocess.json": {
+          "tracked": "0e205b9de6be44075f4c5c17f73cc231e5bbcb8e6ec1b7d888b18567c3030b6c",
+          "reproduced": "0e205b9de6be44075f4c5c17f73cc231e5bbcb8e6ec1b7d888b18567c3030b6c",
+          "match": true
+        },
+        "history17/samples.parquet": {
+          "tracked": "50845b9192a789f781f88ae50ab3b67f1ba626b0d4f205724ee0204485591b34",
+          "reproduced": "50845b9192a789f781f88ae50ab3b67f1ba626b0d4f205724ee0204485591b34",
+          "match": true
+        },
+        "history17/tabular.npz": {
+          "tracked": "ebf8bbfe87f2ff3e649977d02fc11cbf8e2ef0684797c88f86262c34d9afdf73",
+          "reproduced": "ebf8bbfe87f2ff3e649977d02fc11cbf8e2ef0684797c88f86262c34d9afdf73",
+          "match": true
+        },
+        "traffic17/preprocess.json": {
+          "tracked": "07c7dddc1d181a357e9ef4ab676fcf328c7313ef9e50b53787b7f7c6b0fc1683",
+          "reproduced": "07c7dddc1d181a357e9ef4ab676fcf328c7313ef9e50b53787b7f7c6b0fc1683",
+          "match": true
+        },
+        "traffic17/samples.parquet": {
+          "tracked": "50845b9192a789f781f88ae50ab3b67f1ba626b0d4f205724ee0204485591b34",
+          "reproduced": "50845b9192a789f781f88ae50ab3b67f1ba626b0d4f205724ee0204485591b34",
+          "match": true
+        },
+        "traffic17/tabular.npz": {
+          "tracked": "9ca7534d04ddf89b4b2c548677f104e224d3c61770e4028a096e8e5393d93086",
+          "reproduced": "9ca7534d04ddf89b4b2c548677f104e224d3c61770e4028a096e8e5393d93086",
+          "match": true
+        },
+        "visits.json": {
+          "tracked": "aa21eba31a4c52c5ab1488fb6aba2cfa32a981d324da849027e9b8eba541172c",
+          "reproduced": "aa21eba31a4c52c5ab1488fb6aba2cfa32a981d324da849027e9b8eba541172c",
+          "match": true
+        }
+      }
+    },
+    "s3_frozen": {
+      "payloads": 21,
+      "matching": 8,
+      "rows": {
+        "history_logreg/config.json": {
+          "tracked": "09b91984a511615b6b04a2bb8d9954a5c48efea75edd6bcf989d4080d61e6b1f",
+          "reproduced": "09b91984a511615b6b04a2bb8d9954a5c48efea75edd6bcf989d4080d61e6b1f",
+          "match": true
+        },
+        "history_logreg/history.json": {
+          "tracked": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "reproduced": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "match": true
+        },
+        "history_logreg/model.pkl": {
+          "tracked": "bf30c2576e3564dc49a00ae5e273d56bae4fcdb9cd9a46a2ed4fe139ef8f0991",
+          "reproduced": "e37a178474e80f82f37851487d44a26e266a12144583be8f856854a02985a703",
+          "match": false
+        },
+        "history_logreg/selection.parquet": {
+          "tracked": "f3e3981af31722dfba32bd7be7afdef37915a8c37cc27b8c88dfdc0b76f9dd62",
+          "reproduced": "e02d030a36b5526e3548a203f03ad1a48517ad3cfb5068ec26a9e0435340fc39",
+          "match": false
+        },
+        "history_logreg/threshold.json": {
+          "tracked": "3a3eb55f65c7260bd1423b4ebac7e1e72e24eb9efc8590e2daf09a8e4543c2f1",
+          "reproduced": "4515e80222a3118e9476290fe046d57e821a35ee79786435ce302cebe47654b3",
+          "match": false
+        },
+        "history_mlp/config.json": {
+          "tracked": "14699f3591a984b04a64e0cd286fbcccd90cb5d39137c8362f06405663ed1f9f",
+          "reproduced": "14699f3591a984b04a64e0cd286fbcccd90cb5d39137c8362f06405663ed1f9f",
+          "match": true
+        },
+        "history_mlp/history.json": {
+          "tracked": "ab9e632578c9c982fb1d0564a0ca5c60f3f8bfe192b895a9836a9bc365933206",
+          "reproduced": "7dbaaaab082547ec962be90a68ff32e02dc4815e66a914e15e32af2beeca295a",
+          "match": false
+        },
+        "history_mlp/model.pt": {
+          "tracked": "6be644dc2d321e33b19d5d260c5b357e470957efa0df85e5dafb938d665d827b",
+          "reproduced": "675d2667ea2b5fdecd5ffc26195d57380bf69402e15165dd356dde2da356973b",
+          "match": false
+        },
+        "history_mlp/selection.parquet": {
+          "tracked": "a5bb34189c28153b108a419e582e2bb9b126ddad65ea4d2320cb10ec5f5aebfe",
+          "reproduced": "781c1380adee5a5260da97a95ba2fddc3e64e743a85dc69857ebbd71782ccbc8",
+          "match": false
+        },
+        "history_mlp/threshold.json": {
+          "tracked": "c7d7c34bf2def88af3e147443336330136fe6b3b6f5ac2c87a453790f0bccf76",
+          "reproduced": "c7d7c34bf2def88af3e147443336330136fe6b3b6f5ac2c87a453790f0bccf76",
+          "match": true
+        },
+        "selection.json": {
+          "tracked": "576a620180486e84ca8a42321afaa5886371ac7596575b60917530cfb75865a8",
+          "reproduced": "ca9c66e8eba4f8b4eaf8fab7277363bf84bf98e7b9a6f58ac9a7c4e86207c62d",
+          "match": false
+        },
+        "traffic_logreg/config.json": {
+          "tracked": "ac719db2af37981ca5cd9a08409a1ab4799846abb5b804679077b57fa4daa2af",
+          "reproduced": "ac719db2af37981ca5cd9a08409a1ab4799846abb5b804679077b57fa4daa2af",
+          "match": true
+        },
+        "traffic_logreg/history.json": {
+          "tracked": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "reproduced": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "match": true
+        },
+        "traffic_logreg/model.pkl": {
+          "tracked": "b76ecc67c957e2ce16e96505f2b9c33d0caaa1827949fdd33d290c6b81bb0171",
+          "reproduced": "2f31e4ea038d9a1a89998197ba0181770a9d8744d19c29e8ce2804fa626cf4ab",
+          "match": false
+        },
+        "traffic_logreg/selection.parquet": {
+          "tracked": "1a0948b6cd37c7684692ab3cfe116e6565b6e5e2dacc94dc3e3722e6725be7ac",
+          "reproduced": "9c8fb2bbd5edbc0c72122677174a06a6f5b1e140101bca841554b4b9c2015113",
+          "match": false
+        },
+        "traffic_logreg/threshold.json": {
+          "tracked": "ce8b52d2491acf7730ce127cd23da7d4585fd22a0ea2b93d349bc1a0f9a27376",
+          "reproduced": "48926400189c172017b22d2a4de2a7600db6fd42512fc3e5006c71aa5ac96320",
+          "match": false
+        },
+        "traffic_mlp/config.json": {
+          "tracked": "97eff4a1e13b7428683ff1d630c59ce81d11ef57d3a5e2ea68b3790004e46e5f",
+          "reproduced": "97eff4a1e13b7428683ff1d630c59ce81d11ef57d3a5e2ea68b3790004e46e5f",
+          "match": true
+        },
+        "traffic_mlp/history.json": {
+          "tracked": "f5fb159f05b807804efabeda632813c2708aad8175f2a5b3eb4261062d5d5355",
+          "reproduced": "c5ab4c6f5ee58ab46463217b894d739e66ddff0ebdc28e5f7633a910a5bf3f95",
+          "match": false
+        },
+        "traffic_mlp/model.pt": {
+          "tracked": "d065556e90d18a9a2011ae0f2137116f42717ac7c4e6f6073ca0b4cc66ff12c2",
+          "reproduced": "a14ca66ee5a52f2db9e0ab82deb759bc6b3d6fd4aebaa534d85d9dc123a5799d",
+          "match": false
+        },
+        "traffic_mlp/selection.parquet": {
+          "tracked": "c11ffe4895acc70492bead36f2852abff45e467314f16fa0cc3121e31181d9a0",
+          "reproduced": "de493f18b0274ea32dbf47ba9aa45f2e4aa4f5b5b0178c7fe858ca14cc44d226",
+          "match": false
+        },
+        "traffic_mlp/threshold.json": {
+          "tracked": "8d46ccb96221a33e3a854e1106ed1e65c3c0d56be3cf5b2530e848f5feb266ca",
+          "reproduced": "8d46ccb96221a33e3a854e1106ed1e65c3c0d56be3cf5b2530e848f5feb266ca",
+          "match": true
+        }
+      }
+    }
+  },
+  "source_hashes": {
+    "s2_inputs": {
+      "payloads": 21,
+      "matching": 21,
+      "rows": {
+        "configs/v2/s2.yaml": {
+          "tracked": "577401b8664d306a971711a528c5cc6044bef4b7ec25a5ca08600dfc7f2fe300",
+          "reproduced": "577401b8664d306a971711a528c5cc6044bef4b7ec25a5ca08600dfc7f2fe300",
+          "match": true
+        },
+        "data/raw/v1/manifest.json": {
+          "tracked": "36ee960d81516ad4c3a4b514686d13da667f393868d567b39c99557ea376f0f5",
+          "reproduced": "36ee960d81516ad4c3a4b514686d13da667f393868d567b39c99557ea376f0f5",
+          "match": true
+        },
+        "manifests/data.json": {
+          "tracked": "36ee960d81516ad4c3a4b514686d13da667f393868d567b39c99557ea376f0f5",
+          "reproduced": "36ee960d81516ad4c3a4b514686d13da667f393868d567b39c99557ea376f0f5",
+          "match": true
+        },
+        "manifests/driver-team-v1.csv": {
+          "tracked": "307c6d754a9f8335d4f34d50443b442c828dda6073e706885803b5d806819fce",
+          "reproduced": "307c6d754a9f8335d4f34d50443b442c828dda6073e706885803b5d806819fce",
+          "match": true
+        },
+        "manifests/splits.json": {
+          "tracked": "05efbae6fd27b2aad08daa7da4ac70bc55f502556e91e1b2bd574e1afbeab6a6",
+          "reproduced": "05efbae6fd27b2aad08daa7da4ac70bc55f502556e91e1b2bd574e1afbeab6a6",
+          "match": true
+        },
+        "reports/single-driver-v2/S2-protocol.md": {
+          "tracked": "e9869791b2a827d3caed534d5ad9c582008b70802f09600831fda160008b45c3",
+          "reproduced": "e9869791b2a827d3caed534d5ad9c582008b70802f09600831fda160008b45c3",
+          "match": true
+        },
+        "src/pitstop/contracts.py": {
+          "tracked": "3a8b86566a3a26fa1822c33b45c6271de594d8f6e60c7969798f396fbe5abcf5",
+          "reproduced": "3a8b86566a3a26fa1822c33b45c6271de594d8f6e60c7969798f396fbe5abcf5",
+          "match": true
+        },
+        "src/pitstop/dataset.py": {
+          "tracked": "769e8df60c49237b706dd6500fe162451db22da38ca6a81e8edebdfd1daf9f85",
+          "reproduced": "769e8df60c49237b706dd6500fe162451db22da38ca6a81e8edebdfd1daf9f85",
+          "match": true
+        },
+        "src/pitstop/features.py": {
+          "tracked": "a85e0953e661a38a8d070b449cc98a40ba37e538712db4fc1c6a71abf1cbcb34",
+          "reproduced": "a85e0953e661a38a8d070b449cc98a40ba37e538712db4fc1c6a71abf1cbcb34",
+          "match": true
+        },
+        "src/pitstop/ingest.py": {
+          "tracked": "c406c8247b7b5d7a60f6c361bceb45ca688453de4226dc15a9d1c81408cb401e",
+          "reproduced": "c406c8247b7b5d7a60f6c361bceb45ca688453de4226dc15a9d1c81408cb401e",
+          "match": true
+        },
+        "src/pitstop/labels.py": {
+          "tracked": "42426d7fed3fae3438484df9b3384983886d6d928abb74df49bf7b3e54f2030f",
+          "reproduced": "42426d7fed3fae3438484df9b3384983886d6d928abb74df49bf7b3e54f2030f",
+          "match": true
+        },
+        "src/pitstop/metrics.py": {
+          "tracked": "8f95ad27c9ff087d024c512e92bedacacbc1f20bcf3938be3d7213f95a13911f",
+          "reproduced": "8f95ad27c9ff087d024c512e92bedacacbc1f20bcf3938be3d7213f95a13911f",
+          "match": true
+        },
+        "src/pitstop/models/baselines.py": {
+          "tracked": "d27b3e60843ca51080713dfd7cad7d6090456c3428534be7a404bf8cf1e2a057",
+          "reproduced": "d27b3e60843ca51080713dfd7cad7d6090456c3428534be7a404bf8cf1e2a057",
+          "match": true
+        },
+        "src/pitstop/models/mlp.py": {
+          "tracked": "08d4e3dc084230d88640ba65191588f6dfb5a80a12771e2847c43149589c92e7",
+          "reproduced": "08d4e3dc084230d88640ba65191588f6dfb5a80a12771e2847c43149589c92e7",
+          "match": true
+        },
+        "src/pitstop/predict.py": {
+          "tracked": "a1316e358a57fae12f5b6cf396e38eab4491ab2b28bb5c7f7568caafc5a3d989",
+          "reproduced": "a1316e358a57fae12f5b6cf396e38eab4491ab2b28bb5c7f7568caafc5a3d989",
+          "match": true
+        },
+        "src/pitstop/s2.py": {
+          "tracked": "6afb041f0543a1568c770cc98c00bbfbe4fe644d104003b516b6a86e819d627e",
+          "reproduced": "6afb041f0543a1568c770cc98c00bbfbe4fe644d104003b516b6a86e819d627e",
+          "match": true
+        },
+        "src/pitstop/s2_data.py": {
+          "tracked": "e4f2ca74780865fcdf8130dc22a80be462377c18279e62a082805130bc7bbd94",
+          "reproduced": "e4f2ca74780865fcdf8130dc22a80be462377c18279e62a082805130bc7bbd94",
+          "match": true
+        },
+        "src/pitstop/s2_metrics.py": {
+          "tracked": "9d37427eed64d92cc4114addc03c875188e66968c516fb27874dd3fa77fd215e",
+          "reproduced": "9d37427eed64d92cc4114addc03c875188e66968c516fb27874dd3fa77fd215e",
+          "match": true
+        },
+        "src/pitstop/splits.py": {
+          "tracked": "84afa57208e6a101e89918d3b22be46e9de2831984e438e4fde063a9355dd1b2",
+          "reproduced": "84afa57208e6a101e89918d3b22be46e9de2831984e438e4fde063a9355dd1b2",
+          "match": true
+        },
+        "src/pitstop/train.py": {
+          "tracked": "e9c2f5e9d91fc95f275166ed5c9a696f97dd204408f2f8fb37f06dca54fc7b65",
+          "reproduced": "e9c2f5e9d91fc95f275166ed5c9a696f97dd204408f2f8fb37f06dca54fc7b65",
+          "match": true
+        },
+        "uv.lock": {
+          "tracked": "f5168604c9fc72b587fd83c2360fec5c39cfa8e1a12a653a5f6c12882dcfa9cf",
+          "reproduced": "f5168604c9fc72b587fd83c2360fec5c39cfa8e1a12a653a5f6c12882dcfa9cf",
+          "match": true
+        }
+      }
+    },
+    "s3_inputs": {
+      "payloads": 25,
+      "matching": 18,
+      "rows": {
+        "configs/v2/s2.yaml": {
+          "tracked": "577401b8664d306a971711a528c5cc6044bef4b7ec25a5ca08600dfc7f2fe300",
+          "reproduced": "577401b8664d306a971711a528c5cc6044bef4b7ec25a5ca08600dfc7f2fe300",
+          "match": true
+        },
+        "configs/v2/s3-u2.yaml": {
+          "tracked": null,
+          "reproduced": "67142ab4bde5a464e3978c782fe4a37fa912956cc3cd57e22230b55a05816342",
+          "match": false
+        },
+        "configs/v2/s3.yaml": {
+          "tracked": "8b345bf47c43be9eef801748ba8c2ca1c38c7d82eae5a7fb7d4af6aea37bc051",
+          "reproduced": null,
+          "match": false
+        },
+        "reports/single-driver-v2/S2-inputs.json": {
+          "tracked": "7660eb2ac7c04431662597b4d4fe2305a9e320f4238b5e712e71598cf48b49fe",
+          "reproduced": null,
+          "match": false
+        },
+        "reports/single-driver-v2/S2-models.json": {
+          "tracked": "20c825175d905f8f8a4bdb594aec160ac97969a8bbfd800361a7730a4ff14988",
+          "reproduced": null,
+          "match": false
+        },
+        "reports/single-driver-v2/S3-protocol.md": {
+          "tracked": "515d5a7ccf91f8477a28f27e108d96ae10a39881d91665a444667bac1053e886",
+          "reproduced": "515d5a7ccf91f8477a28f27e108d96ae10a39881d91665a444667bac1053e886",
+          "match": true
+        },
+        "reports/single-driver-v2/U2/S2-inputs.json": {
+          "tracked": null,
+          "reproduced": "50c7ad874988bfce5dd2de8ff680a2e19f34b9be072dc77b109699ca50f86ff3",
+          "match": false
+        },
+        "reports/single-driver-v2/U2/S2-models.json": {
+          "tracked": null,
+          "reproduced": "c34ea5e88dcd0daa4bd20875f4041262ac1214218b733bcebd5b3245ba85631d",
+          "match": false
+        },
+        "src/pitstop/contracts.py": {
+          "tracked": "3a8b86566a3a26fa1822c33b45c6271de594d8f6e60c7969798f396fbe5abcf5",
+          "reproduced": "3a8b86566a3a26fa1822c33b45c6271de594d8f6e60c7969798f396fbe5abcf5",
+          "match": true
+        },
+        "src/pitstop/dataset.py": {
+          "tracked": "769e8df60c49237b706dd6500fe162451db22da38ca6a81e8edebdfd1daf9f85",
+          "reproduced": "769e8df60c49237b706dd6500fe162451db22da38ca6a81e8edebdfd1daf9f85",
+          "match": true
+        },
+        "src/pitstop/features.py": {
+          "tracked": "a85e0953e661a38a8d070b449cc98a40ba37e538712db4fc1c6a71abf1cbcb34",
+          "reproduced": "a85e0953e661a38a8d070b449cc98a40ba37e538712db4fc1c6a71abf1cbcb34",
+          "match": true
+        },
+        "src/pitstop/ingest.py": {
+          "tracked": "c406c8247b7b5d7a60f6c361bceb45ca688453de4226dc15a9d1c81408cb401e",
+          "reproduced": "c406c8247b7b5d7a60f6c361bceb45ca688453de4226dc15a9d1c81408cb401e",
+          "match": true
+        },
+        "src/pitstop/labels.py": {
+          "tracked": "42426d7fed3fae3438484df9b3384983886d6d928abb74df49bf7b3e54f2030f",
+          "reproduced": "42426d7fed3fae3438484df9b3384983886d6d928abb74df49bf7b3e54f2030f",
+          "match": true
+        },
+        "src/pitstop/metrics.py": {
+          "tracked": "8f95ad27c9ff087d024c512e92bedacacbc1f20bcf3938be3d7213f95a13911f",
+          "reproduced": "8f95ad27c9ff087d024c512e92bedacacbc1f20bcf3938be3d7213f95a13911f",
+          "match": true
+        },
+        "src/pitstop/models/baselines.py": {
+          "tracked": "d27b3e60843ca51080713dfd7cad7d6090456c3428534be7a404bf8cf1e2a057",
+          "reproduced": "d27b3e60843ca51080713dfd7cad7d6090456c3428534be7a404bf8cf1e2a057",
+          "match": true
+        },
+        "src/pitstop/models/mlp.py": {
+          "tracked": "08d4e3dc084230d88640ba65191588f6dfb5a80a12771e2847c43149589c92e7",
+          "reproduced": "08d4e3dc084230d88640ba65191588f6dfb5a80a12771e2847c43149589c92e7",
+          "match": true
+        },
+        "src/pitstop/predict.py": {
+          "tracked": "a1316e358a57fae12f5b6cf396e38eab4491ab2b28bb5c7f7568caafc5a3d989",
+          "reproduced": "a1316e358a57fae12f5b6cf396e38eab4491ab2b28bb5c7f7568caafc5a3d989",
+          "match": true
+        },
+        "src/pitstop/s2.py": {
+          "tracked": "6afb041f0543a1568c770cc98c00bbfbe4fe644d104003b516b6a86e819d627e",
+          "reproduced": "6afb041f0543a1568c770cc98c00bbfbe4fe644d104003b516b6a86e819d627e",
+          "match": true
+        },
+        "src/pitstop/s2_data.py": {
+          "tracked": "e4f2ca74780865fcdf8130dc22a80be462377c18279e62a082805130bc7bbd94",
+          "reproduced": "e4f2ca74780865fcdf8130dc22a80be462377c18279e62a082805130bc7bbd94",
+          "match": true
+        },
+        "src/pitstop/s2_metrics.py": {
+          "tracked": "9d37427eed64d92cc4114addc03c875188e66968c516fb27874dd3fa77fd215e",
+          "reproduced": "9d37427eed64d92cc4114addc03c875188e66968c516fb27874dd3fa77fd215e",
+          "match": true
+        },
+        "src/pitstop/s3.py": {
+          "tracked": "08e7b64c583fedde1c26f9645d107a50391ed3ab8533cdc94c5ae31bb684adec",
+          "reproduced": "483da9dffd869d42106d32521b7dabaaec60586b89e85ce336d2d36045342fd2",
+          "match": false
+        },
+        "src/pitstop/s3_data.py": {
+          "tracked": "a227f3c96fda7e42f01211b6e6621111e949eeafab67aab3568bf1e97b030e51",
+          "reproduced": "a227f3c96fda7e42f01211b6e6621111e949eeafab67aab3568bf1e97b030e51",
+          "match": true
+        },
+        "src/pitstop/splits.py": {
+          "tracked": "84afa57208e6a101e89918d3b22be46e9de2831984e438e4fde063a9355dd1b2",
+          "reproduced": "84afa57208e6a101e89918d3b22be46e9de2831984e438e4fde063a9355dd1b2",
+          "match": true
+        },
+        "src/pitstop/train.py": {
+          "tracked": "e9c2f5e9d91fc95f275166ed5c9a696f97dd204408f2f8fb37f06dca54fc7b65",
+          "reproduced": "e9c2f5e9d91fc95f275166ed5c9a696f97dd204408f2f8fb37f06dca54fc7b65",
+          "match": true
+        },
+        "uv.lock": {
+          "tracked": "f5168604c9fc72b587fd83c2360fec5c39cfa8e1a12a653a5f6c12882dcfa9cf",
+          "reproduced": "f5168604c9fc72b587fd83c2360fec5c39cfa8e1a12a653a5f6c12882dcfa9cf",
+          "match": true
+        }
+      }
+    }
+  },
+  "s2_models": {
+    "constant": {
+      "selection_2024": {
+        "tracked": {
+          "threshold": 0.03203416978109984,
+          "average_precision": 0.02676864244741874,
+          "f1": 0.052141527001862205,
+          "episodes": {
+            "alerts": 20,
+            "stops": 28,
+            "detected": 0,
+            "missed": 28,
+            "false_alarms": 20,
+            "timely": 0
+          }
+        },
+        "reproduced": {
+          "threshold": 0.03203416978109984,
+          "average_precision": 0.02676864244741874,
+          "f1": 0.052141527001862205,
+          "episodes": {
+            "alerts": 20,
+            "stops": 28,
+            "detected": 0,
+            "missed": 28,
+            "false_alarms": 20,
+            "timely": 0
+          }
+        },
+        "same_at_3_decimals": {
+          "threshold": true,
+          "average_precision": true,
+          "f1": true
+        },
+        "episodes_identical": true
+      },
+      "historical_2025_r1_12": {
+        "tracked": {
+          "threshold": 0.03203416978109984,
+          "average_precision": 0.03112033195020747,
+          "f1": 0.06036217303822938,
+          "episodes": {
+            "alerts": 9,
+            "stops": 15,
+            "detected": 0,
+            "missed": 15,
+            "false_alarms": 9,
+            "timely": 0
+          }
+        },
+        "reproduced": {
+          "threshold": 0.03203416978109984,
+          "average_precision": 0.03112033195020747,
+          "f1": 0.06036217303822938,
+          "episodes": {
+            "alerts": 9,
+            "stops": 15,
+            "detected": 0,
+            "missed": 15,
+            "false_alarms": 9,
+            "timely": 0
+          }
+        },
+        "same_at_3_decimals": {
+          "threshold": true,
+          "average_precision": true,
+          "f1": true
+        },
+        "episodes_identical": true
+      }
+    },
+    "all_driver_logreg": {
+      "selection_2024": {
+        "tracked": {
+          "threshold": 0.17519846558570862,
+          "average_precision": 0.16057566817606306,
+          "f1": 0.23999999999999996,
+          "episodes": {
+            "alerts": 10,
+            "stops": 28,
+            "detected": 8,
+            "missed": 20,
+            "false_alarms": 2,
+            "timely": 3
+          }
+        },
+        "reproduced": {
+          "threshold": 0.17519813776016235,
+          "average_precision": 0.16057566817606306,
+          "f1": 0.23999999999999996,
+          "episodes": {
+            "alerts": 10,
+            "stops": 28,
+            "detected": 8,
+            "missed": 20,
+            "false_alarms": 2,
+            "timely": 3
+          }
+        },
+        "same_at_3_decimals": {
+          "threshold": true,
+          "average_precision": true,
+          "f1": true
+        },
+        "episodes_identical": true
+      },
+      "historical_2025_r1_12": {
+        "tracked": {
+          "threshold": 0.17519846558570862,
+          "average_precision": 0.17343865010609216,
+          "f1": 0.07407407407407407,
+          "episodes": {
+            "alerts": 3,
+            "stops": 15,
+            "detected": 2,
+            "missed": 13,
+            "false_alarms": 1,
+            "timely": 0
+          }
+        },
+        "reproduced": {
+          "threshold": 0.17519813776016235,
+          "average_precision": 0.17343865010609216,
+          "f1": 0.07407407407407407,
+          "episodes": {
+            "alerts": 3,
+            "stops": 15,
+            "detected": 2,
+            "missed": 13,
+            "false_alarms": 1,
+            "timely": 0
+          }
+        },
+        "same_at_3_decimals": {
+          "threshold": true,
+          "average_precision": true,
+          "f1": true
+        },
+        "episodes_identical": true
+      }
+    },
+    "focal_logreg": {
+      "selection_2024": {
+        "tracked": {
+          "threshold": 0.17746342718601227,
+          "average_precision": 0.16963508616222533,
+          "f1": 0.2641509433962264,
+          "episodes": {
+            "alerts": 9,
+            "stops": 28,
+            "detected": 8,
+            "missed": 20,
+            "false_alarms": 1,
+            "timely": 3
+          }
+        },
+        "reproduced": {
+          "threshold": 0.17744383215904236,
+          "average_precision": 0.16963508616222533,
+          "f1": 0.2641509433962264,
+          "episodes": {
+            "alerts": 9,
+            "stops": 28,
+            "detected": 8,
+            "missed": 20,
+            "false_alarms": 1,
+            "timely": 3
+          }
+        },
+        "same_at_3_decimals": {
+          "threshold": true,
+          "average_precision": true,
+          "f1": true
+        },
+        "episodes_identical": true
+      },
+      "historical_2025_r1_12": {
+        "tracked": {
+          "threshold": 0.17746342718601227,
+          "average_precision": 0.16079288728285115,
+          "f1": 0.07142857142857144,
+          "episodes": {
+            "alerts": 1,
+            "stops": 15,
+            "detected": 0,
+            "missed": 15,
+            "false_alarms": 1,
+            "timely": 0
+          }
+        },
+        "reproduced": {
+          "threshold": 0.17744383215904236,
+          "average_precision": 0.16081140580136966,
+          "f1": 0.07142857142857144,
+          "episodes": {
+            "alerts": 1,
+            "stops": 15,
+            "detected": 0,
+            "missed": 15,
+            "false_alarms": 1,
+            "timely": 0
+          }
+        },
+        "same_at_3_decimals": {
+          "threshold": true,
+          "average_precision": true,
+          "f1": true
+        },
+        "episodes_identical": true
+      }
+    },
+    "focal_mlp": {
+      "selection_2024": {
+        "tracked": {
+          "threshold": 0.13376082479953766,
+          "average_precision": 0.1951260020171663,
+          "f1": 0.28571428571428575,
+          "episodes": {
+            "alerts": 7,
+            "stops": 28,
+            "detected": 7,
+            "missed": 21,
+            "false_alarms": 0,
+            "timely": 3
+          }
+        },
+        "reproduced": {
+          "threshold": 0.13376083970069885,
+          "average_precision": 0.1951260020171663,
+          "f1": 0.28571428571428575,
+          "episodes": {
+            "alerts": 7,
+            "stops": 28,
+            "detected": 7,
+            "missed": 21,
+            "false_alarms": 0,
+            "timely": 3
+          }
+        },
+        "same_at_3_decimals": {
+          "threshold": true,
+          "average_precision": true,
+          "f1": true
+        },
+        "episodes_identical": true
+      },
+      "historical_2025_r1_12": {
+        "tracked": {
+          "threshold": 0.13376082479953766,
+          "average_precision": 0.20680438139607402,
+          "f1": 0.08333333333333334,
+          "episodes": {
+            "alerts": 3,
+            "stops": 15,
+            "detected": 0,
+            "missed": 15,
+            "false_alarms": 3,
+            "timely": 0
+          }
+        },
+        "reproduced": {
+          "threshold": 0.13376083970069885,
+          "average_precision": 0.20680438139607402,
+          "f1": 0.08333333333333334,
+          "episodes": {
+            "alerts": 3,
+            "stops": 15,
+            "detected": 0,
+            "missed": 15,
+            "false_alarms": 3,
+            "timely": 0
+          }
+        },
+        "same_at_3_decimals": {
+          "threshold": true,
+          "average_precision": true,
+          "f1": true
+        },
+        "episodes_identical": true
+      }
+    },
+    "teammate_logreg": {
+      "selection_2024": {
+        "tracked": {
+          "threshold": 0.18854212760925293,
+          "average_precision": 0.159747122864193,
+          "f1": 0.25,
+          "episodes": {
+            "alerts": 8,
+            "stops": 28,
+            "detected": 6,
+            "missed": 22,
+            "false_alarms": 2,
+            "timely": 3
+          }
+        },
+        "reproduced": {
+          "threshold": 0.18884529173374176,
+          "average_precision": 0.15972590172353368,
+          "f1": 0.25,
+          "episodes": {
+            "alerts": 8,
+            "stops": 28,
+            "detected": 6,
+            "missed": 22,
+            "false_alarms": 2,
+            "timely": 3
+          }
+        },
+        "same_at_3_decimals": {
+          "threshold": true,
+          "average_precision": true,
+          "f1": true
+        },
+        "episodes_identical": true
+      },
+      "historical_2025_r1_12": {
+        "tracked": {
+          "threshold": 0.18854212760925293,
+          "average_precision": 0.16698437025666127,
+          "f1": 0.14285714285714288,
+          "episodes": {
+            "alerts": 2,
+            "stops": 15,
+            "detected": 1,
+            "missed": 14,
+            "false_alarms": 1,
+            "timely": 1
+          }
+        },
+        "reproduced": {
+          "threshold": 0.18884529173374176,
+          "average_precision": 0.16707082104745058,
+          "f1": 0.14285714285714288,
+          "episodes": {
+            "alerts": 2,
+            "stops": 15,
+            "detected": 1,
+            "missed": 14,
+            "false_alarms": 1,
+            "timely": 1
+          }
+        },
+        "same_at_3_decimals": {
+          "threshold": true,
+          "average_precision": true,
+          "f1": true
+        },
+        "episodes_identical": true
+      }
+    },
+    "teammate_mlp": {
+      "selection_2024": {
+        "tracked": {
+          "threshold": 0.1779857575893402,
+          "average_precision": 0.18389754983020629,
+          "f1": 0.2941176470588235,
+          "episodes": {
+            "alerts": 12,
+            "stops": 28,
+            "detected": 8,
+            "missed": 20,
+            "false_alarms": 4,
+            "timely": 4
+          }
+        },
+        "reproduced": {
+          "threshold": 0.1779857724905014,
+          "average_precision": 0.18389754983020629,
+          "f1": 0.2941176470588235,
+          "episodes": {
+            "alerts": 12,
+            "stops": 28,
+            "detected": 8,
+            "missed": 20,
+            "false_alarms": 4,
+            "timely": 4
+          }
+        },
+        "same_at_3_decimals": {
+          "threshold": true,
+          "average_precision": true,
+          "f1": true
+        },
+        "episodes_identical": true
+      },
+      "historical_2025_r1_12": {
+        "tracked": {
+          "threshold": 0.1779857575893402,
+          "average_precision": 0.18912916845567734,
+          "f1": 0.1379310344827586,
+          "episodes": {
+            "alerts": 6,
+            "stops": 15,
+            "detected": 2,
+            "missed": 13,
+            "false_alarms": 4,
+            "timely": 1
+          }
+        },
+        "reproduced": {
+          "threshold": 0.1779857724905014,
+          "average_precision": 0.18912916845567734,
+          "f1": 0.1379310344827586,
+          "episodes": {
+            "alerts": 6,
+            "stops": 15,
+            "detected": 2,
+            "missed": 13,
+            "false_alarms": 4,
+            "timely": 1
+          }
+        },
+        "same_at_3_decimals": {
+          "threshold": true,
+          "average_precision": true,
+          "f1": true
+        },
+        "episodes_identical": true
+      }
+    }
+  },
+  "s3_models": {
+    "history_logreg": {
+      "selection_2024": {
+        "tracked": {
+          "threshold": 0.1780996173620224,
+          "average_precision": 0.17109101257181195,
+          "f1": 0.27450980392156865,
+          "episodes": {
+            "alerts": 9,
+            "stops": 28,
+            "detected": 8,
+            "missed": 20,
+            "false_alarms": 1,
+            "timely": 3
+          }
+        },
+        "reproduced": {
+          "threshold": 0.17811661958694458,
+          "average_precision": 0.17109101257181195,
+          "f1": 0.27450980392156865,
+          "episodes": {
+            "alerts": 9,
+            "stops": 28,
+            "detected": 8,
+            "missed": 20,
+            "false_alarms": 1,
+            "timely": 3
+          }
+        },
+        "same_at_3_decimals": {
+          "threshold": true,
+          "average_precision": true,
+          "f1": true
+        },
+        "episodes_identical": true
+      }
+    },
+    "history_mlp": {
+      "selection_2024": {
+        "tracked": {
+          "threshold": 0.19788724184036255,
+          "average_precision": 0.17967084009854464,
+          "f1": 0.28,
+          "episodes": {
+            "alerts": 7,
+            "stops": 28,
+            "detected": 7,
+            "missed": 21,
+            "false_alarms": 0,
+            "timely": 2
+          }
+        },
+        "reproduced": {
+          "threshold": 0.19788724184036255,
+          "average_precision": 0.17967084009854464,
+          "f1": 0.28,
+          "episodes": {
+            "alerts": 7,
+            "stops": 28,
+            "detected": 7,
+            "missed": 21,
+            "false_alarms": 0,
+            "timely": 2
+          }
+        },
+        "same_at_3_decimals": {
+          "threshold": true,
+          "average_precision": true,
+          "f1": true
+        },
+        "episodes_identical": true
+      }
+    },
+    "traffic_logreg": {
+      "selection_2024": {
+        "tracked": {
+          "threshold": 0.26828789710998535,
+          "average_precision": 0.1692161356091374,
+          "f1": 0.3111111111111111,
+          "episodes": {
+            "alerts": 11,
+            "stops": 28,
+            "detected": 9,
+            "missed": 19,
+            "false_alarms": 2,
+            "timely": 7
+          }
+        },
+        "reproduced": {
+          "threshold": 0.26827672123908997,
+          "average_precision": 0.1692161356091374,
+          "f1": 0.3111111111111111,
+          "episodes": {
+            "alerts": 11,
+            "stops": 28,
+            "detected": 9,
+            "missed": 19,
+            "false_alarms": 2,
+            "timely": 7
+          }
+        },
+        "same_at_3_decimals": {
+          "threshold": true,
+          "average_precision": true,
+          "f1": true
+        },
+        "episodes_identical": true
+      }
+    },
+    "traffic_mlp": {
+      "selection_2024": {
+        "tracked": {
+          "threshold": 0.2430317997932434,
+          "average_precision": 0.1756622433611676,
+          "f1": 0.32558139534883723,
+          "episodes": {
+            "alerts": 10,
+            "stops": 28,
+            "detected": 9,
+            "missed": 19,
+            "false_alarms": 1,
+            "timely": 7
+          }
+        },
+        "reproduced": {
+          "threshold": 0.2430317997932434,
+          "average_precision": 0.1756622433611676,
+          "f1": 0.32558139534883723,
+          "episodes": {
+            "alerts": 10,
+            "stops": 28,
+            "detected": 9,
+            "missed": 19,
+            "false_alarms": 1,
+            "timely": 7
+          }
+        },
+        "same_at_3_decimals": {
+          "threshold": true,
+          "average_precision": true,
+          "f1": true
+        },
+        "episodes_identical": true
+      }
+    }
+  },
+  "s3_frozen_s2_baselines": {
+    "focal_mlp": {
+      "tracked": {
+        "threshold": 0.13376082479953766,
+        "average_precision": 0.1951260020171663,
+        "f1": 0.28571428571428575,
+        "episodes": {
+          "alerts": 7,
+          "stops": 28,
+          "detected": 7,
+          "missed": 21,
+          "false_alarms": 0,
+          "timely": 3
+        }
+      },
+      "reproduced": {
+        "threshold": 0.13376083970069885,
+        "average_precision": 0.1951260020171663,
+        "f1": 0.28571428571428575,
+        "episodes": {
+          "alerts": 7,
+          "stops": 28,
+          "detected": 7,
+          "missed": 21,
+          "false_alarms": 0,
+          "timely": 3
+        }
+      },
+      "same_at_3_decimals": {
+        "threshold": true,
+        "average_precision": true,
+        "f1": true
+      },
+      "episodes_identical": true
+    },
+    "focal_logreg": {
+      "tracked": {
+        "threshold": 0.17746342718601227,
+        "average_precision": 0.16963508616222533,
+        "f1": 0.2641509433962264,
+        "episodes": {
+          "alerts": 9,
+          "stops": 28,
+          "detected": 8,
+          "missed": 20,
+          "false_alarms": 1,
+          "timely": 3
+        }
+      },
+      "reproduced": {
+        "threshold": 0.17744383215904236,
+        "average_precision": 0.16963508616222533,
+        "f1": 0.2641509433962264,
+        "episodes": {
+          "alerts": 9,
+          "stops": 28,
+          "detected": 8,
+          "missed": 20,
+          "false_alarms": 1,
+          "timely": 3
+        }
+      },
+      "same_at_3_decimals": {
+        "threshold": true,
+        "average_precision": true,
+        "f1": true
+      },
+      "episodes_identical": true
+    }
+  },
+  "record_differences": {
+    "S2-inputs.json": {
+      "missing_or_changed_structure": [],
+      "non_float_differences": [],
+      "hash_differences": [],
+      "threshold_ap_f1_differences": [],
+      "other_float_differences": {
+        "count": 0,
+        "max_abs_diff": 0.0,
+        "differ_at_3_decimals": []
+      }
+    },
+    "S2-models.json": {
+      "missing_or_changed_structure": [],
+      "non_float_differences": [],
+      "hash_differences": [
+        {
+          "field": "inputs_sha256",
+          "tracked": "7660eb2ac7c04431662597b4d4fe2305a9e320f4238b5e712e71598cf48b49fe",
+          "reproduced": "50c7ad874988bfce5dd2de8ff680a2e19f34b9be072dc77b109699ca50f86ff3"
+        }
+      ],
+      "threshold_ap_f1_differences": [
+        {
+          "field": "models.all_driver_logreg.threshold.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.threshold.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.threshold.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.threshold.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.threshold.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        }
+      ],
+      "other_float_differences": {
+        "count": 59,
+        "max_abs_diff": 4.853020998951685e-09,
+        "differ_at_3_decimals": []
+      }
+    },
+    "S2-validation.json": {
+      "missing_or_changed_structure": [],
+      "non_float_differences": [],
+      "hash_differences": [],
+      "threshold_ap_f1_differences": [
+        {
+          "field": "models.all_driver_logreg.groups.green.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.groups.overall.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.groups.sc_vsc.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.groups.special_tyre_rule.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.races.2024_01_R.lap_and_event.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.races.2024_02_R.lap_and_event.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.races.2024_03_R.lap_and_event.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.races.2024_05_R.lap_and_event.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.races.2024_06_R.lap_and_event.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.races.2024_07_R.lap_and_event.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.races.2024_10_R.lap_and_event.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.races.2024_11_R.lap_and_event.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.races.2024_13_R.lap_and_event.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.races.2024_14_R.lap_and_event.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.races.2024_15_R.lap_and_event.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.races.2024_16_R.lap_and_event.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.races.2024_17_R.lap_and_event.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.races.2024_18_R.lap_and_event.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.races.2024_19_R.lap_and_event.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.races.2024_20_R.lap_and_event.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.races.2024_22_R.lap_and_event.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.races.2024_23_R.lap_and_event.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.races.2024_24_R.lap_and_event.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.groups.green.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.groups.overall.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.groups.sc_vsc.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.groups.special_tyre_rule.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_01_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_02_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_03_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_05_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_06_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_07_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_10_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_11_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_13_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_14_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_15_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_16_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_17_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_18_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_19_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_20_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_22_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_23_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_24_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.groups.green.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.groups.overall.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.groups.sc_vsc.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.groups.special_tyre_rule.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_01_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_02_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_03_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_05_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_06_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_07_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_10_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_11_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_13_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_14_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_15_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_16_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_17_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_18_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_19_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_20_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_22_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_23_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_24_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.groups.green.average_precision",
+          "tracked": 0.16464078401263982,
+          "reproduced": 0.16461730270885086,
+          "abs_diff": 2.3481303788958074e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.groups.green.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.groups.overall.average_precision",
+          "tracked": 0.159747122864193,
+          "reproduced": 0.15972590172353368,
+          "abs_diff": 2.122114065930547e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.groups.overall.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.groups.sc_vsc.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.groups.special_tyre_rule.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.races.2024_01_R.lap_and_event.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.races.2024_02_R.lap_and_event.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.races.2024_03_R.lap_and_event.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.races.2024_05_R.lap_and_event.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.races.2024_06_R.lap_and_event.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.races.2024_07_R.lap_and_event.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.races.2024_10_R.lap_and_event.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.races.2024_11_R.lap_and_event.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.races.2024_13_R.lap_and_event.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.races.2024_14_R.lap_and_event.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.races.2024_15_R.lap_and_event.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.races.2024_16_R.lap_and_event.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.races.2024_17_R.lap_and_event.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.races.2024_18_R.lap_and_event.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.races.2024_19_R.lap_and_event.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.races.2024_20_R.lap_and_event.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.races.2024_22_R.lap_and_event.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.races.2024_23_R.lap_and_event.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.races.2024_24_R.lap_and_event.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.groups.green.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.groups.overall.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.groups.sc_vsc.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.groups.special_tyre_rule.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.races.2024_01_R.lap_and_event.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.races.2024_02_R.lap_and_event.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.races.2024_03_R.lap_and_event.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.races.2024_05_R.lap_and_event.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.races.2024_06_R.lap_and_event.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.races.2024_07_R.lap_and_event.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.races.2024_10_R.lap_and_event.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.races.2024_11_R.lap_and_event.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.races.2024_13_R.lap_and_event.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.races.2024_14_R.lap_and_event.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.races.2024_15_R.lap_and_event.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.races.2024_16_R.lap_and_event.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.races.2024_17_R.lap_and_event.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.races.2024_18_R.lap_and_event.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.races.2024_19_R.lap_and_event.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.races.2024_20_R.lap_and_event.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.races.2024_22_R.lap_and_event.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.races.2024_23_R.lap_and_event.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.races.2024_24_R.lap_and_event.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "paired.teammate_logreg.differences.average_precision",
+          "tracked": -0.009887963298032348,
+          "reproduced": -0.009909184438691654,
+          "abs_diff": 2.122114065930547e-05,
+          "same_at_3_decimals": true
+        }
+      ],
+      "other_float_differences": {
+        "count": 6,
+        "max_abs_diff": 0.0005861286383218312,
+        "differ_at_3_decimals": [
+          {
+            "field": "models.teammate_logreg.groups.overall.confidence_intervals.average_precision.lower",
+            "tracked": 0.12905436450599134,
+            "reproduced": 0.1284682358676695,
+            "abs_diff": 0.0005861286383218312,
+            "same_at_3_decimals": false
+          },
+          {
+            "field": "paired.teammate_logreg.confidence_intervals.average_precision.upper",
+            "tracked": 0.015481522044591155,
+            "reproduced": 0.015643480633570024,
+            "abs_diff": 0.0001619585889788694,
+            "same_at_3_decimals": false
+          }
+        ]
+      }
+    },
+    "S2-historical.json": {
+      "missing_or_changed_structure": [],
+      "non_float_differences": [],
+      "hash_differences": [
+        {
+          "field": "models_sha256",
+          "tracked": "20c825175d905f8f8a4bdb594aec160ac97969a8bbfd800361a7730a4ff14988",
+          "reproduced": "c34ea5e88dcd0daa4bd20875f4041262ac1214218b733bcebd5b3245ba85631d"
+        }
+      ],
+      "threshold_ap_f1_differences": [
+        {
+          "field": "models.all_driver_logreg.groups.green.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.groups.overall.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.groups.sc_vsc.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.groups.special_tyre_rule.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.races.2025_02_R.lap_and_event.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.races.2025_03_R.lap_and_event.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.races.2025_04_R.lap_and_event.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.races.2025_05_R.lap_and_event.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.races.2025_07_R.lap_and_event.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.races.2025_08_R.lap_and_event.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.races.2025_09_R.lap_and_event.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.all_driver_logreg.races.2025_10_R.lap_and_event.threshold",
+          "tracked": 0.17519846558570862,
+          "reproduced": 0.17519813776016235,
+          "abs_diff": 3.2782554626464844e-07,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.groups.green.average_precision",
+          "tracked": 0.16306706863551407,
+          "reproduced": 0.16308644043570777,
+          "abs_diff": 1.93718001937071e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.groups.green.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.groups.overall.average_precision",
+          "tracked": 0.16079288728285115,
+          "reproduced": 0.16081140580136966,
+          "abs_diff": 1.851851851850106e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.groups.overall.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.groups.sc_vsc.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.groups.special_tyre_rule.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2025_02_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2025_03_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2025_04_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2025_05_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2025_07_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2025_08_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2025_09_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2025_10_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.groups.green.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.groups.overall.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.groups.sc_vsc.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.groups.special_tyre_rule.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2025_02_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2025_03_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2025_04_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2025_05_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2025_07_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2025_08_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2025_09_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2025_10_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.groups.green.average_precision",
+          "tracked": 0.16927968442538738,
+          "reproduced": 0.16937768410363968,
+          "abs_diff": 9.799967825230294e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.groups.green.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.groups.overall.average_precision",
+          "tracked": 0.16698437025666127,
+          "reproduced": 0.16707082104745058,
+          "abs_diff": 8.645079078931084e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.groups.overall.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.groups.sc_vsc.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.groups.special_tyre_rule.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.races.2025_02_R.lap_and_event.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.races.2025_03_R.lap_and_event.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.races.2025_04_R.lap_and_event.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.races.2025_05_R.lap_and_event.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.races.2025_07_R.lap_and_event.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.races.2025_08_R.lap_and_event.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.races.2025_09_R.lap_and_event.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_logreg.races.2025_10_R.lap_and_event.threshold",
+          "tracked": 0.18854212760925293,
+          "reproduced": 0.18884529173374176,
+          "abs_diff": 0.00030316412448883057,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.groups.green.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.groups.overall.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.groups.sc_vsc.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.groups.special_tyre_rule.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.races.2025_02_R.lap_and_event.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.races.2025_03_R.lap_and_event.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.races.2025_04_R.lap_and_event.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.races.2025_05_R.lap_and_event.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.races.2025_07_R.lap_and_event.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.races.2025_08_R.lap_and_event.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.races.2025_09_R.lap_and_event.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.teammate_mlp.races.2025_10_R.lap_and_event.threshold",
+          "tracked": 0.1779857575893402,
+          "reproduced": 0.1779857724905014,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "paired.specialization.differences.average_precision",
+          "tracked": -0.012645762823241008,
+          "reproduced": -0.012627244304722507,
+          "abs_diff": 1.851851851850106e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "paired.teammate_logreg.differences.average_precision",
+          "tracked": 0.006191482973810114,
+          "reproduced": 0.006259415246080924,
+          "abs_diff": 6.793227227080978e-05,
+          "same_at_3_decimals": true
+        }
+      ],
+      "other_float_differences": {
+        "count": 11,
+        "max_abs_diff": 0.0012671723592221906,
+        "differ_at_3_decimals": [
+          {
+            "field": "models.focal_logreg.groups.green.confidence_intervals.average_precision.lower",
+            "tracked": 0.13545652742149034,
+            "reproduced": 0.13550538910533913,
+            "abs_diff": 4.88616838487943e-05,
+            "same_at_3_decimals": false
+          },
+          {
+            "field": "models.teammate_logreg.groups.green.confidence_intervals.average_precision.upper",
+            "tracked": 0.3017717170197112,
+            "reproduced": 0.3030388893789334,
+            "abs_diff": 0.0012671723592221906,
+            "same_at_3_decimals": false
+          }
+        ]
+      }
+    },
+    "S3-inputs.json": {
+      "missing_or_changed_structure": [],
+      "non_float_differences": [],
+      "hash_differences": [],
+      "threshold_ap_f1_differences": [],
+      "other_float_differences": {
+        "count": 0,
+        "max_abs_diff": 0.0,
+        "differ_at_3_decimals": []
+      }
+    },
+    "S3-models.json": {
+      "missing_or_changed_structure": [],
+      "non_float_differences": [],
+      "hash_differences": [
+        {
+          "field": "baselines.focal_logreg.selection_sha256",
+          "tracked": "b97da4d6bfb1095abe08d570b012660c47a86aa8c5396849abbd0259cfad9898",
+          "reproduced": "cde2b8d086095a75b5ed071dc221cff7e13528bf80aef43920def08ef12d3609"
+        },
+        {
+          "field": "baselines.focal_mlp.selection_sha256",
+          "tracked": "6bb82ef3d2fb6a55c33e8c95965c936779fb9106691ddf8235d64638130929d0",
+          "reproduced": "f83353fa20ac6d7938b60597c6c0207c0c193660c58b46c3032b4770a1cc7e56"
+        },
+        {
+          "field": "inputs_sha256",
+          "tracked": "b65656caaa0578965289f6261fa21e5ca934e6f52499a52dbc00110ad706a36b",
+          "reproduced": "1debaff213d778119fe224304eb66a5168238938b15e07baed18b9455b46ce93"
+        },
+        {
+          "field": "s2_models_sha256",
+          "tracked": "20c825175d905f8f8a4bdb594aec160ac97969a8bbfd800361a7730a4ff14988",
+          "reproduced": "c34ea5e88dcd0daa4bd20875f4041262ac1214218b733bcebd5b3245ba85631d"
+        }
+      ],
+      "threshold_ap_f1_differences": [
+        {
+          "field": "baselines.focal_logreg.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "baselines.focal_mlp.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.history_logreg.threshold.threshold",
+          "tracked": 0.1780996173620224,
+          "reproduced": 0.17811661958694458,
+          "abs_diff": 1.7002224922180176e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.traffic_logreg.threshold.threshold",
+          "tracked": 0.26828789710998535,
+          "reproduced": 0.26827672123908997,
+          "abs_diff": 1.1175870895385742e-05,
+          "same_at_3_decimals": true
+        }
+      ],
+      "other_float_differences": {
+        "count": 51,
+        "max_abs_diff": 5.761967972195414e-09,
+        "differ_at_3_decimals": []
+      }
+    },
+    "S3-selection.json": {
+      "missing_or_changed_structure": [],
+      "non_float_differences": [],
+      "hash_differences": [],
+      "threshold_ap_f1_differences": [
+        {
+          "field": "models.focal_logreg.groups.green.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.groups.overall.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.groups.sc_vsc.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.groups.special_tyre_rule.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_01_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_02_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_03_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_05_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_06_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_07_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_10_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_11_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_13_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_14_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_15_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_16_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_17_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_18_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_19_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_20_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_22_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_23_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_logreg.races.2024_24_R.lap_and_event.threshold",
+          "tracked": 0.17746342718601227,
+          "reproduced": 0.17744383215904236,
+          "abs_diff": 1.9595026969909668e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.groups.green.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.groups.overall.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.groups.sc_vsc.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.groups.special_tyre_rule.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_01_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_02_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_03_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_05_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_06_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_07_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_10_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_11_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_13_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_14_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_15_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_16_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_17_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_18_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_19_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_20_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_22_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_23_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.focal_mlp.races.2024_24_R.lap_and_event.threshold",
+          "tracked": 0.13376082479953766,
+          "reproduced": 0.13376083970069885,
+          "abs_diff": 1.4901161193847656e-08,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.history_logreg.groups.green.threshold",
+          "tracked": 0.1780996173620224,
+          "reproduced": 0.17811661958694458,
+          "abs_diff": 1.7002224922180176e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.history_logreg.groups.overall.threshold",
+          "tracked": 0.1780996173620224,
+          "reproduced": 0.17811661958694458,
+          "abs_diff": 1.7002224922180176e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.history_logreg.groups.sc_vsc.threshold",
+          "tracked": 0.1780996173620224,
+          "reproduced": 0.17811661958694458,
+          "abs_diff": 1.7002224922180176e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.history_logreg.groups.special_tyre_rule.threshold",
+          "tracked": 0.1780996173620224,
+          "reproduced": 0.17811661958694458,
+          "abs_diff": 1.7002224922180176e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.history_logreg.races.2024_01_R.lap_and_event.threshold",
+          "tracked": 0.1780996173620224,
+          "reproduced": 0.17811661958694458,
+          "abs_diff": 1.7002224922180176e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.history_logreg.races.2024_02_R.lap_and_event.threshold",
+          "tracked": 0.1780996173620224,
+          "reproduced": 0.17811661958694458,
+          "abs_diff": 1.7002224922180176e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.history_logreg.races.2024_03_R.lap_and_event.threshold",
+          "tracked": 0.1780996173620224,
+          "reproduced": 0.17811661958694458,
+          "abs_diff": 1.7002224922180176e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.history_logreg.races.2024_05_R.lap_and_event.threshold",
+          "tracked": 0.1780996173620224,
+          "reproduced": 0.17811661958694458,
+          "abs_diff": 1.7002224922180176e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.history_logreg.races.2024_06_R.lap_and_event.threshold",
+          "tracked": 0.1780996173620224,
+          "reproduced": 0.17811661958694458,
+          "abs_diff": 1.7002224922180176e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.history_logreg.races.2024_07_R.lap_and_event.threshold",
+          "tracked": 0.1780996173620224,
+          "reproduced": 0.17811661958694458,
+          "abs_diff": 1.7002224922180176e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.history_logreg.races.2024_10_R.lap_and_event.threshold",
+          "tracked": 0.1780996173620224,
+          "reproduced": 0.17811661958694458,
+          "abs_diff": 1.7002224922180176e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.history_logreg.races.2024_11_R.lap_and_event.threshold",
+          "tracked": 0.1780996173620224,
+          "reproduced": 0.17811661958694458,
+          "abs_diff": 1.7002224922180176e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.history_logreg.races.2024_13_R.lap_and_event.threshold",
+          "tracked": 0.1780996173620224,
+          "reproduced": 0.17811661958694458,
+          "abs_diff": 1.7002224922180176e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.history_logreg.races.2024_14_R.lap_and_event.threshold",
+          "tracked": 0.1780996173620224,
+          "reproduced": 0.17811661958694458,
+          "abs_diff": 1.7002224922180176e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.history_logreg.races.2024_15_R.lap_and_event.threshold",
+          "tracked": 0.1780996173620224,
+          "reproduced": 0.17811661958694458,
+          "abs_diff": 1.7002224922180176e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.history_logreg.races.2024_16_R.lap_and_event.threshold",
+          "tracked": 0.1780996173620224,
+          "reproduced": 0.17811661958694458,
+          "abs_diff": 1.7002224922180176e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.history_logreg.races.2024_17_R.lap_and_event.threshold",
+          "tracked": 0.1780996173620224,
+          "reproduced": 0.17811661958694458,
+          "abs_diff": 1.7002224922180176e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.history_logreg.races.2024_18_R.lap_and_event.threshold",
+          "tracked": 0.1780996173620224,
+          "reproduced": 0.17811661958694458,
+          "abs_diff": 1.7002224922180176e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.history_logreg.races.2024_19_R.lap_and_event.threshold",
+          "tracked": 0.1780996173620224,
+          "reproduced": 0.17811661958694458,
+          "abs_diff": 1.7002224922180176e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.history_logreg.races.2024_20_R.lap_and_event.threshold",
+          "tracked": 0.1780996173620224,
+          "reproduced": 0.17811661958694458,
+          "abs_diff": 1.7002224922180176e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.history_logreg.races.2024_22_R.lap_and_event.threshold",
+          "tracked": 0.1780996173620224,
+          "reproduced": 0.17811661958694458,
+          "abs_diff": 1.7002224922180176e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.history_logreg.races.2024_23_R.lap_and_event.threshold",
+          "tracked": 0.1780996173620224,
+          "reproduced": 0.17811661958694458,
+          "abs_diff": 1.7002224922180176e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.history_logreg.races.2024_24_R.lap_and_event.threshold",
+          "tracked": 0.1780996173620224,
+          "reproduced": 0.17811661958694458,
+          "abs_diff": 1.7002224922180176e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.traffic_logreg.groups.green.threshold",
+          "tracked": 0.26828789710998535,
+          "reproduced": 0.26827672123908997,
+          "abs_diff": 1.1175870895385742e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.traffic_logreg.groups.overall.threshold",
+          "tracked": 0.26828789710998535,
+          "reproduced": 0.26827672123908997,
+          "abs_diff": 1.1175870895385742e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.traffic_logreg.groups.sc_vsc.threshold",
+          "tracked": 0.26828789710998535,
+          "reproduced": 0.26827672123908997,
+          "abs_diff": 1.1175870895385742e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.traffic_logreg.groups.special_tyre_rule.threshold",
+          "tracked": 0.26828789710998535,
+          "reproduced": 0.26827672123908997,
+          "abs_diff": 1.1175870895385742e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.traffic_logreg.races.2024_01_R.lap_and_event.threshold",
+          "tracked": 0.26828789710998535,
+          "reproduced": 0.26827672123908997,
+          "abs_diff": 1.1175870895385742e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.traffic_logreg.races.2024_02_R.lap_and_event.threshold",
+          "tracked": 0.26828789710998535,
+          "reproduced": 0.26827672123908997,
+          "abs_diff": 1.1175870895385742e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.traffic_logreg.races.2024_03_R.lap_and_event.threshold",
+          "tracked": 0.26828789710998535,
+          "reproduced": 0.26827672123908997,
+          "abs_diff": 1.1175870895385742e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.traffic_logreg.races.2024_05_R.lap_and_event.threshold",
+          "tracked": 0.26828789710998535,
+          "reproduced": 0.26827672123908997,
+          "abs_diff": 1.1175870895385742e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.traffic_logreg.races.2024_06_R.lap_and_event.threshold",
+          "tracked": 0.26828789710998535,
+          "reproduced": 0.26827672123908997,
+          "abs_diff": 1.1175870895385742e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.traffic_logreg.races.2024_07_R.lap_and_event.threshold",
+          "tracked": 0.26828789710998535,
+          "reproduced": 0.26827672123908997,
+          "abs_diff": 1.1175870895385742e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.traffic_logreg.races.2024_10_R.lap_and_event.threshold",
+          "tracked": 0.26828789710998535,
+          "reproduced": 0.26827672123908997,
+          "abs_diff": 1.1175870895385742e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.traffic_logreg.races.2024_11_R.lap_and_event.threshold",
+          "tracked": 0.26828789710998535,
+          "reproduced": 0.26827672123908997,
+          "abs_diff": 1.1175870895385742e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.traffic_logreg.races.2024_13_R.lap_and_event.threshold",
+          "tracked": 0.26828789710998535,
+          "reproduced": 0.26827672123908997,
+          "abs_diff": 1.1175870895385742e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.traffic_logreg.races.2024_14_R.lap_and_event.threshold",
+          "tracked": 0.26828789710998535,
+          "reproduced": 0.26827672123908997,
+          "abs_diff": 1.1175870895385742e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.traffic_logreg.races.2024_15_R.lap_and_event.threshold",
+          "tracked": 0.26828789710998535,
+          "reproduced": 0.26827672123908997,
+          "abs_diff": 1.1175870895385742e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.traffic_logreg.races.2024_16_R.lap_and_event.threshold",
+          "tracked": 0.26828789710998535,
+          "reproduced": 0.26827672123908997,
+          "abs_diff": 1.1175870895385742e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.traffic_logreg.races.2024_17_R.lap_and_event.threshold",
+          "tracked": 0.26828789710998535,
+          "reproduced": 0.26827672123908997,
+          "abs_diff": 1.1175870895385742e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.traffic_logreg.races.2024_18_R.lap_and_event.threshold",
+          "tracked": 0.26828789710998535,
+          "reproduced": 0.26827672123908997,
+          "abs_diff": 1.1175870895385742e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.traffic_logreg.races.2024_19_R.lap_and_event.threshold",
+          "tracked": 0.26828789710998535,
+          "reproduced": 0.26827672123908997,
+          "abs_diff": 1.1175870895385742e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.traffic_logreg.races.2024_20_R.lap_and_event.threshold",
+          "tracked": 0.26828789710998535,
+          "reproduced": 0.26827672123908997,
+          "abs_diff": 1.1175870895385742e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.traffic_logreg.races.2024_22_R.lap_and_event.threshold",
+          "tracked": 0.26828789710998535,
+          "reproduced": 0.26827672123908997,
+          "abs_diff": 1.1175870895385742e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.traffic_logreg.races.2024_23_R.lap_and_event.threshold",
+          "tracked": 0.26828789710998535,
+          "reproduced": 0.26827672123908997,
+          "abs_diff": 1.1175870895385742e-05,
+          "same_at_3_decimals": true
+        },
+        {
+          "field": "models.traffic_logreg.races.2024_24_R.lap_and_event.threshold",
+          "tracked": 0.26828789710998535,
+          "reproduced": 0.26827672123908997,
+          "abs_diff": 1.1175870895385742e-05,
+          "same_at_3_decimals": true
+        }
+      ],
+      "other_float_differences": {
+        "count": 1,
+        "max_abs_diff": 5.551115123125783e-17,
+        "differ_at_3_decimals": []
+      }
+    }
+  },
+  "notes": [
+    "Four descriptive bootstrap interval bounds differ at the third decimal (listed under other_float_differences.differ_at_3_decimals): the S2 2024 teammate_logreg overall AP lower bound and paired AP upper bound, and two 2025 rounds 1-12 green-group AP bounds. None of them is a threshold, point AP or point F1, and none appears in S2.md, S3.md or the report sources (checked by search). Every reported value is unchanged.",
+    "S3-smoke.json and the resources fields always differ: they record elapsed time and memory of this run.",
+    "S3 source_hashes differ by design: s3.py and s3.yaml changed for the config-bound S2 record, and the record now names the U2 copies and configs/v2/s3-u2.yaml."
+  ]
+}
