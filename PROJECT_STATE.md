@@ -191,44 +191,33 @@ this file in each task PR before returning control or handing off work.
   treat the test as flaky at interpreter shutdown and investigate if it
   recurs. [Run 48125658029](https://github.com/lyskawson/f1-pitstop/actions/runs/48125658029)
 
-## U1 unseen evaluation protocol (PROPOSED)
+## U1 evaluation protocol (PROPOSED, amended)
 
-- Branch `codex/u1-unseen-protocol` from main `8b876a8`,
-  [PR #33](https://github.com/lyskawson/f1-pitstop/pull/33). Linux CI passed
-  on `3db0dc1` (Ruff, 386 tests):
-  [run 48128669666](https://github.com/lyskawson/f1-pitstop/actions/runs/48128669666).
-  CI on this state update is pending at commit time. The protocol fits,
-  scores and downloads nothing and used no 2026 information.
+- U1 merged in [PR #33](https://github.com/lyskawson/f1-pitstop/pull/33)
+  as `9894009`; main CI [48130022108](https://github.com/lyskawson/f1-pitstop/actions/runs/48130022108)
+  passed. It fitted, scored and downloaded nothing.
   [Protocol](reports/single-driver-v2/U1-protocol.md) ·
-  [Acquisition draft](docs/handoff/prompts/U-acquire-2026.md) ·
   [Freeze draft](docs/handoff/prompts/U2-freeze-protocol.md)
-- Local checks on macOS (passed): `uv sync --locked --extra train --group app`,
-  Ruff lint/format, `git diff --check`, `pitstop --help` and 386 tests with
-  `OMP_NUM_THREADS=1`.
-- Decisions awaiting all three teammates (gate a), each with options in the
-  protocol. The recommendations are:
-  1. Primary measure: timely rate (offset −1 or 0) under at most 0.5
-     unmatched alerts per race. Two comparisons, Bonferroni, 97.5% paired
-     race-bootstrap intervals, predefined success/tie/failure.
-  2. Candidate: traffic logistic. Comparators: S2 focal logistic (primary)
-     and all-driver logistic. The constant is descriptive only.
-  3. Fits: keep the frozen S2/S3 fits and 2024 thresholds, no refit.
-  4. Period: the whole 2026 season. Roster eligibility from a newer F1DB
-     release, then D3/D2 in the frozen run. Minimum 12 eligible races and
-     20 labelled changes, otherwise pool with 2027 without an interim look.
-     Includes regulation unsuitability checks.
-  5. Unresolved continuous-tyre visits: keep the D2 omission and S3 history
-     rule, and report the omitted visits and broken alert runs.
-- Future code tasks before acquisition: a 2026 fetch/snapshot/roster
-  (U-code-2026), a timely-rate paired bootstrap at 97.5% and a U-runner
-  with a count gate and single-run lock.
+- **Amendment 2026-12-08 (arkregiel):** experiment 2 is tested on 2025
+  rounds 13–24, the existing locked v1 test split. 2026 is out of scope
+  (power-unit regulation change; all models are built on 2022–2025). S2/S3
+  models were never scored on these rounds. The block is fixed with no
+  minimum count or extension; expect about 8–11 eligible Verstappen races.
+  The 2026 acquisition draft was withdrawn. Scoring still needs explicit
+  D4 approval at gate e. The report must state that the v1 test results
+  on these races were seen before the study.
+- Decisions still awaiting team agreement (gate a), with the U1
+  recommendations: (1) primary measure timely rate under at most 0.5 false
+  alarms per race, two comparisons at 97.5%; (2) candidate traffic
+  logistic vs S2 focal logistic and all-driver logistic; (3) keep the
+  frozen fits and 2024 thresholds; (5) keep the D2 omission of unresolved
+  continuous-tyre visits and report them.
 
 ## Next handoff
 
-U1 can merge only as PROPOSED. The three teammates agree or amend
-the [U1 protocol](reports/single-driver-v2/U1-protocol.md). The orchestrator
-records their decisions here (gate a), then issues the
-[U2 freeze brief](docs/handoff/prompts/U2-freeze-protocol.md) (gate b).
-U-code-2026 and the human [acquisition](docs/handoff/prompts/U-acquire-2026.md)
-follow only after the freeze. 2025 rounds 13–24 stay locked. Continue
-coordinating subsequent tasks until the receiving human hands off.
+Record team agreement on U1 decisions 1, 2, 3 and 5 here (gate a), then
+issue the [U2 freeze brief](docs/handoff/prompts/U2-freeze-protocol.md)
+(gate b). After the freeze, U3 builds the single-run test runner and
+timely-rate bootstrap without reading test data. Scoring 2025 rounds 13–24
+requires a separate explicit human approval (D4). Continue coordinating
+subsequent tasks until the receiving human hands off.

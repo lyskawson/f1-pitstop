@@ -9,6 +9,15 @@ the orchestrator records their agreement in `PROJECT_STATE.md` and a later
 task freezes it. U1 fitted, scored and downloaded nothing. It used only
 tracked 2022–2025 evidence and no 2026 information.
 
+**Amendment 2026-12-08 (arkregiel, team member).** The unseen block is
+**2025 rounds 13–24, the existing locked v1 test split**, not 2026. 2026 is
+out of scope: its power-unit regulations changed, and the comparison
+belongs to the 2022–2025 data on which every model so far was built. The
+S2/S3 models were never scored on these rounds, so the block is unseen for
+experiment 2, and it allows a same-race comparison with the v1 test.
+Sections below follow this amendment; the 2026 acquisition plan is
+withdrawn.
+
 The target, cutoff and cohort stay those of S2 and S3: a D2 tyre change on
 lap t+1 for Max Verstappen at Red Bull, predicted at `T = Time(t)` from the
 full causal field. [S2 protocol](S2-protocol.md) · [S3 protocol](S3-protocol.md)
@@ -20,12 +29,14 @@ full causal field. [S2 protocol](S2-protocol.md) · [S3 protocol](S3-protocol.md
 | 2022–2023 | S2/S3 fitting and scalers | Training |
 | 2024 | S2/S3 MLP stopping and every threshold; the S3 comparison | Selection ([S3](S3.md#2024-development-comparison)) |
 | 2025 rounds 1–12 | v1 validation; S2 historical comparison | Seen ([S2](S2.md#historical-six-model-comparison)) |
-| 2025 rounds 13–24 | v1 locked test, scored once on 2026-11-26 | Seen. Stays locked ([test-v1](../test-v1.md), [freeze](../test-v1-freeze.json)) |
-| 2026 | None. D3: "an optional bonus test only, never used for training or tuning" | Only clean candidate ([decisions D3](../../docs/decisions.md#d3--data-scope)) |
+| 2025 rounds 13–24 | v1 locked test, v1 models scored once on 2026-11-26 | **Experiment 2 test.** No S2/S3 model was scored here. Stays locked until gate e ([test-v1](../test-v1.md), [freeze](../test-v1-freeze.json)) |
+| 2026 | None | Out of scope (amendment above) |
 
-data-v1 ends at 2025 ([data-v1 release](https://github.com/lyskawson/f1-pitstop/releases/tag/data-v1)).
-Choosing a candidate from the 2024 results below makes 2024 selection
-evidence for this protocol as well.
+The block is already in data-v1 ([data-v1 release](https://github.com/lyskawson/f1-pitstop/releases/tag/data-v1)),
+so no acquisition is needed. Residual risk: the v1 test results on these
+races were seen and motivated the specialist study. The design never used
+Verstappen's outcomes on them, and the report must state this. Choosing a
+candidate from the 2024 results below makes 2024 selection evidence too.
 
 ## 1. Primary measure and multiplicity
 
@@ -108,7 +119,7 @@ Caveats to record with the choice:
 
 | Option | For | Against |
 | --- | --- | --- |
-| A. Keep the frozen fits | Each threshold was chosen on 2024, a block not used for fitting. Hashes already recorded | Models omit 2024 data and are two seasons older than 2026 |
+| A. Keep the frozen fits | Each threshold was chosen on 2024, a block not used for fitting. Hashes already recorded | Models omit 2024 data, one season before the test block |
 | B. Refit on 2022–2024, reuse the 2024 thresholds | Uses more recent data | The threshold would sit on a model trained on 2024. Its calibration on unseen data is unknown |
 | C. Refit on 2022–2024, set a threshold from the 2024 alert rate | Keeps the alert frequency | In-sample threshold, same problem as B. New untested procedure |
 | D. Add 2025 to fitting | More data | Rounds 13–24 are locked. Rounds 1–12 alone add little and reuse a seen block |
@@ -123,65 +134,33 @@ Caveats to record with the choice:
 
 The freeze task copies every model, threshold, config, scaler and input
 bundle hash from those records into one freeze file, together with the code
-SHA and the SHA-256 of this protocol. No threshold uses 2026 data. Scaling
+SHA and the SHA-256 of this protocol. No threshold uses test data. Scaling
 stays the frozen 2022–2023 recipes ([S3 inputs](S3-inputs.json)).
 
-## 4. Unseen period and eligibility
+## 4. Test block and eligibility
 
-**Race list rule.** Every 2026 Race session (no sprints, D3) in the sourced
-schedule, by FastF1 raced-round numbering, which S1 found to differ from
-announced numbering after cancellations ([S1](S1.md#correctness-audit)).
-Join to the roster by season and round. Cancelled events never enter the
-list and are recorded. The whole season is one block, assigned before any
-outcome is read.
+**Race list.** The 12 races assigned to `test` in
+[splits.json](../../manifests/splits.json) (2025 rounds 13–24), unchanged.
+Verstappen has a Red Bull grid entry in all 12 ([study plan](../../docs/single-driver-v2.md#proposed-validation-for-s2)).
 
-**Per-race eligibility.**
+**Per-race eligibility.** Apply the existing D3 and D2 rules inside the
+frozen scoring run: exclude wet and red-flag races, pairs with gaps over
+three laps or over 10% missing Compound/TyreLife, then omit undefined labels
+([D2](../../docs/decisions.md#d2--label), [D3](../../docs/decisions.md#d3--data-scope)).
+The v1 test retained 11 races for the whole field ([test-v1](../test-v1.md)).
+Special-rule races (Qatar 2025) stay in, flagged and reported separately.
 
-1. *Roster (metadata only, human, gate d):* Verstappen has a Red Bull starting
-   grid entry in a newer versioned F1DB release. Only those rounds are
-   candidates.
-2. *D3 and D2 (inside the frozen scoring run, gate e):* exclude wet and
-   red-flag races, pairs with gaps over three laps or over 10% missing
-   Compound/TyreLife, then omit undefined labels ([D2](../../docs/decisions.md#d2--label),
-   [D3](../../docs/decisions.md#d3--data-scope)). Special-rule races stay in,
-   flagged from rule announcements that precede the race, and are reported
-   separately.
+**Estimate, not a measurement.** Earlier blocks kept 0.67–0.76 of
+Verstappen's grid entries and had 1.69–1.88 changes per eligible race
+([cohort-audit.json](cohort-audit.json), [S2](S2.md#historical-six-model-comparison)).
+For 12 entries, capped by the 11 races v1 retained, expect about 8–11
+eligible races and 14–21 labelled changes. This is close to the S2 historical
+block (8 races, 15 changes), so intervals will be wide.
 
-**Estimate, not a measurement.** N is the number of Verstappen Red Bull grid
-entries that the 2026 roster will show. It is unknown.
-
-| Recorded block | Eligible / grid entries | Changes per eligible race | Source |
-| --- | --- | --- | --- |
-| 2022–2024 | 52/68 = 0.76 | 88/52 = 1.69 | [cohort-audit.json](cohort-audit.json) Verstappen `seasons` |
-| 2025 rounds 1–12 | 8/12 = 0.67 | 15/8 = 1.88 | [S2](S2.md#historical-six-model-comparison) |
-
-Expected eligible races ≈ 0.67N–0.76N, expected changes ≈ 1.1N–1.4N. For
-illustration only, N = 24 (his 2024 grid entries, [cohort-audit.json](cohort-audit.json))
-gives about 16–18 races and 27–34 changes. Single recorded seasons ranged
-from 16 to 19 eligible races and 28 to 30 changes.
-
-**Minimum to proceed: at least 12 eligible races and 20 labelled changes.**
-This lies between the S2 historical block (8 races, 15 changes, very wide
-intervals) and the 2024 block (19 races, 28 changes).
-
-**Stop rule, fixed now.** The scoring script first counts eligible races and
-labelled changes and halts before loading any model if a minimum is not met.
-Then nothing is scored. 2026 is pooled with 2027 under the same frozen
-protocol and scored once when the pooled block meets the minimum. There is
-no interim look at 2026 alone and no other extension decided after seeing
-counts.
-
-**Unsuitability checks (gate d, sourced documents only).**
-
-| Finding | Consequence |
-| --- | --- |
-| Fewer than 12 Verstappen Red Bull grid entries | Stop at gate d. Apply the pooling rule |
-| Mid-season team change | Only Red Bull rounds count |
-| Dry compounds outside SOFT/MEDIUM/HARD, or a changed two-compound or mandatory-stop rule | A frozen input (`compound_*`, `mandatory_done`, `stops_done`) loses its meaning. Stop. A new study is needed |
-| Changed pit-lane or stop procedures that alter in-lap/out-lap evidence | D2 labels may change meaning. Stop and review D2 |
-| Car or power-unit rules changed, input definitions intact | Proceed. Report as transfer under changed regulations |
-| FastF1 fields missing or changed for 2026 | Stop. Separate code task |
-| Race-specific tyre rules announced before the race | Keep, flag and report separately (D3) |
+**No minimum and no extension.** The block is fixed and is scored once
+whatever its size. The run records the eligible races, scored laps and
+labelled changes before scoring and reports them. Nothing is added,
+removed or re-scored after the counts are seen.
 
 ## 5. Unresolved continuous-tyre visits
 
@@ -195,8 +174,7 @@ counts.
 **Recommendation: A.** Unresolved visits, including restarts, have no label
 and never enter `confirmed_changes`. Report their number, the omitted rows,
 the alert runs they break, and alerts whose forecast falls within two laps
-of an unresolved visit. The last two counts need code (see the acquisition
-plan).
+of an unresolved visit. The last two counts need code (see below).
 
 ## Gates
 
@@ -205,22 +183,22 @@ Scoring never happens before gate b.
 | Gate | Recorded | Sign-off |
 | --- | --- | --- |
 | a. Agreement | Decisions 1–5, with amendments, in `PROJECT_STATE.md` | All three teammates, recorded by the orchestrator |
-| b. Freeze | Freeze JSON: candidate, comparators, model/threshold/config/scaler/input hashes, code SHA, protocol SHA-256. Committed before any 2026 acquisition | Orchestrator after re-verifying hashes. Merged PR |
-| c. Acquisition | New snapshot, SHA-256 manifest, versioned release ([U-acquire-2026](../../docs/handoff/prompts/U-acquire-2026.md)) | The human downloader. `verify-data` output |
-| d. Roster eligibility | Newer F1DB release and hash, Verstappen Red Bull rounds, unsuitability checklist. No laps or results read | A teammate other than the downloader, recorded by the orchestrator |
-| e. Single scoring run | Explicit human approval file, like the v1 test freeze. One run of the frozen script: count gate, then scoring | Human approval. Orchestrator runs or verifies |
+| b. Freeze | Freeze JSON: candidate, comparators, model/threshold/config/scaler/input hashes, code SHA, protocol SHA-256. Committed before the test runner is built | Orchestrator after re-verifying hashes. Merged PR |
+| c. Data | The existing data-v1 snapshot, verified against its manifest | `verify-data` output |
+| d. Runner check | The frozen scoring code, tested on fixtures and non-test blocks only | Merged code PR |
+| e. Single scoring run | Explicit human approval file for the locked test (D4), like the v1 test freeze. One run of the frozen script | Human approval. Orchestrator runs or verifies |
 | f. Reporting | Outcome per the table in section 1, every measure, eligibility counts, omissions, deviations | Orchestrator, then team review |
 
-**Residual contamination risk.** Teammates may already know how the 2026
-season went. The freeze rationale may cite only tracked 2022–2025 evidence.
-Any amendment after gate b invalidates the evaluation as unseen. The report
-must state this risk.
+**Residual contamination risk.** The team has seen the v1 test results on
+these races. The freeze rationale may cite only 2022–2024 and 2025 rounds
+1–12 evidence. Any amendment after gate b invalidates the evaluation as
+unseen. The report must state this risk.
 
 ## Code work this protocol needs (separate future tasks)
 
 - A paired bootstrap for the timely rate with a configurable 97.5% level.
   `paired_bootstrap` covers AP, F1 and event measures at a fixed 95% level
   (`src/pitstop/metrics.py`).
-- A U-runner for 2026 with the count gate, a single-run lock and the
-  unresolved-visit counts. S2 hard-codes the 2025 blocks (`src/pitstop/s2_data.py`).
-- Acquisition and roster changes listed in the acquisition brief.
+- A test runner for 2025 rounds 13–24 with the frozen models, a single-run
+  lock, a D4 approval check and the unresolved-visit counts. S2 hard-codes
+  its 2025 rounds 1–12 block (`src/pitstop/s2_data.py`).
