@@ -213,13 +213,32 @@ this file in each task PR before returning control or handing off work.
   frozen fits and 2024 thresholds; (5) keep the D2 omission of unresolved
   continuous-tyre visits and report them.
 
+## U2 blocked: S2/S3 artifacts not shared
+
+- On 2026-12-08 the U2 executor stopped before any change, as its brief
+  requires. `runs/v2/s2/`, `runs/v2/s3/`, `data/processed/v2/s2/` and
+  `data/processed/v2/s3/` exist only on the machine that ran S2/S3 (PRs
+  #28 and #29, lyskawson). No release holds them; only data-v1 and runs-v1
+  exist. The tracked records are mutually consistent: the S2 models and
+  inputs hashes recorded in S3 match the tracked files, and the U1
+  thresholds and model-file hashes match `S2-models.json` and `S3-models.json`.
+- Needed from the S2/S3 machine: publish those four directories as a
+  versioned release (proposed tag `runs-v2-s2s3`) with a SHA-256 file,
+  after checking them against the tracked records. Fallback if impossible:
+  a reproduction task that reruns `pitstop.s2`/`pitstop.s3` prepare/fit into
+  clean paths, compares hashes with the tracked records and reports the
+  differences, without reading 2025 rounds 13–24.
+- Gate a was recorded on arkregiel's acceptance. The U1 table asks for all
+  three teammates. Alek and the third teammate confirm or amend before
+  the U2 freeze PR merges.
+
 ## Next handoff
 
-Next executor brief: [U2 freeze](docs/handoff/prompts/U2-freeze-protocol.md)
-(gate b). It marks the amended U1 protocol AGREED, writes `U2-freeze.json`
-with the candidate, comparators, thresholds and hashes and verifies them
-against the saved S2/S3 artifacts. It reads no test data. After the freeze
-merges, U3 builds the single-run test runner and timely-rate bootstrap
-without reading test data. Scoring 2025 rounds 13–24 requires a separate
-explicit human approval (D4). Continue coordinating subsequent tasks until
-the receiving human hands off.
+Blocked: rerun the [U2 freeze](docs/handoff/prompts/U2-freeze-protocol.md)
+brief once the `runs-v2-s2s3` release (or an agreed handover) exists and
+the other two teammates have confirmed gate a. Extract the release into
+the original paths before the hash check. After the freeze merges, U3
+builds the single-run test runner and timely-rate bootstrap without
+reading test data. Scoring 2025 rounds 13–24 requires a separate explicit
+human approval (D4). Continue coordinating subsequent tasks until the
+receiving human hands off.
