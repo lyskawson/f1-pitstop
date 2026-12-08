@@ -190,9 +190,12 @@ this file in each task PR before returning control or handing off work.
 
 ## U1 unseen evaluation protocol (PROPOSED)
 
-- Branch `codex/u1-unseen-protocol` from main `8b876a8`. PR and CI: see the
-  PR description and the update below. The protocol fits, scores and
-  downloads nothing and used no 2026 information.
+- Branch `codex/u1-unseen-protocol` from main `8b876a8`,
+  [PR #33](https://github.com/lyskawson/f1-pitstop/pull/33). Linux CI passed
+  on `3db0dc1` (Ruff, 386 tests):
+  [run 48128669666](https://github.com/lyskawson/f1-pitstop/actions/runs/48128669666).
+  CI on this state update is pending at commit time. The protocol fits,
+  scores and downloads nothing and used no 2026 information.
   [Protocol](reports/single-driver-v2/U1-protocol.md) ·
   [Acquisition draft](docs/handoff/prompts/U-acquire-2026.md) ·
   [Freeze draft](docs/handoff/prompts/U2-freeze-protocol.md)
