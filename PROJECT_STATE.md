@@ -181,6 +181,12 @@ this file in each task PR before returning control or handing off work.
 - Locally, `uv run pitstop --help` fails with `ModuleNotFoundError` after
   `uv sync --offline` on this macOS checkout. CI is unaffected. Check the
   editable install before the next code task on this machine.
+- PR #32 CI attempt 1 failed in `test_manifest_archive_roundtrip_and_cache_independence`:
+  the subprocess printed a valid result and then aborted at exit
+  (`terminate called without an active exception`, return code -6). A
+  rerun of the unchanged commit passed. This change touches no code, so
+  treat the test as flaky at interpreter shutdown and investigate if it
+  recurs. [Run 48125658029](https://github.com/lyskawson/f1-pitstop/actions/runs/48125658029)
 
 ## Next handoff
 
