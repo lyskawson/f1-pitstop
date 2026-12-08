@@ -1,0 +1,4853 @@
+{
+  "block": "test",
+  "race_block": "locked",
+  "freeze_sha256": "814814b37d690d829dc55b5cc0602d08a5e38fb928a2445d201dbd6fc99b4dbc",
+  "protocol_sha256": "2857bad6166c8b1b8a8ff3eee14a9b30ab542714c734398ce567c4efd08ce439",
+  "code_commit": "9f1726a7cbc394c797f09cb56a88aa4b73d774fc",
+  "approval": {
+    "file": "reports/single-driver-v2/U4-approval.json",
+    "sha256": "800108ea886512cf82fff450721b1c918fc6c8b7de708a85398e3d366dcd9a31",
+    "block": "test",
+    "reference": "Artur Kr\u0119giel (arkregiel) approved a single scoring of the frozen experiment 2 models on 2025 rounds 13-24 in the orchestrator session on 2026-12-08, after reviewing U3 (PR #41). Recorded by the orchestrator under D4.",
+    "freeze_sha256": "814814b37d690d829dc55b5cc0602d08a5e38fb928a2445d201dbd6fc99b4dbc",
+    "approved_by": [
+      "Artur Kr\u0119giel (arkregiel)"
+    ]
+  },
+  "eligibility": {
+    "races": [
+      "2025_13_R",
+      "2025_14_R",
+      "2025_15_R",
+      "2025_16_R",
+      "2025_17_R",
+      "2025_18_R",
+      "2025_19_R",
+      "2025_20_R",
+      "2025_21_R",
+      "2025_22_R",
+      "2025_23_R",
+      "2025_24_R"
+    ],
+    "grid_entries": 12,
+    "eligible_races": [
+      "2025_14_R",
+      "2025_15_R",
+      "2025_16_R",
+      "2025_17_R",
+      "2025_18_R",
+      "2025_19_R",
+      "2025_20_R",
+      "2025_21_R",
+      "2025_22_R",
+      "2025_23_R",
+      "2025_24_R"
+    ],
+    "grid_entries_without_scored_laps": {
+      "2025_13_R": [
+        "wet"
+      ]
+    },
+    "scored_laps": 660,
+    "labelled_changes": 16,
+    "special_tyre_rule_races": [
+      "2025_23_R"
+    ],
+    "per_race": {
+      "2025_14_R": {
+        "scored_laps": 69,
+        "labelled_changes": 2
+      },
+      "2025_15_R": {
+        "scored_laps": 71,
+        "labelled_changes": 2
+      },
+      "2025_16_R": {
+        "scored_laps": 52,
+        "labelled_changes": 1
+      },
+      "2025_17_R": {
+        "scored_laps": 50,
+        "labelled_changes": 1
+      },
+      "2025_18_R": {
+        "scored_laps": 61,
+        "labelled_changes": 1
+      },
+      "2025_19_R": {
+        "scored_laps": 55,
+        "labelled_changes": 1
+      },
+      "2025_20_R": {
+        "scored_laps": 70,
+        "labelled_changes": 1
+      },
+      "2025_21_R": {
+        "scored_laps": 70,
+        "labelled_changes": 3
+      },
+      "2025_22_R": {
+        "scored_laps": 49,
+        "labelled_changes": 1
+      },
+      "2025_23_R": {
+        "scored_laps": 56,
+        "labelled_changes": 2
+      },
+      "2025_24_R": {
+        "scored_laps": 57,
+        "labelled_changes": 1
+      }
+    },
+    "recorded_before_model_load": true
+  },
+  "cutoff_audit": {
+    "checked": 200,
+    "samples": 200,
+    "seed": 42,
+    "atol": 1e-06,
+    "feature_order": [
+      "tyre_age",
+      "compound_soft",
+      "compound_medium",
+      "compound_hard",
+      "stops_done",
+      "laps_remaining",
+      "mandatory_done",
+      "lap_time_rel",
+      "stint_deg",
+      "position",
+      "gap_ahead",
+      "gap_behind",
+      "sc",
+      "vsc",
+      "rival_pits_2",
+      "position_gain",
+      "nearby_rival_pits_2"
+    ]
+  },
+  "thresholds": {
+    "traffic_logreg": 0.26827672123908997,
+    "focal_logreg": 0.17744383215904236,
+    "all_driver_logreg": 0.17519813776016235,
+    "constant": 0.03203416978109984
+  },
+  "primary": {
+    "traffic_logreg": {
+      "timely_rate": 0.1875,
+      "false_alarms_per_race": 0.36363636363636365
+    },
+    "focal_logreg": {
+      "timely_rate": 0.1875,
+      "false_alarms_per_race": 0.36363636363636365
+    },
+    "all_driver_logreg": {
+      "timely_rate": 0.0625,
+      "false_alarms_per_race": 0.5454545454545454
+    },
+    "constant": {
+      "timely_rate": 0.0,
+      "false_alarms_per_race": 1.0
+    }
+  },
+  "comparisons": {
+    "traffic_logreg minus focal_logreg": {
+      "timely_rate": {
+        "left_timely_rate": 0.1875,
+        "right_timely_rate": 0.1875,
+        "difference": 0.0,
+        "interval": {
+          "lower": -0.29002100840336126,
+          "upper": 0.3231770833333343
+        },
+        "bootstrap": {
+          "unit": "race",
+          "draws": 1000,
+          "seed": 42,
+          "level": 0.975,
+          "method": "percentile",
+          "omitted_zero_change_draws": 0,
+          "undefined_handling": "omit_and_count"
+        }
+      },
+      "outcome": "tie",
+      "secondary_95": {
+        "differences": {
+          "prevalence": 0.0,
+          "average_precision": -0.031216458026957133,
+          "recall": -0.0625,
+          "precision": 0.012622720897615708,
+          "f1": -0.007637752318603391,
+          "events.1.recall": -0.125,
+          "events.1.precision": -0.061711079943899017,
+          "events.1.f1": -0.09150166031238477,
+          "events.1.false_alarms_per_race": -0.36363636363636376,
+          "events.2.recall": -0.125,
+          "events.2.precision": -0.1472650771388499,
+          "events.2.f1": -0.13524629363940693,
+          "events.2.false_alarms_per_race": -0.09090909090909083
+        },
+        "confidence_intervals": {
+          "prevalence": {
+            "lower": 0.0,
+            "upper": 0.0
+          },
+          "average_precision": {
+            "lower": -0.1009189125927052,
+            "upper": 0.052325370063069816
+          },
+          "recall": {
+            "lower": -0.3333333333333333,
+            "upper": 0.16666666666666669
+          },
+          "precision": {
+            "lower": -0.09333559705715903,
+            "upper": 0.30952380952380953
+          },
+          "f1": {
+            "lower": -0.1568186041012128,
+            "upper": 0.1759722222222222
+          },
+          "events.1.recall": {
+            "lower": -0.41188725490196076,
+            "upper": 0.1333333333333333
+          },
+          "events.1.precision": {
+            "lower": -0.36544871794871797,
+            "upper": 0.2832976190476187
+          },
+          "events.1.f1": {
+            "lower": -0.34354508611955414,
+            "upper": 0.12948372252664767
+          },
+          "events.1.false_alarms_per_race": {
+            "lower": -1.272727272727273,
+            "upper": 0.5454545454545454
+          },
+          "events.2.recall": {
+            "lower": -0.41188725490196076,
+            "upper": 0.1333333333333333
+          },
+          "events.2.precision": {
+            "lower": -0.46681818181818174,
+            "upper": 0.11666666666666659
+          },
+          "events.2.f1": {
+            "lower": -0.38238491048593354,
+            "upper": 0.08862348064373268
+          },
+          "events.2.false_alarms_per_race": {
+            "lower": -0.8181818181818181,
+            "upper": 0.6363636363636365
+          }
+        },
+        "ties": {
+          "prevalence": true,
+          "average_precision": true,
+          "recall": true,
+          "precision": true,
+          "f1": true,
+          "events.1.recall": true,
+          "events.1.precision": true,
+          "events.1.f1": true,
+          "events.1.false_alarms_per_race": true,
+          "events.2.recall": true,
+          "events.2.precision": true,
+          "events.2.f1": true,
+          "events.2.false_alarms_per_race": true
+        },
+        "undefined": {},
+        "bootstrap": {
+          "unit": "race",
+          "samples": 1000,
+          "confidence_level": 0.95,
+          "method": "percentile",
+          "seed": 42,
+          "undefined_replicates": {
+            "prevalence": 0,
+            "average_precision": 0,
+            "recall": 0,
+            "precision": 1,
+            "f1": 0,
+            "events.1.recall": 0,
+            "events.1.precision": 1,
+            "events.1.f1": 0,
+            "events.1.false_alarms_per_race": 0,
+            "events.2.recall": 0,
+            "events.2.precision": 1,
+            "events.2.f1": 0,
+            "events.2.false_alarms_per_race": 0
+          },
+          "undefined_handling": "omit_per_metric"
+        }
+      }
+    },
+    "traffic_logreg minus all_driver_logreg": {
+      "timely_rate": {
+        "left_timely_rate": 0.1875,
+        "right_timely_rate": 0.0625,
+        "difference": 0.125,
+        "interval": {
+          "lower": -0.16666666666666666,
+          "upper": 0.4
+        },
+        "bootstrap": {
+          "unit": "race",
+          "draws": 1000,
+          "seed": 42,
+          "level": 0.975,
+          "method": "percentile",
+          "omitted_zero_change_draws": 0,
+          "undefined_handling": "omit_and_count"
+        }
+      },
+      "outcome": "tie",
+      "secondary_95": {
+        "differences": {
+          "prevalence": 0.0,
+          "average_precision": -0.04492565968786624,
+          "recall": 0.0,
+          "precision": 0.04057971014492753,
+          "f1": 0.03121516164994423,
+          "events.1.recall": -0.0625,
+          "events.1.precision": -0.03913043478260869,
+          "events.1.f1": -0.050803300043421595,
+          "events.1.false_alarms_per_race": -0.36363636363636376,
+          "events.2.recall": -0.0625,
+          "events.2.precision": -0.1289855072463768,
+          "events.2.f1": -0.08861868769854314,
+          "events.2.false_alarms_per_race": -0.09090909090909083
+        },
+        "confidence_intervals": {
+          "prevalence": {
+            "lower": 0.0,
+            "upper": 0.0
+          },
+          "average_precision": {
+            "lower": -0.1388466654321245,
+            "upper": 0.08215890567851429
+          },
+          "recall": {
+            "lower": -0.30769230769230765,
+            "upper": 0.23529411764705885
+          },
+          "precision": {
+            "lower": -0.08403647822765468,
+            "upper": 0.375
+          },
+          "f1": {
+            "lower": -0.14629049037688557,
+            "upper": 0.2274789915966386
+          },
+          "events.1.recall": {
+            "lower": -0.4,
+            "upper": 0.2
+          },
+          "events.1.precision": {
+            "lower": -0.3339393939393939,
+            "upper": 0.32296428571428565
+          },
+          "events.1.f1": {
+            "lower": -0.31493134608713047,
+            "upper": 0.18684147370345797
+          },
+          "events.1.false_alarms_per_race": {
+            "lower": -1.3636363636363635,
+            "upper": 0.5454545454545459
+          },
+          "events.2.recall": {
+            "lower": -0.4,
+            "upper": 0.2
+          },
+          "events.2.precision": {
+            "lower": -0.5221463585434174,
+            "upper": 0.17205254515599286
+          },
+          "events.2.f1": {
+            "lower": -0.3756457005024103,
+            "upper": 0.17473275380533437
+          },
+          "events.2.false_alarms_per_race": {
+            "lower": -0.9090909090909091,
+            "upper": 0.7272727272727273
+          }
+        },
+        "ties": {
+          "prevalence": true,
+          "average_precision": true,
+          "recall": true,
+          "precision": true,
+          "f1": true,
+          "events.1.recall": true,
+          "events.1.precision": true,
+          "events.1.f1": true,
+          "events.1.false_alarms_per_race": true,
+          "events.2.recall": true,
+          "events.2.precision": true,
+          "events.2.f1": true,
+          "events.2.false_alarms_per_race": true
+        },
+        "undefined": {},
+        "bootstrap": {
+          "unit": "race",
+          "samples": 1000,
+          "confidence_level": 0.95,
+          "method": "percentile",
+          "seed": 42,
+          "undefined_replicates": {
+            "prevalence": 0,
+            "average_precision": 0,
+            "recall": 0,
+            "precision": 1,
+            "f1": 0,
+            "events.1.recall": 0,
+            "events.1.precision": 1,
+            "events.1.f1": 0,
+            "events.1.false_alarms_per_race": 0,
+            "events.2.recall": 0,
+            "events.2.precision": 1,
+            "events.2.f1": 0,
+            "events.2.false_alarms_per_race": 0
+          },
+          "undefined_handling": "omit_per_metric"
+        }
+      }
+    }
+  },
+  "secondary": {
+    "bootstrap": {
+      "samples": 1000,
+      "seed": 42,
+      "unit": "race",
+      "confidence_level": 0.95,
+      "method": "percentile"
+    },
+    "models": {
+      "traffic_logreg": {
+        "groups": {
+          "overall": {
+            "n_samples": 660,
+            "n_positives": 16,
+            "n_races": 11,
+            "threshold": 0.26827672123908997,
+            "prevalence": 0.024242424242424242,
+            "average_precision": 0.12750419244226335,
+            "recall": 0.25,
+            "precision": 0.17391304347826086,
+            "f1": 0.20512820512820512,
+            "events": {
+              "1": {
+                "recall": 0.25,
+                "precision": 0.2608695652173913,
+                "f1": 0.2553191489361702,
+                "false_alarms_per_race": 1.5454545454545454
+              },
+              "2": {
+                "recall": 0.25,
+                "precision": 0.30434782608695654,
+                "f1": 0.27450980392156865,
+                "false_alarms_per_race": 1.4545454545454546
+              }
+            },
+            "confidence_intervals": {
+              "prevalence": {
+                "lower": 0.018808777429467086,
+                "upper": 0.02987628859042338
+              },
+              "average_precision": {
+                "lower": 0.09766509287019351,
+                "upper": 0.27211065691843467
+              },
+              "recall": {
+                "lower": 0.0625,
+                "upper": 0.5
+              },
+              "precision": {
+                "lower": 0.06666666666666667,
+                "upper": 0.5
+              },
+              "f1": {
+                "lower": 0.08,
+                "upper": 0.3891666666666664
+              },
+              "events.1.recall": {
+                "lower": 0.0625,
+                "upper": 0.5
+              },
+              "events.1.precision": {
+                "lower": 0.12804487179487178,
+                "upper": 0.6666666666666666
+              },
+              "events.1.f1": {
+                "lower": 0.08695652173913045,
+                "upper": 0.4628172775639812
+              },
+              "events.1.false_alarms_per_race": {
+                "lower": 0.2727272727272727,
+                "upper": 3.727272727272727
+              },
+              "events.2.recall": {
+                "lower": 0.0625,
+                "upper": 0.5
+              },
+              "events.2.precision": {
+                "lower": 0.16666666666666666,
+                "upper": 0.6666666666666666
+              },
+              "events.2.f1": {
+                "lower": 0.09090909090909091,
+                "upper": 0.46811482229882323
+              },
+              "events.2.false_alarms_per_race": {
+                "lower": 0.2727272727272727,
+                "upper": 3.4545454545454546
+              }
+            },
+            "undefined": {},
+            "n_lap_alarms": 23,
+            "undefined_bootstrap_replicates": {
+              "prevalence": 0,
+              "average_precision": 0,
+              "recall": 0,
+              "precision": 1,
+              "f1": 0,
+              "events.1.recall": 0,
+              "events.1.precision": 1,
+              "events.1.f1": 0,
+              "events.1.false_alarms_per_race": 0,
+              "events.2.recall": 0,
+              "events.2.precision": 1,
+              "events.2.f1": 0,
+              "events.2.false_alarms_per_race": 0
+            }
+          },
+          "green": {
+            "n_samples": 623,
+            "n_positives": 16,
+            "n_races": 11,
+            "threshold": 0.26827672123908997,
+            "prevalence": 0.025682182985553772,
+            "average_precision": 0.1316540052906829,
+            "recall": 0.25,
+            "precision": 0.19047619047619047,
+            "f1": 0.2162162162162162,
+            "events": {
+              "1": {
+                "recall": 0.25,
+                "precision": 0.2857142857142857,
+                "f1": 0.26666666666666666,
+                "false_alarms_per_race": 1.3636363636363635
+              },
+              "2": {
+                "recall": 0.25,
+                "precision": 0.3333333333333333,
+                "f1": 0.28571428571428575,
+                "false_alarms_per_race": 1.2727272727272727
+              }
+            },
+            "confidence_intervals": {
+              "prevalence": {
+                "lower": 0.019448946515397084,
+                "upper": 0.03225806451612903
+              },
+              "average_precision": {
+                "lower": 0.10411143217624684,
+                "upper": 0.2962956591837652
+              },
+              "recall": {
+                "lower": 0.0625,
+                "upper": 0.5
+              },
+              "precision": {
+                "lower": 0.07134551495016611,
+                "upper": 0.6666666666666666
+              },
+              "f1": {
+                "lower": 0.09090909090909091,
+                "upper": 0.41386494252873557
+              },
+              "events.1.recall": {
+                "lower": 0.0625,
+                "upper": 0.5
+              },
+              "events.1.precision": {
+                "lower": 0.14269102990033222,
+                "upper": 0.7272727272727273
+              },
+              "events.1.f1": {
+                "lower": 0.1,
+                "upper": 0.47302983676746047
+              },
+              "events.1.false_alarms_per_race": {
+                "lower": 0.09090909090909091,
+                "upper": 3.6363636363636362
+              },
+              "events.2.recall": {
+                "lower": 0.0625,
+                "upper": 0.5
+              },
+              "events.2.precision": {
+                "lower": 0.20689655172413793,
+                "upper": 0.7272727272727273
+              },
+              "events.2.f1": {
+                "lower": 0.10526315789473682,
+                "upper": 0.48278642936596217
+              },
+              "events.2.false_alarms_per_race": {
+                "lower": 0.09090909090909091,
+                "upper": 3.3636363636363638
+              }
+            },
+            "undefined": {},
+            "n_lap_alarms": 21,
+            "undefined_bootstrap_replicates": {
+              "prevalence": 0,
+              "average_precision": 0,
+              "recall": 0,
+              "precision": 1,
+              "f1": 0,
+              "events.1.recall": 0,
+              "events.1.precision": 1,
+              "events.1.f1": 0,
+              "events.1.false_alarms_per_race": 0,
+              "events.2.recall": 0,
+              "events.2.precision": 1,
+              "events.2.f1": 0,
+              "events.2.false_alarms_per_race": 0
+            }
+          },
+          "sc_vsc": {
+            "n_samples": 37,
+            "n_positives": 0,
+            "n_races": 7,
+            "threshold": 0.26827672123908997,
+            "prevalence": 0.0,
+            "average_precision": null,
+            "recall": null,
+            "precision": 0.0,
+            "f1": 0.0,
+            "events": {
+              "1": {
+                "recall": null,
+                "precision": 0.0,
+                "f1": 0.0,
+                "false_alarms_per_race": 0.2857142857142857
+              },
+              "2": {
+                "recall": null,
+                "precision": 0.0,
+                "f1": 0.0,
+                "false_alarms_per_race": 0.2857142857142857
+              }
+            },
+            "confidence_intervals": {
+              "prevalence": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "average_precision": {
+                "lower": null,
+                "upper": null
+              },
+              "recall": {
+                "lower": null,
+                "upper": null
+              },
+              "precision": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "f1": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "events.1.recall": {
+                "lower": null,
+                "upper": null
+              },
+              "events.1.precision": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "events.1.f1": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "events.1.false_alarms_per_race": {
+                "lower": 0.0,
+                "upper": 0.8571428571428571
+              },
+              "events.2.recall": {
+                "lower": null,
+                "upper": null
+              },
+              "events.2.precision": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "events.2.f1": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "events.2.false_alarms_per_race": {
+                "lower": 0.0,
+                "upper": 0.8571428571428571
+              }
+            },
+            "undefined": {
+              "average_precision": "no_positives",
+              "confidence_intervals.average_precision": "no_defined_bootstrap_replicates",
+              "recall": "no_positives",
+              "confidence_intervals.recall": "no_defined_bootstrap_replicates",
+              "events.1.recall": "no_positives",
+              "confidence_intervals.events.1.recall": "no_defined_bootstrap_replicates",
+              "events.2.recall": "no_positives",
+              "confidence_intervals.events.2.recall": "no_defined_bootstrap_replicates"
+            },
+            "n_lap_alarms": 2,
+            "undefined_bootstrap_replicates": {
+              "prevalence": 0,
+              "average_precision": 1000,
+              "recall": 1000,
+              "precision": 330,
+              "f1": 330,
+              "events.1.recall": 1000,
+              "events.1.precision": 330,
+              "events.1.f1": 330,
+              "events.1.false_alarms_per_race": 0,
+              "events.2.recall": 1000,
+              "events.2.precision": 330,
+              "events.2.f1": 330,
+              "events.2.false_alarms_per_race": 0
+            }
+          },
+          "special_tyre_rule": {
+            "n_samples": 56,
+            "n_positives": 2,
+            "n_races": 1,
+            "threshold": 0.26827672123908997,
+            "prevalence": 0.03571428571428571,
+            "average_precision": 0.16847826086956522,
+            "recall": 0.0,
+            "precision": null,
+            "f1": 0.0,
+            "events": {
+              "1": {
+                "recall": 0.0,
+                "precision": null,
+                "f1": 0.0,
+                "false_alarms_per_race": 0.0
+              },
+              "2": {
+                "recall": 0.0,
+                "precision": null,
+                "f1": 0.0,
+                "false_alarms_per_race": 0.0
+              }
+            },
+            "confidence_intervals": {
+              "prevalence": {
+                "lower": 0.03571428571428571,
+                "upper": 0.03571428571428571
+              },
+              "average_precision": {
+                "lower": 0.16847826086956522,
+                "upper": 0.16847826086956522
+              },
+              "recall": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "precision": {
+                "lower": null,
+                "upper": null
+              },
+              "f1": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "events.1.recall": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "events.1.precision": {
+                "lower": null,
+                "upper": null
+              },
+              "events.1.f1": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "events.1.false_alarms_per_race": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "events.2.recall": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "events.2.precision": {
+                "lower": null,
+                "upper": null
+              },
+              "events.2.f1": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "events.2.false_alarms_per_race": {
+                "lower": 0.0,
+                "upper": 0.0
+              }
+            },
+            "undefined": {
+              "precision": "no_alarms",
+              "confidence_intervals.precision": "no_defined_bootstrap_replicates",
+              "events.1.precision": "no_alarms",
+              "confidence_intervals.events.1.precision": "no_defined_bootstrap_replicates",
+              "events.2.precision": "no_alarms",
+              "confidence_intervals.events.2.precision": "no_defined_bootstrap_replicates"
+            },
+            "n_lap_alarms": 0,
+            "undefined_bootstrap_replicates": {
+              "prevalence": 0,
+              "average_precision": 0,
+              "recall": 0,
+              "precision": 1000,
+              "f1": 0,
+              "events.1.recall": 0,
+              "events.1.precision": 1000,
+              "events.1.f1": 0,
+              "events.1.false_alarms_per_race": 0,
+              "events.2.recall": 0,
+              "events.2.precision": 1000,
+              "events.2.f1": 0,
+              "events.2.false_alarms_per_race": 0
+            }
+          }
+        },
+        "alert_timing": {
+          "alerts": 10,
+          "stops": 16,
+          "detected": 6,
+          "missed": 10,
+          "false_alarms": 4,
+          "false_alarms_per_race": 0.36363636363636365,
+          "timely": 3,
+          "early": 1,
+          "on_time": 2,
+          "late": 3,
+          "offset_counts": {
+            "-2": 0,
+            "-1": 1,
+            "0": 2,
+            "1": 3
+          },
+          "mean_signed_error_laps": 0.3333333333333333,
+          "mean_absolute_error_laps": 0.6666666666666666
+        },
+        "races": {
+          "2025_14_R": {
+            "lap_and_event": {
+              "n_samples": 69,
+              "n_positives": 2,
+              "n_races": 1,
+              "threshold": 0.26827672123908997,
+              "prevalence": 0.028985507246376812,
+              "average_precision": 0.225,
+              "recall": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "events": {
+                "1": {
+                  "recall": 0.0,
+                  "precision": null,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 0.0
+                },
+                "2": {
+                  "recall": 0.0,
+                  "precision": null,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 0.0
+                }
+              },
+              "undefined": {
+                "precision": "no_alarms",
+                "events.1.precision": "no_alarms",
+                "events.2.precision": "no_alarms"
+              },
+              "n_lap_alarms": 0
+            },
+            "alert_timing": {
+              "alerts": 0,
+              "stops": 2,
+              "detected": 0,
+              "missed": 2,
+              "false_alarms": 0,
+              "false_alarms_per_race": 0.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [],
+              "matches": [],
+              "missed_stop_laps": [
+                17,
+                48
+              ],
+              "unmatched_forecast_laps": []
+            }
+          },
+          "2025_15_R": {
+            "lap_and_event": {
+              "n_samples": 71,
+              "n_positives": 2,
+              "n_races": 1,
+              "threshold": 0.26827672123908997,
+              "prevalence": 0.028169014084507043,
+              "average_precision": 0.17424242424242425,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0,
+              "events": {
+                "1": {
+                  "recall": 0.0,
+                  "precision": 0.0,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 2.0
+                },
+                "2": {
+                  "recall": 0.0,
+                  "precision": 0.0,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 2.0
+                }
+              },
+              "undefined": {},
+              "n_lap_alarms": 2
+            },
+            "alert_timing": {
+              "alerts": 2,
+              "stops": 2,
+              "detected": 2,
+              "missed": 0,
+              "false_alarms": 0,
+              "false_alarms_per_race": 0.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 2,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 2
+              },
+              "mean_signed_error_laps": 1.0,
+              "mean_absolute_error_laps": 1.0,
+              "emission_laps": [
+                23,
+                53
+              ],
+              "matches": [
+                {
+                  "stop_lap": 23,
+                  "forecast_lap": 24,
+                  "error": 1
+                },
+                {
+                  "stop_lap": 53,
+                  "forecast_lap": 54,
+                  "error": 1
+                }
+              ],
+              "missed_stop_laps": [],
+              "unmatched_forecast_laps": []
+            }
+          },
+          "2025_16_R": {
+            "lap_and_event": {
+              "n_samples": 52,
+              "n_positives": 1,
+              "n_races": 1,
+              "threshold": 0.26827672123908997,
+              "prevalence": 0.019230769230769232,
+              "average_precision": 0.25,
+              "recall": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "events": {
+                "1": {
+                  "recall": 0.0,
+                  "precision": null,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 0.0
+                },
+                "2": {
+                  "recall": 0.0,
+                  "precision": null,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 0.0
+                }
+              },
+              "undefined": {
+                "precision": "no_alarms",
+                "events.1.precision": "no_alarms",
+                "events.2.precision": "no_alarms"
+              },
+              "n_lap_alarms": 0
+            },
+            "alert_timing": {
+              "alerts": 0,
+              "stops": 1,
+              "detected": 0,
+              "missed": 1,
+              "false_alarms": 0,
+              "false_alarms_per_race": 0.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [],
+              "matches": [],
+              "missed_stop_laps": [
+                37
+              ],
+              "unmatched_forecast_laps": []
+            }
+          },
+          "2025_17_R": {
+            "lap_and_event": {
+              "n_samples": 50,
+              "n_positives": 1,
+              "n_races": 1,
+              "threshold": 0.26827672123908997,
+              "prevalence": 0.02,
+              "average_precision": 0.5,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0,
+              "events": {
+                "1": {
+                  "recall": 0.0,
+                  "precision": 0.0,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 1.0
+                },
+                "2": {
+                  "recall": 0.0,
+                  "precision": 0.0,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 1.0
+                }
+              },
+              "undefined": {},
+              "n_lap_alarms": 1
+            },
+            "alert_timing": {
+              "alerts": 1,
+              "stops": 1,
+              "detected": 1,
+              "missed": 0,
+              "false_alarms": 0,
+              "false_alarms_per_race": 0.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 1,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 1
+              },
+              "mean_signed_error_laps": 1.0,
+              "mean_absolute_error_laps": 1.0,
+              "emission_laps": [
+                40
+              ],
+              "matches": [
+                {
+                  "stop_lap": 40,
+                  "forecast_lap": 41,
+                  "error": 1
+                }
+              ],
+              "missed_stop_laps": [],
+              "unmatched_forecast_laps": []
+            }
+          },
+          "2025_18_R": {
+            "lap_and_event": {
+              "n_samples": 61,
+              "n_positives": 1,
+              "n_races": 1,
+              "threshold": 0.26827672123908997,
+              "prevalence": 0.01639344262295082,
+              "average_precision": 0.07142857142857142,
+              "recall": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "events": {
+                "1": {
+                  "recall": 0.0,
+                  "precision": null,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 0.0
+                },
+                "2": {
+                  "recall": 0.0,
+                  "precision": null,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 0.0
+                }
+              },
+              "undefined": {
+                "precision": "no_alarms",
+                "events.1.precision": "no_alarms",
+                "events.2.precision": "no_alarms"
+              },
+              "n_lap_alarms": 0
+            },
+            "alert_timing": {
+              "alerts": 0,
+              "stops": 1,
+              "detected": 0,
+              "missed": 1,
+              "false_alarms": 0,
+              "false_alarms_per_race": 0.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [],
+              "matches": [],
+              "missed_stop_laps": [
+                19
+              ],
+              "unmatched_forecast_laps": []
+            }
+          },
+          "2025_19_R": {
+            "lap_and_event": {
+              "n_samples": 55,
+              "n_positives": 1,
+              "n_races": 1,
+              "threshold": 0.26827672123908997,
+              "prevalence": 0.01818181818181818,
+              "average_precision": 0.5,
+              "recall": 1.0,
+              "precision": 0.3333333333333333,
+              "f1": 0.5,
+              "events": {
+                "1": {
+                  "recall": 1.0,
+                  "precision": 0.6666666666666666,
+                  "f1": 0.8,
+                  "false_alarms_per_race": 1.0
+                },
+                "2": {
+                  "recall": 1.0,
+                  "precision": 0.6666666666666666,
+                  "f1": 0.8,
+                  "false_alarms_per_race": 1.0
+                }
+              },
+              "undefined": {},
+              "n_lap_alarms": 3
+            },
+            "alert_timing": {
+              "alerts": 1,
+              "stops": 1,
+              "detected": 1,
+              "missed": 0,
+              "false_alarms": 0,
+              "false_alarms_per_race": 0.0,
+              "timely": 1,
+              "early": 1,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 1,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": -1.0,
+              "mean_absolute_error_laps": 1.0,
+              "emission_laps": [
+                31
+              ],
+              "matches": [
+                {
+                  "stop_lap": 33,
+                  "forecast_lap": 32,
+                  "error": -1
+                }
+              ],
+              "missed_stop_laps": [],
+              "unmatched_forecast_laps": []
+            }
+          },
+          "2025_20_R": {
+            "lap_and_event": {
+              "n_samples": 70,
+              "n_positives": 1,
+              "n_races": 1,
+              "threshold": 0.26827672123908997,
+              "prevalence": 0.014285714285714285,
+              "average_precision": 0.3333333333333333,
+              "recall": 1.0,
+              "precision": 0.07142857142857142,
+              "f1": 0.13333333333333333,
+              "events": {
+                "1": {
+                  "recall": 1.0,
+                  "precision": 0.14285714285714285,
+                  "f1": 0.25,
+                  "false_alarms_per_race": 12.0
+                },
+                "2": {
+                  "recall": 1.0,
+                  "precision": 0.21428571428571427,
+                  "f1": 0.35294117647058826,
+                  "false_alarms_per_race": 11.0
+                }
+              },
+              "undefined": {},
+              "n_lap_alarms": 14
+            },
+            "alert_timing": {
+              "alerts": 4,
+              "stops": 1,
+              "detected": 0,
+              "missed": 1,
+              "false_alarms": 4,
+              "false_alarms_per_race": 4.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [
+                23,
+                26,
+                31,
+                48
+              ],
+              "matches": [],
+              "missed_stop_laps": [
+                37
+              ],
+              "unmatched_forecast_laps": [
+                24,
+                27,
+                32,
+                49
+              ]
+            }
+          },
+          "2025_21_R": {
+            "lap_and_event": {
+              "n_samples": 70,
+              "n_positives": 3,
+              "n_races": 1,
+              "threshold": 0.26827672123908997,
+              "prevalence": 0.04285714285714286,
+              "average_precision": 0.21923076923076923,
+              "recall": 0.3333333333333333,
+              "precision": 0.5,
+              "f1": 0.4,
+              "events": {
+                "1": {
+                  "recall": 0.3333333333333333,
+                  "precision": 0.5,
+                  "f1": 0.4,
+                  "false_alarms_per_race": 1.0
+                },
+                "2": {
+                  "recall": 0.3333333333333333,
+                  "precision": 0.5,
+                  "f1": 0.4,
+                  "false_alarms_per_race": 1.0
+                }
+              },
+              "undefined": {},
+              "n_lap_alarms": 2
+            },
+            "alert_timing": {
+              "alerts": 1,
+              "stops": 3,
+              "detected": 1,
+              "missed": 2,
+              "false_alarms": 0,
+              "false_alarms_per_race": 0.0,
+              "timely": 1,
+              "early": 0,
+              "on_time": 1,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 1,
+                "1": 0
+              },
+              "mean_signed_error_laps": 0.0,
+              "mean_absolute_error_laps": 0.0,
+              "emission_laps": [
+                33
+              ],
+              "matches": [
+                {
+                  "stop_lap": 34,
+                  "forecast_lap": 34,
+                  "error": 0
+                }
+              ],
+              "missed_stop_laps": [
+                7,
+                54
+              ],
+              "unmatched_forecast_laps": []
+            }
+          },
+          "2025_22_R": {
+            "lap_and_event": {
+              "n_samples": 49,
+              "n_positives": 1,
+              "n_races": 1,
+              "threshold": 0.26827672123908997,
+              "prevalence": 0.02040816326530612,
+              "average_precision": 1.0,
+              "recall": 1.0,
+              "precision": 1.0,
+              "f1": 1.0,
+              "events": {
+                "1": {
+                  "recall": 1.0,
+                  "precision": 1.0,
+                  "f1": 1.0,
+                  "false_alarms_per_race": 0.0
+                },
+                "2": {
+                  "recall": 1.0,
+                  "precision": 1.0,
+                  "f1": 1.0,
+                  "false_alarms_per_race": 0.0
+                }
+              },
+              "undefined": {},
+              "n_lap_alarms": 1
+            },
+            "alert_timing": {
+              "alerts": 1,
+              "stops": 1,
+              "detected": 1,
+              "missed": 0,
+              "false_alarms": 0,
+              "false_alarms_per_race": 0.0,
+              "timely": 1,
+              "early": 0,
+              "on_time": 1,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 1,
+                "1": 0
+              },
+              "mean_signed_error_laps": 0.0,
+              "mean_absolute_error_laps": 0.0,
+              "emission_laps": [
+                24
+              ],
+              "matches": [
+                {
+                  "stop_lap": 25,
+                  "forecast_lap": 25,
+                  "error": 0
+                }
+              ],
+              "missed_stop_laps": [],
+              "unmatched_forecast_laps": []
+            }
+          },
+          "2025_23_R": {
+            "lap_and_event": {
+              "n_samples": 56,
+              "n_positives": 2,
+              "n_races": 1,
+              "threshold": 0.26827672123908997,
+              "prevalence": 0.03571428571428571,
+              "average_precision": 0.16847826086956522,
+              "recall": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "events": {
+                "1": {
+                  "recall": 0.0,
+                  "precision": null,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 0.0
+                },
+                "2": {
+                  "recall": 0.0,
+                  "precision": null,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 0.0
+                }
+              },
+              "undefined": {
+                "precision": "no_alarms",
+                "events.1.precision": "no_alarms",
+                "events.2.precision": "no_alarms"
+              },
+              "n_lap_alarms": 0
+            },
+            "alert_timing": {
+              "alerts": 0,
+              "stops": 2,
+              "detected": 0,
+              "missed": 2,
+              "false_alarms": 0,
+              "false_alarms_per_race": 0.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [],
+              "matches": [],
+              "missed_stop_laps": [
+                7,
+                32
+              ],
+              "unmatched_forecast_laps": []
+            }
+          },
+          "2025_24_R": {
+            "lap_and_event": {
+              "n_samples": 57,
+              "n_positives": 1,
+              "n_races": 1,
+              "threshold": 0.26827672123908997,
+              "prevalence": 0.017543859649122806,
+              "average_precision": 0.14285714285714285,
+              "recall": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "events": {
+                "1": {
+                  "recall": 0.0,
+                  "precision": null,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 0.0
+                },
+                "2": {
+                  "recall": 0.0,
+                  "precision": null,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 0.0
+                }
+              },
+              "undefined": {
+                "precision": "no_alarms",
+                "events.1.precision": "no_alarms",
+                "events.2.precision": "no_alarms"
+              },
+              "n_lap_alarms": 0
+            },
+            "alert_timing": {
+              "alerts": 0,
+              "stops": 1,
+              "detected": 0,
+              "missed": 1,
+              "false_alarms": 0,
+              "false_alarms_per_race": 0.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [],
+              "matches": [],
+              "missed_stop_laps": [
+                23
+              ],
+              "unmatched_forecast_laps": []
+            }
+          }
+        }
+      },
+      "focal_logreg": {
+        "groups": {
+          "overall": {
+            "n_samples": 660,
+            "n_positives": 16,
+            "n_races": 11,
+            "threshold": 0.17744383215904236,
+            "prevalence": 0.024242424242424242,
+            "average_precision": 0.1587206504692205,
+            "recall": 0.3125,
+            "precision": 0.16129032258064516,
+            "f1": 0.2127659574468085,
+            "events": {
+              "1": {
+                "recall": 0.375,
+                "precision": 0.3225806451612903,
+                "f1": 0.34682080924855496,
+                "false_alarms_per_race": 1.9090909090909092
+              },
+              "2": {
+                "recall": 0.375,
+                "precision": 0.45161290322580644,
+                "f1": 0.4097560975609756,
+                "false_alarms_per_race": 1.5454545454545454
+              }
+            },
+            "confidence_intervals": {
+              "prevalence": {
+                "lower": 0.018808777429467086,
+                "upper": 0.02987628859042338
+              },
+              "average_precision": {
+                "lower": 0.12269515491079934,
+                "upper": 0.31623169438901316
+              },
+              "recall": {
+                "lower": 0.11748366013071897,
+                "upper": 0.5833333333333334
+              },
+              "precision": {
+                "lower": 0.10523574561403508,
+                "upper": 0.2502016129032256
+              },
+              "f1": {
+                "lower": 0.12490530303030303,
+                "upper": 0.3043478260869565
+              },
+              "events.1.recall": {
+                "lower": 0.17647058823529413,
+                "upper": 0.6153846153846154
+              },
+              "events.1.precision": {
+                "lower": 0.21428571428571427,
+                "upper": 0.5557291666666665
+              },
+              "events.1.f1": {
+                "lower": 0.21818181818181817,
+                "upper": 0.4897959183673469
+              },
+              "events.1.false_alarms_per_race": {
+                "lower": 0.45454545454545453,
+                "upper": 3.909090909090909
+              },
+              "events.2.recall": {
+                "lower": 0.17647058823529413,
+                "upper": 0.6153846153846154
+              },
+              "events.2.precision": {
+                "lower": 0.3220187651331719,
+                "upper": 0.6666666666666666
+              },
+              "events.2.f1": {
+                "lower": 0.2499676165803109,
+                "upper": 0.5633089895173676
+              },
+              "events.2.false_alarms_per_race": {
+                "lower": 0.36363636363636365,
+                "upper": 3.274999999999998
+              }
+            },
+            "undefined": {},
+            "n_lap_alarms": 31,
+            "undefined_bootstrap_replicates": {
+              "prevalence": 0,
+              "average_precision": 0,
+              "recall": 0,
+              "precision": 0,
+              "f1": 0,
+              "events.1.recall": 0,
+              "events.1.precision": 0,
+              "events.1.f1": 0,
+              "events.1.false_alarms_per_race": 0,
+              "events.2.recall": 0,
+              "events.2.precision": 0,
+              "events.2.f1": 0,
+              "events.2.false_alarms_per_race": 0
+            }
+          },
+          "green": {
+            "n_samples": 623,
+            "n_positives": 16,
+            "n_races": 11,
+            "threshold": 0.17744383215904236,
+            "prevalence": 0.025682182985553772,
+            "average_precision": 0.15995257808709978,
+            "recall": 0.3125,
+            "precision": 0.16129032258064516,
+            "f1": 0.2127659574468085,
+            "events": {
+              "1": {
+                "recall": 0.375,
+                "precision": 0.3225806451612903,
+                "f1": 0.34682080924855496,
+                "false_alarms_per_race": 1.9090909090909092
+              },
+              "2": {
+                "recall": 0.375,
+                "precision": 0.45161290322580644,
+                "f1": 0.4097560975609756,
+                "false_alarms_per_race": 1.5454545454545454
+              }
+            },
+            "confidence_intervals": {
+              "prevalence": {
+                "lower": 0.019448946515397084,
+                "upper": 0.03225806451612903
+              },
+              "average_precision": {
+                "lower": 0.12559482867392116,
+                "upper": 0.3163423146092831
+              },
+              "recall": {
+                "lower": 0.11748366013071897,
+                "upper": 0.5833333333333334
+              },
+              "precision": {
+                "lower": 0.10523574561403508,
+                "upper": 0.2502016129032256
+              },
+              "f1": {
+                "lower": 0.12490530303030303,
+                "upper": 0.3043478260869565
+              },
+              "events.1.recall": {
+                "lower": 0.17647058823529413,
+                "upper": 0.6153846153846154
+              },
+              "events.1.precision": {
+                "lower": 0.21428571428571427,
+                "upper": 0.5557291666666665
+              },
+              "events.1.f1": {
+                "lower": 0.21818181818181817,
+                "upper": 0.4897959183673469
+              },
+              "events.1.false_alarms_per_race": {
+                "lower": 0.45454545454545453,
+                "upper": 3.909090909090909
+              },
+              "events.2.recall": {
+                "lower": 0.17647058823529413,
+                "upper": 0.6153846153846154
+              },
+              "events.2.precision": {
+                "lower": 0.3220187651331719,
+                "upper": 0.6666666666666666
+              },
+              "events.2.f1": {
+                "lower": 0.2499676165803109,
+                "upper": 0.5633089895173676
+              },
+              "events.2.false_alarms_per_race": {
+                "lower": 0.36363636363636365,
+                "upper": 3.274999999999998
+              }
+            },
+            "undefined": {},
+            "n_lap_alarms": 31,
+            "undefined_bootstrap_replicates": {
+              "prevalence": 0,
+              "average_precision": 0,
+              "recall": 0,
+              "precision": 0,
+              "f1": 0,
+              "events.1.recall": 0,
+              "events.1.precision": 0,
+              "events.1.f1": 0,
+              "events.1.false_alarms_per_race": 0,
+              "events.2.recall": 0,
+              "events.2.precision": 0,
+              "events.2.f1": 0,
+              "events.2.false_alarms_per_race": 0
+            }
+          },
+          "sc_vsc": {
+            "n_samples": 37,
+            "n_positives": 0,
+            "n_races": 7,
+            "threshold": 0.17744383215904236,
+            "prevalence": 0.0,
+            "average_precision": null,
+            "recall": null,
+            "precision": null,
+            "f1": null,
+            "events": {
+              "1": {
+                "recall": null,
+                "precision": null,
+                "f1": null,
+                "false_alarms_per_race": 0.0
+              },
+              "2": {
+                "recall": null,
+                "precision": null,
+                "f1": null,
+                "false_alarms_per_race": 0.0
+              }
+            },
+            "confidence_intervals": {
+              "prevalence": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "average_precision": {
+                "lower": null,
+                "upper": null
+              },
+              "recall": {
+                "lower": null,
+                "upper": null
+              },
+              "precision": {
+                "lower": null,
+                "upper": null
+              },
+              "f1": {
+                "lower": null,
+                "upper": null
+              },
+              "events.1.recall": {
+                "lower": null,
+                "upper": null
+              },
+              "events.1.precision": {
+                "lower": null,
+                "upper": null
+              },
+              "events.1.f1": {
+                "lower": null,
+                "upper": null
+              },
+              "events.1.false_alarms_per_race": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "events.2.recall": {
+                "lower": null,
+                "upper": null
+              },
+              "events.2.precision": {
+                "lower": null,
+                "upper": null
+              },
+              "events.2.f1": {
+                "lower": null,
+                "upper": null
+              },
+              "events.2.false_alarms_per_race": {
+                "lower": 0.0,
+                "upper": 0.0
+              }
+            },
+            "undefined": {
+              "average_precision": "no_positives",
+              "confidence_intervals.average_precision": "no_defined_bootstrap_replicates",
+              "recall": "no_positives",
+              "confidence_intervals.recall": "no_defined_bootstrap_replicates",
+              "precision": "no_alarms",
+              "confidence_intervals.precision": "no_defined_bootstrap_replicates",
+              "f1": "no_positives_or_alarms",
+              "confidence_intervals.f1": "no_defined_bootstrap_replicates",
+              "events.1.recall": "no_positives",
+              "confidence_intervals.events.1.recall": "no_defined_bootstrap_replicates",
+              "events.1.precision": "no_alarms",
+              "confidence_intervals.events.1.precision": "no_defined_bootstrap_replicates",
+              "events.1.f1": "no_positives_or_alarms",
+              "confidence_intervals.events.1.f1": "no_defined_bootstrap_replicates",
+              "events.2.recall": "no_positives",
+              "confidence_intervals.events.2.recall": "no_defined_bootstrap_replicates",
+              "events.2.precision": "no_alarms",
+              "confidence_intervals.events.2.precision": "no_defined_bootstrap_replicates",
+              "events.2.f1": "no_positives_or_alarms",
+              "confidence_intervals.events.2.f1": "no_defined_bootstrap_replicates"
+            },
+            "n_lap_alarms": 0,
+            "undefined_bootstrap_replicates": {
+              "prevalence": 0,
+              "average_precision": 1000,
+              "recall": 1000,
+              "precision": 1000,
+              "f1": 1000,
+              "events.1.recall": 1000,
+              "events.1.precision": 1000,
+              "events.1.f1": 1000,
+              "events.1.false_alarms_per_race": 0,
+              "events.2.recall": 1000,
+              "events.2.precision": 1000,
+              "events.2.f1": 1000,
+              "events.2.false_alarms_per_race": 0
+            }
+          },
+          "special_tyre_rule": {
+            "n_samples": 56,
+            "n_positives": 2,
+            "n_races": 1,
+            "threshold": 0.17744383215904236,
+            "prevalence": 0.03571428571428571,
+            "average_precision": 0.2916666666666667,
+            "recall": 0.0,
+            "precision": null,
+            "f1": 0.0,
+            "events": {
+              "1": {
+                "recall": 0.0,
+                "precision": null,
+                "f1": 0.0,
+                "false_alarms_per_race": 0.0
+              },
+              "2": {
+                "recall": 0.0,
+                "precision": null,
+                "f1": 0.0,
+                "false_alarms_per_race": 0.0
+              }
+            },
+            "confidence_intervals": {
+              "prevalence": {
+                "lower": 0.03571428571428571,
+                "upper": 0.03571428571428571
+              },
+              "average_precision": {
+                "lower": 0.2916666666666667,
+                "upper": 0.2916666666666667
+              },
+              "recall": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "precision": {
+                "lower": null,
+                "upper": null
+              },
+              "f1": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "events.1.recall": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "events.1.precision": {
+                "lower": null,
+                "upper": null
+              },
+              "events.1.f1": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "events.1.false_alarms_per_race": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "events.2.recall": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "events.2.precision": {
+                "lower": null,
+                "upper": null
+              },
+              "events.2.f1": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "events.2.false_alarms_per_race": {
+                "lower": 0.0,
+                "upper": 0.0
+              }
+            },
+            "undefined": {
+              "precision": "no_alarms",
+              "confidence_intervals.precision": "no_defined_bootstrap_replicates",
+              "events.1.precision": "no_alarms",
+              "confidence_intervals.events.1.precision": "no_defined_bootstrap_replicates",
+              "events.2.precision": "no_alarms",
+              "confidence_intervals.events.2.precision": "no_defined_bootstrap_replicates"
+            },
+            "n_lap_alarms": 0,
+            "undefined_bootstrap_replicates": {
+              "prevalence": 0,
+              "average_precision": 0,
+              "recall": 0,
+              "precision": 1000,
+              "f1": 0,
+              "events.1.recall": 0,
+              "events.1.precision": 1000,
+              "events.1.f1": 0,
+              "events.1.false_alarms_per_race": 0,
+              "events.2.recall": 0,
+              "events.2.precision": 1000,
+              "events.2.f1": 0,
+              "events.2.false_alarms_per_race": 0
+            }
+          }
+        },
+        "alert_timing": {
+          "alerts": 7,
+          "stops": 16,
+          "detected": 3,
+          "missed": 13,
+          "false_alarms": 4,
+          "false_alarms_per_race": 0.36363636363636365,
+          "timely": 3,
+          "early": 2,
+          "on_time": 1,
+          "late": 0,
+          "offset_counts": {
+            "-2": 0,
+            "-1": 2,
+            "0": 1,
+            "1": 0
+          },
+          "mean_signed_error_laps": -0.6666666666666666,
+          "mean_absolute_error_laps": 0.6666666666666666
+        },
+        "races": {
+          "2025_14_R": {
+            "lap_and_event": {
+              "n_samples": 69,
+              "n_positives": 2,
+              "n_races": 1,
+              "threshold": 0.17744383215904236,
+              "prevalence": 0.028985507246376812,
+              "average_precision": 0.6,
+              "recall": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "events": {
+                "1": {
+                  "recall": 0.0,
+                  "precision": null,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 0.0
+                },
+                "2": {
+                  "recall": 0.0,
+                  "precision": null,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 0.0
+                }
+              },
+              "undefined": {
+                "precision": "no_alarms",
+                "events.1.precision": "no_alarms",
+                "events.2.precision": "no_alarms"
+              },
+              "n_lap_alarms": 0
+            },
+            "alert_timing": {
+              "alerts": 0,
+              "stops": 2,
+              "detected": 0,
+              "missed": 2,
+              "false_alarms": 0,
+              "false_alarms_per_race": 0.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [],
+              "matches": [],
+              "missed_stop_laps": [
+                17,
+                48
+              ],
+              "unmatched_forecast_laps": []
+            }
+          },
+          "2025_15_R": {
+            "lap_and_event": {
+              "n_samples": 71,
+              "n_positives": 2,
+              "n_races": 1,
+              "threshold": 0.17744383215904236,
+              "prevalence": 0.028169014084507043,
+              "average_precision": 0.26785714285714285,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0,
+              "events": {
+                "1": {
+                  "recall": 0.5,
+                  "precision": 1.0,
+                  "f1": 0.6666666666666666,
+                  "false_alarms_per_race": 0.0
+                },
+                "2": {
+                  "recall": 0.5,
+                  "precision": 1.0,
+                  "f1": 0.6666666666666666,
+                  "false_alarms_per_race": 0.0
+                }
+              },
+              "undefined": {},
+              "n_lap_alarms": 1
+            },
+            "alert_timing": {
+              "alerts": 1,
+              "stops": 2,
+              "detected": 1,
+              "missed": 1,
+              "false_alarms": 0,
+              "false_alarms_per_race": 0.0,
+              "timely": 1,
+              "early": 1,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 1,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": -1.0,
+              "mean_absolute_error_laps": 1.0,
+              "emission_laps": [
+                21
+              ],
+              "matches": [
+                {
+                  "stop_lap": 23,
+                  "forecast_lap": 22,
+                  "error": -1
+                }
+              ],
+              "missed_stop_laps": [
+                53
+              ],
+              "unmatched_forecast_laps": []
+            }
+          },
+          "2025_16_R": {
+            "lap_and_event": {
+              "n_samples": 52,
+              "n_positives": 1,
+              "n_races": 1,
+              "threshold": 0.17744383215904236,
+              "prevalence": 0.019230769230769232,
+              "average_precision": 0.2,
+              "recall": 1.0,
+              "precision": 0.2,
+              "f1": 0.33333333333333337,
+              "events": {
+                "1": {
+                  "recall": 1.0,
+                  "precision": 0.4,
+                  "f1": 0.5714285714285715,
+                  "false_alarms_per_race": 3.0
+                },
+                "2": {
+                  "recall": 1.0,
+                  "precision": 0.6,
+                  "f1": 0.7499999999999999,
+                  "false_alarms_per_race": 2.0
+                }
+              },
+              "undefined": {},
+              "n_lap_alarms": 5
+            },
+            "alert_timing": {
+              "alerts": 1,
+              "stops": 1,
+              "detected": 0,
+              "missed": 1,
+              "false_alarms": 1,
+              "false_alarms_per_race": 1.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [
+                33
+              ],
+              "matches": [],
+              "missed_stop_laps": [
+                37
+              ],
+              "unmatched_forecast_laps": [
+                34
+              ]
+            }
+          },
+          "2025_17_R": {
+            "lap_and_event": {
+              "n_samples": 50,
+              "n_positives": 1,
+              "n_races": 1,
+              "threshold": 0.17744383215904236,
+              "prevalence": 0.02,
+              "average_precision": 0.5,
+              "recall": 1.0,
+              "precision": 0.3333333333333333,
+              "f1": 0.5,
+              "events": {
+                "1": {
+                  "recall": 1.0,
+                  "precision": 0.6666666666666666,
+                  "f1": 0.8,
+                  "false_alarms_per_race": 1.0
+                },
+                "2": {
+                  "recall": 1.0,
+                  "precision": 0.6666666666666666,
+                  "f1": 0.8,
+                  "false_alarms_per_race": 1.0
+                }
+              },
+              "undefined": {},
+              "n_lap_alarms": 3
+            },
+            "alert_timing": {
+              "alerts": 1,
+              "stops": 1,
+              "detected": 1,
+              "missed": 0,
+              "false_alarms": 0,
+              "false_alarms_per_race": 0.0,
+              "timely": 1,
+              "early": 1,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 1,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": -1.0,
+              "mean_absolute_error_laps": 1.0,
+              "emission_laps": [
+                38
+              ],
+              "matches": [
+                {
+                  "stop_lap": 40,
+                  "forecast_lap": 39,
+                  "error": -1
+                }
+              ],
+              "missed_stop_laps": [],
+              "unmatched_forecast_laps": []
+            }
+          },
+          "2025_18_R": {
+            "lap_and_event": {
+              "n_samples": 61,
+              "n_positives": 1,
+              "n_races": 1,
+              "threshold": 0.17744383215904236,
+              "prevalence": 0.01639344262295082,
+              "average_precision": 0.06666666666666667,
+              "recall": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "events": {
+                "1": {
+                  "recall": 0.0,
+                  "precision": null,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 0.0
+                },
+                "2": {
+                  "recall": 0.0,
+                  "precision": null,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 0.0
+                }
+              },
+              "undefined": {
+                "precision": "no_alarms",
+                "events.1.precision": "no_alarms",
+                "events.2.precision": "no_alarms"
+              },
+              "n_lap_alarms": 0
+            },
+            "alert_timing": {
+              "alerts": 0,
+              "stops": 1,
+              "detected": 0,
+              "missed": 1,
+              "false_alarms": 0,
+              "false_alarms_per_race": 0.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [],
+              "matches": [],
+              "missed_stop_laps": [
+                19
+              ],
+              "unmatched_forecast_laps": []
+            }
+          },
+          "2025_19_R": {
+            "lap_and_event": {
+              "n_samples": 55,
+              "n_positives": 1,
+              "n_races": 1,
+              "threshold": 0.17744383215904236,
+              "prevalence": 0.01818181818181818,
+              "average_precision": 1.0,
+              "recall": 1.0,
+              "precision": 0.16666666666666666,
+              "f1": 0.2857142857142857,
+              "events": {
+                "1": {
+                  "recall": 1.0,
+                  "precision": 0.3333333333333333,
+                  "f1": 0.5,
+                  "false_alarms_per_race": 4.0
+                },
+                "2": {
+                  "recall": 1.0,
+                  "precision": 0.5,
+                  "f1": 0.6666666666666666,
+                  "false_alarms_per_race": 3.0
+                }
+              },
+              "undefined": {},
+              "n_lap_alarms": 6
+            },
+            "alert_timing": {
+              "alerts": 1,
+              "stops": 1,
+              "detected": 0,
+              "missed": 1,
+              "false_alarms": 1,
+              "false_alarms_per_race": 1.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [
+                28
+              ],
+              "matches": [],
+              "missed_stop_laps": [
+                33
+              ],
+              "unmatched_forecast_laps": [
+                29
+              ]
+            }
+          },
+          "2025_20_R": {
+            "lap_and_event": {
+              "n_samples": 70,
+              "n_positives": 1,
+              "n_races": 1,
+              "threshold": 0.17744383215904236,
+              "prevalence": 0.014285714285714285,
+              "average_precision": 0.5,
+              "recall": 1.0,
+              "precision": 0.08333333333333333,
+              "f1": 0.15384615384615385,
+              "events": {
+                "1": {
+                  "recall": 1.0,
+                  "precision": 0.16666666666666666,
+                  "f1": 0.2857142857142857,
+                  "false_alarms_per_race": 10.0
+                },
+                "2": {
+                  "recall": 1.0,
+                  "precision": 0.25,
+                  "f1": 0.4,
+                  "false_alarms_per_race": 9.0
+                }
+              },
+              "undefined": {},
+              "n_lap_alarms": 12
+            },
+            "alert_timing": {
+              "alerts": 1,
+              "stops": 1,
+              "detected": 0,
+              "missed": 1,
+              "false_alarms": 1,
+              "false_alarms_per_race": 1.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [
+                26
+              ],
+              "matches": [],
+              "missed_stop_laps": [
+                37
+              ],
+              "unmatched_forecast_laps": [
+                27
+              ]
+            }
+          },
+          "2025_21_R": {
+            "lap_and_event": {
+              "n_samples": 70,
+              "n_positives": 3,
+              "n_races": 1,
+              "threshold": 0.17744383215904236,
+              "prevalence": 0.04285714285714286,
+              "average_precision": 0.2188679245283019,
+              "recall": 0.3333333333333333,
+              "precision": 0.25,
+              "f1": 0.28571428571428575,
+              "events": {
+                "1": {
+                  "recall": 0.3333333333333333,
+                  "precision": 0.25,
+                  "f1": 0.28571428571428575,
+                  "false_alarms_per_race": 3.0
+                },
+                "2": {
+                  "recall": 0.3333333333333333,
+                  "precision": 0.5,
+                  "f1": 0.4,
+                  "false_alarms_per_race": 2.0
+                }
+              },
+              "undefined": {},
+              "n_lap_alarms": 4
+            },
+            "alert_timing": {
+              "alerts": 2,
+              "stops": 3,
+              "detected": 1,
+              "missed": 2,
+              "false_alarms": 1,
+              "false_alarms_per_race": 1.0,
+              "timely": 1,
+              "early": 0,
+              "on_time": 1,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 1,
+                "1": 0
+              },
+              "mean_signed_error_laps": 0.0,
+              "mean_absolute_error_laps": 0.0,
+              "emission_laps": [
+                30,
+                33
+              ],
+              "matches": [
+                {
+                  "stop_lap": 34,
+                  "forecast_lap": 34,
+                  "error": 0
+                }
+              ],
+              "missed_stop_laps": [
+                7,
+                54
+              ],
+              "unmatched_forecast_laps": [
+                31
+              ]
+            }
+          },
+          "2025_22_R": {
+            "lap_and_event": {
+              "n_samples": 49,
+              "n_positives": 1,
+              "n_races": 1,
+              "threshold": 0.17744383215904236,
+              "prevalence": 0.02040816326530612,
+              "average_precision": 1.0,
+              "recall": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "events": {
+                "1": {
+                  "recall": 0.0,
+                  "precision": null,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 0.0
+                },
+                "2": {
+                  "recall": 0.0,
+                  "precision": null,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 0.0
+                }
+              },
+              "undefined": {
+                "precision": "no_alarms",
+                "events.1.precision": "no_alarms",
+                "events.2.precision": "no_alarms"
+              },
+              "n_lap_alarms": 0
+            },
+            "alert_timing": {
+              "alerts": 0,
+              "stops": 1,
+              "detected": 0,
+              "missed": 1,
+              "false_alarms": 0,
+              "false_alarms_per_race": 0.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [],
+              "matches": [],
+              "missed_stop_laps": [
+                25
+              ],
+              "unmatched_forecast_laps": []
+            }
+          },
+          "2025_23_R": {
+            "lap_and_event": {
+              "n_samples": 56,
+              "n_positives": 2,
+              "n_races": 1,
+              "threshold": 0.17744383215904236,
+              "prevalence": 0.03571428571428571,
+              "average_precision": 0.2916666666666667,
+              "recall": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "events": {
+                "1": {
+                  "recall": 0.0,
+                  "precision": null,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 0.0
+                },
+                "2": {
+                  "recall": 0.0,
+                  "precision": null,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 0.0
+                }
+              },
+              "undefined": {
+                "precision": "no_alarms",
+                "events.1.precision": "no_alarms",
+                "events.2.precision": "no_alarms"
+              },
+              "n_lap_alarms": 0
+            },
+            "alert_timing": {
+              "alerts": 0,
+              "stops": 2,
+              "detected": 0,
+              "missed": 2,
+              "false_alarms": 0,
+              "false_alarms_per_race": 0.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [],
+              "matches": [],
+              "missed_stop_laps": [
+                7,
+                32
+              ],
+              "unmatched_forecast_laps": []
+            }
+          },
+          "2025_24_R": {
+            "lap_and_event": {
+              "n_samples": 57,
+              "n_positives": 1,
+              "n_races": 1,
+              "threshold": 0.17744383215904236,
+              "prevalence": 0.017543859649122806,
+              "average_precision": 0.125,
+              "recall": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "events": {
+                "1": {
+                  "recall": 0.0,
+                  "precision": null,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 0.0
+                },
+                "2": {
+                  "recall": 0.0,
+                  "precision": null,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 0.0
+                }
+              },
+              "undefined": {
+                "precision": "no_alarms",
+                "events.1.precision": "no_alarms",
+                "events.2.precision": "no_alarms"
+              },
+              "n_lap_alarms": 0
+            },
+            "alert_timing": {
+              "alerts": 0,
+              "stops": 1,
+              "detected": 0,
+              "missed": 1,
+              "false_alarms": 0,
+              "false_alarms_per_race": 0.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [],
+              "matches": [],
+              "missed_stop_laps": [
+                23
+              ],
+              "unmatched_forecast_laps": []
+            }
+          }
+        }
+      },
+      "all_driver_logreg": {
+        "groups": {
+          "overall": {
+            "n_samples": 660,
+            "n_positives": 16,
+            "n_races": 11,
+            "threshold": 0.17519813776016235,
+            "prevalence": 0.024242424242424242,
+            "average_precision": 0.1724298521301296,
+            "recall": 0.25,
+            "precision": 0.13333333333333333,
+            "f1": 0.1739130434782609,
+            "events": {
+              "1": {
+                "recall": 0.3125,
+                "precision": 0.3,
+                "f1": 0.3061224489795918,
+                "false_alarms_per_race": 1.9090909090909092
+              },
+              "2": {
+                "recall": 0.3125,
+                "precision": 0.43333333333333335,
+                "f1": 0.3631284916201118,
+                "false_alarms_per_race": 1.5454545454545454
+              }
+            },
+            "confidence_intervals": {
+              "prevalence": {
+                "lower": 0.018808777429467086,
+                "upper": 0.02987628859042338
+              },
+              "average_precision": {
+                "lower": 0.10964307469958565,
+                "upper": 0.33991804806038745
+              },
+              "recall": {
+                "lower": 0.05555555555555555,
+                "upper": 0.5454545454545454
+              },
+              "precision": {
+                "lower": 0.06894592476489028,
+                "upper": 0.25
+              },
+              "f1": {
+                "lower": 0.06661290322580646,
+                "upper": 0.28571428571428575
+              },
+              "events.1.recall": {
+                "lower": 0.1111111111111111,
+                "upper": 0.5833333333333334
+              },
+              "events.1.precision": {
+                "lower": 0.18181818181818182,
+                "upper": 0.5714285714285714
+              },
+              "events.1.f1": {
+                "lower": 0.16216216216216217,
+                "upper": 0.47068514390929345
+              },
+              "events.1.false_alarms_per_race": {
+                "lower": 0.45454545454545453,
+                "upper": 4.0
+              },
+              "events.2.recall": {
+                "lower": 0.1111111111111111,
+                "upper": 0.5833333333333334
+              },
+              "events.2.precision": {
+                "lower": 0.2777777777777778,
+                "upper": 0.7333333333333333
+              },
+              "events.2.f1": {
+                "lower": 0.17910447761194032,
+                "upper": 0.5479660875375877
+              },
+              "events.2.false_alarms_per_race": {
+                "lower": 0.2727272727272727,
+                "upper": 3.3636363636363638
+              }
+            },
+            "undefined": {},
+            "n_lap_alarms": 30,
+            "undefined_bootstrap_replicates": {
+              "prevalence": 0,
+              "average_precision": 0,
+              "recall": 0,
+              "precision": 0,
+              "f1": 0,
+              "events.1.recall": 0,
+              "events.1.precision": 0,
+              "events.1.f1": 0,
+              "events.1.false_alarms_per_race": 0,
+              "events.2.recall": 0,
+              "events.2.precision": 0,
+              "events.2.f1": 0,
+              "events.2.false_alarms_per_race": 0
+            }
+          },
+          "green": {
+            "n_samples": 623,
+            "n_positives": 16,
+            "n_races": 11,
+            "threshold": 0.17519813776016235,
+            "prevalence": 0.025682182985553772,
+            "average_precision": 0.17436819233575046,
+            "recall": 0.25,
+            "precision": 0.13333333333333333,
+            "f1": 0.1739130434782609,
+            "events": {
+              "1": {
+                "recall": 0.3125,
+                "precision": 0.3,
+                "f1": 0.3061224489795918,
+                "false_alarms_per_race": 1.9090909090909092
+              },
+              "2": {
+                "recall": 0.3125,
+                "precision": 0.43333333333333335,
+                "f1": 0.3631284916201118,
+                "false_alarms_per_race": 1.5454545454545454
+              }
+            },
+            "confidence_intervals": {
+              "prevalence": {
+                "lower": 0.019448946515397084,
+                "upper": 0.03225806451612903
+              },
+              "average_precision": {
+                "lower": 0.11289559907351521,
+                "upper": 0.3411322142894996
+              },
+              "recall": {
+                "lower": 0.05555555555555555,
+                "upper": 0.5454545454545454
+              },
+              "precision": {
+                "lower": 0.06894592476489028,
+                "upper": 0.25
+              },
+              "f1": {
+                "lower": 0.06661290322580646,
+                "upper": 0.28571428571428575
+              },
+              "events.1.recall": {
+                "lower": 0.1111111111111111,
+                "upper": 0.5833333333333334
+              },
+              "events.1.precision": {
+                "lower": 0.18181818181818182,
+                "upper": 0.5714285714285714
+              },
+              "events.1.f1": {
+                "lower": 0.16216216216216217,
+                "upper": 0.47068514390929345
+              },
+              "events.1.false_alarms_per_race": {
+                "lower": 0.45454545454545453,
+                "upper": 4.0
+              },
+              "events.2.recall": {
+                "lower": 0.1111111111111111,
+                "upper": 0.5833333333333334
+              },
+              "events.2.precision": {
+                "lower": 0.2777777777777778,
+                "upper": 0.7333333333333333
+              },
+              "events.2.f1": {
+                "lower": 0.17910447761194032,
+                "upper": 0.5479660875375877
+              },
+              "events.2.false_alarms_per_race": {
+                "lower": 0.2727272727272727,
+                "upper": 3.3636363636363638
+              }
+            },
+            "undefined": {},
+            "n_lap_alarms": 30,
+            "undefined_bootstrap_replicates": {
+              "prevalence": 0,
+              "average_precision": 0,
+              "recall": 0,
+              "precision": 0,
+              "f1": 0,
+              "events.1.recall": 0,
+              "events.1.precision": 0,
+              "events.1.f1": 0,
+              "events.1.false_alarms_per_race": 0,
+              "events.2.recall": 0,
+              "events.2.precision": 0,
+              "events.2.f1": 0,
+              "events.2.false_alarms_per_race": 0
+            }
+          },
+          "sc_vsc": {
+            "n_samples": 37,
+            "n_positives": 0,
+            "n_races": 7,
+            "threshold": 0.17519813776016235,
+            "prevalence": 0.0,
+            "average_precision": null,
+            "recall": null,
+            "precision": null,
+            "f1": null,
+            "events": {
+              "1": {
+                "recall": null,
+                "precision": null,
+                "f1": null,
+                "false_alarms_per_race": 0.0
+              },
+              "2": {
+                "recall": null,
+                "precision": null,
+                "f1": null,
+                "false_alarms_per_race": 0.0
+              }
+            },
+            "confidence_intervals": {
+              "prevalence": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "average_precision": {
+                "lower": null,
+                "upper": null
+              },
+              "recall": {
+                "lower": null,
+                "upper": null
+              },
+              "precision": {
+                "lower": null,
+                "upper": null
+              },
+              "f1": {
+                "lower": null,
+                "upper": null
+              },
+              "events.1.recall": {
+                "lower": null,
+                "upper": null
+              },
+              "events.1.precision": {
+                "lower": null,
+                "upper": null
+              },
+              "events.1.f1": {
+                "lower": null,
+                "upper": null
+              },
+              "events.1.false_alarms_per_race": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "events.2.recall": {
+                "lower": null,
+                "upper": null
+              },
+              "events.2.precision": {
+                "lower": null,
+                "upper": null
+              },
+              "events.2.f1": {
+                "lower": null,
+                "upper": null
+              },
+              "events.2.false_alarms_per_race": {
+                "lower": 0.0,
+                "upper": 0.0
+              }
+            },
+            "undefined": {
+              "average_precision": "no_positives",
+              "confidence_intervals.average_precision": "no_defined_bootstrap_replicates",
+              "recall": "no_positives",
+              "confidence_intervals.recall": "no_defined_bootstrap_replicates",
+              "precision": "no_alarms",
+              "confidence_intervals.precision": "no_defined_bootstrap_replicates",
+              "f1": "no_positives_or_alarms",
+              "confidence_intervals.f1": "no_defined_bootstrap_replicates",
+              "events.1.recall": "no_positives",
+              "confidence_intervals.events.1.recall": "no_defined_bootstrap_replicates",
+              "events.1.precision": "no_alarms",
+              "confidence_intervals.events.1.precision": "no_defined_bootstrap_replicates",
+              "events.1.f1": "no_positives_or_alarms",
+              "confidence_intervals.events.1.f1": "no_defined_bootstrap_replicates",
+              "events.2.recall": "no_positives",
+              "confidence_intervals.events.2.recall": "no_defined_bootstrap_replicates",
+              "events.2.precision": "no_alarms",
+              "confidence_intervals.events.2.precision": "no_defined_bootstrap_replicates",
+              "events.2.f1": "no_positives_or_alarms",
+              "confidence_intervals.events.2.f1": "no_defined_bootstrap_replicates"
+            },
+            "n_lap_alarms": 0,
+            "undefined_bootstrap_replicates": {
+              "prevalence": 0,
+              "average_precision": 1000,
+              "recall": 1000,
+              "precision": 1000,
+              "f1": 1000,
+              "events.1.recall": 1000,
+              "events.1.precision": 1000,
+              "events.1.f1": 1000,
+              "events.1.false_alarms_per_race": 0,
+              "events.2.recall": 1000,
+              "events.2.precision": 1000,
+              "events.2.f1": 1000,
+              "events.2.false_alarms_per_race": 0
+            }
+          },
+          "special_tyre_rule": {
+            "n_samples": 56,
+            "n_positives": 2,
+            "n_races": 1,
+            "threshold": 0.17519813776016235,
+            "prevalence": 0.03571428571428571,
+            "average_precision": 0.15476190476190477,
+            "recall": 0.0,
+            "precision": null,
+            "f1": 0.0,
+            "events": {
+              "1": {
+                "recall": 0.0,
+                "precision": null,
+                "f1": 0.0,
+                "false_alarms_per_race": 0.0
+              },
+              "2": {
+                "recall": 0.0,
+                "precision": null,
+                "f1": 0.0,
+                "false_alarms_per_race": 0.0
+              }
+            },
+            "confidence_intervals": {
+              "prevalence": {
+                "lower": 0.03571428571428571,
+                "upper": 0.03571428571428571
+              },
+              "average_precision": {
+                "lower": 0.15476190476190477,
+                "upper": 0.15476190476190477
+              },
+              "recall": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "precision": {
+                "lower": null,
+                "upper": null
+              },
+              "f1": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "events.1.recall": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "events.1.precision": {
+                "lower": null,
+                "upper": null
+              },
+              "events.1.f1": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "events.1.false_alarms_per_race": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "events.2.recall": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "events.2.precision": {
+                "lower": null,
+                "upper": null
+              },
+              "events.2.f1": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "events.2.false_alarms_per_race": {
+                "lower": 0.0,
+                "upper": 0.0
+              }
+            },
+            "undefined": {
+              "precision": "no_alarms",
+              "confidence_intervals.precision": "no_defined_bootstrap_replicates",
+              "events.1.precision": "no_alarms",
+              "confidence_intervals.events.1.precision": "no_defined_bootstrap_replicates",
+              "events.2.precision": "no_alarms",
+              "confidence_intervals.events.2.precision": "no_defined_bootstrap_replicates"
+            },
+            "n_lap_alarms": 0,
+            "undefined_bootstrap_replicates": {
+              "prevalence": 0,
+              "average_precision": 0,
+              "recall": 0,
+              "precision": 1000,
+              "f1": 0,
+              "events.1.recall": 0,
+              "events.1.precision": 1000,
+              "events.1.f1": 0,
+              "events.1.false_alarms_per_race": 0,
+              "events.2.recall": 0,
+              "events.2.precision": 1000,
+              "events.2.f1": 0,
+              "events.2.false_alarms_per_race": 0
+            }
+          }
+        },
+        "alert_timing": {
+          "alerts": 9,
+          "stops": 16,
+          "detected": 3,
+          "missed": 13,
+          "false_alarms": 6,
+          "false_alarms_per_race": 0.5454545454545454,
+          "timely": 1,
+          "early": 2,
+          "on_time": 0,
+          "late": 1,
+          "offset_counts": {
+            "-2": 1,
+            "-1": 1,
+            "0": 0,
+            "1": 1
+          },
+          "mean_signed_error_laps": -0.6666666666666666,
+          "mean_absolute_error_laps": 1.3333333333333333
+        },
+        "races": {
+          "2025_14_R": {
+            "lap_and_event": {
+              "n_samples": 69,
+              "n_positives": 2,
+              "n_races": 1,
+              "threshold": 0.17519813776016235,
+              "prevalence": 0.028985507246376812,
+              "average_precision": 0.5666666666666667,
+              "recall": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "events": {
+                "1": {
+                  "recall": 0.0,
+                  "precision": null,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 0.0
+                },
+                "2": {
+                  "recall": 0.0,
+                  "precision": null,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 0.0
+                }
+              },
+              "undefined": {
+                "precision": "no_alarms",
+                "events.1.precision": "no_alarms",
+                "events.2.precision": "no_alarms"
+              },
+              "n_lap_alarms": 0
+            },
+            "alert_timing": {
+              "alerts": 0,
+              "stops": 2,
+              "detected": 0,
+              "missed": 2,
+              "false_alarms": 0,
+              "false_alarms_per_race": 0.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [],
+              "matches": [],
+              "missed_stop_laps": [
+                17,
+                48
+              ],
+              "unmatched_forecast_laps": []
+            }
+          },
+          "2025_15_R": {
+            "lap_and_event": {
+              "n_samples": 71,
+              "n_positives": 2,
+              "n_races": 1,
+              "threshold": 0.17519813776016235,
+              "prevalence": 0.028169014084507043,
+              "average_precision": 0.2159090909090909,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0,
+              "events": {
+                "1": {
+                  "recall": 0.5,
+                  "precision": 0.5,
+                  "f1": 0.5,
+                  "false_alarms_per_race": 1.0
+                },
+                "2": {
+                  "recall": 0.5,
+                  "precision": 1.0,
+                  "f1": 0.6666666666666666,
+                  "false_alarms_per_race": 0.0
+                }
+              },
+              "undefined": {},
+              "n_lap_alarms": 2
+            },
+            "alert_timing": {
+              "alerts": 1,
+              "stops": 2,
+              "detected": 1,
+              "missed": 1,
+              "false_alarms": 0,
+              "false_alarms_per_race": 0.0,
+              "timely": 0,
+              "early": 1,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 1,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": -2.0,
+              "mean_absolute_error_laps": 2.0,
+              "emission_laps": [
+                20
+              ],
+              "matches": [
+                {
+                  "stop_lap": 23,
+                  "forecast_lap": 21,
+                  "error": -2
+                }
+              ],
+              "missed_stop_laps": [
+                53
+              ],
+              "unmatched_forecast_laps": []
+            }
+          },
+          "2025_16_R": {
+            "lap_and_event": {
+              "n_samples": 52,
+              "n_positives": 1,
+              "n_races": 1,
+              "threshold": 0.17519813776016235,
+              "prevalence": 0.019230769230769232,
+              "average_precision": 0.2,
+              "recall": 1.0,
+              "precision": 0.16666666666666666,
+              "f1": 0.2857142857142857,
+              "events": {
+                "1": {
+                  "recall": 1.0,
+                  "precision": 0.3333333333333333,
+                  "f1": 0.5,
+                  "false_alarms_per_race": 4.0
+                },
+                "2": {
+                  "recall": 1.0,
+                  "precision": 0.5,
+                  "f1": 0.6666666666666666,
+                  "false_alarms_per_race": 3.0
+                }
+              },
+              "undefined": {},
+              "n_lap_alarms": 6
+            },
+            "alert_timing": {
+              "alerts": 1,
+              "stops": 1,
+              "detected": 0,
+              "missed": 1,
+              "false_alarms": 1,
+              "false_alarms_per_race": 1.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [
+                32
+              ],
+              "matches": [],
+              "missed_stop_laps": [
+                37
+              ],
+              "unmatched_forecast_laps": [
+                33
+              ]
+            }
+          },
+          "2025_17_R": {
+            "lap_and_event": {
+              "n_samples": 50,
+              "n_positives": 1,
+              "n_races": 1,
+              "threshold": 0.17519813776016235,
+              "prevalence": 0.02,
+              "average_precision": 0.5,
+              "recall": 1.0,
+              "precision": 0.5,
+              "f1": 0.6666666666666666,
+              "events": {
+                "1": {
+                  "recall": 1.0,
+                  "precision": 1.0,
+                  "f1": 1.0,
+                  "false_alarms_per_race": 0.0
+                },
+                "2": {
+                  "recall": 1.0,
+                  "precision": 1.0,
+                  "f1": 1.0,
+                  "false_alarms_per_race": 0.0
+                }
+              },
+              "undefined": {},
+              "n_lap_alarms": 2
+            },
+            "alert_timing": {
+              "alerts": 1,
+              "stops": 1,
+              "detected": 1,
+              "missed": 0,
+              "false_alarms": 0,
+              "false_alarms_per_race": 0.0,
+              "timely": 1,
+              "early": 1,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 1,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": -1.0,
+              "mean_absolute_error_laps": 1.0,
+              "emission_laps": [
+                38
+              ],
+              "matches": [
+                {
+                  "stop_lap": 40,
+                  "forecast_lap": 39,
+                  "error": -1
+                }
+              ],
+              "missed_stop_laps": [],
+              "unmatched_forecast_laps": []
+            }
+          },
+          "2025_18_R": {
+            "lap_and_event": {
+              "n_samples": 61,
+              "n_positives": 1,
+              "n_races": 1,
+              "threshold": 0.17519813776016235,
+              "prevalence": 0.01639344262295082,
+              "average_precision": 0.3333333333333333,
+              "recall": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "events": {
+                "1": {
+                  "recall": 0.0,
+                  "precision": null,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 0.0
+                },
+                "2": {
+                  "recall": 0.0,
+                  "precision": null,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 0.0
+                }
+              },
+              "undefined": {
+                "precision": "no_alarms",
+                "events.1.precision": "no_alarms",
+                "events.2.precision": "no_alarms"
+              },
+              "n_lap_alarms": 0
+            },
+            "alert_timing": {
+              "alerts": 0,
+              "stops": 1,
+              "detected": 0,
+              "missed": 1,
+              "false_alarms": 0,
+              "false_alarms_per_race": 0.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [],
+              "matches": [],
+              "missed_stop_laps": [
+                19
+              ],
+              "unmatched_forecast_laps": []
+            }
+          },
+          "2025_19_R": {
+            "lap_and_event": {
+              "n_samples": 55,
+              "n_positives": 1,
+              "n_races": 1,
+              "threshold": 0.17519813776016235,
+              "prevalence": 0.01818181818181818,
+              "average_precision": 1.0,
+              "recall": 1.0,
+              "precision": 0.16666666666666666,
+              "f1": 0.2857142857142857,
+              "events": {
+                "1": {
+                  "recall": 1.0,
+                  "precision": 0.3333333333333333,
+                  "f1": 0.5,
+                  "false_alarms_per_race": 4.0
+                },
+                "2": {
+                  "recall": 1.0,
+                  "precision": 0.5,
+                  "f1": 0.6666666666666666,
+                  "false_alarms_per_race": 3.0
+                }
+              },
+              "undefined": {},
+              "n_lap_alarms": 6
+            },
+            "alert_timing": {
+              "alerts": 1,
+              "stops": 1,
+              "detected": 0,
+              "missed": 1,
+              "false_alarms": 1,
+              "false_alarms_per_race": 1.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [
+                28
+              ],
+              "matches": [],
+              "missed_stop_laps": [
+                33
+              ],
+              "unmatched_forecast_laps": [
+                29
+              ]
+            }
+          },
+          "2025_20_R": {
+            "lap_and_event": {
+              "n_samples": 70,
+              "n_positives": 1,
+              "n_races": 1,
+              "threshold": 0.17519813776016235,
+              "prevalence": 0.014285714285714285,
+              "average_precision": 0.5,
+              "recall": 1.0,
+              "precision": 0.08333333333333333,
+              "f1": 0.15384615384615385,
+              "events": {
+                "1": {
+                  "recall": 1.0,
+                  "precision": 0.16666666666666666,
+                  "f1": 0.2857142857142857,
+                  "false_alarms_per_race": 10.0
+                },
+                "2": {
+                  "recall": 1.0,
+                  "precision": 0.25,
+                  "f1": 0.4,
+                  "false_alarms_per_race": 9.0
+                }
+              },
+              "undefined": {},
+              "n_lap_alarms": 12
+            },
+            "alert_timing": {
+              "alerts": 3,
+              "stops": 1,
+              "detected": 0,
+              "missed": 1,
+              "false_alarms": 3,
+              "false_alarms_per_race": 3.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [
+                6,
+                26,
+                31
+              ],
+              "matches": [],
+              "missed_stop_laps": [
+                37
+              ],
+              "unmatched_forecast_laps": [
+                7,
+                27,
+                32
+              ]
+            }
+          },
+          "2025_21_R": {
+            "lap_and_event": {
+              "n_samples": 70,
+              "n_positives": 3,
+              "n_races": 1,
+              "threshold": 0.17519813776016235,
+              "prevalence": 0.04285714285714286,
+              "average_precision": 0.23124999999999998,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0,
+              "events": {
+                "1": {
+                  "recall": 0.0,
+                  "precision": 0.0,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 1.0
+                },
+                "2": {
+                  "recall": 0.0,
+                  "precision": 0.0,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 1.0
+                }
+              },
+              "undefined": {},
+              "n_lap_alarms": 1
+            },
+            "alert_timing": {
+              "alerts": 1,
+              "stops": 3,
+              "detected": 1,
+              "missed": 2,
+              "false_alarms": 0,
+              "false_alarms_per_race": 0.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 1,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 1
+              },
+              "mean_signed_error_laps": 1.0,
+              "mean_absolute_error_laps": 1.0,
+              "emission_laps": [
+                34
+              ],
+              "matches": [
+                {
+                  "stop_lap": 34,
+                  "forecast_lap": 35,
+                  "error": 1
+                }
+              ],
+              "missed_stop_laps": [
+                7,
+                54
+              ],
+              "unmatched_forecast_laps": []
+            }
+          },
+          "2025_22_R": {
+            "lap_and_event": {
+              "n_samples": 49,
+              "n_positives": 1,
+              "n_races": 1,
+              "threshold": 0.17519813776016235,
+              "prevalence": 0.02040816326530612,
+              "average_precision": 0.5,
+              "recall": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "events": {
+                "1": {
+                  "recall": 0.0,
+                  "precision": null,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 0.0
+                },
+                "2": {
+                  "recall": 0.0,
+                  "precision": null,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 0.0
+                }
+              },
+              "undefined": {
+                "precision": "no_alarms",
+                "events.1.precision": "no_alarms",
+                "events.2.precision": "no_alarms"
+              },
+              "n_lap_alarms": 0
+            },
+            "alert_timing": {
+              "alerts": 0,
+              "stops": 1,
+              "detected": 0,
+              "missed": 1,
+              "false_alarms": 0,
+              "false_alarms_per_race": 0.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [],
+              "matches": [],
+              "missed_stop_laps": [
+                25
+              ],
+              "unmatched_forecast_laps": []
+            }
+          },
+          "2025_23_R": {
+            "lap_and_event": {
+              "n_samples": 56,
+              "n_positives": 2,
+              "n_races": 1,
+              "threshold": 0.17519813776016235,
+              "prevalence": 0.03571428571428571,
+              "average_precision": 0.15476190476190477,
+              "recall": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "events": {
+                "1": {
+                  "recall": 0.0,
+                  "precision": null,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 0.0
+                },
+                "2": {
+                  "recall": 0.0,
+                  "precision": null,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 0.0
+                }
+              },
+              "undefined": {
+                "precision": "no_alarms",
+                "events.1.precision": "no_alarms",
+                "events.2.precision": "no_alarms"
+              },
+              "n_lap_alarms": 0
+            },
+            "alert_timing": {
+              "alerts": 0,
+              "stops": 2,
+              "detected": 0,
+              "missed": 2,
+              "false_alarms": 0,
+              "false_alarms_per_race": 0.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [],
+              "matches": [],
+              "missed_stop_laps": [
+                7,
+                32
+              ],
+              "unmatched_forecast_laps": []
+            }
+          },
+          "2025_24_R": {
+            "lap_and_event": {
+              "n_samples": 57,
+              "n_positives": 1,
+              "n_races": 1,
+              "threshold": 0.17519813776016235,
+              "prevalence": 0.017543859649122806,
+              "average_precision": 0.125,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0,
+              "events": {
+                "1": {
+                  "recall": 0.0,
+                  "precision": 0.0,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 1.0
+                },
+                "2": {
+                  "recall": 0.0,
+                  "precision": 0.0,
+                  "f1": 0.0,
+                  "false_alarms_per_race": 1.0
+                }
+              },
+              "undefined": {},
+              "n_lap_alarms": 1
+            },
+            "alert_timing": {
+              "alerts": 1,
+              "stops": 1,
+              "detected": 0,
+              "missed": 1,
+              "false_alarms": 1,
+              "false_alarms_per_race": 1.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [
+                17
+              ],
+              "matches": [],
+              "missed_stop_laps": [
+                23
+              ],
+              "unmatched_forecast_laps": [
+                18
+              ]
+            }
+          }
+        }
+      },
+      "constant": {
+        "groups": {
+          "overall": {
+            "n_samples": 660,
+            "n_positives": 16,
+            "n_races": 11,
+            "threshold": 0.03203416978109984,
+            "prevalence": 0.024242424242424242,
+            "average_precision": 0.024242424242424242,
+            "recall": 1.0,
+            "precision": 0.024242424242424242,
+            "f1": 0.04733727810650888,
+            "events": {
+              "1": {
+                "recall": 1.0,
+                "precision": 0.048484848484848485,
+                "f1": 0.09248554913294797,
+                "false_alarms_per_race": 57.09090909090909
+              },
+              "2": {
+                "recall": 1.0,
+                "precision": 0.07272727272727272,
+                "f1": 0.13559322033898305,
+                "false_alarms_per_race": 55.63636363636363
+              }
+            },
+            "confidence_intervals": {
+              "prevalence": {
+                "lower": 0.018808777429467086,
+                "upper": 0.02987628859042338
+              },
+              "average_precision": {
+                "lower": 0.018808777429467086,
+                "upper": 0.02987628859042338
+              },
+              "recall": {
+                "lower": 1.0,
+                "upper": 1.0
+              },
+              "precision": {
+                "lower": 0.018808777429467086,
+                "upper": 0.02987628859042338
+              },
+              "f1": {
+                "lower": 0.03692307692307692,
+                "upper": 0.05801917912499206
+              },
+              "events.1.recall": {
+                "lower": 1.0,
+                "upper": 1.0
+              },
+              "events.1.precision": {
+                "lower": 0.03761755485893417,
+                "upper": 0.05975257718084676
+              },
+              "events.1.f1": {
+                "lower": 0.07250755287009064,
+                "upper": 0.11276703236138677
+              },
+              "events.1.false_alarms_per_race": {
+                "lower": 52.54545454545455,
+                "upper": 61.45454545454545
+              },
+              "events.2.recall": {
+                "lower": 1.0,
+                "upper": 1.0
+              },
+              "events.2.precision": {
+                "lower": 0.05642633228840126,
+                "upper": 0.08962886577127015
+              },
+              "events.2.f1": {
+                "lower": 0.10682492581602374,
+                "upper": 0.16451264703882504
+              },
+              "events.2.false_alarms_per_race": {
+                "lower": 51.27272727272727,
+                "upper": 59.72954545454545
+              }
+            },
+            "undefined": {},
+            "n_lap_alarms": 660,
+            "undefined_bootstrap_replicates": {
+              "prevalence": 0,
+              "average_precision": 0,
+              "recall": 0,
+              "precision": 0,
+              "f1": 0,
+              "events.1.recall": 0,
+              "events.1.precision": 0,
+              "events.1.f1": 0,
+              "events.1.false_alarms_per_race": 0,
+              "events.2.recall": 0,
+              "events.2.precision": 0,
+              "events.2.f1": 0,
+              "events.2.false_alarms_per_race": 0
+            }
+          },
+          "green": {
+            "n_samples": 623,
+            "n_positives": 16,
+            "n_races": 11,
+            "threshold": 0.03203416978109984,
+            "prevalence": 0.025682182985553772,
+            "average_precision": 0.025682182985553772,
+            "recall": 1.0,
+            "precision": 0.025682182985553772,
+            "f1": 0.050078247261345854,
+            "events": {
+              "1": {
+                "recall": 1.0,
+                "precision": 0.04975922953451043,
+                "f1": 0.09480122324159021,
+                "false_alarms_per_race": 53.81818181818182
+              },
+              "2": {
+                "recall": 1.0,
+                "precision": 0.0738362760834671,
+                "f1": 0.1375186846038864,
+                "false_alarms_per_race": 52.45454545454545
+              }
+            },
+            "confidence_intervals": {
+              "prevalence": {
+                "lower": 0.019448946515397084,
+                "upper": 0.03225806451612903
+              },
+              "average_precision": {
+                "lower": 0.019448946515397084,
+                "upper": 0.03225806451612903
+              },
+              "recall": {
+                "lower": 1.0,
+                "upper": 1.0
+              },
+              "precision": {
+                "lower": 0.019448946515397084,
+                "upper": 0.03225806451612903
+              },
+              "f1": {
+                "lower": 0.03815580286168522,
+                "upper": 0.0625
+              },
+              "events.1.recall": {
+                "lower": 1.0,
+                "upper": 1.0
+              },
+              "events.1.precision": {
+                "lower": 0.03889789303079417,
+                "upper": 0.06045893773545727
+              },
+              "events.1.f1": {
+                "lower": 0.0748829953198128,
+                "upper": 0.11402409940454865
+              },
+              "events.1.false_alarms_per_race": {
+                "lower": 49.18181818181818,
+                "upper": 58.27272727272727
+              },
+              "events.2.recall": {
+                "lower": 1.0,
+                "upper": 1.0
+              },
+              "events.2.precision": {
+                "lower": 0.05834486147092229,
+                "upper": 0.08916186513017499
+              },
+              "events.2.f1": {
+                "lower": 0.11025680467439657,
+                "upper": 0.16372564620578955
+              },
+              "events.2.false_alarms_per_race": {
+                "lower": 47.72727272727273,
+                "upper": 56.81818181818182
+              }
+            },
+            "undefined": {},
+            "n_lap_alarms": 623,
+            "undefined_bootstrap_replicates": {
+              "prevalence": 0,
+              "average_precision": 0,
+              "recall": 0,
+              "precision": 0,
+              "f1": 0,
+              "events.1.recall": 0,
+              "events.1.precision": 0,
+              "events.1.f1": 0,
+              "events.1.false_alarms_per_race": 0,
+              "events.2.recall": 0,
+              "events.2.precision": 0,
+              "events.2.f1": 0,
+              "events.2.false_alarms_per_race": 0
+            }
+          },
+          "sc_vsc": {
+            "n_samples": 37,
+            "n_positives": 0,
+            "n_races": 7,
+            "threshold": 0.03203416978109984,
+            "prevalence": 0.0,
+            "average_precision": null,
+            "recall": null,
+            "precision": 0.0,
+            "f1": 0.0,
+            "events": {
+              "1": {
+                "recall": null,
+                "precision": 0.0,
+                "f1": 0.0,
+                "false_alarms_per_race": 5.285714285714286
+              },
+              "2": {
+                "recall": null,
+                "precision": 0.0,
+                "f1": 0.0,
+                "false_alarms_per_race": 5.285714285714286
+              }
+            },
+            "confidence_intervals": {
+              "prevalence": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "average_precision": {
+                "lower": null,
+                "upper": null
+              },
+              "recall": {
+                "lower": null,
+                "upper": null
+              },
+              "precision": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "f1": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "events.1.recall": {
+                "lower": null,
+                "upper": null
+              },
+              "events.1.precision": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "events.1.f1": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "events.1.false_alarms_per_race": {
+                "lower": 2.7142857142857144,
+                "upper": 9.0
+              },
+              "events.2.recall": {
+                "lower": null,
+                "upper": null
+              },
+              "events.2.precision": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "events.2.f1": {
+                "lower": 0.0,
+                "upper": 0.0
+              },
+              "events.2.false_alarms_per_race": {
+                "lower": 2.7142857142857144,
+                "upper": 9.0
+              }
+            },
+            "undefined": {
+              "average_precision": "no_positives",
+              "confidence_intervals.average_precision": "no_defined_bootstrap_replicates",
+              "recall": "no_positives",
+              "confidence_intervals.recall": "no_defined_bootstrap_replicates",
+              "events.1.recall": "no_positives",
+              "confidence_intervals.events.1.recall": "no_defined_bootstrap_replicates",
+              "events.2.recall": "no_positives",
+              "confidence_intervals.events.2.recall": "no_defined_bootstrap_replicates"
+            },
+            "n_lap_alarms": 37,
+            "undefined_bootstrap_replicates": {
+              "prevalence": 0,
+              "average_precision": 1000,
+              "recall": 1000,
+              "precision": 0,
+              "f1": 0,
+              "events.1.recall": 1000,
+              "events.1.precision": 0,
+              "events.1.f1": 0,
+              "events.1.false_alarms_per_race": 0,
+              "events.2.recall": 1000,
+              "events.2.precision": 0,
+              "events.2.f1": 0,
+              "events.2.false_alarms_per_race": 0
+            }
+          },
+          "special_tyre_rule": {
+            "n_samples": 56,
+            "n_positives": 2,
+            "n_races": 1,
+            "threshold": 0.03203416978109984,
+            "prevalence": 0.03571428571428571,
+            "average_precision": 0.03571428571428571,
+            "recall": 1.0,
+            "precision": 0.03571428571428571,
+            "f1": 0.0689655172413793,
+            "events": {
+              "1": {
+                "recall": 1.0,
+                "precision": 0.07142857142857142,
+                "f1": 0.13333333333333333,
+                "false_alarms_per_race": 52.0
+              },
+              "2": {
+                "recall": 1.0,
+                "precision": 0.10714285714285714,
+                "f1": 0.19354838709677416,
+                "false_alarms_per_race": 50.0
+              }
+            },
+            "confidence_intervals": {
+              "prevalence": {
+                "lower": 0.03571428571428571,
+                "upper": 0.03571428571428571
+              },
+              "average_precision": {
+                "lower": 0.03571428571428571,
+                "upper": 0.03571428571428571
+              },
+              "recall": {
+                "lower": 1.0,
+                "upper": 1.0
+              },
+              "precision": {
+                "lower": 0.03571428571428571,
+                "upper": 0.03571428571428571
+              },
+              "f1": {
+                "lower": 0.0689655172413793,
+                "upper": 0.0689655172413793
+              },
+              "events.1.recall": {
+                "lower": 1.0,
+                "upper": 1.0
+              },
+              "events.1.precision": {
+                "lower": 0.07142857142857142,
+                "upper": 0.07142857142857142
+              },
+              "events.1.f1": {
+                "lower": 0.13333333333333333,
+                "upper": 0.13333333333333333
+              },
+              "events.1.false_alarms_per_race": {
+                "lower": 52.0,
+                "upper": 52.0
+              },
+              "events.2.recall": {
+                "lower": 1.0,
+                "upper": 1.0
+              },
+              "events.2.precision": {
+                "lower": 0.10714285714285714,
+                "upper": 0.10714285714285714
+              },
+              "events.2.f1": {
+                "lower": 0.19354838709677416,
+                "upper": 0.19354838709677416
+              },
+              "events.2.false_alarms_per_race": {
+                "lower": 50.0,
+                "upper": 50.0
+              }
+            },
+            "undefined": {},
+            "n_lap_alarms": 56,
+            "undefined_bootstrap_replicates": {
+              "prevalence": 0,
+              "average_precision": 0,
+              "recall": 0,
+              "precision": 0,
+              "f1": 0,
+              "events.1.recall": 0,
+              "events.1.precision": 0,
+              "events.1.f1": 0,
+              "events.1.false_alarms_per_race": 0,
+              "events.2.recall": 0,
+              "events.2.precision": 0,
+              "events.2.f1": 0,
+              "events.2.false_alarms_per_race": 0
+            }
+          }
+        },
+        "alert_timing": {
+          "alerts": 11,
+          "stops": 16,
+          "detected": 0,
+          "missed": 16,
+          "false_alarms": 11,
+          "false_alarms_per_race": 1.0,
+          "timely": 0,
+          "early": 0,
+          "on_time": 0,
+          "late": 0,
+          "offset_counts": {
+            "-2": 0,
+            "-1": 0,
+            "0": 0,
+            "1": 0
+          },
+          "mean_signed_error_laps": null,
+          "mean_absolute_error_laps": null
+        },
+        "races": {
+          "2025_14_R": {
+            "lap_and_event": {
+              "n_samples": 69,
+              "n_positives": 2,
+              "n_races": 1,
+              "threshold": 0.03203416978109984,
+              "prevalence": 0.028985507246376812,
+              "average_precision": 0.028985507246376812,
+              "recall": 1.0,
+              "precision": 0.028985507246376812,
+              "f1": 0.05633802816901409,
+              "events": {
+                "1": {
+                  "recall": 1.0,
+                  "precision": 0.057971014492753624,
+                  "f1": 0.1095890410958904,
+                  "false_alarms_per_race": 65.0
+                },
+                "2": {
+                  "recall": 1.0,
+                  "precision": 0.08695652173913043,
+                  "f1": 0.16,
+                  "false_alarms_per_race": 63.0
+                }
+              },
+              "undefined": {},
+              "n_lap_alarms": 69
+            },
+            "alert_timing": {
+              "alerts": 1,
+              "stops": 2,
+              "detected": 0,
+              "missed": 2,
+              "false_alarms": 1,
+              "false_alarms_per_race": 1.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [
+                1
+              ],
+              "matches": [],
+              "missed_stop_laps": [
+                17,
+                48
+              ],
+              "unmatched_forecast_laps": [
+                2
+              ]
+            }
+          },
+          "2025_15_R": {
+            "lap_and_event": {
+              "n_samples": 71,
+              "n_positives": 2,
+              "n_races": 1,
+              "threshold": 0.03203416978109984,
+              "prevalence": 0.028169014084507043,
+              "average_precision": 0.028169014084507043,
+              "recall": 1.0,
+              "precision": 0.028169014084507043,
+              "f1": 0.05479452054794521,
+              "events": {
+                "1": {
+                  "recall": 1.0,
+                  "precision": 0.056338028169014086,
+                  "f1": 0.10666666666666667,
+                  "false_alarms_per_race": 67.0
+                },
+                "2": {
+                  "recall": 1.0,
+                  "precision": 0.08450704225352113,
+                  "f1": 0.15584415584415587,
+                  "false_alarms_per_race": 65.0
+                }
+              },
+              "undefined": {},
+              "n_lap_alarms": 71
+            },
+            "alert_timing": {
+              "alerts": 1,
+              "stops": 2,
+              "detected": 0,
+              "missed": 2,
+              "false_alarms": 1,
+              "false_alarms_per_race": 1.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [
+                1
+              ],
+              "matches": [],
+              "missed_stop_laps": [
+                23,
+                53
+              ],
+              "unmatched_forecast_laps": [
+                2
+              ]
+            }
+          },
+          "2025_16_R": {
+            "lap_and_event": {
+              "n_samples": 52,
+              "n_positives": 1,
+              "n_races": 1,
+              "threshold": 0.03203416978109984,
+              "prevalence": 0.019230769230769232,
+              "average_precision": 0.019230769230769232,
+              "recall": 1.0,
+              "precision": 0.019230769230769232,
+              "f1": 0.03773584905660378,
+              "events": {
+                "1": {
+                  "recall": 1.0,
+                  "precision": 0.038461538461538464,
+                  "f1": 0.07407407407407407,
+                  "false_alarms_per_race": 50.0
+                },
+                "2": {
+                  "recall": 1.0,
+                  "precision": 0.057692307692307696,
+                  "f1": 0.1090909090909091,
+                  "false_alarms_per_race": 49.0
+                }
+              },
+              "undefined": {},
+              "n_lap_alarms": 52
+            },
+            "alert_timing": {
+              "alerts": 1,
+              "stops": 1,
+              "detected": 0,
+              "missed": 1,
+              "false_alarms": 1,
+              "false_alarms_per_race": 1.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [
+                1
+              ],
+              "matches": [],
+              "missed_stop_laps": [
+                37
+              ],
+              "unmatched_forecast_laps": [
+                2
+              ]
+            }
+          },
+          "2025_17_R": {
+            "lap_and_event": {
+              "n_samples": 50,
+              "n_positives": 1,
+              "n_races": 1,
+              "threshold": 0.03203416978109984,
+              "prevalence": 0.02,
+              "average_precision": 0.02,
+              "recall": 1.0,
+              "precision": 0.02,
+              "f1": 0.0392156862745098,
+              "events": {
+                "1": {
+                  "recall": 1.0,
+                  "precision": 0.04,
+                  "f1": 0.07692307692307693,
+                  "false_alarms_per_race": 48.0
+                },
+                "2": {
+                  "recall": 1.0,
+                  "precision": 0.06,
+                  "f1": 0.11320754716981131,
+                  "false_alarms_per_race": 47.0
+                }
+              },
+              "undefined": {},
+              "n_lap_alarms": 50
+            },
+            "alert_timing": {
+              "alerts": 1,
+              "stops": 1,
+              "detected": 0,
+              "missed": 1,
+              "false_alarms": 1,
+              "false_alarms_per_race": 1.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [
+                1
+              ],
+              "matches": [],
+              "missed_stop_laps": [
+                40
+              ],
+              "unmatched_forecast_laps": [
+                2
+              ]
+            }
+          },
+          "2025_18_R": {
+            "lap_and_event": {
+              "n_samples": 61,
+              "n_positives": 1,
+              "n_races": 1,
+              "threshold": 0.03203416978109984,
+              "prevalence": 0.01639344262295082,
+              "average_precision": 0.01639344262295082,
+              "recall": 1.0,
+              "precision": 0.01639344262295082,
+              "f1": 0.03225806451612903,
+              "events": {
+                "1": {
+                  "recall": 1.0,
+                  "precision": 0.03278688524590164,
+                  "f1": 0.06349206349206349,
+                  "false_alarms_per_race": 59.0
+                },
+                "2": {
+                  "recall": 1.0,
+                  "precision": 0.04918032786885246,
+                  "f1": 0.09375,
+                  "false_alarms_per_race": 58.0
+                }
+              },
+              "undefined": {},
+              "n_lap_alarms": 61
+            },
+            "alert_timing": {
+              "alerts": 1,
+              "stops": 1,
+              "detected": 0,
+              "missed": 1,
+              "false_alarms": 1,
+              "false_alarms_per_race": 1.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [
+                1
+              ],
+              "matches": [],
+              "missed_stop_laps": [
+                19
+              ],
+              "unmatched_forecast_laps": [
+                2
+              ]
+            }
+          },
+          "2025_19_R": {
+            "lap_and_event": {
+              "n_samples": 55,
+              "n_positives": 1,
+              "n_races": 1,
+              "threshold": 0.03203416978109984,
+              "prevalence": 0.01818181818181818,
+              "average_precision": 0.01818181818181818,
+              "recall": 1.0,
+              "precision": 0.01818181818181818,
+              "f1": 0.03571428571428572,
+              "events": {
+                "1": {
+                  "recall": 1.0,
+                  "precision": 0.03636363636363636,
+                  "f1": 0.07017543859649122,
+                  "false_alarms_per_race": 53.0
+                },
+                "2": {
+                  "recall": 1.0,
+                  "precision": 0.05454545454545454,
+                  "f1": 0.10344827586206896,
+                  "false_alarms_per_race": 52.0
+                }
+              },
+              "undefined": {},
+              "n_lap_alarms": 55
+            },
+            "alert_timing": {
+              "alerts": 1,
+              "stops": 1,
+              "detected": 0,
+              "missed": 1,
+              "false_alarms": 1,
+              "false_alarms_per_race": 1.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [
+                1
+              ],
+              "matches": [],
+              "missed_stop_laps": [
+                33
+              ],
+              "unmatched_forecast_laps": [
+                2
+              ]
+            }
+          },
+          "2025_20_R": {
+            "lap_and_event": {
+              "n_samples": 70,
+              "n_positives": 1,
+              "n_races": 1,
+              "threshold": 0.03203416978109984,
+              "prevalence": 0.014285714285714285,
+              "average_precision": 0.014285714285714285,
+              "recall": 1.0,
+              "precision": 0.014285714285714285,
+              "f1": 0.028169014084507043,
+              "events": {
+                "1": {
+                  "recall": 1.0,
+                  "precision": 0.02857142857142857,
+                  "f1": 0.05555555555555556,
+                  "false_alarms_per_race": 68.0
+                },
+                "2": {
+                  "recall": 1.0,
+                  "precision": 0.04285714285714286,
+                  "f1": 0.0821917808219178,
+                  "false_alarms_per_race": 67.0
+                }
+              },
+              "undefined": {},
+              "n_lap_alarms": 70
+            },
+            "alert_timing": {
+              "alerts": 1,
+              "stops": 1,
+              "detected": 0,
+              "missed": 1,
+              "false_alarms": 1,
+              "false_alarms_per_race": 1.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [
+                1
+              ],
+              "matches": [],
+              "missed_stop_laps": [
+                37
+              ],
+              "unmatched_forecast_laps": [
+                2
+              ]
+            }
+          },
+          "2025_21_R": {
+            "lap_and_event": {
+              "n_samples": 70,
+              "n_positives": 3,
+              "n_races": 1,
+              "threshold": 0.03203416978109984,
+              "prevalence": 0.04285714285714286,
+              "average_precision": 0.04285714285714286,
+              "recall": 1.0,
+              "precision": 0.04285714285714286,
+              "f1": 0.0821917808219178,
+              "events": {
+                "1": {
+                  "recall": 1.0,
+                  "precision": 0.08571428571428572,
+                  "f1": 0.15789473684210528,
+                  "false_alarms_per_race": 64.0
+                },
+                "2": {
+                  "recall": 1.0,
+                  "precision": 0.12857142857142856,
+                  "f1": 0.22784810126582278,
+                  "false_alarms_per_race": 61.0
+                }
+              },
+              "undefined": {},
+              "n_lap_alarms": 70
+            },
+            "alert_timing": {
+              "alerts": 1,
+              "stops": 3,
+              "detected": 0,
+              "missed": 3,
+              "false_alarms": 1,
+              "false_alarms_per_race": 1.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [
+                1
+              ],
+              "matches": [],
+              "missed_stop_laps": [
+                7,
+                34,
+                54
+              ],
+              "unmatched_forecast_laps": [
+                2
+              ]
+            }
+          },
+          "2025_22_R": {
+            "lap_and_event": {
+              "n_samples": 49,
+              "n_positives": 1,
+              "n_races": 1,
+              "threshold": 0.03203416978109984,
+              "prevalence": 0.02040816326530612,
+              "average_precision": 0.02040816326530612,
+              "recall": 1.0,
+              "precision": 0.02040816326530612,
+              "f1": 0.039999999999999994,
+              "events": {
+                "1": {
+                  "recall": 1.0,
+                  "precision": 0.04081632653061224,
+                  "f1": 0.07843137254901959,
+                  "false_alarms_per_race": 47.0
+                },
+                "2": {
+                  "recall": 1.0,
+                  "precision": 0.061224489795918366,
+                  "f1": 0.11538461538461538,
+                  "false_alarms_per_race": 46.0
+                }
+              },
+              "undefined": {},
+              "n_lap_alarms": 49
+            },
+            "alert_timing": {
+              "alerts": 1,
+              "stops": 1,
+              "detected": 0,
+              "missed": 1,
+              "false_alarms": 1,
+              "false_alarms_per_race": 1.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [
+                1
+              ],
+              "matches": [],
+              "missed_stop_laps": [
+                25
+              ],
+              "unmatched_forecast_laps": [
+                2
+              ]
+            }
+          },
+          "2025_23_R": {
+            "lap_and_event": {
+              "n_samples": 56,
+              "n_positives": 2,
+              "n_races": 1,
+              "threshold": 0.03203416978109984,
+              "prevalence": 0.03571428571428571,
+              "average_precision": 0.03571428571428571,
+              "recall": 1.0,
+              "precision": 0.03571428571428571,
+              "f1": 0.0689655172413793,
+              "events": {
+                "1": {
+                  "recall": 1.0,
+                  "precision": 0.07142857142857142,
+                  "f1": 0.13333333333333333,
+                  "false_alarms_per_race": 52.0
+                },
+                "2": {
+                  "recall": 1.0,
+                  "precision": 0.10714285714285714,
+                  "f1": 0.19354838709677416,
+                  "false_alarms_per_race": 50.0
+                }
+              },
+              "undefined": {},
+              "n_lap_alarms": 56
+            },
+            "alert_timing": {
+              "alerts": 1,
+              "stops": 2,
+              "detected": 0,
+              "missed": 2,
+              "false_alarms": 1,
+              "false_alarms_per_race": 1.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [
+                1
+              ],
+              "matches": [],
+              "missed_stop_laps": [
+                7,
+                32
+              ],
+              "unmatched_forecast_laps": [
+                2
+              ]
+            }
+          },
+          "2025_24_R": {
+            "lap_and_event": {
+              "n_samples": 57,
+              "n_positives": 1,
+              "n_races": 1,
+              "threshold": 0.03203416978109984,
+              "prevalence": 0.017543859649122806,
+              "average_precision": 0.017543859649122806,
+              "recall": 1.0,
+              "precision": 0.017543859649122806,
+              "f1": 0.034482758620689655,
+              "events": {
+                "1": {
+                  "recall": 1.0,
+                  "precision": 0.03508771929824561,
+                  "f1": 0.06779661016949151,
+                  "false_alarms_per_race": 55.0
+                },
+                "2": {
+                  "recall": 1.0,
+                  "precision": 0.05263157894736842,
+                  "f1": 0.1,
+                  "false_alarms_per_race": 54.0
+                }
+              },
+              "undefined": {},
+              "n_lap_alarms": 57
+            },
+            "alert_timing": {
+              "alerts": 1,
+              "stops": 1,
+              "detected": 0,
+              "missed": 1,
+              "false_alarms": 1,
+              "false_alarms_per_race": 1.0,
+              "timely": 0,
+              "early": 0,
+              "on_time": 0,
+              "late": 0,
+              "offset_counts": {
+                "-2": 0,
+                "-1": 0,
+                "0": 0,
+                "1": 0
+              },
+              "mean_signed_error_laps": null,
+              "mean_absolute_error_laps": null,
+              "emission_laps": [
+                1
+              ],
+              "matches": [],
+              "missed_stop_laps": [
+                23
+              ],
+              "unmatched_forecast_laps": [
+                2
+              ]
+            }
+          }
+        }
+      }
+    },
+    "paired": {},
+    "leakage_audit": {
+      "required": false,
+      "triggers": []
+    }
+  },
+  "unresolved_visits": {
+    "visits": 16,
+    "unresolved_visits": 0,
+    "unresolved_by_reason": {},
+    "unconfirmed_visits": 0,
+    "omitted_rows": 11,
+    "omitted_rows_by_reason": {
+      "missing_target_lap": 11
+    },
+    "models": {
+      "traffic_logreg": {
+        "broken_alert_runs": 0,
+        "alerts_near_visit": 0
+      },
+      "focal_logreg": {
+        "broken_alert_runs": 0,
+        "alerts_near_visit": 0
+      },
+      "all_driver_logreg": {
+        "broken_alert_runs": 0,
+        "alerts_near_visit": 0
+      },
+      "constant": {
+        "broken_alert_runs": 0,
+        "alerts_near_visit": 0
+      }
+    }
+  },
+  "leakage_audit": {
+    "required": false,
+    "triggers": []
+  },
+  "resources": {
+    "elapsed_seconds": 29.92,
+    "peak_rss_mib": 385.0,
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "processor": "arm64"
+  }
+}

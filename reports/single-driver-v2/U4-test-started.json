@@ -1,0 +1,100 @@
+{
+  "approval": {
+    "file": "reports/single-driver-v2/U4-approval.json",
+    "sha256": "800108ea886512cf82fff450721b1c918fc6c8b7de708a85398e3d366dcd9a31",
+    "block": "test",
+    "reference": "Artur Kr\u0119giel (arkregiel) approved a single scoring of the frozen experiment 2 models on 2025 rounds 13-24 in the orchestrator session on 2026-12-08, after reviewing U3 (PR #41). Recorded by the orchestrator under D4.",
+    "freeze_sha256": "814814b37d690d829dc55b5cc0602d08a5e38fb928a2445d201dbd6fc99b4dbc",
+    "approved_by": [
+      "Artur Kr\u0119giel (arkregiel)"
+    ]
+  },
+  "started_unix": 1796758813.259617,
+  "eligibility": {
+    "races": [
+      "2025_13_R",
+      "2025_14_R",
+      "2025_15_R",
+      "2025_16_R",
+      "2025_17_R",
+      "2025_18_R",
+      "2025_19_R",
+      "2025_20_R",
+      "2025_21_R",
+      "2025_22_R",
+      "2025_23_R",
+      "2025_24_R"
+    ],
+    "grid_entries": 12,
+    "eligible_races": [
+      "2025_14_R",
+      "2025_15_R",
+      "2025_16_R",
+      "2025_17_R",
+      "2025_18_R",
+      "2025_19_R",
+      "2025_20_R",
+      "2025_21_R",
+      "2025_22_R",
+      "2025_23_R",
+      "2025_24_R"
+    ],
+    "grid_entries_without_scored_laps": {
+      "2025_13_R": [
+        "wet"
+      ]
+    },
+    "scored_laps": 660,
+    "labelled_changes": 16,
+    "special_tyre_rule_races": [
+      "2025_23_R"
+    ],
+    "per_race": {
+      "2025_14_R": {
+        "scored_laps": 69,
+        "labelled_changes": 2
+      },
+      "2025_15_R": {
+        "scored_laps": 71,
+        "labelled_changes": 2
+      },
+      "2025_16_R": {
+        "scored_laps": 52,
+        "labelled_changes": 1
+      },
+      "2025_17_R": {
+        "scored_laps": 50,
+        "labelled_changes": 1
+      },
+      "2025_18_R": {
+        "scored_laps": 61,
+        "labelled_changes": 1
+      },
+      "2025_19_R": {
+        "scored_laps": 55,
+        "labelled_changes": 1
+      },
+      "2025_20_R": {
+        "scored_laps": 70,
+        "labelled_changes": 1
+      },
+      "2025_21_R": {
+        "scored_laps": 70,
+        "labelled_changes": 3
+      },
+      "2025_22_R": {
+        "scored_laps": 49,
+        "labelled_changes": 1
+      },
+      "2025_23_R": {
+        "scored_laps": 56,
+        "labelled_changes": 2
+      },
+      "2025_24_R": {
+        "scored_laps": 57,
+        "labelled_changes": 1
+      }
+    },
+    "recorded_before_model_load": true
+  }
+}

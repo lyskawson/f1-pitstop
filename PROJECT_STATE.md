@@ -363,10 +363,36 @@ this file in each task PR before returning control or handing off work.
 - Release `runs-v2-s2s3` is still unpublished. The archive and its hash are
   on arkregiel's machine.
 
+## U4 experiment 2 test result (scored once, PR pending merge)
+
+- Branch `codex/u4-score-test` from main `9f1726a`, which holds the D4
+  approval. `check` passed. `score --block test` ran **once** on a clean
+  tree with `OMP_NUM_THREADS=1`, exited 0 and took 29.9 s with 385.0 MiB
+  peak RSS. The marker `runs/v2/u3/test.started.json` stays in place;
+  any further test run is refused. [U4 report](reports/single-driver-v2/U4.md) ·
+  [Result](reports/single-driver-v2/U4-test.json)
+- Eligibility, recorded before scoring: 12 grid entries, 11 eligible races
+  (`2025_13_R` wet), 660 scored laps and 16 labelled changes. Qatar 2025 is
+  the special-rule race. The 200-row cutoff audit passed. No D8 alarm.
+- **Both comparisons are ties** under the U1 rules.
+  - traffic minus focal logistic: timely rate 0.188 vs 0.188, Δ 0.000,
+    97.5% [−0.290, +0.323].
+  - traffic minus all-driver logistic: 0.188 vs 0.063, Δ +0.125,
+    [−0.167, +0.400].
+  - Candidate false alarms: 0.364 per race (4 in 11), within the 0.5
+    limit.
+  - All secondary 95% intervals contain zero. Candidate AP is 0.128,
+    lowest of the trained models.
+- No unresolved continuous-tyre visit occurred in the eligible races.
+- Local checks passed: offline locked sync, 406 tests with `OMP_NUM_THREADS=1`
+  (19.2 s), Ruff lint and format, `git diff --check`, CLI help. Pending: PR
+  CI, team review and
+  merge.
+
 ## Next handoff
 
-Next executor brief: [U4 score the test block once](docs/handoff/prompts/U4-score-test.md).
-Run `check` and then `score --block test` exactly once with the approval
-file, and report every outcome under the U1 rules, including ties. After
-U4, update the shared report with the experiment 2 test result. Continue
-coordinating subsequent tasks until the receiving human hands off.
+Next: review and merge the U4 PR. Then update the shared report with the
+experiment 2 test result: ties on both comparisons, the residual
+contamination risk and the single-approver note. Release `runs-v2-s2s3` is
+still unpublished. Continue coordinating subsequent tasks until the
+receiving human hands off.
