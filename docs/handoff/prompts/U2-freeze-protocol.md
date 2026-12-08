@@ -1,5 +1,3 @@
-Status: DRAFT (issue only after U1 gate a is recorded in PROJECT_STATE.md)
-
 TASK U2 — Freeze the agreed unseen evaluation protocol
 
 Read AGENTS.md, PROJECT_STATE.md, the agreed
