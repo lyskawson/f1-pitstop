@@ -400,11 +400,29 @@ this file in each task PR before returning control or handing off work.
   Both had SHA-256 files. The orchestrator downloaded both and verified
   them against those files.
 
+## Shared report with the experiment 2 test
+
+- The executor pushed report `f14cc8d60473abf6455ceedb517cd427c1fca439`,
+  covering application `4b8600c`. The orchestrator then pushed
+  `a8d4aa0` to report main. That commit only records the published release
+  and the moved submodule pointer in `report-state.json` and
+  `evidence-map.md`, with no PDF change. The application's report
+  submodule now points at `a8d4aa0`.
+- The orchestrator rebuilt `f14cc8d` from a clean `git archive`: 18 pages,
+  no LaTeX/BibTeX warnings or overfull boxes. Experiment 1 result values
+  are unchanged. The new test section matches `U4-test.json`: 11 races, 660
+  laps, 16 changes, timely 3/3/1, both ties with 97.5% intervals, false
+  alarms per race 0.36/0.36/0.55, and AP with intervals. The excluded wet race
+  `2025_13_R` is the Belgian Grand Prix (from `events.json`).
+- Remaining report gaps: unverified deployment, no v2 dashboard view, T14
+  reproduction/Colab work, and the single-signer D4 approval.
+
 ## Next handoff
 
-Next executor brief: [report update with the experiment 2 test](docs/handoff/prompts/update-report-u4.md).
-It adds the U1–U4 evaluation to the shared LaTeX report (report main
-`3ae6c62`) and publishes it. After that, the orchestrator verifies the
-report commit and PDF and moves the application's report submodule
-pointer. Continue coordinating subsequent
-tasks until the receiving human hands off.
+Experiment 2 is complete: protocol, reproduction, single test and report.
+No executor task is pending. Open options for the team are a v2
+dashboard view, T14 reproduction (README/runbook, Colab, offline
+end-to-end run), deployment verification, and recording the other two
+teammates' sign-off on the U4 approval. The orchestrator writes the next
+brief once the team picks one. Continue coordinating subsequent tasks until
+the receiving human hands off.
