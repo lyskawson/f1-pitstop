@@ -70,7 +70,7 @@ def make_inputs(path):
         models[model] = {
             "alert_timing": add(races[model]),
             "groups": {"overall": overall},
-            "races": {r: {"alert_timing": t} for r, t in zip(RACES, races[model])},
+            "races": {r: {"alert_timing": t} for r, t in zip(RACES, races[model], strict=True)},
         }
     freeze = {
         "models": {m: {"threshold": t} for m, t in THRESHOLDS.items()},

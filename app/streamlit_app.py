@@ -1,4 +1,7 @@
-"""D11 views: race, field heatmap, model comparison. Reads a precomputed demo pack only."""
+"""D11 views: race, field heatmap, model comparison, and the experiment 2 test.
+
+Reads precomputed demo packs only (demo/ and demo/v2/).
+"""
 
 import json
 import os
@@ -147,6 +150,204 @@ def comparison_tab(pack_dir):
     )
 
 
+V2_DEFAULT = ["traffic_logreg", "focal_logreg"]
+V2_CLASSES = ["timely", "late", "early", "false_alarm"]
+V2_COLOURS = ["#2ca02c", "#ff7f0e", "#9467bd", "black"]
+V2_MODEL_COLOURS = ["#1f77b4", "#8c564b", "#17becf", "#7f7f7f"]
+V2_LABELS = {
+    "traffic_logreg": "Candidate: logistic + traffic",
+    "focal_logreg": "Logistic, Verstappen",
+    "all_driver_logreg": "Logistic, all drivers",
+    "constant": "Constant",
+}
+
+
+@st.cache_data
+def load_v2_pack(pack_dir):
+    """Return the experiment 2 pack; raise KeyError or ValueError if it is inconsistent."""
+    pack = Path(pack_dir)
+    predictions = pd.read_parquet(pack / "predictions.parquet")
+    episodes = pd.read_parquet(pack / "episodes.parquet")
+    thresholds = json.loads((pack / "thresholds.json").read_text())
+    metrics = json.loads((pack / "metrics.json").read_text())
+    names = json.loads((pack / "metadata.json").read_text())["event_names"]
+    models = sorted(predictions.model.unique())
+    if sorted(thresholds) != models or sorted(metrics["models"]) != models:
+        raise ValueError("models differ between predictions, thresholds and metrics")
+    if sorted(predictions.race_id.unique()) != sorted(metrics["eligibility"]["eligible_races"]):
+        raise ValueError("races differ between predictions and metrics")
+    return predictions, episodes, thresholds, metrics, names
+
+
+def make_v2_chart(rows, alerts, thresholds):
+    """Score per lap for each model, its frozen threshold, real changes and alert classes."""
+    labels = alt.Scale(domain=list(V2_LABELS.values()), range=V2_MODEL_COLOURS)
+    rows = rows.assign(label=rows.model.map(V2_LABELS))
+    status = rows.drop_duplicates("target_lap")
+    bands = (
+        alt.Chart(status)
+        .transform_filter("datum.sc || datum.vsc")
+        .transform_calculate(target_lap_end="datum.target_lap + 1")
+        .mark_rect(opacity=0.25, color="orange")
+        .encode(x="target_lap:Q", x2="target_lap_end:Q")
+    )
+    pits = (
+        alt.Chart(status[status.y == 1])
+        .mark_rule(color="red", strokeWidth=2)
+        .encode(x="target_lap:Q", tooltip=[alt.Tooltip("target_lap:Q", title="Tyre change")])
+    )
+    lines = (
+        alt.Chart(rows)
+        .mark_line()
+        .encode(
+            x=alt.X("target_lap:Q", title="Target lap (t+1)"),
+            y=alt.Y("score:Q", title="Score", scale=alt.Scale(domain=[0, 1])),
+            color=alt.Color("label:N", scale=labels, title="Model"),
+        )
+    )
+    limits = pd.DataFrame({"model": list(thresholds), "threshold": list(thresholds.values())})
+    limits["label"] = limits.model.map(V2_LABELS)
+    rules = (
+        alt.Chart(limits[limits.model.isin(rows.model.unique())])
+        .mark_rule(strokeDash=[6, 4])
+        .encode(y="threshold:Q", color=alt.Color("label:N", scale=labels, legend=None))
+    )
+    points = (
+        alt.Chart(alerts)
+        .mark_point(filled=True, size=90, shape="diamond", opacity=1)
+        .encode(
+            x="forecast_lap:Q",
+            y="alert_score:Q",
+            color=alt.Color(
+                "class:N",
+                scale=alt.Scale(domain=V2_CLASSES, range=V2_COLOURS),
+                title="Alert",
+            ),
+            tooltip=[
+                "model:N",
+                "class:N",
+                "alert_lap:Q",
+                "forecast_lap:Q",
+                "stop_lap:Q",
+                "offset:Q",
+            ],
+        )
+    )
+    layers = alt.layer(bands, pits, lines, rules, points)
+    return layers.resolve_scale(color="independent").properties(height=380)
+
+
+def v2_race_table(metrics, race_id, models):
+    rows = []
+    for model in models:
+        timing = metrics["models"][model]["races"][race_id]
+        rows.append(
+            {"model": V2_LABELS.get(model, model)}
+            | {k: timing[k] for k in ("stops", "detected", "timely", "late", "false_alarms")}
+        )
+    return pd.DataFrame(rows)
+
+
+def v2_summary(metrics):
+    """Copied U4 values: the primary measure, both comparisons and secondary AP."""
+    stops = metrics["eligibility"]["labelled_changes"]
+    rows = []
+    for model, record in metrics["models"].items():
+        ci = record["average_precision_ci95"]
+        rows.append(
+            {
+                "model": V2_LABELS.get(model, model),
+                "threshold": f"{record['threshold']:.3f}",
+                "timely": f"{record['alert_timing']['timely']} / {stops}",
+                "timely rate": f"{record['timely_rate']:.3f}",
+                "false alarms / race": f"{record['false_alarms_per_race']:.2f}",
+                "AP [95% CI]": f"{record['average_precision']:.3f} "
+                f"[{ci['lower']:.3f}, {ci['upper']:.3f}]",
+            }
+        )
+    order = {label: i for i, label in enumerate(V2_LABELS.values())}
+    table = pd.DataFrame(rows).sort_values("model", key=lambda c: c.map(order))
+    lines = []
+    names = list(V2_LABELS)
+    for name, c in sorted(
+        metrics["comparisons"].items(), key=lambda item: names.index(item[0].split(" minus ")[1])
+    ):
+        left, right = (V2_LABELS.get(m, m) for m in name.split(" minus "))
+        lines.append(
+            f"- {left} minus {right}: {c['difference']:+.3f} "
+            f"({c['level']:.1%} interval {c['interval']['lower']:+.3f} to "
+            f"{c['interval']['upper']:+.3f}) → **{c['outcome']}**"
+        )
+    return table, "\n".join(lines)
+
+
+def v2_tab(pack_dir):
+    try:
+        predictions, episodes, thresholds, metrics, names = load_v2_pack(pack_dir)
+    except FileNotFoundError as err:
+        st.info(f"Experiment 2 pack incomplete: `{err.filename}` not found (expected demo/v2/).")
+        return
+    except (KeyError, ValueError, TypeError) as err:
+        st.error(f"Inconsistent experiment 2 pack: {err!r}.")
+        return
+    eligibility = metrics["eligibility"]
+    st.markdown(
+        f"Max Verstappen (Red Bull), 2025 rounds 13–24: {len(eligibility['eligible_races'])} "
+        f"races, {eligibility['scored_laps']} laps, {eligibility['labelled_changes']} tyre "
+        "changes. The single approved test run of experiment 2."
+    )
+    races = sorted(predictions.race_id.unique())
+    race_id = st.selectbox(
+        "Race (exp. 2)", races, format_func=lambda r: names.get(r, r), key="v2_race"
+    )
+    models = sorted(predictions.model.unique(), key=list(V2_LABELS).index)
+    chosen = st.multiselect(
+        "Models",
+        models,
+        default=[m for m in V2_DEFAULT if m in models],
+        format_func=lambda m: V2_LABELS.get(m, m),
+        key="v2_models",
+    )
+    rows = predictions[(predictions.race_id == race_id) & predictions.model.isin(chosen)]
+    if rows.special_tyre_rule.any():
+        st.warning(
+            "Special tyre rule race: tyre-change patterns may differ from other races, "
+            "so U4 also reports it as a separate group."
+        )
+    if not chosen:
+        st.info("Select at least one model.")
+    else:
+        rows = rows.sort_values(["model", "target_lap"])
+        alerts = episodes[
+            (episodes.race_id == race_id)
+            & episodes.model.isin(chosen)
+            & episodes.forecast_lap.notna()
+        ]
+        chosen_thresholds = {m: thresholds[m] for m in chosen}
+        st.altair_chart(make_v2_chart(rows, alerts, chosen_thresholds), width="stretch")
+        st.caption(
+            "Scores are plotted at the target lap they predict. Red lines are real tyre "
+            "changes, orange bands are SC/VSC laps (status at lap t), dashed lines are each "
+            "model's frozen threshold. Diamonds mark the forecast lap of each alert episode: "
+            "timely "
+            "(the change comes on that lap or the next), late (one lap after the change), "
+            "early (two laps before) or false alarm (black)."
+        )
+        st.dataframe(v2_race_table(metrics, race_id, chosen), hide_index=True)
+    table, comparisons = v2_summary(metrics)
+    st.subheader("Test result (all 11 races)")
+    st.dataframe(table, hide_index=True)
+    st.markdown(comparisons)
+    st.caption(
+        "Values copied from reports/single-driver-v2/U4-test.json; the app computes no "
+        "metric. A tie means no measurable difference in the timely rate, not proof of "
+        "no effect. Thresholds were frozen on 2024 data. This is the one approved test "
+        "run of experiment 2 and it will not be repeated. Residual risk (U4): the team "
+        "had seen the v1 test results on these same races before experiment 2 was "
+        "designed, so this block is unseen for experiment 2 models but not for the team."
+    )
+
+
 def main():
     st.title("Pit stop dashboard")
     pack_dir = Path(os.environ.get("PITSTOP_DEMO_DIR", "demo"))
@@ -168,9 +369,13 @@ def main():
         "Race", sorted(df.race_id.unique()), format_func=lambda r: names.get(r, r)
     )
     run_id = st.selectbox("Model (run_id)", sorted(df[df.race_id == race_id].run_id.unique()))
-    race_t, heat_t, comp_t = st.tabs(["Race view", "Field heatmap", "Model comparison"])
+    race_t, heat_t, comp_t, v2_t = st.tabs(
+        ["Race view", "Field heatmap", "Model comparison", "Verstappen (exp. 2)"]
+    )
     with comp_t:
         comparison_tab(pack_dir)
+    with v2_t:
+        v2_tab(pack_dir / "v2")
     if run_id not in thresholds:
         for tab in (race_t, heat_t):
             tab.error(f"Inconsistent demo pack: no threshold for run_id {run_id}.")

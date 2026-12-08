@@ -27,8 +27,9 @@ this file in each task PR before returning control or handing off work.
 - The initial report handoff merged in PR #30 at `6fd83f61638925e3a25eb77674d6f3b053164608`.
   [PR #30](https://github.com/lyskawson/f1-pitstop/pull/30) ·
   [Handoff CI](https://github.com/lyskawson/f1-pitstop/actions/runs/46897767769)
-- Latest dashboard change was T13a (PR #25),
-  `f82a10e9eaf9cf7e1b5bf3d215d863b65d862f76`.
+- Latest merged dashboard change was T13a (PR #25),
+  `f82a10e9eaf9cf7e1b5bf3d215d863b65d862f76`. T13b (experiment 2 tab) is
+  pending in its PR; see below.
 - V1 includes the offline data pipeline, six models, tuning, the completed
   final test, demo pack and three dashboard views. Its final test was used
   on 2026-11-26. Preserve the [freeze record](reports/test-v1-freeze.json),
@@ -417,6 +418,29 @@ this file in each task PR before returning control or handing off work.
 - Remaining report gaps: unverified deployment, no v2 dashboard view, T14
   reproduction/Colab work, and the single-signer D4 approval.
 
+## T13b experiment 2 dashboard tab (PR pending merge)
+
+- Branch `codex/t13b-dashboard-v2`, one PR. Report: [T13b](reports/T13b.md),
+  screenshots in `reports/T13b/` (United States GP, Qatar GP).
+- New `src/pitstop/demo_v2.py` exports the committed `demo/v2/` pack (about
+  56 KB) from the single U4 test run. It copies values and per-race episodes
+  from `U4-test.json` and evaluates nothing. The exporter verified the local
+  run against release asset `runs-v2-u3.tar.gz`. Episode totals equal U4
+  exactly, and a second export is byte-identical. The export commit is
+  `1f0c7d0` (branch).
+- The app's fourth tab, "Verstappen (exp. 2)", shows:
+  - score per lap with frozen thresholds, real changes, SC/VSC and alert
+    classes;
+  - a Qatar warning and a per-race table;
+  - the summary: timely 3/3/1 of 16, both comparisons **tie** with 97.5%
+    intervals, and false alarms per race 0.36/0.36/0.55.
+
+  A missing or inconsistent v2 pack only affects this tab.
+- Checks: local `pytest` passed (414 tests, `OMP_NUM_THREADS=1`), Ruff lint
+  and format, and `git diff --check`. CI is pending until the PR runs.
+- No change to contracts, `docs/contracts.md`, S2/S3/U3 code or the U4
+  files. The test block was not rerun.
+
 ## Planned finale: race replay (idea from arkregiel, 2026-12-08)
 
 After T13b, arkregiel would like a race replay as the project's finale. It
@@ -434,12 +458,17 @@ for the brief:
   licensed or permissive source. Decide this before writing the brief.
 - The predictions come from the committed `demo/v2/` pack (T13b), so the
   replay stays a dashboard feature that evaluates nothing.
+- Decision (arkregiel, 2026-12-08): the fast variant. Dots move on a neutral
+  track outline, with positions interpolated from data-v1 lap end times. Speed
+  is adjustable, predictions come from `demo/v2/`, and there is no new FastF1
+  acquisition. A per-circuit outline is used only if a human adds a
+  permissively licensed asset with its license and hash. The replay brief is
+  written at T13b acceptance.
 
 ## Next handoff
 
-Next executor brief: [T13b dashboard view for experiment 2](docs/handoff/prompts/T13b-dashboard-v2-view.md).
-It adds a fourth tab from a small committed `demo/v2/` pack exported from
-the single U4 run, with no evaluation in the app. After T13b, the planned
-finale is the race replay above. Other open options: T14 reproduction,
-deployment verification, and the U4 approval co-signatures. Continue
-coordinating subsequent tasks until the receiving human hands off.
+Current task: T13b, PR pending CI and merge (see above). After acceptance the
+orchestrator writes the race replay brief (fast variant above). Other open
+options: T14 reproduction, deployment verification, and the U4 approval
+co-signatures. Continue coordinating subsequent tasks until the receiving
+human hands off.

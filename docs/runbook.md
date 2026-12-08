@@ -444,3 +444,39 @@ score >= frozen threshold) and Model comparison (table and AP chart from the "te
 / "overall" group of `metrics.json`; nothing is recomputed). Race and model
 selectors are shared above the tabs. A missing or inconsistent `metrics.json` only
 affects the comparison tab; `metadata.json` supplies event names (race_id fallback).
+
+## T13b: experiment 2 view and the v2 pack
+
+`demo/v2/` is a small committed pack (about 56 KB) copied from the single approved
+U4 test run on 2025 rounds 13–24. Export it from a clean committed revision after
+restoring `runs/v2/u3/test/` from release `runs-v2-s2s3` (asset
+`runs-v2-u3.tar.gz`, checked against its `.sha256` file):
+
+```sh
+uv run --offline --no-sync python -m pitstop.demo_v2 --archive /path/to/runs-v2-u3.tar.gz
+```
+
+The exporter reads files only. It checks that `runs/v2/u3/test/result.json` is
+byte-identical to `reports/single-driver-v2/U4-test.json`, that U4 ran under
+`U2-freeze.json`, and (with `--archive`) that the local run files equal the
+release members. It writes:
+
+- `predictions.parquet`: the four models' saved scores with key, `y`, `sc`,
+  `vsc`, `special_tyre_rule`, `score` and `target_lap`, plus `model`.
+- `episodes.parquet`: one row per alert episode and per labelled stop, copied
+  from the per-race `alert_timing` of `U4-test.json`. `forecast_lap` is the
+  target lap of the alert, `alert_lap` = `forecast_lap` - 1, `offset` =
+  forecast - stop. Class: -1 and 0 timely, +1 late, -2 early, unmatched alert
+  false_alarm, unmatched stop missed. U4 also counts offset -1 as early; the
+  totals check compares against U4's own counts, so both views agree. The
+  export fails unless alerts, stops, detected, missed, timely, early, late and
+  false alarms per model equal `U4-test.json` exactly.
+- `metrics.json`: values copied from `U4-test.json` (timely rate, false alarms
+  per race, both comparisons with outcome and 97.5% interval, AP/F1 with 95%
+  intervals, per-race counts, eligibility).
+- `thresholds.json` (from `U2-freeze.json`) and `metadata.json` (event names,
+  source SHA-256 values, release asset hash, export commit, payload hashes).
+
+A second export is byte-identical. The app's fourth tab, "Verstappen (exp. 2)",
+reads `demo/v2/` (below `PITSTOP_DEMO_DIR`) and computes no metric. A missing or
+inconsistent v2 pack shows a message in that tab only.
