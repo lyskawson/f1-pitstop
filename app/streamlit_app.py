@@ -308,8 +308,9 @@ def v2_tab(pack_dir):
         format_func=lambda m: V2_LABELS.get(m, m),
         key="v2_models",
     )
-    rows = predictions[(predictions.race_id == race_id) & predictions.model.isin(chosen)]
-    if rows.special_tyre_rule.any():
+    race = predictions[predictions.race_id == race_id]
+    rows = race[race.model.isin(chosen)]
+    if race.special_tyre_rule.any():
         st.warning(
             "Special tyre rule race: tyre-change patterns may differ from other races, "
             "so U4 also reports it as a separate group."

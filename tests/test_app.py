@@ -141,7 +141,7 @@ def test_missing_pack_shows_info(tmp_path, monkeypatch):
 
 
 def test_app_has_no_heavy_imports():
-    banned = {"torch", "lightgbm", "fastf1", "pitstop"}
+    banned = {"torch", "lightgbm", "fastf1", "pitstop", "sklearn"}
     imported = set()
     for node in ast.walk(ast.parse(APP.read_text())):
         if isinstance(node, ast.Import):
@@ -249,6 +249,7 @@ def test_v2_switch_race_and_models(tmp_path, monkeypatch):
     at.multiselect(key="v2_models").set_value([]).run()
     assert not at.exception
     assert len(at.tabs[3].info) == 1
+    assert len(at.tabs[3].warning) == 1  # the race flag does not depend on the models
     assert len(at.tabs[3].get("vega_lite_chart")) == 0
 
 
