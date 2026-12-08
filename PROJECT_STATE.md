@@ -417,12 +417,29 @@ this file in each task PR before returning control or handing off work.
 - Remaining report gaps: unverified deployment, no v2 dashboard view, T14
   reproduction/Colab work, and the single-signer D4 approval.
 
+## Planned finale: race replay (idea from arkregiel, 2026-12-08)
+
+After T13b, arkregiel would like a race replay as the project's finale. It
+plays a test race back freely, with adjustable speed. Cars are dots on a
+track map, and the pit-stop predictions appear alongside in time. Notes
+for the brief:
+
+- data-v1 has lap-level `Time`, `LapTime`, `Position`, pit times,
+  compounds and track status for every driver, but no X/Y position
+  telemetry. A replay from data-v1 alone can place cars by interpolating
+  each driver's progress between lap end times along a track outline.
+- A real circuit outline, or true car positions, needs FastF1 position
+  data. That means a new human acquisition with an F1 TV account (D10/D12)
+  and a versioned release, or a small circuit-outline asset from a
+  licensed or permissive source. Decide this before writing the brief.
+- The predictions come from the committed `demo/v2/` pack (T13b), so the
+  replay stays a dashboard feature that evaluates nothing.
+
 ## Next handoff
 
-Experiment 2 is complete: protocol, reproduction, single test and report.
-No executor task is pending. Open options for the team are a v2
-dashboard view, T14 reproduction (README/runbook, Colab, offline
-end-to-end run), deployment verification, and recording the other two
-teammates' sign-off on the U4 approval. The orchestrator writes the next
-brief once the team picks one. Continue coordinating subsequent tasks until
-the receiving human hands off.
+Next executor brief: [T13b dashboard view for experiment 2](docs/handoff/prompts/T13b-dashboard-v2-view.md).
+It adds a fourth tab from a small committed `demo/v2/` pack exported from
+the single U4 run, with no evaluation in the app. After T13b, the planned
+finale is the race replay above. Other open options: T14 reproduction,
+deployment verification, and the U4 approval co-signatures. Continue
+coordinating subsequent tasks until the receiving human hands off.
