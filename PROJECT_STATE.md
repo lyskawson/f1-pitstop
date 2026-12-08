@@ -228,17 +228,22 @@ this file in each task PR before returning control or handing off work.
   a reproduction task that reruns `pitstop.s2`/`pitstop.s3` prepare/fit into
   clean paths, compares hashes with the tracked records and reports the
   differences, without reading 2025 rounds 13–24.
-- Gate a was recorded on arkregiel's acceptance. The U1 table asks for all
-  three teammates. Alek and the third teammate confirm or amend before
-  the U2 freeze PR merges.
+- **Decision 2026-12-08 (arkregiel):** do not wait for the original
+  machine. U2 regenerates the S2/S3 artifacts with the unchanged code
+  (code, configs and `uv.lock` are identical to `ba12e32`), compares every
+  hash with the tracked records and then freezes. Exact hash matches prove
+  reproduction. If only bits differ, the reproduced files may be frozen
+  only when thresholds, 2024 metrics and episode counts agree.
+- Gate a rests on arkregiel's acceptance; arkregiel chose to proceed. The
+  other two teammates can still object on the U2 PR before it merges.
 
 ## Next handoff
 
-Blocked: rerun the [U2 freeze](docs/handoff/prompts/U2-freeze-protocol.md)
-brief once the `runs-v2-s2s3` release (or an agreed handover) exists and
-the other two teammates have confirmed gate a. Extract the release into
-the original paths before the hash check. After the freeze merges, U3
-builds the single-run test runner and timely-rate bootstrap without
-reading test data. Scoring 2025 rounds 13–24 requires a separate explicit
-human approval (D4). Continue coordinating subsequent tasks until the
-receiving human hands off.
+Next executor brief: [U2 reproduce and freeze](docs/handoff/prompts/U2-freeze-protocol.md).
+It regenerates the S2/S3 artifacts offline, writes `U2-reproduction.json`
+and, if the checks agree, `U2-freeze.json`, and packages the artifacts as
+`runs-v2-s2s3.tar.gz` for a human-published release. It reads no 2025
+rounds 13–24 data. After the freeze merges, U3 builds the single-run test
+runner and timely-rate bootstrap without reading test data. Scoring the
+test block requires a separate explicit human approval (D4). Continue
+coordinating subsequent tasks until the receiving human hands off.
