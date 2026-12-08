@@ -464,13 +464,20 @@ for the brief:
   track outline, with positions interpolated from data-v1 lap end times. Speed
   is adjustable, predictions come from `demo/v2/`, and there is no new FastF1
   acquisition. A per-circuit outline is used only if a human adds a
-  permissively licensed asset with its license and hash. The replay brief is
-  written at T13b acceptance.
+  permissively licensed asset with its license and hash. Brief:
+  [T13c race replay](docs/handoff/prompts/T13c-race-replay.md).
+
+- T13b was accepted by the orchestrator and squash merged as `f1ad57f`
+  (PR #47). 17 app and exporter tests passed locally. The tab matches U4.
+  A small cosmetic issue was found: the experiment 1 selectors sit above
+  all tabs. T13c fixes it.
 
 ## Next handoff
 
-Current task: T13b, PR #47 awaiting review and merge (see above). After acceptance the
-orchestrator writes the race replay brief (fast variant above). Other open
-options: T14 reproduction, deployment verification, and the U4 approval
-co-signatures. Continue coordinating subsequent tasks until the receiving
-human hands off.
+Next executor brief: [T13c race replay](docs/handoff/prompts/T13c-race-replay.md),
+the project's finale. It adds a fifth tab with a browser-side replay of
+the 11 test races (dots on a neutral loop, interpolated from lap end
+times), adjustable speed, and causally timed Verstappen predictions from
+`demo/v2/`. Other open options: T14 reproduction, deployment verification,
+and the U4 approval co-signatures. Continue coordinating subsequent tasks
+until the receiving human hands off.
