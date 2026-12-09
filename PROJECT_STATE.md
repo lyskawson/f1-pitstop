@@ -550,7 +550,10 @@ for the brief:
   - Ruff lint and format, `git diff --check` and CLI help.
   - `n1.freeze_check` on the final branch.
 
-  Pending: PR CI, team review and merge.
+  PR [#50](https://github.com/lyskawson/f1-pitstop/pull/50): CI
+  [run 48269757305](https://github.com/lyskawson/f1-pitstop/actions/runs/48269757305)
+  passed on `6609746`. Pending: CI on this state-only update, team review,
+  the D8 halt decision, the test-gate decision and merge.
 - **Judgment calls.**
   - Tracked byte copies `N1-inputs.json`, `N1-models.json`,
     `N1-selection.json`, `N1-historical.json` and `N1-d8-audit.json`, so
