@@ -81,6 +81,24 @@ def _config():
     return r1.load_config()
 
 
+def _fake_lap_times(config, races):
+    """Lap time 90 s, in-laps (lap 3 and 6) 100 s, lap 4 missing; change from lap t-1."""
+    rows = [
+        (race, driver, lap, 100.0 if lap in (3, 6) else (np.nan if lap == 4 else 90.0))
+        for race in races
+        for driver in ("1", "16")
+        for lap in range(1, 41)
+    ]
+    table = pd.DataFrame(rows, columns=["race_id", "driver_number", "lap_number", "lap_time_s"])
+    table["delta_lap_time_s"] = table.groupby(["race_id", "driver_number"]).lap_time_s.diff()
+    return table
+
+
+@pytest.fixture
+def fake_laps(monkeypatch):
+    monkeypatch.setattr(r1, "raw_lap_times", _fake_lap_times)
+
+
 def test_pre_gate_arms_refuse_test_rows():
     config, rng = _config(), np.random.default_rng(0)
     samples = _samples()
@@ -89,34 +107,73 @@ def test_pre_gate_arms_refuse_test_rows():
 
 
 @pytest.mark.parametrize("arm", r1.PRE_GATE)
-def test_pre_gate_split_builder(arm):
+def test_pre_gate_split_builder(arm, fake_laps):
     config, rng = _config(), np.random.default_rng(0)
     samples = _samples(laps=range(1, 41))
     samples = samples[samples.split.ne("test")].reset_index(drop=True)
     x = _windows(len(samples), rng)
     x_train, y_train, x_val, y_val, keys, info = r1.arm_data(config, arm, 42, samples, x)
     assert not keys.race_id.str.startswith("2025_2").any()
-    if arm == "R1":
+    if config["arms"][arm]["validation"] == "chronological":
         assert set(keys.split) == {"val"} and len(y_train) == info["real_train_windows"]
         assert x_train.shape[1] == WINDOW
     else:
         assert set(keys.split) == {"train"}  # random windows of 2022-2024 races
         assert y_train.mean() == 0.5 and len(y_train) > info["real_train_windows"]
         assert abs(len(y_val) / (len(y_val) + info["real_train_windows"]) - 0.2) < 0.01
-    if arm == "R3":
+    if config["arms"][arm]["model"] == "bilstm":
         assert x_train.shape[1] == config["bilstm"]["window"] == x_val.shape[1]
+    assert x_train.shape[2] == x_val.shape[2] == r1.input_size(config, arm)
+    assert ("lap_inputs" in info) == config["arms"][arm]["lap_time"]
 
 
-def test_r4_test_draw_is_fixed_and_disjoint():
+def test_r4_test_draw_is_fixed_and_disjoint(fake_laps):
     config, rng = _config(), np.random.default_rng(0)
     samples = _samples(laps=range(1, 41))
     x = _windows(len(samples), rng)
-    first = r1.r4_split(config, samples, x, 42)
-    second = r1.r4_split(config, samples, x, 43)
-    assert first[5].equals(second[5])  # test keys shared by the seeds
-    assert "test" in set(first[5].split)
-    val_keys = first[4].merge(first[5], on=["race_id", "driver_number", "lap_number"])
-    assert val_keys.empty
+    first, first_test, info = r1.r4_split(config, samples, x, 42)
+    _, second_test, _ = r1.r4_split(config, samples, x, 43)
+    assert first_test.equals(second_test)  # test keys shared by the seeds
+    assert "test" in set(first_test.split)
+    assert first[4].merge(first_test, on=["race_id", "driver_number", "lap_number"]).empty
+    assert first[0].shape[1:] == (config["bilstm"]["window"], r1.input_size(config, "R4"))
+    assert info["lap_inputs"]["fit_rows"] == info["real_train_windows"]  # train rows only
+
+
+def test_lap_inputs_fill_scale_on_training_rows_and_keep_padding(fake_laps):
+    config, rng = _config(), np.random.default_rng(0)
+    samples = _samples(laps=range(1, 41))
+    x = _windows(len(samples), rng)
+    fit_rows = samples.split.eq("train").to_numpy()
+    joined, stats = r1.with_lap_inputs(config, samples, x, fit_rows=fit_rows)
+    assert joined.shape == (len(samples), WINDOW, len(SEQ_CHANNELS) + 2)
+    assert (joined[..., -1] == x[..., -1]).all() and (joined[..., :-3] == x[..., :-1]).all()
+    assert (joined[x[..., -1] == 1][:, -3:-1] == 0).all()  # padded steps stay zero
+    assert stats["fit_rows"] == fit_rows.sum()
+    assert stats["fill_median"][0] == 90.0 and stats["missing_on_fit_rows"][0] > 0
+    lap_time = joined[:, -1, -3] * stats["scale"][0] + stats["mean"][0]
+    laps = samples.lap_number.to_numpy()
+    assert np.allclose(lap_time[laps == 3], 100) and np.allclose(lap_time[laps == 4], 90)
+    again, _ = r1.with_lap_inputs(config, samples, x, stats=stats)  # scoring reuses the stats
+    assert (again == joined).all()
+
+
+def test_raw_lap_times_are_not_masked(tmp_path, monkeypatch):
+    laps = pd.DataFrame(
+        {
+            "race_id": ["2022_01_R"] * 3,
+            "DriverNumber": pd.array(["1"] * 3, dtype="string"),
+            "LapNumber": [1, 2, 3],
+            "LapTime": [91.0, 104.5, 120.0],  # lap 2 is an in-lap, lap 3 an out-lap
+            "FastF1Generated": [False, False, False],
+        }
+    )
+    (tmp_path / "raw").mkdir()
+    laps.to_parquet(tmp_path / "raw" / "laps.parquet")
+    monkeypatch.setattr(r1, "ROOT", tmp_path)
+    table = r1.raw_lap_times({"v1": {"raw": "raw"}}, ["2022_01_R"])
+    assert table.lap_time_s.tolist() == [91.0, 104.5, 120.0]
+    assert np.isnan(table.delta_lap_time_s[0]) and table.delta_lap_time_s[1] == 13.5
 
 
 def test_bilstm_output_shape():

@@ -5,11 +5,12 @@ Arms (each adds one element to the previous one; see configs/r1.yaml):
 - R1 the paper target (lap t is the in-lap), v1 GRU and v1 training;
 - R2 random stratified validation windows, SMOTE 1.0 and class weights 1:3;
 - R3 the paper Bi-LSTM (W = 10) with the paper optimizer settings;
-- R4 as R3, but the test is a random 20% of all 2022-2025 windows (same races as training).
+- R1L and R3L: R1 and R3 plus the raw lap time of lap t and its change from lap t-1;
+- R4 as R3L, but the test is a random 20% of all 2022-2025 windows (same races as training).
 
 Phases, in order:
-- `fit --arm R1|R2|R3 --seed S` trains on 2022-2024 and chooses the threshold on validation;
-- `validate` summarises R1-R3 on validation and both targets on train and validation rows;
+- `fit --arm R1|R1L|R2|R3|R3L --seed S` trains on 2022-2024; threshold on validation;
+- `validate` summarises the pre-gate arms on validation and both targets;
 - `freeze` records every hash; nothing of 2025 rounds 13-24 has been read before it;
 - `dry-run` runs the scoring code on 2025 rounds 1-12 in a temporary folder (mechanics only);
 - `fit-r4 --seed S --approval FILE` and `score --approval FILE` run only with a tracked human
@@ -41,7 +42,7 @@ from pitstop.metrics import select_threshold
 from pitstop.s2_data import digest, verify_hashes
 
 CONFIG = "configs/r1.yaml"
-PRE_GATE = ("R1", "R2", "R3")
+PRE_GATE = ("R1", "R1L", "R2", "R3", "R3L")
 CODE_FILES = (
     "src/pitstop/r1.py",
     "src/pitstop/n2a.py",
@@ -53,6 +54,7 @@ CODE_FILES = (
     "uv.lock",
 )
 MODEL_FILES = ("config.json", "model.pt", "history.json", "threshold.json", "validation.parquet")
+LAP_FILE = "lap_inputs.json"
 LAP_TIME = FEATURES.index("lap_time_rel")
 
 
@@ -110,6 +112,70 @@ def target_stats(config, samples, x):
     return result
 
 
+def raw_lap_times(config, races):
+    """Raw lap time of each real lap in seconds and its change from lap t-1 (no masking)."""
+    laps = pd.read_parquet(
+        ROOT / config["v1"]["raw"] / "laps.parquet",
+        columns=["race_id", "DriverNumber", "LapNumber", "LapTime", "FastF1Generated"],
+        filters=[("race_id", "in", list(races))],
+    )
+    laps = laps.loc[~laps.FastF1Generated].rename(
+        columns={"DriverNumber": "driver_number", "LapNumber": "lap_number"}
+    )
+    table = laps[list(KEY)].assign(lap_time_s=laps.LapTime.to_numpy("float64"))
+    previous = table.assign(lap_number=table.lap_number + 1).rename(
+        columns={"lap_time_s": "previous_s"}
+    )
+    table = table.merge(previous, on=list(KEY), how="left", validate="one_to_one")
+    return table.assign(delta_lap_time_s=table.lap_time_s - table.previous_s)
+
+
+def lap_time_windows(config, samples, x):
+    """Raw lap inputs at every window step (NaN where unknown) and the real-step mask."""
+    table = raw_lap_times(config, sorted(samples.race_id.unique()))
+    n, width, _ = x.shape
+    steps = pd.MultiIndex.from_arrays(
+        [
+            np.repeat(samples.race_id.to_numpy(), width),
+            np.repeat(samples.driver_number.to_numpy(), width),
+            n2a.window_laps(samples, width).ravel(),
+        ]
+    )
+    rows = pd.MultiIndex.from_frame(table[list(KEY)]).get_indexer(steps).reshape(n, width)
+    values = np.full((n, width, len(config["lap_inputs"])), np.nan)
+    found = rows >= 0
+    values[found] = table[config["lap_inputs"]].to_numpy("float64")[rows[found]]
+    return values, x[..., -1] == 0
+
+
+def with_lap_inputs(config, samples, x, stats=None, fit_rows=None):
+    """Insert the two raw lap inputs before the padding flag.
+
+    Without `stats`, the fill medians, mean and scale come from lap t of the `fit_rows`
+    (the arm's real training rows). Padded steps stay zero.
+    """
+    values, real = lap_time_windows(config, samples, x)
+    if stats is None:
+        last = values[fit_rows, -1]
+        median = np.nanmedian(last, axis=0)
+        filled = np.where(np.isnan(last), median, last)
+        std = filled.std(axis=0)
+        stats = {
+            "columns": list(config["lap_inputs"]),
+            "fill_median": median.tolist(),
+            "mean": filled.mean(axis=0).tolist(),
+            "scale": np.where(std > 0, std, 1.0).tolist(),
+            "ddof": 0,
+            "fit_rows": int(fit_rows.sum()),
+            "missing_on_fit_rows": np.isnan(last).sum(axis=0).tolist(),
+        }
+    filled = np.where(np.isnan(values), np.array(stats["fill_median"]), values)
+    scaled = (filled - np.array(stats["mean"])) / np.array(stats["scale"])
+    scaled[~real] = 0
+    joined = np.concatenate([x[..., :-1], scaled.astype(x.dtype), x[..., -1:]], axis=2)
+    return joined, stats
+
+
 def stratified_holdout(y, fraction, rng):
     """Boolean mask of a stratified random `fraction` of the rows."""
     held = np.zeros(len(y), dtype=bool)
@@ -161,8 +227,6 @@ def arm_data(config, arm, seed, samples, x):
         raise ValueError("Pre-gate arms read only v1 train and validation rows")
     keep, y = paper_target(samples)
     samples, x = samples[keep].reset_index(drop=True), x[keep]
-    if spec["model"] == "bilstm":
-        x = last_steps(x, config["bilstm"]["window"])
     train = samples.split.eq("train").to_numpy()
     rng = np.random.default_rng(seed)
     if spec["validation"] == "chronological":
@@ -173,8 +237,13 @@ def arm_data(config, arm, seed, samples, x):
             y[train], config["random_validation"]["fraction"], rng
         )
         train = train & ~val
+    info = {}
+    if spec["lap_time"]:
+        x, info["lap_inputs"] = with_lap_inputs(config, samples, x, fit_rows=train)
+    if spec["model"] == "bilstm":
+        x = last_steps(x, config["bilstm"]["window"])
     x_train, y_train = x[train], y[train]
-    info = {"real_train_windows": len(y_train), "real_train_positives": int(y_train.sum())}
+    info |= {"real_train_windows": len(y_train), "real_train_positives": int(y_train.sum())}
     if spec["smote"]:
         x_train, y_train = smote(
             x_train,
@@ -219,7 +288,13 @@ def model_config(config, arm, seed, input_size):
     gru = yaml.safe_load((ROOT / config["v1"]["gru"]).read_text())
     model = {key: value for key, value in gru.items() if key not in ("data", "output_dir")}
     model["training"] = model["training"] | {"pos_weight": weight}
+    model["architecture"] = model["architecture"] | {"input_size": input_size}
     return model | {"seed": seed}
+
+
+def input_size(config, arm):
+    """v1 channels (15 inputs and the padding flag) plus the raw lap inputs of the arm."""
+    return len(FEATURES) + 1 + len(config["lap_inputs"]) * config["arms"][arm]["lap_time"]
 
 
 def _seeded(seed, threads):
@@ -303,6 +378,7 @@ def train_and_save(config, model, folder, x_train, y_train, x_val, y_val, keys, 
     if folder.exists():
         raise FileExistsError(f"Fit already exists: {folder}")
     start = time.perf_counter()
+    lap_inputs = extra.pop("lap_inputs", None)
     if model["model"] == "bilstm":
         state, history = fit_bilstm(config, model, x_train, y_train, x_val, y_val)
     else:
@@ -314,6 +390,8 @@ def train_and_save(config, model, folder, x_train, y_train, x_val, y_val, keys, 
     torch.save(state, folder / "model.pt")
     write_json(folder / "config.json", model)
     write_json(folder / "history.json", history)
+    if lap_inputs is not None:
+        write_json(folder / LAP_FILE, lap_inputs)
     scores = score(config, folder, x_val)
     threshold, val_f1 = select_threshold(y_val, scores)
     write_json(folder / "threshold.json", {"threshold": threshold, "validation_f1": val_f1})
@@ -340,7 +418,7 @@ def fit(config, arm, seed):
         raise ValueError(f"{arm} is not a pre-gate arm")
     samples, x = load_block(config, ("train", "val"))
     x_train, y_train, x_val, y_val, keys, info = arm_data(config, arm, seed, samples, x)
-    model = model_config(config, arm, seed, x.shape[2])
+    model = model_config(config, arm, seed, input_size(config, arm))
     folder = fit_folder(config, arm, seed)
     data = (x_train, y_train, x_val, y_val, keys)
     return train_and_save(config, model, folder, *data, info | {"arm": arm})
@@ -406,9 +484,8 @@ def seed_means(per_seed):
     }
 
 
-def step_table(means):
-    """Change of the seed-mean F1 and AUC-PR from each arm to the next."""
-    arms = list(means)
+def step_table(means, steps):
+    """Change of the seed-mean F1, AUC-PR and AP over each configured step between arms."""
     return [
         {
             "from": a,
@@ -418,7 +495,8 @@ def step_table(means):
                 for name in ("f1", "auc_pr", "average_precision")
             },
         }
-        for a, b in zip(arms[:-1], arms[1:], strict=True)
+        for a, b in steps
+        if a in means and b in means
     ]
 
 
@@ -450,10 +528,13 @@ def validate(config):
             }
         arms[arm] = {"per_seed": per_seed, "seed_means": seed_means(per_seed)}
     result = {
-        "note": "Validation: 2025 rounds 1-12 for R1; random 2022-2024 windows for R2-R3.",
+        "note": "Validation: 2025 rounds 1-12 for R1 and R1L; random 2022-2024 windows for "
+        "R2, R3 and R3L. Values are on different rows, so steps across that line mix effects.",
         "targets": targets,
         "arms": arms,
-        "step_table": step_table({arm: arms[arm]["seed_means"] for arm in PRE_GATE}),
+        "step_table": step_table(
+            {arm: arms[arm]["seed_means"] for arm in PRE_GATE}, config["steps"]
+        ),
     }
     write_json(ROOT / config["paths"]["runs"] / "validation.json", result)
     report = ROOT / config["reports"] / "R1-validation.json"
@@ -475,9 +556,15 @@ def v1_gru_runs(config):
     return runs
 
 
+def model_files(config, arm):
+    return (*MODEL_FILES, LAP_FILE) if config["arms"][arm]["lap_time"] else MODEL_FILES
+
+
 def source_hashes(config):
     processed = config["v1"]["processed"]
     files = [
+        f"{config['v1']['raw']}/manifest.json",
+        f"{config['v1']['raw']}/laps.parquet",
         config["config_file"],
         config["v1"]["gru"],
         config["v1"]["splits"],
@@ -493,7 +580,7 @@ def source_hashes(config):
 
 
 def freeze(config):
-    """Hash config, code, inputs, models and thresholds of R1-R3 before any test read."""
+    """Hash config, code, inputs, models and thresholds of the pre-gate arms (no test read)."""
     if n2a._git("status", "--porcelain", "--untracked-files=no").stdout.strip():
         raise ValueError("Freeze needs a clean tracked tree")
     if (ROOT / config["paths"]["test_marker"]).exists() or (
@@ -505,11 +592,15 @@ def freeze(config):
     for arm in PRE_GATE:
         for seed in config["seeds"]:
             folder = fit_folder(config, arm, seed)
+            if read_json(folder / "config.json") != model_config(
+                config, arm, seed, input_size(config, arm)
+            ):
+                raise ValueError(f"{arm} s{seed} config differs from configs/r1.yaml")
             models[f"{arm}_s{seed}"] = {
                 "model_dir": str(folder.relative_to(ROOT)),
                 "threshold": read_json(folder / "threshold.json")["threshold"],
                 "threshold_chosen_on": "validation rows of the arm",
-                "files_sha256": {f: digest(folder / f) for f in MODEL_FILES},
+                "files_sha256": {f: digest(folder / f) for f in model_files(config, arm)},
             }
     validation = ROOT / config["paths"]["runs"] / "validation.json"
     if digest(validation) != digest(ROOT / config["reports"] / "R1-validation.json"):
@@ -579,21 +670,39 @@ def claim_test_run(config, approval):
     return marker
 
 
-def r4_split(config, samples, x, seed):
-    """R4 windows: paper target on all given rows, a fixed random test draw, then R3 treatment."""
+def arm_inputs(config, arm, samples, x, folder):
+    """Scoring inputs of an arm: lap inputs with the statistics stored at fit time, then W."""
+    if config["arms"][arm]["lap_time"]:
+        x, _ = with_lap_inputs(config, samples, x, stats=read_json(folder / LAP_FILE))
+    if config["arms"][arm]["model"] == "bilstm":
+        x = last_steps(x, config["bilstm"]["window"])
+    return x
+
+
+def r4_test_rows(config, samples, x):
+    """Paper target on all given rows and the fixed stratified random R4 test draw."""
     keep, y = paper_target(samples)
-    samples, x = (
-        samples[keep].reset_index(drop=True),
-        last_steps(x[keep], config["bilstm"]["window"]),
-    )
+    samples = samples.loc[keep, [*KEY, "split"]].reset_index(drop=True).assign(y=y)
     test = stratified_holdout(
         y, config["r4_test"]["fraction"], np.random.default_rng(config["r4_test"]["seed"])
     )
+    return samples, x[keep], test
+
+
+def r4_split(config, samples, x, seed):
+    """R4 windows: the fixed test draw, then the R3L treatment of the other windows."""
+    samples, x, test = r4_test_rows(config, samples, x)
+    y = samples.y.to_numpy()
     rest = np.flatnonzero(~test)
     rng = np.random.default_rng(seed)
     val = np.zeros(len(y), dtype=bool)
     val[rest] = stratified_holdout(y[rest], config["random_validation"]["fraction"], rng)
     train = ~test & ~val
+    info = {}
+    if config["arms"]["R4"]["lap_time"]:
+        x, info["lap_inputs"] = with_lap_inputs(config, samples, x, fit_rows=train)
+    x = last_steps(x, config["bilstm"]["window"])
+    info |= {"real_train_windows": int(train.sum()), "real_train_positives": int(y[train].sum())}
     x_train, y_train = smote(
         x[train],
         y[train],
@@ -602,7 +711,8 @@ def r4_split(config, samples, x, seed):
         rng,
     )
     keys = samples[[*KEY, "split"]]
-    return x_train, y_train, x[val], y[val], keys[val].reset_index(drop=True), keys[test], x[test]
+    val_keys, test_keys = keys[val].reset_index(drop=True), keys[test].reset_index(drop=True)
+    return (x_train, y_train, x[val], y[val], val_keys), test_keys, info
 
 
 def fit_r4(config, seed, approval_path, splits=("train", "val", "test"), folder=None):
@@ -613,10 +723,10 @@ def fit_r4(config, seed, approval_path, splits=("train", "val", "test"), folder=
             raise FileExistsError("The R1 test was already scored; R4 cannot be refitted")
         freeze_check(config)
     samples, x = load_block(config, splits)
-    *data, test_keys, _ = r4_split(config, samples, x, seed)
+    data, test_keys, info = r4_split(config, samples, x, seed)
     folder = folder or fit_folder(config, "R4", seed)
-    model = model_config(config, "R4", seed, x.shape[2])
-    meta = train_and_save(config, model, folder, *data, {"arm": "R4"})
+    model = model_config(config, "R4", seed, input_size(config, "R4"))
+    meta = train_and_save(config, model, folder, *data, info | {"arm": "R4"})
     test_keys.to_parquet(folder / "test_keys.parquet", index=False)
     return meta
 
@@ -655,15 +765,13 @@ def score_arms(config, split, r4_folders, output):
         for seed in config["seeds"]:
             model = record["models"][f"{arm}_s{seed}"]
             folder = ROOT / model["model_dir"]
-            arm_x = x[keep]
-            if config["arms"][arm]["model"] == "bilstm":
-                arm_x = last_steps(arm_x, config["bilstm"]["window"])
+            arm_x = arm_inputs(config, arm, paper_rows, x[keep], folder)
             frames[arm][f"s{seed}"] = paper_rows.assign(score=score(config, folder, arm_x))
             thresholds[arm][f"s{seed}"] = model["threshold"]
     frames["R4"], thresholds["R4"] = {}, {}
     for seed, folder in r4_folders.items():
         test_keys = pd.read_parquet(folder / "test_keys.parquet")
-        rows, r4_x = r4_rows(config, test_keys, split)
+        rows, r4_x = r4_rows(config, test_keys, split, folder)
         frames["R4"][f"s{seed}"] = rows.assign(score=score(config, folder, r4_x))
         thresholds["R4"][f"s{seed}"] = read_json(folder / "threshold.json")["threshold"]
     arms = {}
@@ -693,23 +801,18 @@ def score_arms(config, split, r4_folders, output):
         "code_commit": n2a._commit(),
         "targets": target_stats(config, samples, x),
         "arms": arms,
-        "step_table": step_table({arm: arms[arm]["seed_means"] for arm in arms}),
+        "step_table": step_table({arm: arms[arm]["seed_means"] for arm in arms}, config["steps"]),
     }
 
 
-def r4_rows(config, test_keys, split):
-    """Rows and windows of the R4 test draw (rebuilt from all splits; checks the stored keys)."""
+def r4_rows(config, test_keys, split, folder):
+    """Rows and inputs of the R4 test draw (rebuilt from all splits; checks the stored keys)."""
     splits = ("train", "val", "test") if split == "test" else ("train", "val")
-    samples, x = load_block(config, splits)
-    keep, y = paper_target(samples)
-    samples = samples.loc[keep, [*KEY, "split"]].reset_index(drop=True).assign(y=y)
-    x = last_steps(x[keep], config["bilstm"]["window"])
-    test = stratified_holdout(
-        y, config["r4_test"]["fraction"], np.random.default_rng(config["r4_test"]["seed"])
-    )
-    if not samples.loc[test, list(test_keys.columns)].reset_index(drop=True).equals(test_keys):
+    samples, x, test = r4_test_rows(config, *load_block(config, splits))
+    rows = samples[test].reset_index(drop=True)
+    if not rows[list(test_keys.columns)].equals(test_keys):
         raise ValueError("The R4 test draw differs from the keys stored at fit time")
-    return samples[test].reset_index(drop=True), x[test]
+    return rows, arm_inputs(config, "R4", rows, x[test], folder)
 
 
 def check_r0(config, result):
@@ -728,7 +831,9 @@ def score_test(config, approval_path):
     freeze_check(config)
     r4 = {seed: fit_folder(config, "R4", seed) for seed in config["seeds"]}
     for seed, folder in r4.items():
-        if read_json(folder / "config.json") != model_config(config, "R4", seed, len(FEATURES) + 1):
+        if read_json(folder / "config.json") != model_config(
+            config, "R4", seed, input_size(config, "R4")
+        ):
             raise ValueError(f"R4 s{seed} config differs from configs/r1.yaml")
     claim_test_run(config, approval)
     with n2a.publish_dir(ROOT / config["paths"]["test"]) as stage:
@@ -737,7 +842,11 @@ def score_test(config, approval_path):
         result["approval"] = approval
         result["r4_fits"] = {
             f"s{s}": read_json(f / "meta.json")
-            | {"files_sha256": {n: digest(f / n) for n in (*MODEL_FILES, "test_keys.parquet")}}
+            | {
+                "files_sha256": {
+                    n: digest(f / n) for n in (*model_files(config, "R4"), "test_keys.parquet")
+                }
+            }
             for s, f in r4.items()
         }
         write_json(stage / "result.json", result)
