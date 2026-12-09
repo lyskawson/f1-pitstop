@@ -1,7 +1,10 @@
 # N2a — Experiment 2, Stage A: v1 networks on all drivers with race-situation inputs
 
-Validation only (2025 rounds 1–12). The test split (2025 rounds 13–24) was not
-loaded, computed or scored. Design: [D13](../../docs/decisions.md#d13--experiment-2-design-n2).
+Validation only (2025 rounds 1–12). Test split (2025 rounds 13–24): its rows
+were dropped by `row_id` right after reading the v1 files (which hold all
+splits); no test input, label or score was used, and the new inputs were
+never computed for those races. The `n2a.py` docstring says "never loaded";
+this sentence is the precise statement. Design: [D13](../../docs/decisions.md#d13--experiment-2-design-n2).
 Brief: [N2a](../../docs/handoff/prompts/N2a-all-drivers-context.md).
 
 Sources of every number below (tracked byte copies of the run outputs):
@@ -39,8 +42,9 @@ Only the inputs. Everything else is experiment 1 as frozen:
 
 Pipeline check ([N2a-smoke.json](N2a-smoke.json)): refitting v1 MLP seed 42
 through the N2a code on the 15 v1 inputs gives validation AP 0.1554 and lap
-F1 0.2394, against the saved v1 run's 0.1549 and 0.2396. The small gap comes
-from the software/hardware environment, not from the data.
+F1 0.2394, against the saved v1 run's 0.1549 and 0.2396. The inputs are byte-identical,
+so the small gap is not from the data; a different software or hardware
+environment is the likely cause (not verified).
 
 ## The two inputs and why they are relative to each driver
 
@@ -278,7 +282,8 @@ same architecture and seed.
 ## Resources (CPU, macOS arm64, `OMP_NUM_THREADS=1`)
 
 - prepare 30.1 s, peak 571 MiB; smoke (1 GRU epoch) 3.9 s, 722 MiB.
-- 18 fits: 3,331 s wall time, peak 1,163 MB resident (`/usr/bin/time -l`).
+- 18 fits: 3,328.4 s in total (sum of `elapsed_seconds` in the runs'
+  `done.json`), peak 1,109 MiB resident (`peak_rss_mib` of the last fit).
   Per fit: MLP 1–3 s, GRU 26–34 s, TCN 399–643 s.
 - Validation evaluation: 222.6 s, 319 MiB. No compute handoff was needed.
 

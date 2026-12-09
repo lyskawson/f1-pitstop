@@ -632,7 +632,7 @@ for the brief:
   Changing any of them blocks `n2a freeze-check`. Stopping epochs (for N2b
   folds) are in each run's `history.json`, hashed in the freeze.
 - **Resources.** CPU macOS arm64, `OMP_NUM_THREADS=1`: prepare 30.1 s / 571 MiB,
-  18 fits 3,331 s / 1,163 MB peak (TCN 399–643 s each), evaluation 222.6 s.
+  18 fits 3,328.4 s in total / 1,109 MiB peak (TCN 399–643 s each), evaluation 222.6 s.
 - **Archive (not published).** `~/f1-pitstop-releases/runs-v2-n2a.tar.gz` on
   arkregiel's machine, SHA-256
   `34e9a1defdb5354a8dc5879f47697b33310662e6eddaab9a6844b26c3e4b2995`, 119 files
