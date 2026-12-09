@@ -187,6 +187,44 @@ Key K = (race_id: str `YYYY_RR_R`, driver_number: str, lap_number: int). Times a
 - Downloading FastF1 data needs the downloader's own F1 TV Access (or higher) account; the downloader logs in locally. The token stays in the user's FastF1 data directory and never goes into the repository, CI, configs or agent prompts; tests and CI never need it.
 - The test split stays locked until a human approves its evaluation (D4).
 
+## D13 — Experiment 2 design (N2)
+
+Experiment 1 (v1) is the baseline and stays unchanged. Experiment 2 aims at
+the best possible tyre-change predictions for Max Verstappen with neural
+networks. The 2025 season is the last season the project uses; there is no
+other data block.
+
+- **Stage A — all drivers with race-situation inputs.** MLP, GRU and TCN
+  (D6 architectures, seeds 42–44) on every driver's rows with the v1 split
+  (train 2022–2024, validation 2025 rounds 1–12, test 2025 rounds 13–24),
+  the 15 v1 inputs plus two race-situation inputs computed for each driver
+  relative to that driver: positions gained since the previous lap and the
+  number of non-teammates within k positions who entered the pits in the
+  two-lap window. Two variants, k = 2 and k = 3; the variant is chosen on
+  validation before the test. Against v1 this changes only those inputs.
+- **Stage B — fine-tuning for Verstappen.** Each Stage A network continues
+  training on Verstappen's rows only, at one tenth of the v1 learning rate.
+  The number of fine-tuning epochs and the threshold are chosen with three
+  forward-in-time folds on Verstappen's rows: fine-tune on 2022, validate on
+  2023; on 2022–2023, validate on 2024; on 2022–2024, validate on 2025
+  rounds 1–12. In each fold the pretrained network has seen only seasons
+  before the validated one. The final model is fine-tuned on 2022 to 2025
+  rounds 1–12 with the chosen epoch count and threshold.
+- **Why cross-validation here and not in experiment 1.** Experiment 1 uses a
+  single chronological split, which mirrors real use (fit on the past,
+  predict the future); its validation block holds every driver, thousands of
+  laps and hundreds of tyre changes, so one split gives stable stopping
+  points and thresholds at a fraction of the cost. One driver has only 8
+  races and 15 changes in 2025 rounds 1–12, too few for a stable threshold.
+  Forward folds give about 45 validation races and 70 changes without ever
+  validating on a season earlier than the training data.
+- **Test.** 2025 rounds 13–24, scored once after Stage A and Stage B are
+  frozen and a human approves. The team has seen v1, U4 and N1 results on
+  these races; the report states this.
+- **Earlier experiment 2 runs.** U4 (logistic models only) and N1 (networks
+  trained from scratch on Verstappen's 60 training changes) remain in the
+  report as history and as the reason for Stages A and B.
+
 ## Leakage rules (enforced by tests)
 
 1. **Label shift.** A fixture where a pit at the end of lap 20 gives the only positive at t = 19. Fewer than 1% of positives may have an in-lap or out-lap at t.
@@ -208,3 +246,4 @@ Key K = (race_id: str `YYYY_RR_R`, driver_number: str, lap_number: int). Times a
 - 2026-11-24: Alek approved the revised D2 in the T3 Codex chat, referring to the “Decision pending” section of the T3 report. The same rule applies to all splits. Confirmations require reproducible documented inputs. Omit and count visits the verified v1 snapshot cannot resolve.
 - 2026-11-25: D5 clarified, approved by michalklamecki. `lap_time_rel` is 0 (neutral field-median pace) while no accurate observation allows a causal value (lap 1 is never IsAccurate in the v1 snapshot); afterwards it is forward-filled without a lap limit, while raw inputs use the 3-lap limit of D3. A rival pit entry counts once the rival's in-lap has finished by T. Gaps use same-lap crossings by session time, missing = 60 s. Remaining interpretations are listed in `docs/contracts.md`. No row is removed; D2 and the leakage rules are unchanged.
 - 2026-12-02: Alek approved direct squash merges after verified acceptance and green CI without separate collaborator approval. D12 records the new merge procedure. D4 test-evaluation authorization remains in force.
+- 2026-12-09: arkregiel approved D13 (experiment 2 design N2: Stage A on all drivers with race-situation inputs, k = 2 or 3 chosen on validation; Stage B fine-tuning for Verstappen with three forward-in-time folds; final fine-tuning on 2022 to 2025 rounds 1–12; one test on 2025 rounds 13–24 after approval). For Stage B only, this replaces D4's "no cross-validation and no refit on train + validation"; experiment 1 and D4 are otherwise unchanged. The 2025 season is the last data block.

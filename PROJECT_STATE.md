@@ -22,6 +22,13 @@ this file in each task PR before returning control or handing off work.
   (MLP, GRU, TCN) on the same race-context inputs; logistic regression,
   LightGBM and the constant are baselines only. Experiment 1 stays
   unchanged. [N1 brief](docs/handoff/prompts/N1-verstappen-networks.md)
+- On 2026-12-09 arkregiel approved [D13](docs/decisions.md#d13--experiment-2-design-n2):
+  experiment 1 is the baseline; experiment 2 seeks the best networks for
+  Verstappen in two stages (A: all drivers with race-situation inputs, k = 2
+  or 3; B: fine-tuning for Verstappen with forward-in-time folds), tested
+  once on 2025 rounds 13–24. The 2025 season is the last data block; 2026
+  is out of scope. The experiment comes first, then the dashboard (D1),
+  and the race replay last.
 
 ## Verified checkpoint
 
@@ -595,11 +602,26 @@ for the brief:
 - Checks: full offline suite with `OMP_NUM_THREADS=1`, Ruff and an AppTest
   run on the real packs (no exception; tables equal N1-test.json values).
 
+## Plan after N1 (2026-12-09)
+
+Tasks run one at a time, in this order:
+
+1. [N2a](docs/handoff/prompts/N2a-all-drivers-context.md): Stage A, the v1
+   networks on all drivers with the two race-situation inputs at k = 2 and
+   k = 3; k chosen on validation; frozen. No test read.
+2. [N2b](docs/handoff/prompts/N2b-verstappen-fine-tuning.md): Stage B
+   fine-tuning with three forward folds; test protocol; stop for approval;
+   then one test of Stage A and Stage B against experiment 1.
+3. [D1](docs/handoff/prompts/D1-dashboard-rebuild.md): dashboard in Polish
+   with three tabs (Start, Eksperyment 1, Eksperyment 2), per-tab controls,
+   seed control, tyre-degradation panel, all 11 test races.
+4. Shared report update: experiment 2 story (U4, N1, N2), D13 reasons
+   including why cross-validation is used in experiment 2 and not in
+   experiment 1, the fold design and its limits, and the test-reuse caveat.
+5. Race replay ([T13c](docs/handoff/prompts/T13c-race-replay.md)), revised
+   for experiment 2.
+
 ## Next handoff
 
-Next: add the N1 test and the N1-versus-v1 comparison to the shared report
-(see [N1.md](reports/single-driver-v2/N1.md#for-the-shared-report)), and
-record team acceptance of the N1 historical D8 audit. The [T13c race replay](docs/handoff/prompts/T13c-race-replay.md)
-brief predates N1 and must be revised before launch. Other open options:
-T14 reproduction, deployment verification and the U4 approval
-co-signatures.
+Next executor brief: [N2a](docs/handoff/prompts/N2a-all-drivers-context.md).
+Open: team acceptance of the N1 historical D8 audit.
