@@ -1,6 +1,6 @@
 # Project state
 
-Updated on 2026-12-09 (N2b, stopped at the test gate). Read on startup, verify live Git and PRs, and update
+Updated on 2026-12-09 (N2b and the N2 test). Read on startup, verify live Git and PRs, and update
 this file in each task PR before returning control or handing off work.
 
 ## Human direction
@@ -651,7 +651,7 @@ for the brief:
   table renderer was a scratch script, so every table value is read from
   `N2a-validation.json`.
 
-## N2b experiment 2 Stage B (2026-12-09, PR pending, stopped at the test gate)
+## N2b experiment 2 Stage B (2026-12-09, PR pending; test scored once)
 
 - Branch `codex/n2b-fine-tuning` from main `24b10dc`; N2a merged (`e3e137e`),
   no open PR at start, `n2a freeze-check` passed before work. Commits (branch
@@ -674,7 +674,8 @@ for the brief:
   0.0906/0.1274/0.1412. Pooled U1 false alarms 0.38–0.95 per race (only MLP
   s44 ≤ 0.5). No D8 alarm. Fold 4 seed-mean AP v1 / Stage A / Stage B: MLP
   0.195/0.218/0.223, GRU 0.199/0.187/0.199, TCN 0.177/0.220/0.220.
-- **Test gate.** 2025 rounds 13–24 **not read**. The protocol and both freezes
+- **Test gate (state before approval).** 2025 rounds 13–24 were not read until
+  the approval below. The protocol and both freezes
   are committed; `n2b dry-run` ran the scoring path on 2025 rounds 1–12 in a
   temporary folder (36 comparisons, no marker, no v1 test file); its Stage A and
   v1 values equal N2a-validation.json exactly (`N2b-dry-run-check.json`).
@@ -704,6 +705,29 @@ for the brief:
   Verstappen's keys. A protocol draft compared lap-event false alarms with the
   U1 limit; it was corrected to U1 episode false alarms before the freeze.
 
+## N2 test (2026-12-09, scored once, same PR #56)
+
+- arkregiel approved one scoring in the executor chat ("Zgadzam się na
+  jednorazowy test N2 na 2025 rundy 13–24"), recorded in
+  [N2-approval.json](reports/experiment2-n2/N2-approval.json) (`f8a4e63`), bound
+  to both freeze hashes. `n2b test` ran once from that clean commit; the
+  marker `runs/v2/n2/test.started.json` exists, so it cannot run again.
+  [N2 report](reports/experiment2-n2/N2.md) ·
+  [N2-test.json](reports/experiment2-n2/N2-test.json).
+- 11 races (rounds 14–24), 12,354 laps / 301 changes all drivers; Verstappen 660
+  laps / 16 changes. No D8 alarm.
+- **Verstappen, U1:** 27 of 27 comparisons (Stage B − v1, Stage A − v1, Stage B
+  − Stage A per seed) are failures: every candidate exceeds 0.5 false alarms
+  per race (Stage B 0.91–2.09, Stage A 1.00–1.82; v1 0.82–1.55); no interval
+  has a lower bound above 0. Seed-mean timely rate v1 / A / B: MLP
+  0.000/0.083/0.125, GRU 0.083/0.062/0.125, TCN 0.125/0.146/0.062.
+- **All drivers, Stage A − v1 AP (95%):** 7 ties, TCN s42 higher (+0.015), TCN
+  s44 lower (−0.008).
+- **Archive (not published).** `~/f1-pitstop-releases/runs-v2-n2-test.tar.gz`,
+  SHA-256 `33602626cd25727ae63ff4b9ee12d6130b9f4031f26c35365cdb3e19e4d92774`,
+  48 files (`runs/v2/n2/test/`, marker). Publish with
+  `gh release create runs-v2-n2-test ~/f1-pitstop-releases/runs-v2-n2-test.tar.gz ~/f1-pitstop-releases/runs-v2-n2-test.tar.gz.sha256 --title "N2 test" --notes "One N2 scoring of Stage A and Stage B on 2025 rounds 13-24"`.
+
 ## Plan after N1 (2026-12-09)
 
 Tasks run one at a time, in this order:
@@ -727,10 +751,9 @@ Tasks run one at a time, in this order:
 
 ## Next handoff
 
-N2b stopped at the test gate (PR pending). After explicit human approval of one
-scoring of Stage A and Stage B on 2025 rounds 13–24, continue the
-[N2b brief](docs/handoff/prompts/N2b-verstappen-fine-tuning.md) from "Locked
-test" (approval file, `n2b test`, `N2.md`). Then
-[D1](docs/handoff/prompts/D1-dashboard-rebuild.md).
-Open: team acceptance of the N1 historical D8 audit; publishing `runs-v2-n2b`.
+N2 is complete in PR #56 (pending CI, team review and merge). Next executor
+brief: [D1](docs/handoff/prompts/D1-dashboard-rebuild.md), then the shared
+report update (N2.md has a plain-words section).
+Open: team acceptance of the N1 historical D8 audit; publishing `runs-v2-n2b`
+and `runs-v2-n2-test`.
 N2a merged as PR #54; `runs-v2-n2a` published (SHA-256 `34e9a1de…2995`).
