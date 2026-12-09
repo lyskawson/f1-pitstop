@@ -1,0 +1,644 @@
+{
+  "task": "N2b",
+  "status": "FROZEN; the test split was not read",
+  "frozen_on": "2026-12-09",
+  "code_commit": "04037ff96e92cc118799b1bab53e656a8ee4d846",
+  "config": {
+    "path": "configs/v2/n2b.yaml",
+    "sha256": "624c97bce291affb512dd4dcf2d7a4e5c36b19c05f3553a9c3172de92b943c5d"
+  },
+  "protocol": {
+    "path": "reports/experiment2-n2/N2-test-protocol.md",
+    "sha256": "a9dae9177e53a137d1594bc767cf03d156a91362d70995fc305a390fae612f8a"
+  },
+  "n2a_freeze": {
+    "path": "reports/experiment2-n2/N2a-freeze.json",
+    "sha256": "7b9d3c17b86f8687959e07e13660a7cf1dca156bafbb9c3b33f1267ba7c8129a"
+  },
+  "chosen_radius": 3,
+  "source_hashes": {
+    "configs/v2/n2a.yaml": "f395206693da10d9326cf6085c044339463822dbe5ea09917b500b55c65d4cd1",
+    "configs/final/mlp.yaml": "7b8b2fb0acf4e27bd50831871ac0b11047767fdd9014bf6bec6847dd50e3847a",
+    "configs/final/gru.yaml": "e110797cda1c643e0e15dc0a99fa2e907f8ef04aa0eab74116aef9391408a55f",
+    "configs/final/tcn.yaml": "1498ee7cab1b7bbfad7d92daf675928fe66eed05ef880a3b9c48105752dc1873",
+    "src/pitstop/n2a.py": "5999daaec4cd3edb86475321afbc61ff0577ab88357f98f1ae62791ea0ba7c94",
+    "src/pitstop/n2_data.py": "2e52618fa6b694d2c4fcae0f01fb0c0ece36dfed10d040ec71e4819d65659e7a",
+    "src/pitstop/s3_data.py": "a227f3c96fda7e42f01211b6e6621111e949eeafab67aab3568bf1e97b030e51",
+    "src/pitstop/train.py": "e9c2f5e9d91fc95f275166ed5c9a696f97dd204408f2f8fb37f06dca54fc7b65",
+    "src/pitstop/predict.py": "a1316e358a57fae12f5b6cf396e38eab4491ab2b28bb5c7f7568caafc5a3d989",
+    "src/pitstop/metrics.py": "8f95ad27c9ff087d024c512e92bedacacbc1f20bcf3938be3d7213f95a13911f",
+    "src/pitstop/evaluate.py": "f250c88d5ef281de859efcdb3c6d7a7e7bb45c1866d7ce7b4080c90d6243b8a1",
+    "src/pitstop/models/mlp.py": "08d4e3dc084230d88640ba65191588f6dfb5a80a12771e2847c43149589c92e7",
+    "src/pitstop/models/rnn.py": "a201b5ee7b1f7ac2dd5c73329904c43e7fd8ece9ad20187b8de5cb6cb51ab937",
+    "src/pitstop/models/tcn.py": "805d98126cc668f8e5924220288ed9a58ce8bacc867dc0d0ae40b2423086317b",
+    "uv.lock": "f5168604c9fc72b587fd83c2360fec5c39cfa8e1a12a653a5f6c12882dcfa9cf",
+    "manifests/splits.json": "05efbae6fd27b2aad08daa7da4ac70bc55f502556e91e1b2bd574e1afbeab6a6",
+    "manifests/driver-team-v1.csv": "307c6d754a9f8335d4f34d50443b442c828dda6073e706885803b5d806819fce",
+    "data/raw/v1/manifest.json": "36ee960d81516ad4c3a4b514686d13da667f393868d567b39c99557ea376f0f5",
+    "data/processed/v1/preprocess.json": "6cdd694471174d08e94eb21e03621465e60295e01fa315b3f79f768e7826a929",
+    "configs/v2/n2b.yaml": "624c97bce291affb512dd4dcf2d7a4e5c36b19c05f3553a9c3172de92b943c5d",
+    "reports/experiment2-n2/N2a-freeze.json": "7b9d3c17b86f8687959e07e13660a7cf1dca156bafbb9c3b33f1267ba7c8129a",
+    "reports/single-driver-v2/U2-freeze.json": "814814b37d690d829dc55b5cc0602d08a5e38fb928a2445d201dbd6fc99b4dbc",
+    "reports/test-v1-freeze.json": "cd6592000e86ddce3b4bd28a74e34fcb83d4bd55e1716172bb61d99649ab2d1d",
+    "src/pitstop/n2b.py": "6be9ac6ba4f28c895082de6ee122e8394332f1ed9c3e0177f9ac79defa58974e",
+    "src/pitstop/n1_v1.py": "4b03db20b976dfd6885d3a967cf8e9908c90f7ad9181a10f3a99d158e87fddb9",
+    "src/pitstop/u3_metrics.py": "cb787206364fda75729a0eb14689dd2de20991016a8df70119c52c2dab20e677",
+    "src/pitstop/s2_metrics.py": "9d37427eed64d92cc4114addc03c875188e66968c516fb27874dd3fa77fd215e",
+    "src/pitstop/dataset.py": "769e8df60c49237b706dd6500fe162451db22da38ca6a81e8edebdfd1daf9f85"
+  },
+  "fold_inputs": {
+    "processed_dir": "data/processed/v2/n2/n2b",
+    "inputs_sha256": "ee1040fe61f60921d8ddb48483db93825e0b03a360885a260c1609285f25b7bc"
+  },
+  "selection": {
+    "path": "runs/v2/n2/n2b/selection.json",
+    "sha256": "2c4000e1d55f9bdaebb56f9c40f5a5c4ed41c00bbbec57e3696b857ed45cae01"
+  },
+  "models": {
+    "mlp_s42": {
+      "model_dir": "runs/v2/n2/n2b/final/mlp_s42",
+      "config": {
+        "model": "mlp",
+        "seed": 42,
+        "input": "tabular",
+        "architecture": {
+          "input_size": 17,
+          "hidden_sizes": [
+            64,
+            32
+          ],
+          "output_size": 1,
+          "activation": "relu",
+          "dropout": 0.2,
+          "output_bias": "train_log_odds"
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.002,
+          "weight_decay": 0.0001,
+          "loss": "bce_with_logits",
+          "pos_weight": 1.0,
+          "batch_size": 512,
+          "max_epochs": 50,
+          "patience": 8,
+          "gradient_clip_norm": null,
+          "device": "cpu"
+        },
+        "selection": {
+          "split": "val",
+          "metric": "average_precision"
+        },
+        "threshold": {
+          "split": "val",
+          "metric": "f1",
+          "tie_break": "largest"
+        },
+        "name": "mlp_s42"
+      },
+      "fine_tuning_epochs": 0,
+      "threshold": 0.11650637537240982,
+      "threshold_chosen_on": "pooled out-of-fold rows of the four fold models",
+      "files_sha256": {
+        "model.pt": "053aa4fc093ead2eeb508f05ee21593caa8e6f817c0a95924c0829156094aaf9",
+        "config.json": "43441e9611bacd094d547835df67585a7edaad8ccf44cf052e202acc9796e2ee",
+        "threshold.json": "728313c263ce0c561414cba1a527cda8976c6f2cdbb67e516bd83a5d911c73b9"
+      },
+      "fold_files_sha256": {
+        "folds/mlp_s42/fold1/done.json": "a2591e295c4931b9174b8f8dd4146fc0a36a96fc44c520b3d8c006fef377e53e",
+        "folds/mlp_s42/fold1/pretrained.pt": "17e9253b8b60f8f56e6f0111f02176678cd83aac7349a45e76fc450cc1fad5d4",
+        "folds/mlp_s42/fold1/scores.npz": "f7287ba60c0494dd5046b0e0f1e823e698ec1306f6e5ffbb111200c5d05fea93",
+        "folds/mlp_s42/fold2/done.json": "6ae73c9841d8f4617ae113be8a656b0b240db2974b4d21c4c71105bfa300688e",
+        "folds/mlp_s42/fold2/pretrained.pt": "f2b38158fdca46e580beb3b1f27a2af7073fbf3c441285adcdfd0ed61b3ba5eb",
+        "folds/mlp_s42/fold2/scores.npz": "e89f242af1b7d0ee2270a3e1ad46b31766cd2bf377739813e74f2b154fbdecab",
+        "folds/mlp_s42/fold3/done.json": "c293eabb054070c4474bbc1193f70fae7757ee4b84d05092e34a5252f3a693f6",
+        "folds/mlp_s42/fold3/pretrained.pt": "292957c9c76dec04cfe5c6f442ec0e59331ac1422f9bbd75ba7518a762719c03",
+        "folds/mlp_s42/fold3/scores.npz": "09656627caf851c3b3c3153a9126715f196a866612358138fb254c3777299f1c",
+        "folds/mlp_s42/fold4/done.json": "cec06be4e743c4b610a7db8903214d67fcfeccd82764dab706f7e85b22fb698d",
+        "folds/mlp_s42/fold4/scores.npz": "08d6aad726721fe6727028955df64ca2372b90b02772d08a97456fe52ede441a"
+      }
+    },
+    "mlp_s43": {
+      "model_dir": "runs/v2/n2/n2b/final/mlp_s43",
+      "config": {
+        "model": "mlp",
+        "seed": 43,
+        "input": "tabular",
+        "architecture": {
+          "input_size": 17,
+          "hidden_sizes": [
+            64,
+            32
+          ],
+          "output_size": 1,
+          "activation": "relu",
+          "dropout": 0.2,
+          "output_bias": "train_log_odds"
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.002,
+          "weight_decay": 0.0001,
+          "loss": "bce_with_logits",
+          "pos_weight": 1.0,
+          "batch_size": 512,
+          "max_epochs": 50,
+          "patience": 8,
+          "gradient_clip_norm": null,
+          "device": "cpu"
+        },
+        "selection": {
+          "split": "val",
+          "metric": "average_precision"
+        },
+        "threshold": {
+          "split": "val",
+          "metric": "f1",
+          "tie_break": "largest"
+        },
+        "name": "mlp_s43"
+      },
+      "fine_tuning_epochs": 4,
+      "threshold": 0.10225333273410797,
+      "threshold_chosen_on": "pooled out-of-fold rows of the four fold models",
+      "files_sha256": {
+        "model.pt": "17d767c7a2125601d7ed866ecaf26db57d6b8bc2a9608f8977171160183bbea5",
+        "config.json": "9183b3c6550839e8536cc7433c3e2c9374682c137d8d4b16a376c860b73b3a42",
+        "threshold.json": "8a05312b6a1dbf72a9019324052ce44cc5a4b27be592738d782cd3a3d139a3db"
+      },
+      "fold_files_sha256": {
+        "folds/mlp_s43/fold1/done.json": "ecff181bbea8d6e05f91c18f10be9aebf1137641c1639cd79ffa48b244ae99d2",
+        "folds/mlp_s43/fold1/pretrained.pt": "0d872d43afd12e275786ee0af40945e58e025a9f5b82eaf2a3d8ab90c11cfea9",
+        "folds/mlp_s43/fold1/scores.npz": "a30b95bcabdb9cead97e3cd243c45460c11f56bdb158e3fd29f8f88c55048ee6",
+        "folds/mlp_s43/fold2/done.json": "498aeb001cbfc7c5c405edcdc0e8a3b725682124db91ff62353b66562c066190",
+        "folds/mlp_s43/fold2/pretrained.pt": "f07c7c1262c50038f238dfcd763fa3e3090a58d730adf49f994d0eb16f57c1bc",
+        "folds/mlp_s43/fold2/scores.npz": "86763dd5b6f450c36410b48fa8ac198727cb5b2629289fd91acf4463a95908ec",
+        "folds/mlp_s43/fold3/done.json": "39012cbd5208d4c5e71c8856673c081f29769a2b1b3c8e01f0c48889385fcaa2",
+        "folds/mlp_s43/fold3/pretrained.pt": "dc4de6232e8a7458c3bba434dcab64c559c68927b3f74ce00b6b77fb8ea6cba6",
+        "folds/mlp_s43/fold3/scores.npz": "87b214a0246f61c42ee492ed2ce12b838396e5c108364c783028a5456d91978c",
+        "folds/mlp_s43/fold4/done.json": "cec06be4e743c4b610a7db8903214d67fcfeccd82764dab706f7e85b22fb698d",
+        "folds/mlp_s43/fold4/scores.npz": "85011e5d4ac1ee378bcd4bc27f32bcb9133b7dc36c7f77bf5c33808b15aa137a"
+      }
+    },
+    "mlp_s44": {
+      "model_dir": "runs/v2/n2/n2b/final/mlp_s44",
+      "config": {
+        "model": "mlp",
+        "seed": 44,
+        "input": "tabular",
+        "architecture": {
+          "input_size": 17,
+          "hidden_sizes": [
+            64,
+            32
+          ],
+          "output_size": 1,
+          "activation": "relu",
+          "dropout": 0.2,
+          "output_bias": "train_log_odds"
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.002,
+          "weight_decay": 0.0001,
+          "loss": "bce_with_logits",
+          "pos_weight": 1.0,
+          "batch_size": 512,
+          "max_epochs": 50,
+          "patience": 8,
+          "gradient_clip_norm": null,
+          "device": "cpu"
+        },
+        "selection": {
+          "split": "val",
+          "metric": "average_precision"
+        },
+        "threshold": {
+          "split": "val",
+          "metric": "f1",
+          "tie_break": "largest"
+        },
+        "name": "mlp_s44"
+      },
+      "fine_tuning_epochs": 5,
+      "threshold": 0.1547200083732605,
+      "threshold_chosen_on": "pooled out-of-fold rows of the four fold models",
+      "files_sha256": {
+        "model.pt": "7d3d9ffad183772901d5f787cd8c68881ad8b6ee977a98ab88b97ea4c28090cc",
+        "config.json": "20302f8ce3d4eebc92f3673946060a479579fa76f63bf102cf6fe6e5552e7bf6",
+        "threshold.json": "70819b3b743908cc63942e42c58f807ece0819f666b403ab4b5852ab3df3c63c"
+      },
+      "fold_files_sha256": {
+        "folds/mlp_s44/fold1/done.json": "fc001a864814ea1031ce5c0b77fcb6c14e5b15da12e9b4960e59963242197cd4",
+        "folds/mlp_s44/fold1/pretrained.pt": "12aca8a3491c68012309f8a6af79ddc36f00fcf0a1098ba26adc6482a8fccbd9",
+        "folds/mlp_s44/fold1/scores.npz": "0bb220ac4d44e6f656ad00f09b86609d7d67e282a2eef0585372642123d9b14f",
+        "folds/mlp_s44/fold2/done.json": "3098138afd75418740a7f39fb0ad3392de28c794a507b346d64a46cfedd42047",
+        "folds/mlp_s44/fold2/pretrained.pt": "bcc1cbf462f0b62fd3a8295fbe35b3134edb2f27674ade726142cdec172bd4df",
+        "folds/mlp_s44/fold2/scores.npz": "d106562a7e45d240f63ab8fb66ca4143ad9471048b4e4cac222897402f9e4ed4",
+        "folds/mlp_s44/fold3/done.json": "47a35678ac0c44b6592b9dd4116ca146c30f24dcbcb682a0dd62860eedf1ac11",
+        "folds/mlp_s44/fold3/pretrained.pt": "d7d322b68b4929eb7a03741bacdddf35e50c71b0eadf017ab567fae6974ec181",
+        "folds/mlp_s44/fold3/scores.npz": "b7acb179c7f842843403afc95724ccd080a6870c62cc651d205c9f12ed45390f",
+        "folds/mlp_s44/fold4/done.json": "cec06be4e743c4b610a7db8903214d67fcfeccd82764dab706f7e85b22fb698d",
+        "folds/mlp_s44/fold4/scores.npz": "7f684df4dfd1e4d77ee8d113495214663cc27e29ef03c514bfa4740600ce5238"
+      }
+    },
+    "gru_s42": {
+      "model_dir": "runs/v2/n2/n2b/final/gru_s42",
+      "config": {
+        "model": "gru",
+        "seed": 42,
+        "input": "sequences",
+        "architecture": {
+          "input_size": 18,
+          "window": 15,
+          "cell": "gru",
+          "hidden_size": 32,
+          "num_layers": 2,
+          "dropout": 0.2,
+          "bidirectional": false,
+          "head": "last_step",
+          "output_size": 1,
+          "output_bias": "train_log_odds"
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.002,
+          "weight_decay": 0.0001,
+          "loss": "bce_with_logits",
+          "pos_weight": 1.0,
+          "batch_size": 256,
+          "max_epochs": 40,
+          "patience": 8,
+          "gradient_clip_norm": 1.0,
+          "device": "cpu"
+        },
+        "selection": {
+          "split": "val",
+          "metric": "average_precision"
+        },
+        "threshold": {
+          "split": "val",
+          "metric": "f1",
+          "tie_break": "largest"
+        },
+        "name": "gru_s42"
+      },
+      "fine_tuning_epochs": 10,
+      "threshold": 0.17359313368797302,
+      "threshold_chosen_on": "pooled out-of-fold rows of the four fold models",
+      "files_sha256": {
+        "model.pt": "a7a1d8d2aee0bb102ff7e83d864c928c71c15a680e75d31db6426df7f3863161",
+        "config.json": "4e94e8196c520fcc0a287b6dde1dc1d2900b1b17e82c4ea6a56519c3cf1983b9",
+        "threshold.json": "66aee908a1941d34cc804cc9bd26932df84fb10977089168479e2bd6437634e1"
+      },
+      "fold_files_sha256": {
+        "folds/gru_s42/fold1/done.json": "9f660f8c11daa3a658017ff6aa616a125271abbe6f623d6059ffcba0d54a0d4d",
+        "folds/gru_s42/fold1/pretrained.pt": "4f4d0dac43f24661eb31c0216dbcb3093d2b721046c3a5700688e8f8d7500084",
+        "folds/gru_s42/fold1/scores.npz": "381b98d4fe6e4867723b1ae4149a32f5a309808b8cb1785feb8683a78765daf8",
+        "folds/gru_s42/fold2/done.json": "f4fa7c3499bafcc93901e129fef6868143191a7154066aa8454a2a2467bdc4dc",
+        "folds/gru_s42/fold2/pretrained.pt": "f340344cb3f2160652a432d671c2fb360731dbc958825fdf01a2cd84bad9e846",
+        "folds/gru_s42/fold2/scores.npz": "7d83a2830c228807429690402d9adc232f4c092ad8a7173909c6d10baa538423",
+        "folds/gru_s42/fold3/done.json": "17a3d4350295c546cfb3772fccea8eebd5c687fc3516160bb0ec5055b1f7757a",
+        "folds/gru_s42/fold3/pretrained.pt": "3373eb9c55a6bb2d8ab5dfa9e9358b65d995151fff8431f6787990758b36562a",
+        "folds/gru_s42/fold3/scores.npz": "d2bfb17e26a6fd9458fc92601c31e432a704dfba49d76d29a5f772b568d0b69a",
+        "folds/gru_s42/fold4/done.json": "26804cbb6ec85cb521117f7ab1fd82b1c02b55c77871ebe53b8871ba37379fac",
+        "folds/gru_s42/fold4/scores.npz": "e2fef0268f87c6fae77ebb83c3081444aac072d91c901db02b3e826d6fea3f18"
+      }
+    },
+    "gru_s43": {
+      "model_dir": "runs/v2/n2/n2b/final/gru_s43",
+      "config": {
+        "model": "gru",
+        "seed": 43,
+        "input": "sequences",
+        "architecture": {
+          "input_size": 18,
+          "window": 15,
+          "cell": "gru",
+          "hidden_size": 32,
+          "num_layers": 2,
+          "dropout": 0.2,
+          "bidirectional": false,
+          "head": "last_step",
+          "output_size": 1,
+          "output_bias": "train_log_odds"
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.002,
+          "weight_decay": 0.0001,
+          "loss": "bce_with_logits",
+          "pos_weight": 1.0,
+          "batch_size": 256,
+          "max_epochs": 40,
+          "patience": 8,
+          "gradient_clip_norm": 1.0,
+          "device": "cpu"
+        },
+        "selection": {
+          "split": "val",
+          "metric": "average_precision"
+        },
+        "threshold": {
+          "split": "val",
+          "metric": "f1",
+          "tie_break": "largest"
+        },
+        "name": "gru_s43"
+      },
+      "fine_tuning_epochs": 0,
+      "threshold": 0.17488938570022583,
+      "threshold_chosen_on": "pooled out-of-fold rows of the four fold models",
+      "files_sha256": {
+        "model.pt": "9151bc0c61ebc44ee0ad01c7ae9a93a227eff30830b850e46a62de91be88e322",
+        "config.json": "2e05190bef532e9d341c609332035e0139467341bbe0a07531cabf4bf26502da",
+        "threshold.json": "5e98dccc325c012f5406902ad9b66bc482571f653e4e37a2ac83498a845bad70"
+      },
+      "fold_files_sha256": {
+        "folds/gru_s43/fold1/done.json": "1dd872a1785002154f4749336935d7fe06dd5c1f05bd0eef3bf213fc58c97d88",
+        "folds/gru_s43/fold1/pretrained.pt": "b30b701a20d31e9886c430790bd1519cd2bdc77f0284f9b1a7e0fd94e56a30ac",
+        "folds/gru_s43/fold1/scores.npz": "d5ae4c951b8a8da042540ef737c827e48c1462a8507d3a63f9412e57c5265b1c",
+        "folds/gru_s43/fold2/done.json": "fd953273450eb238434a54dfab528b2528d6d464e7576c2ab09062701759eecd",
+        "folds/gru_s43/fold2/pretrained.pt": "65dadcfb17b3e34feec799abf7f3a8d027be78b45739943b31b86fd613d095e1",
+        "folds/gru_s43/fold2/scores.npz": "5dded1cab666549cc8ae16873b022442edce7f48c1b6d87fb2e1a75e762cc273",
+        "folds/gru_s43/fold3/done.json": "e7d18e56a9c872e2337bf0aef0c0e785b03bfc8f0a33988f5316cdd45431d5f2",
+        "folds/gru_s43/fold3/pretrained.pt": "0d35e8c11e232898a9c8f4500b2871a22398f616053d6bea066944a117c0c125",
+        "folds/gru_s43/fold3/scores.npz": "0828477f31859abc489e6173860ac69d101955687833e4b1ac125a2c1568a6ce",
+        "folds/gru_s43/fold4/done.json": "a927dc208010b4067cf89d3e2d4758983ddffec6a84b74c1ddcce42f57c0d997",
+        "folds/gru_s43/fold4/scores.npz": "8d265c16180efe900c59e80f6c289cf4e8a5fc20bedd16406abf66e5b674bc89"
+      }
+    },
+    "gru_s44": {
+      "model_dir": "runs/v2/n2/n2b/final/gru_s44",
+      "config": {
+        "model": "gru",
+        "seed": 44,
+        "input": "sequences",
+        "architecture": {
+          "input_size": 18,
+          "window": 15,
+          "cell": "gru",
+          "hidden_size": 32,
+          "num_layers": 2,
+          "dropout": 0.2,
+          "bidirectional": false,
+          "head": "last_step",
+          "output_size": 1,
+          "output_bias": "train_log_odds"
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.002,
+          "weight_decay": 0.0001,
+          "loss": "bce_with_logits",
+          "pos_weight": 1.0,
+          "batch_size": 256,
+          "max_epochs": 40,
+          "patience": 8,
+          "gradient_clip_norm": 1.0,
+          "device": "cpu"
+        },
+        "selection": {
+          "split": "val",
+          "metric": "average_precision"
+        },
+        "threshold": {
+          "split": "val",
+          "metric": "f1",
+          "tie_break": "largest"
+        },
+        "name": "gru_s44"
+      },
+      "fine_tuning_epochs": 2,
+      "threshold": 0.1124400645494461,
+      "threshold_chosen_on": "pooled out-of-fold rows of the four fold models",
+      "files_sha256": {
+        "model.pt": "00b3bf77f8217e57655c9f351851d62b6f2b8552256e57d3bd7dec1eea279120",
+        "config.json": "5939bf4879602c2f36d03928ed546f675143b032606b82695828265b7fd4758e",
+        "threshold.json": "f3a321938871aa2c13dc2cebb50ac5ba362c995b74f0e2d8964ff7468b71e468"
+      },
+      "fold_files_sha256": {
+        "folds/gru_s44/fold1/done.json": "fafafad12e7c76dbfb3c33499c3527eb1157af7bf80186d92ccb8637a30b83e5",
+        "folds/gru_s44/fold1/pretrained.pt": "95902b5ee24ca21fa442524e57532f17fe7770ad687a4e4bf0cb3b0d7f78b2c7",
+        "folds/gru_s44/fold1/scores.npz": "2ee7d3d535b89e959616bc03f078f72824ad671d1972383d263e5e93aed10aba",
+        "folds/gru_s44/fold2/done.json": "6267fa96b6b51873b7aefa1f9debb2b9659f714fdbeb6855852f65445e2d0504",
+        "folds/gru_s44/fold2/pretrained.pt": "e2c5712f1ba4f93b4c0b032a2f573f0debeae3e77e0e206e651e941c05739b9a",
+        "folds/gru_s44/fold2/scores.npz": "86d6b933d71e7a731bdbe3072be5625a880de8ce1d6250f9582a9f88e8bebe04",
+        "folds/gru_s44/fold3/done.json": "5bddf9d62d8241f2cb7f50ddcc1533aa0e5bf579f56770be516b9e2045920e36",
+        "folds/gru_s44/fold3/pretrained.pt": "5c72f3f162e4f06c37f46ff21245ec16773c96653ab4abf1e7d5d72a71f4c793",
+        "folds/gru_s44/fold3/scores.npz": "39a5fe85e836881207ba76070de863525d0e83f244743eae88bfba1ae04b24e8",
+        "folds/gru_s44/fold4/done.json": "620d6a33dc232d4ffe836f5675fd3dd533dd4988c68aec9740b7570c2cbb40e4",
+        "folds/gru_s44/fold4/scores.npz": "54921484e10963491315dcbf462ac8ba6b545b63525092837e5732721e946103"
+      }
+    },
+    "tcn_s42": {
+      "model_dir": "runs/v2/n2/n2b/final/tcn_s42",
+      "config": {
+        "model": "tcn",
+        "seed": 42,
+        "input": "sequences",
+        "architecture": {
+          "input_size": 18,
+          "window": 15,
+          "blocks": 3,
+          "convolutions_per_block": 2,
+          "channels": 64,
+          "kernel_size": 3,
+          "dilations": [
+            1,
+            2,
+            4
+          ],
+          "causal": true,
+          "residual": true,
+          "dropout": 0.1,
+          "head": "last_step",
+          "output_size": 1,
+          "output_bias": "train_log_odds"
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.0005,
+          "weight_decay": 0.0001,
+          "loss": "bce_with_logits",
+          "pos_weight": 1.0,
+          "batch_size": 256,
+          "max_epochs": 40,
+          "patience": 8,
+          "gradient_clip_norm": null,
+          "device": "cpu"
+        },
+        "selection": {
+          "split": "val",
+          "metric": "average_precision"
+        },
+        "threshold": {
+          "split": "val",
+          "metric": "f1",
+          "tie_break": "largest"
+        },
+        "name": "tcn_s42"
+      },
+      "fine_tuning_epochs": 0,
+      "threshold": 0.09057101607322693,
+      "threshold_chosen_on": "pooled out-of-fold rows of the four fold models",
+      "files_sha256": {
+        "model.pt": "403fa5e624cfc8b9c91d2a573144a64e297b365ac1ae34bedc535687af191cf1",
+        "config.json": "b59024edaf1834a85c34f4c6bbed030e72f7e7222437169bb385c25ad26c2c88",
+        "threshold.json": "a5e67dc1965496b3e8b0397189ad0c5c7c749010f9462e614ddc63973d312a82"
+      },
+      "fold_files_sha256": {
+        "folds/tcn_s42/fold1/done.json": "85ecfa69c5c10d51ab7eab4032fb43662c719e94d390f5598290e7b6ded60144",
+        "folds/tcn_s42/fold1/pretrained.pt": "8f7afa70469309846955492c6f7130630fc987bc15434cc9b173f99683b62d68",
+        "folds/tcn_s42/fold1/scores.npz": "f0e3e32c8d5ef40c5fbd4931f5b32966e6ed27f17cbd832982227a616ff0d55c",
+        "folds/tcn_s42/fold2/done.json": "22398b9970e217c8e4d25a27e0799ca6832ceafed9be3001a7a9a948bb5e5cd6",
+        "folds/tcn_s42/fold2/pretrained.pt": "a8949e08ec96b5918028de0806abf4919d7430a579926878fd914c25353a3d8c",
+        "folds/tcn_s42/fold2/scores.npz": "1638efda5edeb855d8e9483facd3ae3e8fdfbe14c214ffd63b8af3582005b982",
+        "folds/tcn_s42/fold3/done.json": "84e8992a29a20ada9c89dc4a359503d653cdc5eb8a4ae322ca46be98fe29df68",
+        "folds/tcn_s42/fold3/pretrained.pt": "9169acb44934af9c92b1af958e328b4393fc78a05750582ceae7341b78ba61b2",
+        "folds/tcn_s42/fold3/scores.npz": "57237228d3b609eb8a5884ad3cd0b590808accfd5e4d4e7ca925747e688a7614",
+        "folds/tcn_s42/fold4/done.json": "6cc0f1207fa158b18f68a9406b3582f1a6146d3d4b9a69ebc29b95fcf44651cf",
+        "folds/tcn_s42/fold4/scores.npz": "c9b56fa4cfe11af63d7a5b8a2cdd4b6472c848b4026915b48a8ee858f7528f4f"
+      }
+    },
+    "tcn_s43": {
+      "model_dir": "runs/v2/n2/n2b/final/tcn_s43",
+      "config": {
+        "model": "tcn",
+        "seed": 43,
+        "input": "sequences",
+        "architecture": {
+          "input_size": 18,
+          "window": 15,
+          "blocks": 3,
+          "convolutions_per_block": 2,
+          "channels": 64,
+          "kernel_size": 3,
+          "dilations": [
+            1,
+            2,
+            4
+          ],
+          "causal": true,
+          "residual": true,
+          "dropout": 0.1,
+          "head": "last_step",
+          "output_size": 1,
+          "output_bias": "train_log_odds"
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.0005,
+          "weight_decay": 0.0001,
+          "loss": "bce_with_logits",
+          "pos_weight": 1.0,
+          "batch_size": 256,
+          "max_epochs": 40,
+          "patience": 8,
+          "gradient_clip_norm": null,
+          "device": "cpu"
+        },
+        "selection": {
+          "split": "val",
+          "metric": "average_precision"
+        },
+        "threshold": {
+          "split": "val",
+          "metric": "f1",
+          "tie_break": "largest"
+        },
+        "name": "tcn_s43"
+      },
+      "fine_tuning_epochs": 0,
+      "threshold": 0.12741069495677948,
+      "threshold_chosen_on": "pooled out-of-fold rows of the four fold models",
+      "files_sha256": {
+        "model.pt": "93dc2855df49d88b913441c146b5b7305d2769a4c2449342c4d58627191c11c8",
+        "config.json": "df6176683b7cab8184421978607da6d66600a63c50801ff9f4d5b7dfc4658682",
+        "threshold.json": "8fee07152c07345bff9c679fe8c2b5137ed07c989f00ee7d10929f9c3311cdb1"
+      },
+      "fold_files_sha256": {
+        "folds/tcn_s43/fold1/done.json": "79cf03379fb0a38fca176143c13e075c78d44755ceb695457a0ac973f34628ae",
+        "folds/tcn_s43/fold1/pretrained.pt": "417427ad3b452620008b89909859f0a80097f4364f77387b102e6fc757964424",
+        "folds/tcn_s43/fold1/scores.npz": "7b6e8fd38e77271c475a7a7e89e9775bdd32d883ab26f3531ea185cd93069539",
+        "folds/tcn_s43/fold2/done.json": "e6522f20356aeaa35b5c5b77b2138495177b3f33155bb44b919945e4b152ebad",
+        "folds/tcn_s43/fold2/pretrained.pt": "05bf52e8bb9a72796020124507be11cb24cdb391a4ccffc1c2fe7076e69769fc",
+        "folds/tcn_s43/fold2/scores.npz": "8c1998faa4abc258906feb411fa8192ff079702238a88c52db4199aaa3e983fc",
+        "folds/tcn_s43/fold3/done.json": "f040d266f2734506911d61ebe212f1793bb0da3d39e8f5da19fe9d87be4b6f2a",
+        "folds/tcn_s43/fold3/pretrained.pt": "5ff4da4c2847c3cad87cf16c9e358cb27a6c718752721566ed31f83e69706235",
+        "folds/tcn_s43/fold3/scores.npz": "1a7cae4b35c7c0c436e03b28c4d70f31c0dc9de2b63b00d05294a48040a46c3a",
+        "folds/tcn_s43/fold4/done.json": "a5a1e6262a900e7e3b8943cf719d10f28e15de73701343ae4c8834de44245843",
+        "folds/tcn_s43/fold4/scores.npz": "957c60e7f1b45b1711a33d9ed22ac7930ad7342eec9983d003a0cf57261e0d15"
+      }
+    },
+    "tcn_s44": {
+      "model_dir": "runs/v2/n2/n2b/final/tcn_s44",
+      "config": {
+        "model": "tcn",
+        "seed": 44,
+        "input": "sequences",
+        "architecture": {
+          "input_size": 18,
+          "window": 15,
+          "blocks": 3,
+          "convolutions_per_block": 2,
+          "channels": 64,
+          "kernel_size": 3,
+          "dilations": [
+            1,
+            2,
+            4
+          ],
+          "causal": true,
+          "residual": true,
+          "dropout": 0.1,
+          "head": "last_step",
+          "output_size": 1,
+          "output_bias": "train_log_odds"
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.0005,
+          "weight_decay": 0.0001,
+          "loss": "bce_with_logits",
+          "pos_weight": 1.0,
+          "batch_size": 256,
+          "max_epochs": 40,
+          "patience": 8,
+          "gradient_clip_norm": null,
+          "device": "cpu"
+        },
+        "selection": {
+          "split": "val",
+          "metric": "average_precision"
+        },
+        "threshold": {
+          "split": "val",
+          "metric": "f1",
+          "tie_break": "largest"
+        },
+        "name": "tcn_s44"
+      },
+      "fine_tuning_epochs": 0,
+      "threshold": 0.1411655992269516,
+      "threshold_chosen_on": "pooled out-of-fold rows of the four fold models",
+      "files_sha256": {
+        "model.pt": "e73279b29a4f34c6179753e96cefc7aa77f06a18f6511acb44f81c5b23562902",
+        "config.json": "9de4d35a3f59f8fcc5a99662ab81dee7eeeb1a399ff90847a7aad302e145e3b8",
+        "threshold.json": "630946904796a1c0e140474999fcdf898cd27f5a443922512ccc0a0043bb6c5f"
+      },
+      "fold_files_sha256": {
+        "folds/tcn_s44/fold1/done.json": "db37e3eedd990d9b5a885da370cc155b101e319e5c86f8cdf03ddbcb0e618fa3",
+        "folds/tcn_s44/fold1/pretrained.pt": "a5cedeaba515cce7016e11739df7bd85457831ac9dec139e9a5857b6595022ba",
+        "folds/tcn_s44/fold1/scores.npz": "ad03169a1505d4668cc0962ef0d2fefbc99ff52bda06cfc00c6d8efe998d264a",
+        "folds/tcn_s44/fold2/done.json": "3be16905011135a19f0b9a570d28615ae31ff4e22b2eb846870beb7194da25fb",
+        "folds/tcn_s44/fold2/pretrained.pt": "f8bc57354c8436c788cf2b11dc4f0d048e2196b233181540c616ad825259e3c0",
+        "folds/tcn_s44/fold2/scores.npz": "c4c89616c6a5c1d7ddda9be5b67aa8821cec4f1e4dea8bc62405570dd1256a86",
+        "folds/tcn_s44/fold3/done.json": "8809b7a39f692ed576b26d70571b51dbd4c07b568ad856dc6f474e327e4f0436",
+        "folds/tcn_s44/fold3/pretrained.pt": "6108070e11f836da52478c3290c9a361ce3e86ef16130a4ee8f8bd2971c280cb",
+        "folds/tcn_s44/fold3/scores.npz": "ae6b177a3560176a03edb0ef97f6fbf7851c16eef404f7d86efa99900080a250",
+        "folds/tcn_s44/fold4/done.json": "ce42072a43898717d866126c9e117a7e82a7b53675ccb223012ace6373ab0c19",
+        "folds/tcn_s44/fold4/scores.npz": "e71799e7db15f10f4074276413f964da3520fc6c76b18056ffaf68d1cc7af839"
+      }
+    }
+  }
+}
