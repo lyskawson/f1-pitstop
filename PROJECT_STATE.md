@@ -886,7 +886,9 @@ Tasks run one at a time, in this order:
   the clean-tree check ignore that submodule (runbook).
 - Checks: offline pytest 486 passed (`OMP_NUM_THREADS=1`), Ruff lint and
   format, `git diff --check`; `n2a`, `n2b` and `r1` freeze-checks pass.
-  CI: pending.
+  [PR #65](https://github.com/lyskawson/f1-pitstop/pull/65): CI passed on
+  `f71f3cc` ([run](https://github.com/lyskawson/f1-pitstop/actions/runs/48387547068)).
+  Pending: CI on this state update, team review and merge.
 
 ## Next handoff
 
