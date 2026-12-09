@@ -1,6 +1,6 @@
 # Project state
 
-Updated on 2026-12-08. Read on startup, verify live Git and PRs, and update
+Updated on 2026-12-09. Read on startup, verify live Git and PRs, and update
 this file in each task PR before returning control or handing off work.
 
 ## Human direction
@@ -16,6 +16,12 @@ this file in each task PR before returning control or handing off work.
   CI without separate collaborator approval. [D12](docs/decisions.md#d12--working-with-ai-agents)
 - Alek approved the report continuation at this checkpoint, including
   publication after the brief's checks.
+- On 2026-12-09 arkregiel directed that experiment 2 be corrected: it froze
+  and tested only logistic regressions, which does not fit a neural-network
+  project. The main Verstappen models must be the v1 network architectures
+  (MLP, GRU, TCN) using full-field race context; logistic regression,
+  LightGBM and the constant are baselines only. Experiment 1 stays
+  unchanged. [N1 brief](docs/handoff/prompts/N1-verstappen-networks.md)
 
 ## Verified checkpoint
 
@@ -474,10 +480,13 @@ for the brief:
 
 ## Next handoff
 
-Next executor brief: [T13c race replay](docs/handoff/prompts/T13c-race-replay.md),
-the project's finale. It adds a fifth tab with a browser-side replay of
-the 11 test races (dots on a neutral loop, interpolated from lap end
-times), adjustable speed, and causally timed Verstappen predictions from
-`demo/v2/`. Other open options: T14 reproduction, deployment verification,
-and the U4 approval co-signatures. Continue coordinating subsequent tasks
-until the receiving human hands off.
+Next executor brief: [N1 Verstappen networks](docs/handoff/prompts/N1-verstappen-networks.md).
+It fits MLP, GRU and TCN (seeds 42–44) plus logistic, LightGBM and constant
+baselines on Verstappen with the 21 full-field context inputs, freezes them
+on 2024, scores 2025 rounds 1–12 descriptively and stops before the locked
+test for explicit human approval. Tasks run one at a time: if the
+[T13c race replay](docs/handoff/prompts/T13c-race-replay.md) executor is
+already running, finish and merge it first. After N1, a dashboard brief
+adds the networks to the Verstappen tab. Other open options: T14
+reproduction, deployment verification and the U4 approval co-signatures.
+Continue coordinating subsequent tasks until the receiving human hands off.
