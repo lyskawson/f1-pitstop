@@ -751,9 +751,9 @@ Tasks run one at a time, in this order:
 
 ## Next handoff
 
-N2 is complete in PR #56 (pending CI, team review and merge). Next executor
-brief: [D1](docs/handoff/prompts/D1-dashboard-rebuild.md), then the shared
-report update (N2.md has a plain-words section).
-Open: team acceptance of the N1 historical D8 audit; publishing `runs-v2-n2b`
-and `runs-v2-n2-test`.
+N2 is complete: PR #56 merged as `3374293`; `n2a` and `n2b` freeze-checks
+passed on main; `runs-v2-n2b` and `runs-v2-n2-test` published (archive hashes
+checked). Next executor brief: [D1](docs/handoff/prompts/D1-dashboard-rebuild.md),
+then the shared report update (N2.md has a plain-words section).
+Open: team acceptance of the N1 historical D8 audit.
 N2a merged as PR #54; `runs-v2-n2a` published (SHA-256 `34e9a1de…2995`).
