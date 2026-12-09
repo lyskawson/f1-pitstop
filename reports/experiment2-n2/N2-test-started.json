@@ -1,0 +1,15 @@
+{
+  "approval": {
+    "file": "reports/experiment2-n2/N2-approval.json",
+    "sha256": "deef4817c21936294eadfec4a377743c6ed8e3cb025f4cadc6f8f5d2252e49d1",
+    "block": "test",
+    "reference": "arkregiel in the N2b executor chat, 2026-12-09: \"Zgadzam si\u0119 na jednorazowy test N2 na 2025 rundy 13\u201324\" (I agree to the one-time N2 test on 2025 rounds 13-24)",
+    "approved_by": "arkregiel",
+    "approved_on": "2026-12-09",
+    "scope": "one scoring of the frozen Stage A (N2a) and Stage B (N2b) networks on 2025 rounds 13-24 under N2-test-protocol.md",
+    "n2a_freeze_sha256": "7b9d3c17b86f8687959e07e13660a7cf1dca156bafbb9c3b33f1267ba7c8129a",
+    "n2b_freeze_sha256": "bbc23d722b4ca2c2627e5fdccb9c235c21273918d351f1db29a1d5d60d3a9637",
+    "protocol_sha256": "a9dae9177e53a137d1594bc767cf03d156a91362d70995fc305a390fae612f8a"
+  },
+  "started_unix": 1796831084.824563
+}
