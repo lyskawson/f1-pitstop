@@ -763,7 +763,7 @@ Tasks run one at a time, in this order:
 6. Race replay ([T13c](docs/handoff/prompts/T13c-race-replay.md)), revised
    for experiment 2.
 
-## D1 dashboard (2026-12-09, PR pending)
+## D1 dashboard (2026-12-09, PR #60)
 
 - Branch `codex/d1-dashboard` from main `0ff3972`. The app has three Polish
   tabs (Start, Eksperyment 1 — cała stawka (baseline), Eksperyment 2 —
@@ -791,8 +791,9 @@ Tasks run one at a time, in this order:
 
 N2 is complete: PR #56 merged as `3374293`; `n2a` and `n2b` freeze-checks
 passed on main; `runs-v2-n2b` and `runs-v2-n2-test` published (archive hashes
-checked). D1 is in review (see above). Next executor brief after the D1
-merge: the shared report update (N2.md has a plain-words section), then
+checked). D1 merged as PR #60. Next executor brief:
+[R1](docs/handoff/prompts/R1-paper-protocol-replication.md), then the shared
+report update (N2.md has a plain-words section), then
 [T13c](docs/handoff/prompts/T13c-race-replay.md) revised for experiment 2.
 Open: team acceptance of the N1 historical D8 audit.
 N2a merged as PR #54; `runs-v2-n2a` published (SHA-256 `34e9a1de…2995`).
