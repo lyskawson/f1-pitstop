@@ -1,0 +1,6 @@
+{
+  "block": "test",
+  "reference": "Artur Kręgiel (arkregiel) approved a single scoring of the frozen N1 networks on 2025 rounds 13-24 and the N1-versus-v1 comparison in the orchestrator session on 2026-12-09 ('Puść test'), after N1 merged in PR #50. Recorded by the orchestrator under D4. Team acceptance of the N1 historical D8 audit is still open.",
+  "freeze_sha256": "bb92daaf1079d0ebfc0a47ff620eae809b190e8f976a1604ff199ea37410cc05",
+  "approved_by": ["Artur Kręgiel (arkregiel)"]
+}

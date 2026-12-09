@@ -1,0 +1,456 @@
+{
+  "n1_test_result_sha256": "7ae572b0ffdacf72ec996068c69c78df7f9e3d2b395461ec7612df20391bbd93",
+  "n1_freeze_sha256": "bb92daaf1079d0ebfc0a47ff620eae809b190e8f976a1604ff199ea37410cc05",
+  "v1_freeze_sha256": "cd6592000e86ddce3b4bd28a74e34fcb83d4bd55e1716172bb61d99649ab2d1d",
+  "v1_runs": {
+    "tcn_s42": "20261125T231912Z_tcn_s42_f9191476",
+    "tcn_s43": "20261125T231912Z_tcn_s43_f9191476",
+    "tcn_s44": "20261125T231912Z_tcn_s44_f9191476",
+    "gru_s42": "20261125T232400Z_gru_s42_f9191476",
+    "gru_s43": "20261125T232519Z_gru_s43_f9191476",
+    "gru_s44": "20261125T232629Z_gru_s44_f9191476",
+    "mlp_s42": "20261125T232702Z_mlp_s42_f9191476",
+    "mlp_s43": "20261125T232738Z_mlp_s43_f9191476",
+    "mlp_s44": "20261125T232741Z_mlp_s44_f9191476"
+  },
+  "n1_keys_without_v1_score": {
+    "gru_s42": 0,
+    "gru_s43": 0,
+    "gru_s44": 0,
+    "mlp_s42": 0,
+    "mlp_s43": 0,
+    "mlp_s44": 0,
+    "tcn_s42": 0,
+    "tcn_s43": 0,
+    "tcn_s44": 0
+  },
+  "rules": {
+    "primary_measure": {
+      "name": "timely rate",
+      "definition": "timely matches (offset -1 or 0 in the S2 one-to-one episode matching) / labelled changes, pooled over the races of a draw, at each model's frozen threshold",
+      "false_alarm_limit_per_eligible_race": 0.5,
+      "false_alarm_limit_applies_to": "candidate"
+    },
+    "interval": {
+      "level": 0.975,
+      "method": "percentile"
+    },
+    "bootstrap": {
+      "unit": "race",
+      "paired": true,
+      "draws": 1000,
+      "seed": 42,
+      "zero_change_draws": "omitted and counted (omit_per_metric)"
+    }
+  },
+  "leakage_alarm": false,
+  "comparisons": {
+    "gru_s42 n1 minus v1": {
+      "rows": 660,
+      "races": 11,
+      "changes": 16,
+      "n1": {
+        "threshold": 0.18202170729637146,
+        "timely": 1,
+        "alerts": 4,
+        "false_alarms": 3,
+        "timely_rate": 0.0625,
+        "false_alarms_per_race": 0.2727272727272727
+      },
+      "v1": {
+        "threshold": 0.1290556788444519,
+        "timely": 0,
+        "alerts": 15,
+        "false_alarms": 12,
+        "timely_rate": 0.0,
+        "false_alarms_per_race": 1.0909090909090908
+      },
+      "timely_rate": {
+        "left_timely_rate": 0.0625,
+        "right_timely_rate": 0.0,
+        "difference": 0.0625,
+        "interval": {
+          "lower": 0.0,
+          "upper": 0.21428571428571427
+        },
+        "bootstrap": {
+          "unit": "race",
+          "draws": 1000,
+          "seed": 42,
+          "level": 0.975,
+          "method": "percentile",
+          "omitted_zero_change_draws": 0,
+          "undefined_handling": "omit_and_count"
+        }
+      },
+      "outcome": "tie"
+    },
+    "gru_s43 n1 minus v1": {
+      "rows": 660,
+      "races": 11,
+      "changes": 16,
+      "n1": {
+        "threshold": 0.15490926802158356,
+        "timely": 1,
+        "alerts": 4,
+        "false_alarms": 3,
+        "timely_rate": 0.0625,
+        "false_alarms_per_race": 0.2727272727272727
+      },
+      "v1": {
+        "threshold": 0.15809223055839539,
+        "timely": 4,
+        "alerts": 19,
+        "false_alarms": 11,
+        "timely_rate": 0.25,
+        "false_alarms_per_race": 1.0
+      },
+      "timely_rate": {
+        "left_timely_rate": 0.0625,
+        "right_timely_rate": 0.25,
+        "difference": -0.1875,
+        "interval": {
+          "lower": -0.5,
+          "upper": 0.11764705882352941
+        },
+        "bootstrap": {
+          "unit": "race",
+          "draws": 1000,
+          "seed": 42,
+          "level": 0.975,
+          "method": "percentile",
+          "omitted_zero_change_draws": 0,
+          "undefined_handling": "omit_and_count"
+        }
+      },
+      "outcome": "tie"
+    },
+    "gru_s44 n1 minus v1": {
+      "rows": 660,
+      "races": 11,
+      "changes": 16,
+      "n1": {
+        "threshold": 0.21594484150409698,
+        "timely": 0,
+        "alerts": 5,
+        "false_alarms": 4,
+        "timely_rate": 0.0,
+        "false_alarms_per_race": 0.36363636363636365
+      },
+      "v1": {
+        "threshold": 0.14547288417816162,
+        "timely": 0,
+        "alerts": 14,
+        "false_alarms": 10,
+        "timely_rate": 0.0,
+        "false_alarms_per_race": 0.9090909090909091
+      },
+      "timely_rate": {
+        "left_timely_rate": 0.0,
+        "right_timely_rate": 0.0,
+        "difference": 0.0,
+        "interval": {
+          "lower": 0.0,
+          "upper": 0.0
+        },
+        "bootstrap": {
+          "unit": "race",
+          "draws": 1000,
+          "seed": 42,
+          "level": 0.975,
+          "method": "percentile",
+          "omitted_zero_change_draws": 0,
+          "undefined_handling": "omit_and_count"
+        }
+      },
+      "outcome": "tie"
+    },
+    "mlp_s42 n1 minus v1": {
+      "rows": 660,
+      "races": 11,
+      "changes": 16,
+      "n1": {
+        "threshold": 0.23082534968852997,
+        "timely": 2,
+        "alerts": 9,
+        "false_alarms": 3,
+        "timely_rate": 0.125,
+        "false_alarms_per_race": 0.2727272727272727
+      },
+      "v1": {
+        "threshold": 0.12249983102083206,
+        "timely": 0,
+        "alerts": 11,
+        "false_alarms": 9,
+        "timely_rate": 0.0,
+        "false_alarms_per_race": 0.8181818181818182
+      },
+      "timely_rate": {
+        "left_timely_rate": 0.125,
+        "right_timely_rate": 0.0,
+        "difference": 0.125,
+        "interval": {
+          "lower": 0.0,
+          "upper": 0.38461538461538464
+        },
+        "bootstrap": {
+          "unit": "race",
+          "draws": 1000,
+          "seed": 42,
+          "level": 0.975,
+          "method": "percentile",
+          "omitted_zero_change_draws": 0,
+          "undefined_handling": "omit_and_count"
+        }
+      },
+      "outcome": "tie"
+    },
+    "mlp_s43 n1 minus v1": {
+      "rows": 660,
+      "races": 11,
+      "changes": 16,
+      "n1": {
+        "threshold": 0.037770286202430725,
+        "timely": 0,
+        "alerts": 9,
+        "false_alarms": 6,
+        "timely_rate": 0.0,
+        "false_alarms_per_race": 0.5454545454545454
+      },
+      "v1": {
+        "threshold": 0.1571252942085266,
+        "timely": 0,
+        "alerts": 11,
+        "false_alarms": 9,
+        "timely_rate": 0.0,
+        "false_alarms_per_race": 0.8181818181818182
+      },
+      "timely_rate": {
+        "left_timely_rate": 0.0,
+        "right_timely_rate": 0.0,
+        "difference": 0.0,
+        "interval": {
+          "lower": 0.0,
+          "upper": 0.0
+        },
+        "bootstrap": {
+          "unit": "race",
+          "draws": 1000,
+          "seed": 42,
+          "level": 0.975,
+          "method": "percentile",
+          "omitted_zero_change_draws": 0,
+          "undefined_handling": "omit_and_count"
+        }
+      },
+      "outcome": "failure"
+    },
+    "mlp_s44 n1 minus v1": {
+      "rows": 660,
+      "races": 11,
+      "changes": 16,
+      "n1": {
+        "threshold": 0.3024224638938904,
+        "timely": 3,
+        "alerts": 7,
+        "false_alarms": 2,
+        "timely_rate": 0.1875,
+        "false_alarms_per_race": 0.18181818181818182
+      },
+      "v1": {
+        "threshold": 0.1368063986301422,
+        "timely": 0,
+        "alerts": 13,
+        "false_alarms": 12,
+        "timely_rate": 0.0,
+        "false_alarms_per_race": 1.0909090909090908
+      },
+      "timely_rate": {
+        "left_timely_rate": 0.1875,
+        "right_timely_rate": 0.0,
+        "difference": 0.1875,
+        "interval": {
+          "lower": 0.0,
+          "upper": 0.4227678571428577
+        },
+        "bootstrap": {
+          "unit": "race",
+          "draws": 1000,
+          "seed": 42,
+          "level": 0.975,
+          "method": "percentile",
+          "omitted_zero_change_draws": 0,
+          "undefined_handling": "omit_and_count"
+        }
+      },
+      "outcome": "tie"
+    },
+    "tcn_s42 n1 minus v1": {
+      "rows": 660,
+      "races": 11,
+      "changes": 16,
+      "n1": {
+        "threshold": 0.380184143781662,
+        "timely": 1,
+        "alerts": 7,
+        "false_alarms": 4,
+        "timely_rate": 0.0625,
+        "false_alarms_per_race": 0.36363636363636365
+      },
+      "v1": {
+        "threshold": 0.12220201641321182,
+        "timely": 3,
+        "alerts": 21,
+        "false_alarms": 17,
+        "timely_rate": 0.1875,
+        "false_alarms_per_race": 1.5454545454545454
+      },
+      "timely_rate": {
+        "left_timely_rate": 0.0625,
+        "right_timely_rate": 0.1875,
+        "difference": -0.125,
+        "interval": {
+          "lower": -0.36047077922077914,
+          "upper": 0.16041666666666726
+        },
+        "bootstrap": {
+          "unit": "race",
+          "draws": 1000,
+          "seed": 42,
+          "level": 0.975,
+          "method": "percentile",
+          "omitted_zero_change_draws": 0,
+          "undefined_handling": "omit_and_count"
+        }
+      },
+      "outcome": "tie"
+    },
+    "tcn_s43 n1 minus v1": {
+      "rows": 660,
+      "races": 11,
+      "changes": 16,
+      "n1": {
+        "threshold": 0.30831414461135864,
+        "timely": 3,
+        "alerts": 9,
+        "false_alarms": 4,
+        "timely_rate": 0.1875,
+        "false_alarms_per_race": 0.36363636363636365
+      },
+      "v1": {
+        "threshold": 0.11903485655784607,
+        "timely": 1,
+        "alerts": 18,
+        "false_alarms": 15,
+        "timely_rate": 0.0625,
+        "false_alarms_per_race": 1.3636363636363635
+      },
+      "timely_rate": {
+        "left_timely_rate": 0.1875,
+        "right_timely_rate": 0.0625,
+        "difference": 0.125,
+        "interval": {
+          "lower": 0.0,
+          "upper": 0.38461538461538464
+        },
+        "bootstrap": {
+          "unit": "race",
+          "draws": 1000,
+          "seed": 42,
+          "level": 0.975,
+          "method": "percentile",
+          "omitted_zero_change_draws": 0,
+          "undefined_handling": "omit_and_count"
+        }
+      },
+      "outcome": "tie"
+    },
+    "tcn_s44 n1 minus v1": {
+      "rows": 660,
+      "races": 11,
+      "changes": 16,
+      "n1": {
+        "threshold": 0.2775895595550537,
+        "timely": 2,
+        "alerts": 9,
+        "false_alarms": 5,
+        "timely_rate": 0.125,
+        "false_alarms_per_race": 0.45454545454545453
+      },
+      "v1": {
+        "threshold": 0.16449278593063354,
+        "timely": 2,
+        "alerts": 16,
+        "false_alarms": 9,
+        "timely_rate": 0.125,
+        "false_alarms_per_race": 0.8181818181818182
+      },
+      "timely_rate": {
+        "left_timely_rate": 0.125,
+        "right_timely_rate": 0.125,
+        "difference": 0.0,
+        "interval": {
+          "lower": -0.23076923076923078,
+          "upper": 0.23076923076923078
+        },
+        "bootstrap": {
+          "unit": "race",
+          "draws": 1000,
+          "seed": 42,
+          "level": 0.975,
+          "method": "percentile",
+          "omitted_zero_change_draws": 0,
+          "undefined_handling": "omit_and_count"
+        }
+      },
+      "outcome": "tie"
+    }
+  },
+  "seed_means": {
+    "mlp": {
+      "n1": {
+        "timely_rate": 0.10416666666666667,
+        "false_alarms_per_race": 0.3333333333333333
+      },
+      "v1": {
+        "timely_rate": 0.0,
+        "false_alarms_per_race": 0.9090909090909092
+      },
+      "outcomes": [
+        "tie",
+        "failure",
+        "tie"
+      ]
+    },
+    "gru": {
+      "n1": {
+        "timely_rate": 0.041666666666666664,
+        "false_alarms_per_race": 0.30303030303030304
+      },
+      "v1": {
+        "timely_rate": 0.08333333333333333,
+        "false_alarms_per_race": 1.0
+      },
+      "outcomes": [
+        "tie",
+        "tie",
+        "tie"
+      ]
+    },
+    "tcn": {
+      "n1": {
+        "timely_rate": 0.125,
+        "false_alarms_per_race": 0.393939393939394
+      },
+      "v1": {
+        "timely_rate": 0.125,
+        "false_alarms_per_race": 1.2424242424242424
+      },
+      "outcomes": [
+        "tie",
+        "tie",
+        "tie"
+      ]
+    }
+  }
+}

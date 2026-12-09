@@ -478,7 +478,7 @@ for the brief:
   A small cosmetic issue was found: the experiment 1 selectors sit above
   all tabs. T13c fixes it.
 
-## N1 experiment 2 networks (stopped at the D4 gate, PR pending)
+## N1 experiment 2 networks (merged in PR #50)
 
 - Branch `codex/n1-verstappen-networks` from main `70bb9bb`. When work
   started, no PR was open. Commits:
@@ -561,23 +561,35 @@ for the brief:
   - The audit lives in a separate file, because `n1.py` is hashed into the
     freeze.
 
+## N1 test and comparison with experiment 1 (2026-12-09, PR pending)
+
+- PR #50 merged at `38397c5`. N1 runs published as release
+  [runs-v2-n1](https://github.com/lyskawson/f1-pitstop/releases/tag/runs-v2-n1).
+- On branch `orchestrator/n1-test` the N1-versus-v1 comparison was
+  specified ([N1-v1-comparison.md](reports/single-driver-v2/N1-v1-comparison.md),
+  `src/pitstop/n1_v1.py`, `1afdd1d`) before arkregiel approved one test
+  scoring ([N1-approval.json](reports/single-driver-v2/N1-approval.json),
+  `8d4e165`). `n1 test` then ran once from that clean commit; the marker
+  `runs/v2/n1/test.started.json` exists, so it cannot run again.
+- **Result** ([N1.md](reports/single-driver-v2/N1.md#locked-test-2025-rounds-1324)):
+  11 races, 660 laps, 16 changes; no D8 alarm. N1 minus the same v1
+  network seed on Verstappen's laps: 8 ties and 1 failure (`mlp_s43`, 6
+  false alarms in 11 races). Seed-mean timely rate N1 vs v1: MLP 0.104 vs
+  0.000, GRU 0.042 vs 0.083, TCN 0.125 vs 0.125. N1 false alarms per race
+  0.30–0.39 against 0.91–1.24 for v1 (descriptive).
+- The comparison covers the whole approach (Verstappen-only rows,
+  2022–2023, 2024 thresholds, race-situation inputs), not the inputs alone.
+- Test outputs are packaged as `~/f1-pitstop-releases/runs-v2-n1-test.tar.gz`
+  with a `.sha256` file, to be published as release `runs-v2-n1-test`.
+- Open: team acceptance of the historical D8 audit.
+
 ## Next handoff
 
-N1 is stopped at the D4 gate. Before the test block, the human team
-decides:
-
-1. whether the D8 audit lifts the historical halt;
-2. whether to approve one scoring of the frozen N1 models on 2025 rounds
-   13–24.
-
-If approved, record `reports/single-driver-v2/N1-approval.json` (who, when,
-freeze SHA-256), commit it and run the single command in
-[N1.md](reports/single-driver-v2/N1.md#locked-test-stopped-at-the-gate)
-on this branch's merged code. The
-[N1 brief](docs/handoff/prompts/N1-verstappen-networks.md) still governs
-that step.
-
-After N1, a dashboard brief adds the networks to the Verstappen tab. If
-the [T13c race replay](docs/handoff/prompts/T13c-race-replay.md) executor
-is running, finish and merge it first. Other open options: T14
-reproduction, deployment verification and the U4 approval co-signatures.
+Next: rebuild the dashboard's Verstappen tab around the N1 networks on the
+2025 test races (scores, thresholds, real tyre changes, SC/VSC, alert
+classes), without experiment 1 on the same chart and with the earlier
+logistic models out of the main view. The N1-versus-v1 comparison belongs
+in the shared report. The [T13c race replay](docs/handoff/prompts/T13c-race-replay.md)
+brief predates N1 and must be revised before launch. Other open options:
+T14 reproduction, deployment verification and the U4 approval
+co-signatures.
