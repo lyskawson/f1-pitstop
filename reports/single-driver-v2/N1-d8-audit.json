@@ -1,0 +1,52 @@
+{
+  "triggers": [
+    {
+      "model": "mlp_s44",
+      "group": "special_tyre_rule"
+    }
+  ],
+  "freeze_sha256": "bb92daaf1079d0ebfc0a47ff620eae809b190e8f976a1604ff199ea37410cc05",
+  "races": {
+    "2025_08_R": {
+      "rows": 77,
+      "labelled_changes": 2,
+      "cutoff_audit": {
+        "checked": 77,
+        "samples": 77,
+        "seed": 42,
+        "atol": 1e-06,
+        "feature_order": [
+          "tyre_age",
+          "compound_soft",
+          "compound_medium",
+          "compound_hard",
+          "stops_done",
+          "laps_remaining",
+          "mandatory_done",
+          "lap_time_rel",
+          "stint_deg",
+          "position",
+          "gap_ahead",
+          "gap_behind",
+          "sc",
+          "vsc",
+          "rival_pits_2",
+          "position_gain",
+          "nearby_rival_pits_2"
+        ]
+      },
+      "keys_equal": true,
+      "scaled_inputs_equal": true,
+      "windows_equal": true,
+      "saved_scores_reproduced": {
+        "mlp_s44": true
+      }
+    }
+  },
+  "resources": {
+    "elapsed_seconds": 12.82,
+    "peak_rss_mib": 368.1,
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "processor": "arm64"
+  }
+}

@@ -1,6 +1,6 @@
 # Project state
 
-Updated on 2026-12-09. Read on startup, verify live Git and PRs, and update
+Updated on 2026-12-09 (N1). Read on startup, verify live Git and PRs, and update
 this file in each task PR before returning control or handing off work.
 
 ## Human direction
@@ -478,15 +478,89 @@ for the brief:
   A small cosmetic issue was found: the experiment 1 selectors sit above
   all tabs. T13c fixes it.
 
+## N1 experiment 2 networks (stopped at the D4 gate, PR pending)
+
+- Branch `codex/n1-verstappen-networks` from main `70bb9bb`. When work
+  started, no PR was open. Commits:
+  - `cc5112c`: code (`src/pitstop/n1.py`, `configs/v2/n1.yaml`,
+    `tests/test_n1.py`).
+  - `c15d8b3`: protocol and 2024 copies.
+  - `74c3109`: freeze.
+  - `511cf97`: D8 audit (`src/pitstop/n1_audit.py`).
+
+  [N1 report](reports/single-driver-v2/N1.md) ·
+  [Protocol](reports/single-driver-v2/N1-protocol.md) ·
+  [Freeze](reports/single-driver-v2/N1-freeze.json)
+- **Models.** MLP, GRU and TCN (v1 D6 configs, only `input_size` changed;
+  seeds 42–44), plus logistic, LightGBM and constant baselines. They were
+  fitted on Verstappen's 2022–2023 rows of the frozen S3/U2 `traffic17`
+  inputs. GRU and TCN read 15-lap windows with 18 channels built from the
+  same rows. Stopping and thresholds were chosen on 2024.
+- **Input checks.**
+  - The N1 logistic reproduces the frozen `traffic_logreg` exactly, and the
+    N1 constant equals the S2 constant.
+  - The rebuilt 2025 rounds 1–12 rows equal the S2 `focal15` rows.
+  - The window checks and the 200-row cutoff audit passed.
+- **2024 (selection).** No D8 alarm. 17 of 18 timely-rate comparisons
+  (network seed minus logistic or LightGBM, 97.5%) are ties. The other one,
+  `tcn_s44` minus LightGBM, is a success at +0.179 [+0.037, +0.333].
+  - The 18 comparisons are not family-wise corrected; the protocol
+    records this.
+- **Freeze.** [N1-freeze.json](reports/single-driver-v2/N1-freeze.json),
+  SHA-256 `bb92daaf1079d0ebfc0a47ff620eae809b190e8f976a1604ff199ea37410cc05`.
+  Committed before any 2025 score.
+- **2025 rounds 1–12, scored once.** 8 races, 482 laps, 15 changes. A **D8
+  alarm** fired: `mlp_s44` has lap F1 0.667 in the special-rule group,
+  which is Monaco 2025 alone with 2 changes, and 1 correct alert. So all 18
+  recorded outcomes are `halt`.
+  - The audit rebuilt all 77 Monaco rows at T(t). Inputs, windows and
+    scores were reproduced exactly, and no leakage was found.
+  - Every interval contains 0, and no network seed exceeds 0.5 false alarms
+    per race.
+  - Lifting the halt is a team decision.
+  - Every trained model detects at most 3 of 15 changes, with at most 1
+    timely detection.
+- **Locked test.** 2025 rounds 13–24 were **not read or scored**. `n1.test`
+  needs a tracked approval file bound to the freeze, plus a single-use
+  marker at `runs/v2/n1/test.started.json`.
+- **Resources.** CPU, macOS arm64: prepare 23.5 s, smoke 2.6 s / 475 MiB,
+  all fits 78.2 s / 503 MiB, 2025 scoring 33.1 s / 395 MiB.
+- **Archive (not published).** `~/f1-pitstop-releases/runs-v2-n1.tar.gz`
+  on arkregiel's machine, with SHA-256
+  `bc7d966295700bc67be5c6502e2871ecc4387a953a035e908fd3444ae8d2fbb7` and 81
+  files (`runs/v2/n1/`, `data/processed/v2/n1/`). Publish it with
+  `gh release create runs-v2-n1 ~/f1-pitstop-releases/runs-v2-n1.tar.gz ~/f1-pitstop-releases/runs-v2-n1.tar.gz.sha256 --title "N1 runs" --notes "N1 inputs, fits, 2025 rounds 1-12 scores and D8 audit"`.
+- **Checks passed locally.**
+  - Offline locked sync.
+  - 422 tests with `OMP_NUM_THREADS=1` (20.9 s).
+  - Ruff lint and format, `git diff --check` and CLI help.
+  - `n1.freeze_check` on the final branch.
+
+  Pending: PR CI, team review and merge.
+- **Judgment calls.**
+  - Tracked byte copies `N1-inputs.json`, `N1-models.json`,
+    `N1-selection.json`, `N1-historical.json` and `N1-d8-audit.json`, so
+    that report numbers trace to `reports/`.
+  - The audit lives in a separate file, because `n1.py` is hashed into the
+    freeze.
+
 ## Next handoff
 
-Next executor brief: [N1 Verstappen networks](docs/handoff/prompts/N1-verstappen-networks.md).
-It fits MLP, GRU and TCN (seeds 42–44) plus logistic, LightGBM and constant
-baselines on Verstappen with the frozen experiment 2 candidate inputs (traffic17), freezes them
-on 2024, scores 2025 rounds 1–12 descriptively and stops before the locked
-test for explicit human approval. Tasks run one at a time: if the
-[T13c race replay](docs/handoff/prompts/T13c-race-replay.md) executor is
-already running, finish and merge it first. After N1, a dashboard brief
-adds the networks to the Verstappen tab. Other open options: T14
+N1 is stopped at the D4 gate. Before the test block, the human team
+decides:
+
+1. whether the D8 audit lifts the historical halt;
+2. whether to approve one scoring of the frozen N1 models on 2025 rounds
+   13–24.
+
+If approved, record `reports/single-driver-v2/N1-approval.json` (who, when,
+freeze SHA-256), commit it and run the single command in
+[N1.md](reports/single-driver-v2/N1.md#locked-test-stopped-at-the-gate)
+on this branch's merged code. The
+[N1 brief](docs/handoff/prompts/N1-verstappen-networks.md) still governs
+that step.
+
+After N1, a dashboard brief adds the networks to the Verstappen tab. If
+the [T13c race replay](docs/handoff/prompts/T13c-race-replay.md) executor
+is running, finish and merge it first. Other open options: T14
 reproduction, deployment verification and the U4 approval co-signatures.
-Continue coordinating subsequent tasks until the receiving human hands off.
