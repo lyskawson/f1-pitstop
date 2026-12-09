@@ -190,7 +190,7 @@ def test_exp1_controls_change_the_chart(tmp_path, monkeypatch):
     for key, value in [
         ("exp1_race", RACES[1]),
         ("exp1_driver", "44"),
-        ("exp1_model", "gru"),
+        ("exp1_model", "tcn"),
     ]:
         at.selectbox(key=key).select(value).run()
         assert not at.exception
