@@ -767,8 +767,11 @@ Tasks run one at a time, in this order:
 - Old packs `demo/*.parquet|json`, `demo/v2/`, `demo/n1/` deleted (the reports
   and old exporters keep them reproducible). Outside the allowed list:
   `tests/test_demo.py` lost its one test that ran the app on the old T12b pack.
-- Checks: offline pytest, Ruff lint/format and `git diff --check` passed
-  locally; CI pending on the PR.
+- Checks: offline pytest (457 passed), Ruff lint/format and `git diff --check`
+  passed locally. [PR #60](https://github.com/lyskawson/f1-pitstop/pull/60):
+  the first CI run failed because a test fix was left uncommitted; CI passed on
+  `f00a5a1` ([run](https://github.com/lyskawson/f1-pitstop/actions/runs/48348807051)).
+  Pending: CI on this state update, team review and merge.
 
 ## Next handoff
 
