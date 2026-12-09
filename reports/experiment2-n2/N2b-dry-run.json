@@ -1,0 +1,20 @@
+{
+  "split": "val",
+  "rows": {
+    "all_drivers": 10415,
+    "verstappen": 482
+  },
+  "changes": {
+    "all_drivers": 296,
+    "verstappen": 15
+  },
+  "verstappen_races": 8,
+  "comparisons": 36,
+  "resources": {
+    "elapsed_seconds": 178.46,
+    "peak_rss_mib": 1160.2,
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "processor": "arm64"
+  },
+  "note": "mechanics check only: Stage B trained on these rows, so values mean nothing"
+}

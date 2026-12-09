@@ -235,6 +235,14 @@ Each side at its own threshold: v1 and Stage A at their all-driver validation th
 - 36 fold fits: 2,762 s in total (TCN 2,584 s, GRU 170 s, MLP 8.5 s); peak
   670 MiB. Selection 146.3 s. Final models: under 1 s each.
 
+## Test path dry run
+
+After the freeze, the test scoring code ran once on 2025 rounds 1–12 in a
+temporary folder (`n2b dry-run`), with no approval, no marker and no v1 test
+file ([N2b-dry-run.json](N2b-dry-run.json)): 10,415 all-driver laps, 482
+Verstappen laps in 8 races, 36 comparisons (27 Verstappen U1, 9 all-driver
+AP), 178.5 s. It checks the mechanics only; Stage B trained on these rows.
+
 ## Next
 
 Stop at the test gate (see [N2-test-protocol.md](N2-test-protocol.md)): one
