@@ -1,0 +1,27 @@
+# N1: repair of experiment 2. The v1 (D6) architectures and baselines, refitted on Verstappen rows
+# of the frozen traffic17 inputs. Settings come from the v1 config files; only input_size changes.
+u3_config: configs/v2/u3.yaml
+s3_config: configs/v2/s3-u2.yaml
+protocol: reports/single-driver-v2/N1-protocol.md
+freeze: reports/single-driver-v2/N1-freeze.json
+paths:
+  processed: data/processed/v2/n1
+  runs: runs/v2/n1
+  # Created once, before any test data is read, and never removed.
+  test_marker: runs/v2/n1/test.started.json
+bundle: traffic17
+window: 15
+# Networks are fitted once per seed; deterministic baselines once with their v1 config seed.
+seeds: [42, 43, 44]
+models:
+  mlp: {role: main, config: configs/mlp.yaml}
+  gru: {role: main, config: configs/gru.yaml}
+  tcn: {role: main, config: configs/tcn.yaml}
+  logreg: {role: baseline, config: configs/logreg.yaml}
+  lightgbm: {role: baseline, config: configs/lightgbm.yaml}
+  constant: {role: baseline, config: configs/constant.yaml}
+# Each network seed is compared with each of these baselines.
+comparators: [logreg, lightgbm]
+smoke:
+  model: gru_s42
+  max_epochs: 2

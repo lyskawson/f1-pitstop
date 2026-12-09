@@ -1,0 +1,763 @@
+{
+  "task": "N1",
+  "status": "FROZEN before any 2025 score",
+  "frozen_on": "2026-12-09",
+  "code_commit": "c15d8b3111ac598b4c603d71e7c9e0fcc3d03f7e",
+  "protocol": {
+    "path": "reports/single-driver-v2/N1-protocol.md",
+    "sha256": "53f89c2e7f9d82b9d67bc3de0677201500c3a8ff25eaa07d71286e53da02ed39"
+  },
+  "target": "D2 tyre change on lap t+1, Max Verstappen at Red Bull, cutoff T = Time(t)",
+  "source_hashes": {
+    "configs/v2/n1.yaml": "cdb1675b85b04aa7fc77aa8cb21d1d6f9b36f1a3f1b13bbae9046e549b3f4c9e",
+    "configs/v2/u3.yaml": "e26bec2e4d6bb09485563b898cd82e5a98099294c0d9e1f7f76138a9074020bb",
+    "configs/v2/s3-u2.yaml": "67142ab4bde5a464e3978c782fe4a37fa912956cc3cd57e22230b55a05816342",
+    "reports/single-driver-v2/U2-freeze.json": "814814b37d690d829dc55b5cc0602d08a5e38fb928a2445d201dbd6fc99b4dbc",
+    "configs/mlp.yaml": "edf6d9d17fee1176e479c5545504f97d9636b03bafe3ab8df4db6c953d5ac2cb",
+    "configs/gru.yaml": "933e59fec073409e48686b79a6f6f0fa414533bb91d07a1e27be68870373a2e0",
+    "configs/tcn.yaml": "c7b6b9a019f64b6b29c3491a74cf0154ae0d6f1bbc0241a2ae993d39ccd708e4",
+    "configs/logreg.yaml": "945ced7681a83b2ce4994458a8e229eb54e6cb598ffffa9f42b2fffa25abef5a",
+    "configs/lightgbm.yaml": "c157ebde5c3217f03329081ca670b5eef7fbad14122a902819d92fba0ef8573b",
+    "configs/constant.yaml": "94764b290fda17db2288fc23fa9fe2d052b4fcf8c87daa7fcf9783cb22e76ba9",
+    "src/pitstop/n1.py": "2c555268a23afa7178227009d544e10112cac850f28291752280803ef05404ef",
+    "src/pitstop/u3.py": "9cfdbc41d772f6d1f7075fdfea1f573c6a11f01c32abe38c525cc067a947ddc8",
+    "src/pitstop/u3_metrics.py": "cb787206364fda75729a0eb14689dd2de20991016a8df70119c52c2dab20e677",
+    "src/pitstop/models/rnn.py": "a201b5ee7b1f7ac2dd5c73329904c43e7fd8ece9ad20187b8de5cb6cb51ab937",
+    "src/pitstop/models/tcn.py": "805d98126cc668f8e5924220288ed9a58ce8bacc867dc0d0ae40b2423086317b",
+    "src/pitstop/s3.py": "483da9dffd869d42106d32521b7dabaaec60586b89e85ce336d2d36045342fd2",
+    "src/pitstop/s3_data.py": "a227f3c96fda7e42f01211b6e6621111e949eeafab67aab3568bf1e97b030e51",
+    "src/pitstop/s2.py": "6afb041f0543a1568c770cc98c00bbfbe4fe644d104003b516b6a86e819d627e",
+    "src/pitstop/s2_data.py": "e4f2ca74780865fcdf8130dc22a80be462377c18279e62a082805130bc7bbd94",
+    "src/pitstop/s2_metrics.py": "9d37427eed64d92cc4114addc03c875188e66968c516fb27874dd3fa77fd215e",
+    "src/pitstop/train.py": "e9c2f5e9d91fc95f275166ed5c9a696f97dd204408f2f8fb37f06dca54fc7b65",
+    "src/pitstop/predict.py": "a1316e358a57fae12f5b6cf396e38eab4491ab2b28bb5c7f7568caafc5a3d989",
+    "src/pitstop/models/baselines.py": "d27b3e60843ca51080713dfd7cad7d6090456c3428534be7a404bf8cf1e2a057",
+    "src/pitstop/models/mlp.py": "08d4e3dc084230d88640ba65191588f6dfb5a80a12771e2847c43149589c92e7",
+    "src/pitstop/metrics.py": "8f95ad27c9ff087d024c512e92bedacacbc1f20bcf3938be3d7213f95a13911f",
+    "src/pitstop/splits.py": "84afa57208e6a101e89918d3b22be46e9de2831984e438e4fde063a9355dd1b2",
+    "src/pitstop/labels.py": "42426d7fed3fae3438484df9b3384983886d6d928abb74df49bf7b3e54f2030f",
+    "src/pitstop/features.py": "a85e0953e661a38a8d070b449cc98a40ba37e538712db4fc1c6a71abf1cbcb34",
+    "src/pitstop/contracts.py": "3a8b86566a3a26fa1822c33b45c6271de594d8f6e60c7969798f396fbe5abcf5",
+    "src/pitstop/dataset.py": "769e8df60c49237b706dd6500fe162451db22da38ca6a81e8edebdfd1daf9f85",
+    "src/pitstop/ingest.py": "c406c8247b7b5d7a60f6c361bceb45ca688453de4226dc15a9d1c81408cb401e",
+    "uv.lock": "f5168604c9fc72b587fd83c2360fec5c39cfa8e1a12a653a5f6c12882dcfa9cf"
+  },
+  "inputs": {
+    "processed_dir": "data/processed/v2/n1",
+    "inputs_sha256": "e74d70f8a4229684263ff09d995519b87c28df86fac582de600532ca2afa018b",
+    "payloads": {
+      "samples.parquet": "1ee1302b208c6c6900b1f569192fbbf6e7901163d0c5205fde3e7deccd027f2b",
+      "sequences.npz": "f0fb4046f96a47ae6a1629a028435f74b1969a44d12dd554dc0b0cf0a85ec436",
+      "tabular.npz": "762b5d1464acd0b636ee18e0b9620e8ffc744a2f130f6d5336c52c6c409e13da"
+    },
+    "scaler": {
+      "path": "data/processed/v2/s3/traffic17/preprocess.json",
+      "sha256": "07c7dddc1d181a357e9ef4ab676fcf328c7313ef9e50b53787b7f7c6b0fc1683"
+    },
+    "feature_order": [
+      "tyre_age",
+      "compound_soft",
+      "compound_medium",
+      "compound_hard",
+      "stops_done",
+      "laps_remaining",
+      "mandatory_done",
+      "lap_time_rel",
+      "stint_deg",
+      "position",
+      "gap_ahead",
+      "gap_behind",
+      "sc",
+      "vsc",
+      "rival_pits_2",
+      "position_gain",
+      "nearby_rival_pits_2"
+    ],
+    "window": 15
+  },
+  "models_record": {
+    "path": "runs/v2/n1/frozen/models.json",
+    "sha256": "ed4b9ac607c6e790b2ce5a679f6007bbd041fadb5bf73ed4e852bd660f337be1"
+  },
+  "models": {
+    "mlp_s42": {
+      "role": "main",
+      "model_dir": "runs/v2/n1/frozen/mlp_s42",
+      "threshold": 0.23082534968852997,
+      "threshold_chosen_on": "selection",
+      "config": {
+        "model": "mlp",
+        "seed": 42,
+        "input": "tabular",
+        "architecture": {
+          "input_size": 17,
+          "hidden_sizes": [
+            64,
+            32
+          ],
+          "output_size": 1,
+          "activation": "relu",
+          "dropout": 0.2,
+          "output_bias": "train_log_odds"
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001,
+          "loss": "bce_with_logits",
+          "pos_weight": 1.0,
+          "batch_size": 512,
+          "max_epochs": 50,
+          "patience": 8,
+          "gradient_clip_norm": null,
+          "device": "cpu"
+        },
+        "selection": {
+          "split": "val",
+          "metric": "average_precision"
+        },
+        "threshold": {
+          "split": "val",
+          "metric": "f1",
+          "tie_break": "largest"
+        },
+        "name": "mlp_s42",
+        "bundle": "traffic17"
+      },
+      "files_sha256": {
+        "config.json": "244bbcf8f7664c781e5488a8d113296c186920a1695c081851f6ed4fb7bcbd0d",
+        "history.json": "f06fb95592e0c145c9d7bb14b73aae6b4fa04669bb0dd6c332258c442ef4a3fe",
+        "model.pt": "f19560392c48edf99416ec8873605666309c5f55309b542b0a832837bd3f6bce",
+        "selection.parquet": "38c4e7c2c6d8c15b2be3233466988636bc5189c36d50ccc7840e819e3f2d510d",
+        "threshold.json": "a2471d852c4d31d26be5e2dcbc2ed093e337478e7d722805c5b667bae642dd07"
+      }
+    },
+    "mlp_s43": {
+      "role": "main",
+      "model_dir": "runs/v2/n1/frozen/mlp_s43",
+      "threshold": 0.037770286202430725,
+      "threshold_chosen_on": "selection",
+      "config": {
+        "model": "mlp",
+        "seed": 43,
+        "input": "tabular",
+        "architecture": {
+          "input_size": 17,
+          "hidden_sizes": [
+            64,
+            32
+          ],
+          "output_size": 1,
+          "activation": "relu",
+          "dropout": 0.2,
+          "output_bias": "train_log_odds"
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001,
+          "loss": "bce_with_logits",
+          "pos_weight": 1.0,
+          "batch_size": 512,
+          "max_epochs": 50,
+          "patience": 8,
+          "gradient_clip_norm": null,
+          "device": "cpu"
+        },
+        "selection": {
+          "split": "val",
+          "metric": "average_precision"
+        },
+        "threshold": {
+          "split": "val",
+          "metric": "f1",
+          "tie_break": "largest"
+        },
+        "name": "mlp_s43",
+        "bundle": "traffic17"
+      },
+      "files_sha256": {
+        "config.json": "56b1b84e0cab9f38da081c33a383c93de7b752a7833d487240bea7278561f338",
+        "history.json": "fa12d36df41d8e894ee69c23db965c3bbf07cf7f83ff748a40b65a7e65333316",
+        "model.pt": "0672d45da5bfde89d00a35de97ef2fcd2a3a43c3156764a126c032befe0ef11a",
+        "selection.parquet": "541c6aec32ebccef980963dc55050ae0832cd378b7c2bdf4354516eaf13deee0",
+        "threshold.json": "5fd08cae5a2f5989b0de97f517b78244551ab9093dae1ec3342db04a6de02762"
+      }
+    },
+    "mlp_s44": {
+      "role": "main",
+      "model_dir": "runs/v2/n1/frozen/mlp_s44",
+      "threshold": 0.3024224638938904,
+      "threshold_chosen_on": "selection",
+      "config": {
+        "model": "mlp",
+        "seed": 44,
+        "input": "tabular",
+        "architecture": {
+          "input_size": 17,
+          "hidden_sizes": [
+            64,
+            32
+          ],
+          "output_size": 1,
+          "activation": "relu",
+          "dropout": 0.2,
+          "output_bias": "train_log_odds"
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001,
+          "loss": "bce_with_logits",
+          "pos_weight": 1.0,
+          "batch_size": 512,
+          "max_epochs": 50,
+          "patience": 8,
+          "gradient_clip_norm": null,
+          "device": "cpu"
+        },
+        "selection": {
+          "split": "val",
+          "metric": "average_precision"
+        },
+        "threshold": {
+          "split": "val",
+          "metric": "f1",
+          "tie_break": "largest"
+        },
+        "name": "mlp_s44",
+        "bundle": "traffic17"
+      },
+      "files_sha256": {
+        "config.json": "fa3d01d797c00a5c0bd9c5101542d818d01dc8ef2e658bcf2751a57d2718b993",
+        "history.json": "d4177d4dc42256bd4adb04deb9c041320c036aaedd8cd4f0bef4d12df481bd14",
+        "model.pt": "8374c744bad30f4e5cc6054fdf9560c02bce26adde5e9e89fb3aa399f11bb5d4",
+        "selection.parquet": "5d32f537ca527fe93903681f28b9b566836ccb81b397e45b99999ce77eb7809f",
+        "threshold.json": "87a967d1962e2414f717fa4093d8de4221dad9664ab20e03b8a28bd42ba33f4e"
+      }
+    },
+    "gru_s42": {
+      "role": "main",
+      "model_dir": "runs/v2/n1/frozen/gru_s42",
+      "threshold": 0.18202170729637146,
+      "threshold_chosen_on": "selection",
+      "config": {
+        "model": "gru",
+        "seed": 42,
+        "input": "sequences",
+        "architecture": {
+          "input_size": 18,
+          "window": 15,
+          "cell": "gru",
+          "hidden_size": 64,
+          "num_layers": 2,
+          "dropout": 0.2,
+          "bidirectional": false,
+          "head": "last_step",
+          "output_size": 1,
+          "output_bias": "train_log_odds"
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001,
+          "loss": "bce_with_logits",
+          "pos_weight": 1.0,
+          "batch_size": 256,
+          "max_epochs": 40,
+          "patience": 8,
+          "gradient_clip_norm": 1.0,
+          "device": "cpu"
+        },
+        "selection": {
+          "split": "val",
+          "metric": "average_precision"
+        },
+        "threshold": {
+          "split": "val",
+          "metric": "f1",
+          "tie_break": "largest"
+        },
+        "name": "gru_s42",
+        "bundle": "traffic17"
+      },
+      "files_sha256": {
+        "config.json": "f51444f3c0292b0988c1db4098231c815f99ac8acc49e111e1ee2e87d9fb204c",
+        "history.json": "4af7a0a8128a8e3a43d34faad412d0b29c020387a6df327600f375cc90eb0d2a",
+        "model.pt": "0433b0597d2f8dd8010b70218f8b3975d3206cd5b92acf2b6e3a019281374ec1",
+        "selection.parquet": "9f049bca53a48bdf81ae79401af65220a1c8f353e2b02bca11ebf7f96071fabe",
+        "threshold.json": "67a52ff14822459a1bc1a416b223782da15e725bc228c21e785d5adf3c1c977c"
+      }
+    },
+    "gru_s43": {
+      "role": "main",
+      "model_dir": "runs/v2/n1/frozen/gru_s43",
+      "threshold": 0.15490926802158356,
+      "threshold_chosen_on": "selection",
+      "config": {
+        "model": "gru",
+        "seed": 43,
+        "input": "sequences",
+        "architecture": {
+          "input_size": 18,
+          "window": 15,
+          "cell": "gru",
+          "hidden_size": 64,
+          "num_layers": 2,
+          "dropout": 0.2,
+          "bidirectional": false,
+          "head": "last_step",
+          "output_size": 1,
+          "output_bias": "train_log_odds"
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001,
+          "loss": "bce_with_logits",
+          "pos_weight": 1.0,
+          "batch_size": 256,
+          "max_epochs": 40,
+          "patience": 8,
+          "gradient_clip_norm": 1.0,
+          "device": "cpu"
+        },
+        "selection": {
+          "split": "val",
+          "metric": "average_precision"
+        },
+        "threshold": {
+          "split": "val",
+          "metric": "f1",
+          "tie_break": "largest"
+        },
+        "name": "gru_s43",
+        "bundle": "traffic17"
+      },
+      "files_sha256": {
+        "config.json": "802f3e2561eea89560962c2beeddf067bd2f676db26257441f3ad3cfdb5ed683",
+        "history.json": "8aa78f000570de047507e4def596d7a6280a8db50618d428184438702ae7f3bc",
+        "model.pt": "846ae697ee46a9349b17aafbf538a7e7174f5d5fd842f15bb3816b04ed6d45c4",
+        "selection.parquet": "7e98799ac707ae0c614f8de158e0005d4cb831c69acb5357402cd9ac389ff69f",
+        "threshold.json": "14b252caa283843a325ac1324a2955ca938d0dafd26032f6319255c8e34571b8"
+      }
+    },
+    "gru_s44": {
+      "role": "main",
+      "model_dir": "runs/v2/n1/frozen/gru_s44",
+      "threshold": 0.21594484150409698,
+      "threshold_chosen_on": "selection",
+      "config": {
+        "model": "gru",
+        "seed": 44,
+        "input": "sequences",
+        "architecture": {
+          "input_size": 18,
+          "window": 15,
+          "cell": "gru",
+          "hidden_size": 64,
+          "num_layers": 2,
+          "dropout": 0.2,
+          "bidirectional": false,
+          "head": "last_step",
+          "output_size": 1,
+          "output_bias": "train_log_odds"
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001,
+          "loss": "bce_with_logits",
+          "pos_weight": 1.0,
+          "batch_size": 256,
+          "max_epochs": 40,
+          "patience": 8,
+          "gradient_clip_norm": 1.0,
+          "device": "cpu"
+        },
+        "selection": {
+          "split": "val",
+          "metric": "average_precision"
+        },
+        "threshold": {
+          "split": "val",
+          "metric": "f1",
+          "tie_break": "largest"
+        },
+        "name": "gru_s44",
+        "bundle": "traffic17"
+      },
+      "files_sha256": {
+        "config.json": "fd8eea1fcd8fef16b9d2ad8db702db15d11758ab3cfd324a37ce90b3834737a7",
+        "history.json": "a5e3f418356b72165ec28594b7b6490b53d6e4254a147b3538abf4ca8893550e",
+        "model.pt": "6b7f365e3ef7c37d5f04ee0e2c6ee05ffde751df1f9eab21fb5cf95a72fee6d7",
+        "selection.parquet": "dec6112af56ba9f24d88deb0c377977fc92b27fb7d0c28f4856033781d2d51cd",
+        "threshold.json": "e4f045e8fec2c0ba085f0ae2b06fc6d0e4cbafecee297d5c991744e545bbd864"
+      }
+    },
+    "tcn_s42": {
+      "role": "main",
+      "model_dir": "runs/v2/n1/frozen/tcn_s42",
+      "threshold": 0.380184143781662,
+      "threshold_chosen_on": "selection",
+      "config": {
+        "model": "tcn",
+        "seed": 42,
+        "input": "sequences",
+        "architecture": {
+          "input_size": 18,
+          "window": 15,
+          "blocks": 3,
+          "convolutions_per_block": 2,
+          "channels": 32,
+          "kernel_size": 3,
+          "dilations": [
+            1,
+            2,
+            4
+          ],
+          "causal": true,
+          "residual": true,
+          "dropout": 0.1,
+          "head": "last_step",
+          "output_size": 1,
+          "output_bias": "train_log_odds"
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.002,
+          "weight_decay": 0.0001,
+          "loss": "bce_with_logits",
+          "pos_weight": 1.0,
+          "batch_size": 256,
+          "max_epochs": 40,
+          "patience": 8,
+          "gradient_clip_norm": null,
+          "device": "cpu"
+        },
+        "selection": {
+          "split": "val",
+          "metric": "average_precision"
+        },
+        "threshold": {
+          "split": "val",
+          "metric": "f1",
+          "tie_break": "largest"
+        },
+        "name": "tcn_s42",
+        "bundle": "traffic17"
+      },
+      "files_sha256": {
+        "config.json": "55bb9b3aa9fafa44a10a90e76542cdd01b88c7f869f59058754ab1b22371c6ad",
+        "history.json": "6ee7a49fc76ff8178debbc2f31548f33e288219252a823dbfec6a7acbb106e74",
+        "model.pt": "03ea3e1b131b7909bbe0cac8674a5a1e0eb6dcdcd7bc0924e76ef93a988f955b",
+        "selection.parquet": "af546b2fec5783c2cada60a14613db7be199926fde965f356544c7b722596cfc",
+        "threshold.json": "f38edd3a403761c0456bea745ac8c82f5b01767caf5b8ebdb281ef25e348cd9c"
+      }
+    },
+    "tcn_s43": {
+      "role": "main",
+      "model_dir": "runs/v2/n1/frozen/tcn_s43",
+      "threshold": 0.30831414461135864,
+      "threshold_chosen_on": "selection",
+      "config": {
+        "model": "tcn",
+        "seed": 43,
+        "input": "sequences",
+        "architecture": {
+          "input_size": 18,
+          "window": 15,
+          "blocks": 3,
+          "convolutions_per_block": 2,
+          "channels": 32,
+          "kernel_size": 3,
+          "dilations": [
+            1,
+            2,
+            4
+          ],
+          "causal": true,
+          "residual": true,
+          "dropout": 0.1,
+          "head": "last_step",
+          "output_size": 1,
+          "output_bias": "train_log_odds"
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.002,
+          "weight_decay": 0.0001,
+          "loss": "bce_with_logits",
+          "pos_weight": 1.0,
+          "batch_size": 256,
+          "max_epochs": 40,
+          "patience": 8,
+          "gradient_clip_norm": null,
+          "device": "cpu"
+        },
+        "selection": {
+          "split": "val",
+          "metric": "average_precision"
+        },
+        "threshold": {
+          "split": "val",
+          "metric": "f1",
+          "tie_break": "largest"
+        },
+        "name": "tcn_s43",
+        "bundle": "traffic17"
+      },
+      "files_sha256": {
+        "config.json": "40377c2b17116412d502ededfe042b4af1fcd6aa2bd1f4c95defcc975bf8b357",
+        "history.json": "2173527b94950f2354a13c1b9c81f4586059582114de5c4c85d4ec30aad0d639",
+        "model.pt": "256a38607e74b0f390cdf16bd0c6e85400bdf4de4462d1a376723f3f668acafa",
+        "selection.parquet": "f9e169cca1ce4f3d55747c207d56d1988620488a001ff30c58c2c51cce585539",
+        "threshold.json": "4e8a84ec4aff396a32a698fa029a5e7c4442aa9fc8c568c5accdf87da4adb13f"
+      }
+    },
+    "tcn_s44": {
+      "role": "main",
+      "model_dir": "runs/v2/n1/frozen/tcn_s44",
+      "threshold": 0.2775895595550537,
+      "threshold_chosen_on": "selection",
+      "config": {
+        "model": "tcn",
+        "seed": 44,
+        "input": "sequences",
+        "architecture": {
+          "input_size": 18,
+          "window": 15,
+          "blocks": 3,
+          "convolutions_per_block": 2,
+          "channels": 32,
+          "kernel_size": 3,
+          "dilations": [
+            1,
+            2,
+            4
+          ],
+          "causal": true,
+          "residual": true,
+          "dropout": 0.1,
+          "head": "last_step",
+          "output_size": 1,
+          "output_bias": "train_log_odds"
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.002,
+          "weight_decay": 0.0001,
+          "loss": "bce_with_logits",
+          "pos_weight": 1.0,
+          "batch_size": 256,
+          "max_epochs": 40,
+          "patience": 8,
+          "gradient_clip_norm": null,
+          "device": "cpu"
+        },
+        "selection": {
+          "split": "val",
+          "metric": "average_precision"
+        },
+        "threshold": {
+          "split": "val",
+          "metric": "f1",
+          "tie_break": "largest"
+        },
+        "name": "tcn_s44",
+        "bundle": "traffic17"
+      },
+      "files_sha256": {
+        "config.json": "22b7fe2cbcd960c832804a5f8d022f74c52055a963a237ffb76b701f92ca80b7",
+        "history.json": "7a44bbc2b7c1b336392a2569f442296ef8de072d89043b6d42926842c083e922",
+        "model.pt": "334ea52c5c4243d9e4010c8935aaae4ded10e7694298546cf1d245f25faf9233",
+        "selection.parquet": "88d9d84d028f8ee22a65c7246da64c06d19df8f96754f900789a141b595cc602",
+        "threshold.json": "c2c272346e4a42ffe7dd81421ae40bfdb5ed7d450638bbbe3494943cf512f42b"
+      }
+    },
+    "logreg": {
+      "role": "baseline",
+      "model_dir": "runs/v2/n1/frozen/logreg",
+      "threshold": 0.26827672123908997,
+      "threshold_chosen_on": "selection",
+      "config": {
+        "model": "logreg",
+        "seed": 42,
+        "input": "tabular",
+        "parameters": {
+          "C": 1.0,
+          "penalty": "l2",
+          "solver": "lbfgs",
+          "max_iter": 1000,
+          "fit_intercept": true,
+          "class_weight": null
+        },
+        "selection": {
+          "split": "val",
+          "metric": "average_precision"
+        },
+        "threshold": {
+          "split": "val",
+          "metric": "f1",
+          "tie_break": "largest"
+        },
+        "name": "logreg",
+        "bundle": "traffic17"
+      },
+      "files_sha256": {
+        "config.json": "bbcf3530cd7631d27d166a1146c7eb540f5d48c8f0fe0bf96ba4d5c33c82afcf",
+        "history.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "model.pkl": "2f31e4ea038d9a1a89998197ba0181770a9d8744d19c29e8ce2804fa626cf4ab",
+        "selection.parquet": "9c8fb2bbd5edbc0c72122677174a06a6f5b1e140101bca841554b4b9c2015113",
+        "threshold.json": "a44ad6c7d94e0d52f827bc75c2090c566607dead95788b4f3c8980835fa5ad35"
+      }
+    },
+    "lightgbm": {
+      "role": "baseline",
+      "model_dir": "runs/v2/n1/frozen/lightgbm",
+      "threshold": 0.17026306100395408,
+      "threshold_chosen_on": "selection",
+      "config": {
+        "model": "lightgbm",
+        "seed": 42,
+        "input": "tabular",
+        "parameters": {
+          "objective": "binary",
+          "num_leaves": 31,
+          "learning_rate": 0.05,
+          "n_estimators": 2000,
+          "min_child_samples": 50,
+          "subsample": 0.8,
+          "subsample_freq": 1,
+          "colsample_bytree": 0.8,
+          "class_weight": null,
+          "n_jobs": 1,
+          "verbosity": -1
+        },
+        "early_stopping": {
+          "rounds": 100,
+          "split": "val",
+          "metric": "average_precision"
+        },
+        "selection": {
+          "split": "val",
+          "metric": "average_precision"
+        },
+        "threshold": {
+          "split": "val",
+          "metric": "f1",
+          "tie_break": "largest"
+        },
+        "name": "lightgbm",
+        "bundle": "traffic17"
+      },
+      "files_sha256": {
+        "config.json": "1a73274b0adca5481b299a5c9d23d295f202add8e0b5ce4259798f2b37e49a09",
+        "history.json": "718b92df1318efa79a628286686be22df70441deeec9333f51da1f9cd6986f5f",
+        "model.txt": "91348e5b70c0142383a9d1f20a0a1d34e990c6d2bb9815cbffb9634a074c2527",
+        "selection.parquet": "614eb456621b3d00e8b334ec1746f486ce22cdfd3f1c0bff3188d8bff1b72d3d",
+        "threshold.json": "2e36cb1c30232e474bc0f2b2127f5a1a0e895268694f88d979cb30cf9ad9119b"
+      }
+    },
+    "constant": {
+      "role": "baseline",
+      "model_dir": "runs/v2/n1/frozen/constant",
+      "threshold": 0.03203416978109984,
+      "threshold_chosen_on": "selection",
+      "config": {
+        "model": "constant",
+        "seed": 42,
+        "input": "tabular",
+        "parameters": {
+          "strategy": "train_prevalence"
+        },
+        "selection": {
+          "split": "val",
+          "metric": "average_precision"
+        },
+        "threshold": {
+          "split": "val",
+          "metric": "f1",
+          "tie_break": "largest"
+        },
+        "name": "constant",
+        "bundle": "traffic17"
+      },
+      "files_sha256": {
+        "config.json": "0b20ad7760b5e3ce578273b860a8fb4018ccba1be1ef99c0702095be22fa6db4",
+        "history.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "model.json": "3b31aacb51d68d037ad55f66cf026635aca32e2a9b95d82855c5c187c1f5805f",
+        "selection.parquet": "d6f1ff41243c53175021145839038ba1b7afc867a12ac0d963d9db97f9d748c3",
+        "threshold.json": "a623d4443b38e4581fe4dc36aff39f7274e075cfea889a3f6b7f386abb5fca76"
+      }
+    }
+  },
+  "comparisons": [
+    "mlp_s42 minus logreg",
+    "mlp_s42 minus lightgbm",
+    "mlp_s43 minus logreg",
+    "mlp_s43 minus lightgbm",
+    "mlp_s44 minus logreg",
+    "mlp_s44 minus lightgbm",
+    "gru_s42 minus logreg",
+    "gru_s42 minus lightgbm",
+    "gru_s43 minus logreg",
+    "gru_s43 minus lightgbm",
+    "gru_s44 minus logreg",
+    "gru_s44 minus lightgbm",
+    "tcn_s42 minus logreg",
+    "tcn_s42 minus lightgbm",
+    "tcn_s43 minus logreg",
+    "tcn_s43 minus lightgbm",
+    "tcn_s44 minus logreg",
+    "tcn_s44 minus lightgbm"
+  ],
+  "primary_measure": {
+    "name": "timely rate",
+    "definition": "timely matches (offset -1 or 0 in the S2 one-to-one episode matching) / labelled changes, pooled over the races of a draw, at each model's frozen threshold",
+    "false_alarm_limit_per_eligible_race": 0.5,
+    "false_alarm_limit_applies_to": "candidate"
+  },
+  "interval": {
+    "level": 0.975,
+    "method": "percentile"
+  },
+  "bootstrap": {
+    "unit": "race",
+    "paired": true,
+    "draws": 1000,
+    "seed": 42,
+    "zero_change_draws": "omitted and counted (omit_per_metric)"
+  },
+  "seed_rule": "each seed is a candidate with its own stopping epoch and threshold; outcomes are reported as counts over seeds, seed means are descriptive only",
+  "multiplicity": "97.5% intervals as in U1; not family-wise corrected for these comparisons",
+  "historical_block": [
+    "2025_02_R",
+    "2025_03_R",
+    "2025_04_R",
+    "2025_05_R",
+    "2025_07_R",
+    "2025_08_R",
+    "2025_09_R",
+    "2025_10_R"
+  ],
+  "test_block": {
+    "source": "manifests/splits.json",
+    "source_sha256": "05efbae6fd27b2aad08daa7da4ac70bc55f502556e91e1b2bd574e1afbeab6a6",
+    "split": "test",
+    "races": [
+      "2025_13_R",
+      "2025_14_R",
+      "2025_15_R",
+      "2025_16_R",
+      "2025_17_R",
+      "2025_18_R",
+      "2025_19_R",
+      "2025_20_R",
+      "2025_21_R",
+      "2025_22_R",
+      "2025_23_R",
+      "2025_24_R"
+    ]
+  }
+}
