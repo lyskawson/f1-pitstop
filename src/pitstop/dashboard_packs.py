@@ -433,10 +433,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pack", choices=("exp1", "exp2", "both"))
     args = parser.parse_args()
+    # One clean-tree check for both packs, before either is written into demo/.
+    commit = code_commit("demo")
     if args.pack in ("exp1", "both"):
-        print(json.dumps(export_exp1()["payload_sha256"], indent=2))
+        print(json.dumps(export_exp1(commit=commit)["payload_sha256"], indent=2))
     if args.pack in ("exp2", "both"):
-        print(json.dumps(export_exp2()["payload_sha256"], indent=2))
+        print(json.dumps(export_exp2(commit=commit)["payload_sha256"], indent=2))
 
 
 if __name__ == "__main__":
