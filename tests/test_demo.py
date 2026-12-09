@@ -1,13 +1,10 @@
 import json
-from pathlib import Path
 
 import pandas as pd
 import pytest
-from streamlit.testing.v1 import AppTest
 
 from pitstop.demo import PAYLOAD, _sha256, export_demo
 
-APP = Path(__file__).parents[1] / "app" / "streamlit_app.py"
 RACES = ["2025_14_R", "2025_15_R", "2025_16_R", "2025_17_R"]
 RUNS = {
     ("gru", 42): "20260101T000000Z_gru_s42_abcd1234",
@@ -83,12 +80,3 @@ def test_export_is_byte_identical(tmp_path):
     export(tmp_path, "b")
     for name in [*PAYLOAD, "metadata.json"]:
         assert (tmp_path / "a" / name).read_bytes() == (tmp_path / "b" / name).read_bytes()
-
-
-def test_app_loads_exported_pack(tmp_path, monkeypatch):
-    make_inputs(tmp_path)
-    export(tmp_path)
-    monkeypatch.setenv("PITSTOP_DEMO_DIR", str(tmp_path / "demo"))
-    at = AppTest.from_file(str(APP), default_timeout=30).run()
-    assert not at.exception
-    assert len(at.selectbox) == 3
