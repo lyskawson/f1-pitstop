@@ -805,14 +805,19 @@ Tasks run one at a time, in this order:
   expected here and is not a D8 stop for this task.
 - Frozen: [R1-freeze.json](reports/paper-replication/R1-freeze.json), SHA-256
   `90d2cdac5177abdb27a43ad86af60b217c8aa64d117d892a8e2e99b36e949ad3`, code commit
-  `3169925` (pre-gate fits from `cdbd2a8` for R1-R3 and `46f6642` for R1L/R3L; the freeze
+  `6aebaa4` (pre-gate fits from `cdbd2a8` for R1-R3 and `46f6642` for R1L/R3L; the freeze
   checks every fit config against the current config). A first freeze bound the old config
   path and was dropped before any test read. `r1 freeze-check`, `n2a freeze-check` and
   `n2b freeze-check` pass. Dry run on 2025 rounds 1-12 passed
   ([R1-dry-run.json](reports/paper-replication/R1-dry-run.json)); no marker
   `runs/r1/test.started.json` and no `runs/r1/test/` exist.
 - Checks: offline pytest 475 passed (`OMP_NUM_THREADS=1`), Ruff lint and format, `git diff
-  --check` passed locally. CI: pending on the PR.
+  --check` passed locally; a full-result write of the scoring code on 2025 rounds 1-12 passed
+  (scratch, not tracked). [PR #61](https://github.com/lyskawson/f1-pitstop/pull/61) (draft):
+  CI passed on `9cfcf46` ([run](https://github.com/lyskawson/f1-pitstop/actions/runs/48360491019)).
+- Local archive of the frozen fits (not yet a release): `~/f1-pitstop-releases/runs-r1-pregate.tar.gz`,
+  SHA-256 `608a853dcc44dbf86202607e189ec747b35e74bd03d9556e4ee9ae19f8d74712` (on the
+  executor's machine; the final `runs-r1` release follows the test).
 - Next (only after a human writes the approval): commit
   `reports/paper-replication/R1-approval.json` with `block: test`, the human reference and
   `r1_freeze_sha256`; run `uv run python -m pitstop.r1 fit-r4 --seed S --approval
