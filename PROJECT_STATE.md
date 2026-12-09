@@ -30,7 +30,8 @@ this file in each task PR before returning control or handing off work.
   is out of scope. The experiment comes first, then the dashboard (D1),
   and the race replay last.
 - On 2026-12-09, after the N2 test, arkregiel approved the optional
-  replication of the Sasikumar et al. (2025) protocol on 2022–2024 data
+  replication of the Sasikumar et al. (2025) protocol on our split
+  (train 2022–2024, test 2025 rounds 13–24 after a gate)
   ([R1](docs/handoff/prompts/R1-paper-protocol-replication.md)), and asked
   that the shared report's bibliography cite that paper and drop the links
   to this repository's own files.
@@ -749,7 +750,8 @@ Tasks run one at a time, in this order:
    with three tabs (Start, Eksperyment 1, Eksperyment 2), per-tab controls,
    seed control, tyre-degradation panel, all 11 test races.
 4. [R1](docs/handoff/prompts/R1-paper-protocol-replication.md): the paper's
-   protocol replicated step by step on 2022–2024 data (no 2025 rows).
+   protocol replicated step by step on our split, tested once on 2025
+   rounds 13–24 after approval.
 5. Shared report update: experiment 2 story (U4, N1, N2), D13 reasons
    including why cross-validation is used in experiment 2 and not in
    experiment 1, the fold design and its limits, the test-reuse caveat, and

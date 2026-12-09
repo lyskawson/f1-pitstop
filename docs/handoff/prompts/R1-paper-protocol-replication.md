@@ -15,7 +15,12 @@ The paper reports per-lap F1 0.81 and AUC-PR 0.88 for a Bi-LSTM. Our
 networks reach test AP about 0.11 and lap F1 about 0.19 (experiment 1). Is
 the gap caused by the evaluation protocol rather than by weaker networks?
 Add the paper's protocol elements one at a time on our data and measure
-each step. This is a protocol study, not a new candidate model.
+each step, on our split: the paper used 2020–2024 and tested on late 2024;
+we shift the window by one season and test on 2025 rounds 13–24, so the
+study also shows how the paper's protocol holds up in the following season
+(arkregiel, 2026-12-09). It does not replicate the paper 1:1. This is a
+protocol study, not a new candidate model: nothing here changes experiment
+1 or 2.
 
 ## What the paper does (as we read it)
 
@@ -37,22 +42,28 @@ each step. This is a protocol study, not a new candidate model.
 
 ## Data block
 
-Only 2022–2024 rows of `data/processed/v1` (v1 rows, eligibility, inputs and
-windows). Never read 2025 rows: drop them right after loading, as N2a does.
-- Test: the last eight eligible races of 2024 (as in the paper).
-- Validation for R0 and R1: the eight eligible races before them.
-- Train: all earlier eligible races.
+The v1 split of `manifests/splits.json` and the v1 rows, eligibility,
+inputs and windows of `data/processed/v1`:
+- Train: 2022–2024. Validation (R0, R1): 2025 rounds 1–12.
+- Test: 2025 rounds 13–24 (11 eligible races), read only after the gate
+  below.
 
 ## Arms (each adds one element to the previous)
 
 | Arm | Target | Training and validation | Model | Test rows |
 | --- | --- | --- | --- | --- |
-| R0 | ours, lap t+1 | v1: chronological validation, no SMOTE, no class weights | GRU, v1 final config, W = 15 | last 8 races of 2024 |
+| R0 | ours, lap t+1 | v1: chronological validation, no SMOTE, no class weights | GRU, v1 final config, W = 15 | 2025 r13–24 |
 | R1 | paper, in-lap t | as R0 | as R0 | as R0 |
 | R2 | paper | stratified random 20% validation windows from train races, SMOTE 1.0 on training windows, class weights 1:3, threshold from validation PR curve | as R0 | as R0 |
 | R3 | paper | as R2 | paper Bi-LSTM, W = 10, paper optimizer settings | as R0 |
-| R4 | paper | as R3, but SMOTE and a stratified random 80/20 split are applied to all windows of the block, so test windows come from the same races as training windows | as R3 | random 20% |
+| R4 | paper | as R3, but SMOTE and a stratified random 80/20 split are applied to all windows of 2022–2025, so test windows come from the same races as training windows | as R3 | random 20% |
 
+- R0 is not refitted: it is experiment 1's frozen GRU (seeds 42–44,
+  `reports/test-v1-freeze.json`) scored from its saved test predictions
+  and frozen thresholds, after the hash and AP-reproduction checks of
+  `n1_v1.v1_runs`. Its numbers must equal `reports/test-v1.md`.
+- R2 and R3 draw their random validation windows from the 2022–2024 races
+  only.
 - Paper target: for each (race, driver) the row of lap t is positive when
   our label of lap t−1 is positive (lap t is the in-lap). Rows without a
   lap t−1 row are dropped. Inputs stay the v1 inputs of lap t (they include
@@ -66,15 +77,29 @@ windows). Never read 2025 rows: drop them right after loading, as N2a does.
 - Bi-LSTM: a new small `nn.Module` in the new module. Do not edit
   `models/rnn.py` or any other frozen file. Recurrent dropout may be
   replaced by dropout between layers (PyTorch has none); say so.
-- Seeds 42, 43, 44 for every arm: 15 fits. If one fit runs longer than 45
+- Seeds 42, 43, 44 for R1–R4: 12 fits. If one fit runs longer than 45
   minutes on CPU, stop and report the timing before continuing.
+
+## Test gate
+
+Fit R1–R3 and choose their thresholds without any 2025 round 13–24 row.
+Write `reports/paper-replication/R1-freeze.json` (config, code, model and
+threshold hashes) and commit it, then stop and ask a human for approval
+of one scoring. Record the approval in
+`reports/paper-replication/R1-approval.json` bound to the freeze hash, then
+fit R4 and score all arms once; a single-use marker refuses a second run.
+R4 trains on test-race windows by design; it is scored only after the
+approval.
 
 ## Metrics and report
 
 - For every arm and seed on its test rows: precision, recall and F1 at the
   arm's threshold, ROC-AUC, AUC-PR (as in the paper) and AP (ours). Race
   bootstrap 95% intervals (B = 1000, seed 42) for R0–R3; row bootstrap for
-  R4 and say why. Seed means.
+  R4 and say why. Seed means. Also report R1–R3 on validation (2025
+  rounds 1–12 for R1; the random validation windows for R2–R3) next to
+  test, to show how much of the validation level survives in the later
+  races.
 - A step table: change of seed-mean F1 and AUC-PR from each arm to the
   next, so the effect of each element is visible.
 - D8: values above 0.6 are expected in some arms. Here they do not stop the
@@ -87,8 +112,9 @@ windows). Never read 2025 rows: drop them right after loading, as N2a does.
 ## Acceptance
 
 - Unit tests: paper-target shift, SMOTE (count, values between neighbours,
-  no test rows used in R0–R3), the split builder (no 2025 rows; R0–R3 test
-  races disjoint from training races), Bi-LSTM output shape.
+  no test rows used in R1–R3), the split builder (R1–R3 never see 2025
+  rounds 13–24 before the gate; R4 only after it), the marker, Bi-LSTM
+  output shape.
 - Offline pytest (`OMP_NUM_THREADS=1` on macOS), Ruff lint and format,
   `git diff --check`; `n2a freeze-check` and `n2b freeze-check` still pass.
 - Runs under `runs/r1/` (not committed); a release archive with a
