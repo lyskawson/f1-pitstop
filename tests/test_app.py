@@ -69,7 +69,7 @@ def test_default_run(tmp_path, monkeypatch):
     ]
     assert len(at.selectbox) == 3
     assert len(at.get("vega_lite_chart")) == 3
-    assert len(at.tabs[3].info) == 1  # no demo/v2 in this pack
+    assert len(at.tabs[3].info) == 2  # no demo/n1 and no demo/v2 in this pack
     assert len(at.dataframe) == 1
 
 
@@ -155,8 +155,8 @@ V2_MODELS = ["traffic_logreg", "focal_logreg", "all_driver_logreg", "constant"]
 V2_RACES = ["2025_14_R", "2025_23_R"]
 
 
-def make_v2_pack(path):
-    """Synthetic demo/v2 pack: one stop per race on target lap 6."""
+def make_v2_pack(path, models=V2_MODELS):
+    """Synthetic demo/v2 or demo/n1 pack: one stop per race on target lap 6."""
     path.mkdir()
     laps = pd.DataFrame([(r, "1", lap) for r in V2_RACES for lap in range(1, 11)])
     laps.columns = ["race_id", "driver_number", "lap_number"]
@@ -166,13 +166,13 @@ def make_v2_pack(path):
     laps["vsc"] = False
     laps["special_tyre_rule"] = laps.race_id == "2025_23_R"
     laps["score"] = laps.lap_number / 10
-    preds = pd.concat([laps.assign(model=m) for m in V2_MODELS], ignore_index=True)
+    preds = pd.concat([laps.assign(model=m) for m in models], ignore_index=True)
     preds.to_parquet(path / "predictions.parquet")
     episodes = pd.DataFrame(
         [
-            ("traffic_logreg", "2025_14_R", 4, 5, 6, -1, "timely", 0.5),
-            ("traffic_logreg", "2025_14_R", 7, 8, None, None, "false_alarm", 0.8),
-            ("focal_logreg", "2025_14_R", None, None, 6, None, "missed", None),
+            (models[0], "2025_14_R", 4, 5, 6, -1, "timely", 0.5),
+            (models[0], "2025_14_R", 7, 8, None, None, "false_alarm", 0.8),
+            (models[1], "2025_14_R", None, None, 6, None, "missed", None),
         ],
         columns=[
             "model",
@@ -188,8 +188,9 @@ def make_v2_pack(path):
     for column in ("alert_lap", "forecast_lap", "stop_lap", "offset"):
         episodes[column] = episodes[column].astype("Int64")
     episodes.to_parquet(path / "episodes.parquet")
-    (path / "thresholds.json").write_text(json.dumps({m: 0.4 for m in V2_MODELS}))
+    (path / "thresholds.json").write_text(json.dumps({m: 0.4 for m in models}))
     timing = {"stops": 1, "detected": 1, "timely": 1, "late": 0, "false_alarms": 1}
+    timing |= {"early": 1, "missed": 0}
     record = {
         "threshold": 0.4,
         "timely_rate": 0.5,
@@ -207,7 +208,7 @@ def make_v2_pack(path):
     }
     metrics = {
         "eligibility": {"eligible_races": V2_RACES, "scored_laps": 20, "labelled_changes": 2},
-        "models": {m: record for m in V2_MODELS},
+        "models": {m: record for m in models},
         "comparisons": {
             "traffic_logreg minus focal_logreg": comparison,
             "traffic_logreg minus all_driver_logreg": comparison,
@@ -226,7 +227,7 @@ def run_v2(tmp_path, monkeypatch):
 
 def test_v2_tab_renders(tmp_path, monkeypatch):
     at = run_v2(tmp_path, monkeypatch)
-    tab = at.tabs[3]
+    tab = at.expander[0]
     assert not at.exception
     assert len(tab.get("vega_lite_chart")) == 1
     assert at.multiselect(key="v2_models").value == ["traffic_logreg", "focal_logreg"]
@@ -238,19 +239,19 @@ def test_v2_tab_renders(tmp_path, monkeypatch):
 
 def test_v2_switch_race_and_models(tmp_path, monkeypatch):
     at = run_v2(tmp_path, monkeypatch)
-    before = at.tabs[3].get("vega_lite_chart")[0].proto.spec
+    before = at.expander[0].get("vega_lite_chart")[0].proto.spec
     at.selectbox(key="v2_race").select("2025_23_R").run()
     assert not at.exception
-    assert len(at.tabs[3].warning) == 1  # Qatar: special tyre rule race
+    assert len(at.expander[0].warning) == 1  # Qatar: special tyre rule race
     at.multiselect(key="v2_models").select("constant").run()
     assert not at.exception
-    assert len(at.tabs[3].dataframe[0].value) == 3
-    assert at.tabs[3].get("vega_lite_chart")[0].proto.spec != before
+    assert len(at.expander[0].dataframe[0].value) == 3
+    assert at.expander[0].get("vega_lite_chart")[0].proto.spec != before
     at.multiselect(key="v2_models").set_value([]).run()
     assert not at.exception
-    assert len(at.tabs[3].info) == 1
-    assert len(at.tabs[3].warning) == 1  # the race flag does not depend on the models
-    assert len(at.tabs[3].get("vega_lite_chart")) == 0
+    assert len(at.expander[0].info) == 1
+    assert len(at.expander[0].warning) == 1  # the race flag does not depend on the models
+    assert len(at.expander[0].get("vega_lite_chart")) == 0
 
 
 def test_v2_inconsistent_pack_only_affects_its_tab(tmp_path, monkeypatch):
@@ -259,7 +260,7 @@ def test_v2_inconsistent_pack_only_affects_its_tab(tmp_path, monkeypatch):
     (tmp_path / "v2" / "thresholds.json").write_text(json.dumps({"constant": 0.1}))
     at = run_app(monkeypatch, tmp_path)
     assert not at.exception
-    assert len(at.tabs[3].error) == 1
+    assert len(at.expander[0].error) == 1
     assert len(at.tabs[0].get("vega_lite_chart")) == 1
     assert len(at.tabs[2].dataframe) == 1
 
@@ -270,5 +271,37 @@ def test_v2_missing_file_shows_info(tmp_path, monkeypatch):
     (tmp_path / "v2" / "episodes.parquet").unlink()
     at = run_app(monkeypatch, tmp_path)
     assert not at.exception
-    assert len(at.tabs[3].info) == 1
+    assert len(at.expander[0].info) == 1
     assert len(at.tabs[1].get("vega_lite_chart")) == 1
+
+
+N1_MODELS = [f"{n}_s{s}" for n in ("mlp", "gru", "tcn") for s in (42, 43, 44)]
+
+
+def run_n1(tmp_path, monkeypatch):
+    make_pack(tmp_path)
+    make_v2_pack(tmp_path / "n1", N1_MODELS)
+    return run_app(monkeypatch, tmp_path)
+
+
+def test_n1_view_renders_one_network(tmp_path, monkeypatch):
+    at = run_n1(tmp_path, monkeypatch)
+    assert not at.exception
+    assert at.radio(key="n1_network").value == "mlp"
+    assert at.radio(key="n1_seed").value == 42
+    summary = at.tabs[3].dataframe[1].value
+    assert len(summary) == 9
+    assert list(summary.network.unique()) == ["MLP", "GRU", "TCN"]
+    assert len(at.expander[0].info) == 1  # no demo/v2: only the old section says so
+
+
+def test_n1_switch_race_network_and_seed(tmp_path, monkeypatch):
+    at = run_n1(tmp_path, monkeypatch)
+    before = at.tabs[3].get("vega_lite_chart")[0].proto.spec
+    at.radio(key="n1_network").set_value("tcn").run()
+    at.radio(key="n1_seed").set_value(44).run()
+    assert not at.exception
+    assert at.tabs[3].get("vega_lite_chart")[0].proto.spec != before
+    at.selectbox(key="n1_race").select("2025_23_R").run()
+    assert not at.exception
+    assert len(at.tabs[3].warning) == 1  # special tyre rule race

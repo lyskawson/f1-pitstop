@@ -480,3 +480,27 @@ release members. It writes:
 A second export is byte-identical. The app's fourth tab, "Verstappen (exp. 2)",
 reads `demo/v2/` (below `PITSTOP_DEMO_DIR`) and computes no metric. A missing or
 inconsistent v2 pack shows a message in that tab only.
+
+## Experiment 2 networks view and the N1 pack
+
+`demo/n1/` is a small committed pack (about 100 KB) copied from the single
+approved N1 test run on 2025 rounds 13–24: the nine networks (MLP, GRU, TCN ×
+seeds 42–44). Export it from a clean committed revision after restoring
+`runs/v2/n1/test/` from release `runs-v2-n1-test`:
+
+```sh
+uv run --offline --no-sync python -m pitstop.demo_n1
+```
+
+It uses the `demo/v2` layout and checks: `runs/v2/n1/test/result.json` equals
+`reports/single-driver-v2/N1-test.json`, the run was made under
+`N1-freeze.json`, the predictions match the test eligibility, the episode
+totals equal the N1 alert timing exactly and the thresholds equal the freeze.
+`metrics.json` carries no comparisons; the network-versus-baseline and
+N1-versus-v1 comparisons are in `reports/single-driver-v2/N1.md`.
+
+The "Verstappen (exp. 2)" tab now shows the networks: pick a race, a network
+and a seed to see the score per lap, the frozen threshold, real tyre changes,
+SC/VSC laps and each alarm's class, then the per-race counts and a table over
+all test races. The earlier logistic-only U4 view stays below it in a
+collapsed section, reading `demo/v2/`.

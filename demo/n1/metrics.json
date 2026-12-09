@@ -1,0 +1,1269 @@
+{
+  "block": "test",
+  "comparisons": {},
+  "eligibility": {
+    "eligible_races": [
+      "2025_14_R",
+      "2025_15_R",
+      "2025_16_R",
+      "2025_17_R",
+      "2025_18_R",
+      "2025_19_R",
+      "2025_20_R",
+      "2025_21_R",
+      "2025_22_R",
+      "2025_23_R",
+      "2025_24_R"
+    ],
+    "grid_entries": 12,
+    "grid_entries_without_scored_laps": {
+      "2025_13_R": [
+        "wet"
+      ]
+    },
+    "labelled_changes": 16,
+    "scored_laps": 660,
+    "special_tyre_rule_races": [
+      "2025_23_R"
+    ]
+  },
+  "leakage_audit": {
+    "required": false,
+    "triggers": []
+  },
+  "models": {
+    "gru_s42": {
+      "alert_timing": {
+        "alerts": 4,
+        "detected": 1,
+        "early": 1,
+        "false_alarms": 3,
+        "late": 0,
+        "missed": 15,
+        "stops": 16,
+        "timely": 1
+      },
+      "average_precision": 0.12232006864959825,
+      "average_precision_ci95": {
+        "lower": 0.10137499613345083,
+        "upper": 0.21359664005933404
+      },
+      "f1": 0.13793103448275862,
+      "f1_ci95": {
+        "lower": 0.07547169811320754,
+        "upper": 0.22222222222222224
+      },
+      "false_alarms_per_race": 0.2727272727272727,
+      "races": {
+        "2025_14_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 2,
+          "stops": 2,
+          "timely": 0
+        },
+        "2025_15_R": {
+          "alerts": 1,
+          "detected": 1,
+          "early": 1,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 2,
+          "timely": 1
+        },
+        "2025_16_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_17_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_18_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_19_R": {
+          "alerts": 1,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 1,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_20_R": {
+          "alerts": 1,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 1,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_21_R": {
+          "alerts": 1,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 1,
+          "late": 0,
+          "missed": 3,
+          "stops": 3,
+          "timely": 0
+        },
+        "2025_22_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_23_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 2,
+          "stops": 2,
+          "timely": 0
+        },
+        "2025_24_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        }
+      },
+      "threshold": 0.18202170729637146,
+      "timely_rate": 0.0625
+    },
+    "gru_s43": {
+      "alert_timing": {
+        "alerts": 4,
+        "detected": 1,
+        "early": 0,
+        "false_alarms": 3,
+        "late": 0,
+        "missed": 15,
+        "stops": 16,
+        "timely": 1
+      },
+      "average_precision": 0.1213343826123962,
+      "average_precision_ci95": {
+        "lower": 0.09519911410322013,
+        "upper": 0.22164377929020385
+      },
+      "f1": 0.14035087719298248,
+      "f1_ci95": {
+        "lower": 0.07404040404040403,
+        "upper": 0.25
+      },
+      "false_alarms_per_race": 0.2727272727272727,
+      "races": {
+        "2025_14_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 2,
+          "stops": 2,
+          "timely": 0
+        },
+        "2025_15_R": {
+          "alerts": 1,
+          "detected": 1,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 2,
+          "timely": 1
+        },
+        "2025_16_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_17_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_18_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_19_R": {
+          "alerts": 1,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 1,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_20_R": {
+          "alerts": 1,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 1,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_21_R": {
+          "alerts": 1,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 1,
+          "late": 0,
+          "missed": 3,
+          "stops": 3,
+          "timely": 0
+        },
+        "2025_22_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_23_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 2,
+          "stops": 2,
+          "timely": 0
+        },
+        "2025_24_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        }
+      },
+      "threshold": 0.15490926802158356,
+      "timely_rate": 0.0625
+    },
+    "gru_s44": {
+      "alert_timing": {
+        "alerts": 5,
+        "detected": 1,
+        "early": 0,
+        "false_alarms": 4,
+        "late": 1,
+        "missed": 15,
+        "stops": 16,
+        "timely": 0
+      },
+      "average_precision": 0.12431053868319306,
+      "average_precision_ci95": {
+        "lower": 0.10334532622216212,
+        "upper": 0.21919284785124737
+      },
+      "f1": 0.125,
+      "f1_ci95": {
+        "lower": 0.0,
+        "upper": 0.1935483870967742
+      },
+      "false_alarms_per_race": 0.36363636363636365,
+      "races": {
+        "2025_14_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 2,
+          "stops": 2,
+          "timely": 0
+        },
+        "2025_15_R": {
+          "alerts": 1,
+          "detected": 1,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 1,
+          "missed": 1,
+          "stops": 2,
+          "timely": 0
+        },
+        "2025_16_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_17_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_18_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_19_R": {
+          "alerts": 1,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 1,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_20_R": {
+          "alerts": 1,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 1,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_21_R": {
+          "alerts": 2,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 2,
+          "late": 0,
+          "missed": 3,
+          "stops": 3,
+          "timely": 0
+        },
+        "2025_22_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_23_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 2,
+          "stops": 2,
+          "timely": 0
+        },
+        "2025_24_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        }
+      },
+      "threshold": 0.21594484150409698,
+      "timely_rate": 0.0
+    },
+    "mlp_s42": {
+      "alert_timing": {
+        "alerts": 9,
+        "detected": 6,
+        "early": 3,
+        "false_alarms": 3,
+        "late": 3,
+        "missed": 10,
+        "stops": 16,
+        "timely": 2
+      },
+      "average_precision": 0.10547179206771287,
+      "average_precision_ci95": {
+        "lower": 0.06721976442991834,
+        "upper": 0.2600258380901731
+      },
+      "f1": 0.15,
+      "f1_ci95": {
+        "lower": 0.0,
+        "upper": 0.26666666666666666
+      },
+      "false_alarms_per_race": 0.2727272727272727,
+      "races": {
+        "2025_14_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 2,
+          "stops": 2,
+          "timely": 0
+        },
+        "2025_15_R": {
+          "alerts": 1,
+          "detected": 1,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 1,
+          "missed": 1,
+          "stops": 2,
+          "timely": 0
+        },
+        "2025_16_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_17_R": {
+          "alerts": 1,
+          "detected": 1,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 1,
+          "missed": 0,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_18_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_19_R": {
+          "alerts": 2,
+          "detected": 1,
+          "early": 1,
+          "false_alarms": 1,
+          "late": 0,
+          "missed": 0,
+          "stops": 1,
+          "timely": 1
+        },
+        "2025_20_R": {
+          "alerts": 3,
+          "detected": 1,
+          "early": 1,
+          "false_alarms": 2,
+          "late": 0,
+          "missed": 0,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_21_R": {
+          "alerts": 1,
+          "detected": 1,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 1,
+          "missed": 2,
+          "stops": 3,
+          "timely": 0
+        },
+        "2025_22_R": {
+          "alerts": 1,
+          "detected": 1,
+          "early": 1,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 0,
+          "stops": 1,
+          "timely": 1
+        },
+        "2025_23_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 2,
+          "stops": 2,
+          "timely": 0
+        },
+        "2025_24_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        }
+      },
+      "threshold": 0.23082534968852997,
+      "timely_rate": 0.125
+    },
+    "mlp_s43": {
+      "alert_timing": {
+        "alerts": 9,
+        "detected": 3,
+        "early": 2,
+        "false_alarms": 6,
+        "late": 1,
+        "missed": 13,
+        "stops": 16,
+        "timely": 0
+      },
+      "average_precision": 0.12564315379019977,
+      "average_precision_ci95": {
+        "lower": 0.10064626196726843,
+        "upper": 0.2252692893192046
+      },
+      "f1": 0.15384615384615383,
+      "f1_ci95": {
+        "lower": 0.06661290322580646,
+        "upper": 0.22222222222222224
+      },
+      "false_alarms_per_race": 0.5454545454545454,
+      "races": {
+        "2025_14_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 2,
+          "stops": 2,
+          "timely": 0
+        },
+        "2025_15_R": {
+          "alerts": 1,
+          "detected": 1,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 1,
+          "missed": 1,
+          "stops": 2,
+          "timely": 0
+        },
+        "2025_16_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_17_R": {
+          "alerts": 1,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 1,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_18_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_19_R": {
+          "alerts": 1,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 1,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_20_R": {
+          "alerts": 2,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 2,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_21_R": {
+          "alerts": 2,
+          "detected": 1,
+          "early": 1,
+          "false_alarms": 1,
+          "late": 0,
+          "missed": 2,
+          "stops": 3,
+          "timely": 0
+        },
+        "2025_22_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_23_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 2,
+          "stops": 2,
+          "timely": 0
+        },
+        "2025_24_R": {
+          "alerts": 2,
+          "detected": 1,
+          "early": 1,
+          "false_alarms": 1,
+          "late": 0,
+          "missed": 0,
+          "stops": 1,
+          "timely": 0
+        }
+      },
+      "threshold": 0.037770286202430725,
+      "timely_rate": 0.0
+    },
+    "mlp_s44": {
+      "alert_timing": {
+        "alerts": 7,
+        "detected": 5,
+        "early": 2,
+        "false_alarms": 2,
+        "late": 1,
+        "missed": 11,
+        "stops": 16,
+        "timely": 3
+      },
+      "average_precision": 0.1246497962415297,
+      "average_precision_ci95": {
+        "lower": 0.08976041539332652,
+        "upper": 0.26077544693017535
+      },
+      "f1": 0.22857142857142856,
+      "f1_ci95": {
+        "lower": 0.09523809523809523,
+        "upper": 0.3810030395136778
+      },
+      "false_alarms_per_race": 0.18181818181818182,
+      "races": {
+        "2025_14_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 2,
+          "stops": 2,
+          "timely": 0
+        },
+        "2025_15_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 2,
+          "stops": 2,
+          "timely": 0
+        },
+        "2025_16_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_17_R": {
+          "alerts": 1,
+          "detected": 1,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 1,
+          "missed": 0,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_18_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_19_R": {
+          "alerts": 1,
+          "detected": 1,
+          "early": 1,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 0,
+          "stops": 1,
+          "timely": 1
+        },
+        "2025_20_R": {
+          "alerts": 3,
+          "detected": 1,
+          "early": 1,
+          "false_alarms": 2,
+          "late": 0,
+          "missed": 0,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_21_R": {
+          "alerts": 1,
+          "detected": 1,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 2,
+          "stops": 3,
+          "timely": 1
+        },
+        "2025_22_R": {
+          "alerts": 1,
+          "detected": 1,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 0,
+          "stops": 1,
+          "timely": 1
+        },
+        "2025_23_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 2,
+          "stops": 2,
+          "timely": 0
+        },
+        "2025_24_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        }
+      },
+      "threshold": 0.3024224638938904,
+      "timely_rate": 0.1875
+    },
+    "tcn_s42": {
+      "alert_timing": {
+        "alerts": 7,
+        "detected": 3,
+        "early": 1,
+        "false_alarms": 4,
+        "late": 1,
+        "missed": 13,
+        "stops": 16,
+        "timely": 1
+      },
+      "average_precision": 0.09422655713534094,
+      "average_precision_ci95": {
+        "lower": 0.07112407419565482,
+        "upper": 0.17814163806090536
+      },
+      "f1": 0.0625,
+      "f1_ci95": {
+        "lower": 0.0,
+        "upper": 0.25
+      },
+      "false_alarms_per_race": 0.36363636363636365,
+      "races": {
+        "2025_14_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 2,
+          "stops": 2,
+          "timely": 0
+        },
+        "2025_15_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 2,
+          "stops": 2,
+          "timely": 0
+        },
+        "2025_16_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_17_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_18_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_19_R": {
+          "alerts": 1,
+          "detected": 1,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 0,
+          "stops": 1,
+          "timely": 1
+        },
+        "2025_20_R": {
+          "alerts": 4,
+          "detected": 1,
+          "early": 1,
+          "false_alarms": 3,
+          "late": 0,
+          "missed": 0,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_21_R": {
+          "alerts": 2,
+          "detected": 1,
+          "early": 0,
+          "false_alarms": 1,
+          "late": 1,
+          "missed": 2,
+          "stops": 3,
+          "timely": 0
+        },
+        "2025_22_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_23_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 2,
+          "stops": 2,
+          "timely": 0
+        },
+        "2025_24_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        }
+      },
+      "threshold": 0.380184143781662,
+      "timely_rate": 0.0625
+    },
+    "tcn_s43": {
+      "alert_timing": {
+        "alerts": 9,
+        "detected": 5,
+        "early": 1,
+        "false_alarms": 4,
+        "late": 1,
+        "missed": 11,
+        "stops": 16,
+        "timely": 3
+      },
+      "average_precision": 0.08393716284911565,
+      "average_precision_ci95": {
+        "lower": 0.06183569411318013,
+        "upper": 0.22561349460610486
+      },
+      "f1": 0.16216216216216214,
+      "f1_ci95": {
+        "lower": 0.0,
+        "upper": 0.32577519379844944
+      },
+      "false_alarms_per_race": 0.36363636363636365,
+      "races": {
+        "2025_14_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 2,
+          "stops": 2,
+          "timely": 0
+        },
+        "2025_15_R": {
+          "alerts": 1,
+          "detected": 1,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 1,
+          "missed": 1,
+          "stops": 2,
+          "timely": 0
+        },
+        "2025_16_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_17_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_18_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_19_R": {
+          "alerts": 2,
+          "detected": 1,
+          "early": 0,
+          "false_alarms": 1,
+          "late": 0,
+          "missed": 0,
+          "stops": 1,
+          "timely": 1
+        },
+        "2025_20_R": {
+          "alerts": 2,
+          "detected": 1,
+          "early": 1,
+          "false_alarms": 1,
+          "late": 0,
+          "missed": 0,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_21_R": {
+          "alerts": 3,
+          "detected": 1,
+          "early": 0,
+          "false_alarms": 2,
+          "late": 0,
+          "missed": 2,
+          "stops": 3,
+          "timely": 1
+        },
+        "2025_22_R": {
+          "alerts": 1,
+          "detected": 1,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 0,
+          "stops": 1,
+          "timely": 1
+        },
+        "2025_23_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 2,
+          "stops": 2,
+          "timely": 0
+        },
+        "2025_24_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        }
+      },
+      "threshold": 0.30831414461135864,
+      "timely_rate": 0.1875
+    },
+    "tcn_s44": {
+      "alert_timing": {
+        "alerts": 9,
+        "detected": 4,
+        "early": 0,
+        "false_alarms": 5,
+        "late": 2,
+        "missed": 12,
+        "stops": 16,
+        "timely": 2
+      },
+      "average_precision": 0.07843265740739665,
+      "average_precision_ci95": {
+        "lower": 0.0654240562089479,
+        "upper": 0.1341915368336659
+      },
+      "f1": 0.13043478260869568,
+      "f1_ci95": {
+        "lower": 0.0,
+        "upper": 0.21636636636636625
+      },
+      "false_alarms_per_race": 0.45454545454545453,
+      "races": {
+        "2025_14_R": {
+          "alerts": 1,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 1,
+          "late": 0,
+          "missed": 2,
+          "stops": 2,
+          "timely": 0
+        },
+        "2025_15_R": {
+          "alerts": 1,
+          "detected": 1,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 1,
+          "missed": 1,
+          "stops": 2,
+          "timely": 0
+        },
+        "2025_16_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_17_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_18_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_19_R": {
+          "alerts": 2,
+          "detected": 1,
+          "early": 0,
+          "false_alarms": 1,
+          "late": 0,
+          "missed": 0,
+          "stops": 1,
+          "timely": 1
+        },
+        "2025_20_R": {
+          "alerts": 2,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 2,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_21_R": {
+          "alerts": 2,
+          "detected": 1,
+          "early": 0,
+          "false_alarms": 1,
+          "late": 0,
+          "missed": 2,
+          "stops": 3,
+          "timely": 1
+        },
+        "2025_22_R": {
+          "alerts": 1,
+          "detected": 1,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 1,
+          "missed": 0,
+          "stops": 1,
+          "timely": 0
+        },
+        "2025_23_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 2,
+          "stops": 2,
+          "timely": 0
+        },
+        "2025_24_R": {
+          "alerts": 0,
+          "detected": 0,
+          "early": 0,
+          "false_alarms": 0,
+          "late": 0,
+          "missed": 1,
+          "stops": 1,
+          "timely": 0
+        }
+      },
+      "threshold": 0.2775895595550537,
+      "timely_rate": 0.125
+    }
+  }
+}

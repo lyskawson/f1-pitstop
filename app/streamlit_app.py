@@ -1,6 +1,6 @@
-"""D11 views: race, field heatmap, model comparison, and the experiment 2 test.
+"""D11 views: race, field heatmap, model comparison, and the experiment 2 networks.
 
-Reads precomputed demo packs only (demo/ and demo/v2/).
+Reads precomputed demo packs only (demo/, demo/n1/ and demo/v2/).
 """
 
 import json
@@ -349,6 +349,143 @@ def v2_tab(pack_dir):
     )
 
 
+N1_NETWORKS = {"mlp": "MLP", "gru": "GRU", "tcn": "TCN"}
+N1_SEEDS = [42, 43, 44]
+ALERT_LEGEND = alt.Scale(domain=V2_CLASSES, range=V2_COLOURS)
+
+
+def make_n1_chart(rows, alerts, threshold):
+    """One network's score per lap, its frozen threshold, real changes, SC/VSC and alerts."""
+    base = alt.Chart(rows)
+    bands = (
+        base.transform_filter("datum.sc || datum.vsc")
+        .transform_calculate(target_lap_end="datum.target_lap + 1")
+        .mark_rect(opacity=0.25, color="orange")
+        .encode(x="target_lap:Q", x2="target_lap_end:Q")
+    )
+    pits = (
+        base.transform_filter("datum.y == 1")
+        .mark_rule(color="red", strokeWidth=2)
+        .encode(x="target_lap:Q", tooltip=[alt.Tooltip("target_lap:Q", title="Tyre change")])
+    )
+    line = base.mark_line().encode(
+        x=alt.X("target_lap:Q", title="Lap being predicted (t+1)"),
+        y=alt.Y("score:Q", title="Score", scale=alt.Scale(domain=[0, 1])),
+        tooltip=["target_lap:Q", alt.Tooltip("score:Q", format=".3f")],
+    )
+    rule = (
+        alt.Chart(pd.DataFrame({"threshold": [threshold]}))
+        .mark_rule(color="green", strokeDash=[6, 4])
+        .encode(y="threshold:Q")
+    )
+    points = (
+        alt.Chart(alerts)
+        .mark_point(filled=True, size=110, shape="diamond", opacity=1)
+        .encode(
+            x="forecast_lap:Q",
+            y="alert_score:Q",
+            color=alt.Color("class:N", scale=ALERT_LEGEND, title="Alarm"),
+            tooltip=["class:N", "alert_lap:Q", "forecast_lap:Q", "stop_lap:Q", "offset:Q"],
+        )
+    )
+    return alt.layer(bands, pits, line, rule, points).properties(height=380)
+
+
+def n1_summary(metrics):
+    """Per network and seed over all test races, copied from the pack."""
+    stops = metrics["eligibility"]["labelled_changes"]
+    rows = []
+    for model, record in metrics["models"].items():
+        family, _, seed = model.partition("_s")
+        timing = record["alert_timing"]
+        rows.append(
+            {
+                "network": N1_NETWORKS[family],
+                "seed": int(seed),
+                "on time": f"{timing['timely']} / {stops}",
+                "detected": f"{timing['detected']} / {stops}",
+                "false alarms": timing["false_alarms"],
+                "false alarms / race": f"{record['false_alarms_per_race']:.2f}",
+                "AP": f"{record['average_precision']:.3f}",
+            }
+        )
+    order = list(N1_NETWORKS.values())
+    return pd.DataFrame(rows).sort_values(
+        ["network", "seed"], key=lambda c: c.map(order.index) if c.name == "network" else c
+    )
+
+
+def n1_tab(pack_dir):
+    try:
+        predictions, episodes, thresholds, metrics, names = load_v2_pack(pack_dir)
+    except FileNotFoundError as err:
+        st.info(f"Networks pack incomplete: `{err.filename}` not found (expected demo/n1/).")
+        return
+    except (KeyError, ValueError, TypeError) as err:
+        st.error(f"Inconsistent networks pack: {err!r}.")
+        return
+    eligibility = metrics["eligibility"]
+    st.markdown(
+        "**Experiment 2: neural networks for Max Verstappen.** MLP, GRU and TCN were trained "
+        "only on Verstappen's laps (2022–2023), with the experiment 1 inputs plus the race "
+        "situation around him (positions gained or lost, rivals close to him pitting). "
+        f"Shown here on the test races of 2025: {len(eligibility['eligible_races'])} races, "
+        f"{eligibility['scored_laps']} laps, {eligibility['labelled_changes']} tyre changes."
+    )
+    left, middle, right = st.columns([3, 2, 2])
+    race_id = left.selectbox(
+        "Race",
+        sorted(predictions.race_id.unique()),
+        format_func=lambda r: names.get(r, r),
+        key="n1_race",
+    )
+    family = middle.radio(
+        "Network",
+        list(N1_NETWORKS),
+        format_func=N1_NETWORKS.get,
+        horizontal=True,
+        key="n1_network",
+    )
+    seed = right.radio("Seed", N1_SEEDS, horizontal=True, key="n1_seed")
+    model = f"{family}_s{seed}"
+    rows = predictions[(predictions.race_id == race_id) & (predictions.model == model)]
+    rows = rows.sort_values("target_lap")
+    alerts = episodes[
+        (episodes.race_id == race_id) & (episodes.model == model) & episodes.forecast_lap.notna()
+    ]
+    if rows.special_tyre_rule.any():
+        st.warning("Special tyre rule race: tyre-change patterns may differ from other races.")
+    st.altair_chart(make_n1_chart(rows, alerts, thresholds[model]), width="stretch")
+    st.caption(
+        "How to read it: after each lap t the network gives a score (0–1) that Verstappen "
+        "changes tyres on lap t+1; the line is drawn at lap t+1. When the line crosses the "
+        "dashed green threshold the network raises an alarm (diamond). Red lines are his real "
+        "tyre changes, orange bands are Safety Car / Virtual Safety Car laps. Diamond colour: "
+        "timely = the change came on the predicted lap or the next one; late = one lap after "
+        "the change; early = two laps before; false alarm = no change nearby."
+    )
+    timing = metrics["models"][model]["races"][race_id]
+    st.dataframe(
+        pd.DataFrame(
+            [{k: timing[k] for k in ("stops", "timely", "early", "late", "missed", "false_alarms")}]
+        ),
+        hide_index=True,
+    )
+    st.subheader(f"All {len(eligibility['eligible_races'])} test races")
+    st.dataframe(n1_summary(metrics), hide_index=True)
+    st.caption(
+        "Values copied from reports/single-driver-v2/N1-test.json; the app computes no metric. "
+        "Thresholds were frozen on 2024. The comparison with experiment 1 is in "
+        "reports/single-driver-v2/N1.md."
+    )
+
+
+def verstappen_tab(pack_dir):
+    n1_tab(pack_dir / "n1")
+    with st.expander("Earlier experiment 2 run: logistic models only (U4, superseded)"):
+        v2_tab(pack_dir / "v2")
+
+
 def main():
     st.title("Pit stop dashboard")
     pack_dir = Path(os.environ.get("PITSTOP_DEMO_DIR", "demo"))
@@ -370,13 +507,16 @@ def main():
         "Race", sorted(df.race_id.unique()), format_func=lambda r: names.get(r, r)
     )
     run_id = st.selectbox("Model (run_id)", sorted(df[df.race_id == race_id].run_id.unique()))
+    st.caption(
+        "Race and model above apply to the experiment 1 tabs; the Verstappen tab has its own."
+    )
     race_t, heat_t, comp_t, v2_t = st.tabs(
         ["Race view", "Field heatmap", "Model comparison", "Verstappen (exp. 2)"]
     )
     with comp_t:
         comparison_tab(pack_dir)
     with v2_t:
-        v2_tab(pack_dir / "v2")
+        verstappen_tab(pack_dir)
     if run_id not in thresholds:
         for tab in (race_t, heat_t):
             tab.error(f"Inconsistent demo pack: no threshold for run_id {run_id}.")
