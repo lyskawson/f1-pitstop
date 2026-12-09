@@ -1,6 +1,6 @@
 # Project state
 
-Updated on 2026-12-09 (R1 paper protocol: tested once, PR pending). Read on startup, verify live Git and PRs, and update
+Updated on 2026-12-09 (shared report updated for N2 and R1, PR pending). Read on startup, verify live Git and PRs, and update
 this file in each task PR before returning control or handing off work.
 
 ## Human direction
@@ -840,10 +840,36 @@ Tasks run one at a time, in this order:
   `6dc96848a989307826562d44645942cde60a02456d851c3624473e0de5a4180e` (download checked).
 - Pending: CI on the final PR state, team review and merge. Experiments 1 and 2 unchanged.
 
+## Shared report with N2 and R1 (2026-12-09, PR pending)
+
+- The executor of [update-report-n2](docs/handoff/prompts/update-report-n2.md)
+  pushed report main
+  [`ee218e66cebf3e23ca2071bbeb95406f7b633fd7`](https://github.com/lyskawson/f1-pitstop-report/commit/ee218e66cebf3e23ca2071bbeb95406f7b633fd7)
+  (previous `a8d4aa0`), covering application `f754995` (CI run
+  [48377649312](https://github.com/lyskawson/f1-pitstop/actions/runs/48377649312),
+  476 tests). Nothing was trained or evaluated; every number comes from
+  `reports/` (N1, N2a, N2b, N2, R1) or the paper PDF (Bi-LSTM F1 0.81 in its
+  Table 2, AUC-PR 0.879 in its Figure 9).
+- Content: introduction starts from the paper; experiment 2 methods describe
+  Stage A/B, why CV is used only there and its limits, with S2/S3/U4/N1 as a
+  short history (their result sections and tables removed); new results
+  4.4-4.6 and section 4.7 "Porównanie z protokołem artykułu"; D1 dashboard
+  description with Figure 3.2 (crop of `app/screenshots/experiment2.png`,
+  box and hashes in `evidence/provenance.json`); new conclusions, limitations
+  and future work; bibliography cites only the paper, FastF1 and F1DB.
+  Experiment 1 text and numbers unchanged.
+- Checks: pdfLaTeX + BibTeX build with no warnings, undefined references or
+  overfull boxes; 20 pages rendered and inspected; the source ZIP
+  (`git archive` of `ee218e6`) builds the same 20 pages from a clean extraction.
+- This PR changes only PROJECT_STATE.md. The application's report submodule
+  pointer still names `a8d4aa0`; moving it to `ee218e6` is left to the
+  orchestrator.
+- Remaining report gaps: unverified deployment, T13c race replay, T14
+  README/Colab, and single-signer approvals (D4, N2, R1).
+
 ## Next handoff
 
-N2, D1 and R1 are merged (R1 as PR #61, `runs-r1` published, `r1
-freeze-check` passed on main). Next executor brief:
-[update-report-n2](docs/handoff/prompts/update-report-n2.md), then
-[T13c](docs/handoff/prompts/T13c-race-replay.md) revised for experiment 2.
+N2, D1 and R1 are merged; the shared report covers them (report `ee218e6`).
+Orchestrator: review the report and move the submodule pointer. Next executor
+brief: [T13c](docs/handoff/prompts/T13c-race-replay.md) revised for experiment 2.
 Open: team acceptance of the N1 historical D8 audit.
