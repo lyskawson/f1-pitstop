@@ -32,6 +32,7 @@ SIDES = {"v1": "Eksp. 1 (v1)", "stage_a": "Eksp. 2, etap A", "stage_b": "Eksp. 2
 # One colour set for every chart and for the legend on the start page.
 SCORE, THRESHOLD, CHANGE, SAFETY_CAR = "#1f77b4", "#555555", "#d62728", "orange"
 TYRE_AGE, STINT_DEG = "#7f7f7f", "#17becf"
+WIDTH = 1000  # both panels share one fixed width so their lap axes line up
 ALARMS = {
     "timely": ("na czas", "#2ca02c"),
     "late": ("spóźniony", "#8c564b"),
@@ -90,7 +91,7 @@ def race_name(meta):
 def make_chart(rows, score, threshold, alerts):
     """Top: score, threshold, changes, SC/VSC and alarms. Bottom: unscaled tyre inputs."""
     rows = rows.assign(score=rows[score], start=rows.target_lap - 0.5, end=rows.target_lap + 0.5)
-    laps = alt.Scale(domain=[int(rows.target_lap.min()) - 1, int(rows.target_lap.max()) + 1])
+    laps = alt.Scale(domain=[int(rows.lap_number.min()) - 1, int(rows.target_lap.max()) + 1])
     x = alt.X("target_lap:Q", title="Okrążenie", scale=laps)
     base = alt.Chart(rows)
     bands = (
@@ -134,27 +135,29 @@ def make_chart(rows, score, threshold, alerts):
             ],
         )
     )
-    top = alt.layer(bands, changes, line, rule, diamonds).properties(height=300, width="container")
+    top = alt.layer(bands, changes, line, rule, diamonds).properties(height=300, width=WIDTH)
+    # Inputs are drawn at their own lap t; the score they produce is drawn at t+1 above.
+    lap = alt.X("lap_number:Q", title="Okrążenie", scale=laps)
     age = base.mark_line(color=TYRE_AGE).encode(
-        x=x,
+        x=lap,
         y=alt.Y("tyre_age:Q", title="Wiek opon (okr.)", axis=alt.Axis(titleColor=TYRE_AGE)),
         tooltip=[
-            alt.Tooltip("target_lap:Q", title="Okrążenie"),
+            alt.Tooltip("lap_number:Q", title="Okrążenie"),
             alt.Tooltip("tyre_age:Q", title="Wiek opon"),
         ],
     )
     deg = base.mark_line(color=STINT_DEG).encode(
-        x=x,
+        x=lap,
         y=alt.Y("stint_deg:Q", title="stint_deg (s)", axis=alt.Axis(titleColor=STINT_DEG)),
         tooltip=[
-            alt.Tooltip("target_lap:Q", title="Okrążenie"),
+            alt.Tooltip("lap_number:Q", title="Okrążenie"),
             alt.Tooltip("stint_deg:Q", title="stint_deg (s)", format=".3f"),
         ],
     )
     bottom = (
         alt.layer(changes, age, deg)
         .resolve_scale(y="independent")
-        .properties(height=150, width="container")
+        .properties(height=150, width=WIDTH)
     )
     return alt.vconcat(top, bottom).resolve_scale(x="shared")
 
@@ -184,9 +187,9 @@ def make_heatmap(rows, score, threshold):
 
 
 HOW_TO_READ = (
-    "Wynik obliczony po okrążeniu t dotyczy okrążenia t+1 i jest rysowany przy t+1; tak samo "
-    "wiek opon i `stint_deg` w dolnym panelu (wartości znane po okrążeniu t). Legenda: "
-    "zakładka Start."
+    "Górny panel: wynik obliczony po okrążeniu t dotyczy okrążenia t+1 i jest rysowany przy "
+    "t+1. Dolny panel: wiek opon i `stint_deg` znane po okrążeniu t, rysowane przy t; wiek "
+    "opon spada na pierwszym okrążeniu na nowych oponach. Legenda: zakładka Start."
 )
 
 
@@ -289,14 +292,14 @@ def results_table(metrics):
             {
                 "model": MODELS[record["model"]],
                 "ziarno": record["seed"],
-                "AP": round(record["average_precision"], 3),
+                "AP": f"{record['average_precision']:.3f}",
                 "AP 95%": f"{lower:.3f}–{upper:.3f}",
-                "F1": round(record["f1"], 3),
-                "precyzja": round(record["precision"], 3),
-                "czułość": round(record["recall"], 3),
+                "F1": f"{record['f1']:.3f}",
+                "precyzja": f"{record['precision']:.3f}",
+                "czułość": f"{record['recall']:.3f}",
                 "na czas": f"{timing['timely']} / {timing['stops']}",
-                "fałszywe alarmy / wyścig": round(timing["false_alarms_per_race"], 2),
-                "próg": round(record["threshold"], 3),
+                "fałszywe alarmy / wyścig": f"{timing['false_alarms_per_race']:.2f}",
+                "próg": f"{record['threshold']:.3f}",
             }
         )
     order = list(MODELS.values())
@@ -324,7 +327,13 @@ def exp1_tab():
     driver = middle.selectbox(
         "Kierowca (numer)", sorted(race_rows.driver_number.unique(), key=int), key="exp1_driver"
     )
-    model = right.selectbox("Model", list(MODELS), format_func=MODELS.get, key="exp1_model")
+    model = right.selectbox(
+        "Model",
+        list(MODELS),
+        index=list(MODELS).index("gru"),
+        format_func=MODELS.get,
+        key="exp1_model",
+    )
     seed = last.radio("Ziarno", SEEDS, horizontal=True, key="exp1_seed")
     name = f"{model}_s{seed}"
     record = metrics["runs"].get(name)
@@ -341,7 +350,7 @@ def exp1_tab():
     ]
     if driver_rows.special_tyre_rule.any():
         st.warning("Wyścig ze specjalną zasadą oponową: wzorce zmian mogą odbiegać od innych.")
-    st.altair_chart(make_chart(driver_rows, name, threshold, alerts), width="stretch")
+    st.altair_chart(make_chart(driver_rows, name, threshold, alerts), width="content")
     st.caption(HOW_TO_READ)
     st.subheader("Cała stawka w tym wyścigu")
     st.altair_chart(make_heatmap(race_rows, name, threshold), width="stretch")
@@ -391,11 +400,9 @@ def networks_table(metrics):
             for stage in STAGES:
                 record = metrics["models"][f"{stage}_{network}_s{seed}"]
                 timing = record["timing"]
-                row[f"{stage}: AP"] = round(record["average_precision"], 3)
+                row[f"{stage}: AP"] = f"{record['average_precision']:.3f}"
                 row[f"{stage}: na czas"] = f"{timing['timely']} / {timing['stops']}"
-                row[f"{stage}: fałszywe alarmy / wyścig"] = round(
-                    timing["false_alarms_per_race"], 2
-                )
+                row[f"{stage}: fałszywe alarmy / wyścig"] = f"{timing['false_alarms_per_race']:.2f}"
             rows.append(row)
     return pd.DataFrame(rows)
 
@@ -416,7 +423,7 @@ def exp2_tab():
     )
     stage = middle.radio("Etap", list(STAGES), format_func=STAGES.get, key="exp2_stage")
     network = right.radio("Sieć", NETWORKS, format_func=MODELS.get, key="exp2_network")
-    seed = last.radio("Ziarno", SEEDS, key="exp2_seed")
+    seed = last.radio("Ziarno", SEEDS, horizontal=True, key="exp2_seed")
     name = f"{stage}_{network}_s{seed}"
     record = metrics["models"].get(name)
     if record is None:
@@ -428,7 +435,7 @@ def exp2_tab():
     ]
     if race_rows.special_tyre_rule.any():
         st.warning("Wyścig ze specjalną zasadą oponową: wzorce zmian mogą odbiegać od innych.")
-    st.altair_chart(make_chart(race_rows, name, record["threshold"], alerts), width="stretch")
+    st.altair_chart(make_chart(race_rows, name, record["threshold"], alerts), width="content")
     st.caption(HOW_TO_READ)
     st.dataframe(race_counts(record, race), hide_index=True)
     test = metrics["test"]
