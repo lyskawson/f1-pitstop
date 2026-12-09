@@ -1,6 +1,6 @@
-"""D1 dashboard: a start page, experiment 1 (all drivers) and experiment 2 (Verstappen).
+"""D1/D2 dashboard: start page, experiment 1, experiment 2 and the paper comparison (R1).
 
-Reads the precomputed packs demo/exp1/ and demo/exp2/ only; it computes no metric.
+Reads the precomputed packs demo/exp1/, demo/exp2/ and demo/r1/ only; it computes no metric.
 User-facing text is Polish; code stays English.
 """
 
@@ -69,11 +69,11 @@ def load_pack(folder):
     return rows, episodes, metrics, meta
 
 
-def open_pack(name):
+def open_pack(name, loader=load_pack):
     """Load one pack, or show a message in the current tab and return None."""
     folder = demo_dir() / name
     try:
-        return load_pack(str(folder))
+        return loader(str(folder))
     except FileNotFoundError as err:
         st.info(f"Brak paczki danych: nie znaleziono `{err.filename}` (oczekiwano {folder}/).")
     except (KeyError, ValueError, TypeError) as err:
@@ -452,11 +452,310 @@ def exp2_tab():
     )
 
 
+# Paper comparison (R1) -----------------------------------------------------------------------
+
+R1_PAYLOAD = ("rows.parquet", "metrics.json")
+R1_ARMS = {
+    "R0": "nasz cel: zmiana opon na okrążeniu t+1 (zamrożony GRU z eksperymentu 1)",
+    "R1": "cel artykułu: czy okrążenie t jest zjazdowe (ten sam GRU, uczony od nowa)",
+    "R1L": "R1 + surowy czas okrążenia t i jego zmiana od okrążenia t−1",
+    "R2": "R1 + uczenie z artykułu: losowa walidacja, SMOTE, wagi klas 1:3",
+    "R3": "R2 + sieć z artykułu: Bi-LSTM 256-128-64 na oknie 10 okrążeń",
+    "R3L": "R3 + surowy czas okrążenia t i jego zmiana",
+    "R4": "R3L + losowy test: 20% okien ze wszystkich wyścigów 2022–2025",
+}
+R1_STEPS = {
+    ("R0", "R1"): "cel artykułu",
+    ("R1", "R1L"): "surowy czas okrążenia (GRU)",
+    ("R1", "R2"): "losowa walidacja, SMOTE, wagi 1:3",
+    ("R2", "R3"): "sieć Bi-LSTM",
+    ("R3", "R3L"): "surowy czas okrążenia (Bi-LSTM)",
+    ("R3L", "R4"): "losowy test z wyścigów uczących",
+}
+HIT, MISS = "#2ca02c", "black"
+POSITION, LAP_TIME = "#7f7f7f", "#17becf"
+
+
+@st.cache_data
+def load_r1_pack(folder):
+    """Return (rows, metrics, metadata) of demo/r1/; raise if the pack is inconsistent."""
+    folder = Path(folder)
+    meta = json.loads((folder / "metadata.json").read_text())
+    for name in R1_PAYLOAD:
+        digest = hashlib.sha256((folder / name).read_bytes()).hexdigest()
+        if digest != meta["payload_sha256"][name]:
+            raise ValueError(f"{name} does not match the hash in metadata.json")
+    rows = pd.read_parquet(folder / "rows.parquet")
+    metrics = json.loads((folder / "metrics.json").read_text())
+    missing = [m for m in meta["models"] if m not in rows.columns]
+    if missing:
+        raise ValueError(f"no scores for {missing}")
+    if sorted(rows.race_id.unique()) != metrics["test"]["races"]:
+        raise ValueError("races differ between rows.parquet and metrics.json")
+    return rows, metrics, meta
+
+
+def r1_results_table(metrics):
+    rows = []
+    for arm, label in R1_ARMS.items():
+        record = metrics["arms"][arm]
+        means = record["seed_means"]
+        rows.append(
+            {
+                "ramię": arm,
+                "co dodaje": label,
+                "wiersze testowe": record["rows"],
+                "zjazdy": record["positives"],
+                "wyścigi": record["races"],
+                "precyzja": f"{means['precision']:.3f}",
+                "czułość": f"{means['recall']:.3f}",
+                "F1": f"{means['f1']:.3f}",
+                "AUC-PR": f"{means['auc_pr']:.3f}",
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def r1_steps_table(metrics):
+    return pd.DataFrame(
+        [
+            {
+                "krok": f"{step['from']} → {step['to']}",
+                "dodany element": R1_STEPS[step["from"], step["to"]],
+                "zmiana F1": f"{step['f1_change']:+.3f}",
+                "zmiana AUC-PR": f"{step['auc_pr_change']:+.3f}",
+            }
+            for step in metrics["steps"]
+        ]
+    )
+
+
+def make_r1_bars(metrics):
+    data = pd.DataFrame(
+        [
+            {"ramię": arm, "miara": label, "wartość": metrics["arms"][arm]["seed_means"][key]}
+            for arm in R1_ARMS
+            for key, label in (("f1", "F1"), ("auc_pr", "AUC-PR"))
+        ]
+    )
+    return (
+        alt.Chart(data)
+        .mark_bar()
+        .encode(
+            x=alt.X("ramię:N", sort=list(R1_ARMS), title="Ramię", axis=alt.Axis(labelAngle=0)),
+            xOffset="miara:N",
+            y=alt.Y("wartość:Q", scale=alt.Scale(domain=[0, 1]), title="Średnia z 3 ziaren"),
+            color=alt.Color("miara:N", scale=alt.Scale(range=[SCORE, "#ff7f0e"]), title=None),
+            tooltip=["ramię:N", "miara:N", alt.Tooltip("wartość:Q", format=".3f")],
+        )
+        .properties(height=260)
+    )
+
+
+def make_r1_chart(rows, arm, name, threshold):
+    """Top: score on the lap it refers to, threshold, in-laps, SC/VSC, alarms.
+
+    Bottom: the driver's position and raw lap time at the same lap.
+    """
+    shift = 1 if arm == "R0" else 0  # R0 predicts lap t+1; the paper arms classify lap t
+    in_laps = set(rows.loc[rows.y_next == 1, "lap_number"] + 1)
+    rows = rows.assign(
+        lap=rows.lap_number + shift,
+        score=rows[name],
+        start=rows.lap_number - 0.5,
+        end=rows.lap_number + 0.5,
+    )
+    laps = alt.Scale(domain=[int(rows.lap_number.min()) - 1, int(rows.lap_number.max()) + 2])
+    base = alt.Chart(rows)
+    bands = (
+        base.transform_filter("datum.sc || datum.vsc")
+        .mark_rect(opacity=0.25, color=SAFETY_CAR)
+        .encode(x=alt.X("start:Q", scale=laps), x2="end:Q")
+    )
+    changes = (
+        alt.Chart(pd.DataFrame({"lap": sorted(in_laps)}))
+        .mark_rule(color=CHANGE, strokeWidth=2)
+        .encode(
+            x=alt.X("lap:Q", scale=laps),
+            tooltip=[alt.Tooltip("lap:Q", title="Okrążenie zjazdowe")],
+        )
+    )
+    scored = rows.dropna(subset=["score"])
+    line = (
+        alt.Chart(scored)
+        .mark_line(color=SCORE)
+        .encode(
+            x=alt.X("lap:Q", title="Okrążenie", scale=laps),
+            y=alt.Y("score:Q", title="Wynik modelu", scale=alt.Scale(domain=[0, 1])),
+            tooltip=[
+                alt.Tooltip("lap:Q", title="Okrążenie"),
+                alt.Tooltip("score:Q", title="Wynik", format=".3f"),
+            ],
+        )
+    )
+    rule = (
+        alt.Chart(pd.DataFrame({"threshold": [threshold]}))
+        .mark_rule(color=THRESHOLD, strokeDash=[6, 4])
+        .encode(y="threshold:Q", tooltip=[alt.Tooltip("threshold:Q", title="Próg", format=".3f")])
+    )
+    alarms = scored[scored.score >= threshold]
+    alarms = alarms.assign(
+        label=alarms.lap.map(
+            lambda lap: "na okrążeniu zjazdowym" if lap in in_laps else "na innym okrążeniu"
+        )
+    )
+    diamonds = (
+        alt.Chart(alarms)
+        .mark_point(filled=True, size=120, shape="diamond", opacity=1)
+        .encode(
+            x=alt.X("lap:Q", scale=laps),
+            y="score:Q",
+            color=alt.Color(
+                "label:N",
+                scale=alt.Scale(
+                    domain=["na okrążeniu zjazdowym", "na innym okrążeniu"], range=[HIT, MISS]
+                ),
+                title="Alarm",
+            ),
+            tooltip=[
+                alt.Tooltip("label:N", title="Alarm"),
+                alt.Tooltip("lap:Q", title="Okrążenie"),
+                alt.Tooltip("score:Q", title="Wynik", format=".3f"),
+            ],
+        )
+    )
+    top = alt.layer(bands, changes, line, rule, diamonds).properties(height=300, width=WIDTH)
+    lap = alt.X("lap_number:Q", title="Okrążenie", scale=laps)
+    position = base.mark_line(color=POSITION).encode(
+        x=lap,
+        y=alt.Y(
+            "position:Q",
+            title="Pozycja",
+            scale=alt.Scale(reverse=True, zero=False),
+            axis=alt.Axis(titleColor=POSITION, format="d", tickMinStep=1),
+        ),
+        tooltip=[
+            alt.Tooltip("lap_number:Q", title="Okrążenie"),
+            alt.Tooltip("position:Q", title="Pozycja"),
+        ],
+    )
+    lap_time = base.mark_line(color=LAP_TIME).encode(
+        x=lap,
+        y=alt.Y(
+            "lap_time_s:Q",
+            title="Czas okrążenia (s)",
+            scale=alt.Scale(zero=False),
+            axis=alt.Axis(titleColor=LAP_TIME),
+        ),
+        tooltip=[
+            alt.Tooltip("lap_number:Q", title="Okrążenie"),
+            alt.Tooltip("lap_time_s:Q", title="Czas okrążenia (s)", format=".3f"),
+        ],
+    )
+    bottom = (
+        alt.layer(changes, position, lap_time)
+        .resolve_scale(y="independent")
+        .properties(height=150, width=WIDTH)
+    )
+    return alt.vconcat(top, bottom).resolve_scale(x="shared")
+
+
+def paper_tab():
+    pack = open_pack("r1", load_r1_pack)
+    if pack is None:
+        return
+    rows, metrics, meta = pack
+    arms = metrics["arms"]
+    r0, r1, r1l = (
+        f"{arms[a]['seed_means']['f1']:.2f}".replace(".", ",") for a in ("R0", "R1", "R1L")
+    )
+    st.markdown(
+        "**Artykuł.** Sasikumar i in. (2025) uczyli sieć Bi-LSTM na danych FastF1 i podają "
+        "dla okrążeń zjazdowych F1 0,81 i AUC-PR 0,88. Ich pytanie brzmi: *czy okrążenie t "
+        "jest okrążeniem zjazdowym?*, a wejścia pochodzą z tego samego okrążenia t."
+    )
+    st.markdown(
+        "**Co zrobiliśmy.** Na naszym podziale (uczenie 2022–2024, test: 2025, rundy 13–24, "
+        "oceniony jeden raz) dodawaliśmy elementy ich protokołu po jednym. "
+        f"**Wniosek:** sama zmiana pytania podnosi F1 tej samej sieci GRU z {r0} do "
+        f"{r1}, a surowy czas okrążenia do {r1l}. Na okrążeniu zjazdowym zjazd już "
+        "widać w danych (utracone pozycje w alei, wolne okrążenie). Różnicę tworzy pytanie, "
+        "a nie słabsze sieci."
+    )
+    st.subheader("Wyniki na teście")
+    st.dataframe(r1_results_table(metrics), hide_index=True)
+    st.caption(
+        "**ramię** — wariant protokołu; **co dodaje** — element dodany do poprzedniego "
+        "ramienia; **wiersze testowe** — okrążenia ocenione na teście; **zjazdy** — okrążenia "
+        "dodatnie (R0: zmiana opon na następnym okrążeniu, pozostałe: okrążenie zjazdowe); "
+        "**wyścigi** — liczba wyścigów testowych; **precyzja** — jaka część alarmów trafia; "
+        "**czułość** — jaka część dodatnich okrążeń ma alarm; **F1** — średnia harmoniczna "
+        "precyzji i czułości przy zamrożonym progu; **AUC-PR** — pole pod krzywą "
+        "precyzja–czułość, niezależne od progu. Średnie z ziaren 42–44, skopiowane z "
+        "reports/paper-replication/R1-test.json (równe R1.md). R4 ma inne wiersze testowe: "
+        f"losowe okna z {arms['R4']['races']} wyścigów lat 2022–2025, z tych samych wyścigów co "
+        "uczenie, więc nie jest porównywalne z resztą."
+    )
+    st.subheader("Zmiana po dodaniu jednego elementu")
+    st.dataframe(r1_steps_table(metrics), hide_index=True)
+    st.caption(
+        "**krok** — z którego ramienia do którego; **dodany element** — jedyna różnica między "
+        "nimi; **zmiana F1** i **zmiana AUC-PR** — różnica średnich z trzech ziaren."
+    )
+    st.altair_chart(make_r1_bars(metrics), width="stretch")
+    st.subheader("Jeden wyścig")
+    left, middle, right, last = st.columns([3, 2, 2, 2])
+    race = left.selectbox(
+        "Wyścig", metrics["test"]["races"], format_func=race_name(meta), key="r1_race"
+    )
+    race_rows = rows[rows.race_id == race]
+    driver = middle.selectbox(
+        "Kierowca (numer)", sorted(race_rows.driver_number.unique(), key=int), key="r1_driver"
+    )
+    arm = right.selectbox(
+        "Ramię",
+        meta["arms"],
+        index=meta["arms"].index("R1"),
+        format_func=lambda a: f"{a} — {R1_ARMS[a]}",
+        key="r1_arm",
+    )
+    seed = last.radio("Ziarno", SEEDS, horizontal=True, key="r1_seed")
+    name = f"{arm}_s{seed}"
+    threshold = metrics["thresholds"].get(name)
+    if threshold is None:
+        st.error(f"Paczka danych demo/r1/ jest niespójna: brak progu {name}.")
+        return
+    driver_rows = race_rows[race_rows.driver_number == driver].sort_values("lap_number")
+    st.altair_chart(make_r1_chart(driver_rows, arm, name, threshold), width="content")
+    if arm == "R0":
+        when = (
+            "R0: wynik dla okrążenia zjazdowego jest znany okrążenie wcześniej, po końcu "
+            "okrążenia t, zanim kierowca zjedzie."
+        )
+    else:
+        when = (
+            f"{arm}: wynik dla okrążenia zjazdowego jest liczony po jego końcu, gdy zjazd już "
+            "się odbył i widać go w pozycji i czasie okrążenia."
+        )
+    st.caption(
+        f"{when} Górny panel: wynik na okrążeniu, którego dotyczy, zamrożony próg (przerywana "
+        "linia), czerwone linie to prawdziwe okrążenia zjazdowe, pomarańczowe pasy to SC/VSC; "
+        "romb to alarm (wynik na progu lub wyżej): zielony na okrążeniu zjazdowym, czarny na "
+        "innym. Dolny panel: pozycja (szara, 1 na górze) i surowy czas okrążenia w sekundach "
+        "(turkusowy)."
+    )
+
+
 def main():
     st.set_page_config(page_title="Zmiany opon w F1", layout="wide")
     st.title("Przewidywanie zmian opon w F1")
-    start, exp1, exp2 = st.tabs(
-        ["Start", "Eksperyment 1 — cała stawka (baseline)", "Eksperyment 2 — Verstappen"]
+    start, exp1, exp2, paper = st.tabs(
+        [
+            "Start",
+            "Eksperyment 1 — cała stawka (baseline)",
+            "Eksperyment 2 — Verstappen",
+            "Porównanie z artykułem",
+        ]
     )
     with start:
         start_tab()
@@ -464,6 +763,8 @@ def main():
         exp1_tab()
     with exp2:
         exp2_tab()
+    with paper:
+        paper_tab()
 
 
 main()

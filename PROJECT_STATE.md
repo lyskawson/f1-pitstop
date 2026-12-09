@@ -1,6 +1,6 @@
 # Project state
 
-Updated on 2026-12-09 (shared report updated for N2 and R1, PR pending). Read on startup, verify live Git and PRs, and update
+Updated on 2026-12-09 (D2 paper-comparison tab, PR pending). Read on startup, verify live Git and PRs, and update
 this file in each task PR before returning control or handing off work.
 
 ## Human direction
@@ -867,11 +867,33 @@ Tasks run one at a time, in this order:
 - Remaining report gaps: unverified deployment, T13c race replay, T14
   README/Colab, and single-signer approvals (D4, N2, R1).
 
+## D2 dashboard tab for the paper comparison (2026-12-09, PR pending)
+
+- Branch `codex/d2-paper-tab` from main `1827218`
+  ([brief](docs/handoff/prompts/D2-dashboard-paper-tab.md)). New fourth tab
+  **Porównanie z artykułem**; the three D1 tabs are unchanged (two app tests
+  that listed exactly three tabs now list four). [Runbook](docs/runbook.md#d1-dashboard) ·
+  screenshot `app/screenshots/paper.png` (Dutch Grand Prix, driver 1, R1, seed 42).
+- New exporter `src/pitstop/dashboard_r1.py` wrote `demo/r1/` (1,294,855
+  bytes) from export commit `c0e3958`; a second export was byte-identical.
+  Nothing was trained, scored or evaluated: scores are the saved
+  `runs/r1/test` predictions, thresholds the frozen ones. Checks in the
+  exporter: result equals `R1-test.json`; thresholds equal the R1 and v1
+  freezes; rows, positives, races, precision and recall per arm and seed
+  equal `R1-test.json`; tables equal R1.md lines.
+- The local report-submodule pointer change (to `ee218e6`) was left untouched
+  and is not in this PR; the export ran with a one-off git setting that makes
+  the clean-tree check ignore that submodule (runbook).
+- Checks: offline pytest 486 passed (`OMP_NUM_THREADS=1`), Ruff lint and
+  format, `git diff --check`; `n2a`, `n2b` and `r1` freeze-checks pass.
+  [PR #65](https://github.com/lyskawson/f1-pitstop/pull/65): CI passed on
+  `f71f3cc` ([run](https://github.com/lyskawson/f1-pitstop/actions/runs/48387547068)).
+  Pending: CI on this state update, team review and merge.
+
 ## Next handoff
 
 N2, D1 and R1 are merged; the shared report covers them (report `ee218e6`).
-The submodule pointer moves after the team accepts the report. Next executor
-brief: [D2](docs/handoff/prompts/D2-dashboard-paper-tab.md) (dashboard tab for
-R1, requested by arkregiel on 2026-12-09), then
+The submodule pointer moves after the team accepts the report. D2 (dashboard tab
+for R1) is in review. Next executor brief:
 [T13c](docs/handoff/prompts/T13c-race-replay.md) revised for experiment 2.
 Open: team acceptance of the N1 historical D8 audit.

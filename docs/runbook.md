@@ -513,7 +513,7 @@ Run it locally from the repository root (`uv sync --locked --extra train --group
 uv run --group app streamlit run app/streamlit_app.py
 ```
 
-The app has three Polish tabs and no controls above them:
+The app has four Polish tabs and no controls above them:
 
 1. **Start** — what is predicted, the two experiments, one legend for every
    chart and the Verstappen seed-mean table (experiment 1 vs Stage A and
@@ -527,6 +527,16 @@ The app has three Polish tabs and no controls above them:
 3. **Eksperyment 2 — Verstappen** — race, stage (A or B), network and seed
    (default 42): the same chart, the counts for that race and a table over
    the 11 test races per network and seed for both stages.
+4. **Porównanie z artykułem** (D2) — why the paper of Sasikumar et al. (2025)
+   reaches F1 0.81 while our networks reach about 0.19: a short summary, the
+   R0–R4 results table and the step table copied from
+   `reports/paper-replication/R1-test.json` (equal to R1.md), a bar chart of
+   seed-mean F1 and AUC-PR, and a race view (race, driver, arm R0–R3L, seed,
+   default 42). Its top panel draws the score on the lap it refers to (R0 at
+   lap t+1, the paper arms at lap t, the in-lap), the frozen threshold, red
+   in-lap lines, SC/VSC bands and alarm diamonds (green on an in-lap, black
+   otherwise); the bottom panel shows position and raw lap time in seconds.
+   R4 is not in the race view: its test rows are random windows of 74 races.
 
 Each tab loads its own pack; a missing pack shows an info message and a pack
 whose payload hash differs from `metadata.json` shows an error, in that tab
@@ -567,6 +577,34 @@ scaling of `preprocess.json` inverted (tyre age rounded to whole laps,
   thresholds equal both freezes, the episode totals and false alarms per race
   equal `N2-test.json` exactly, and the start-page table equals the N2.md
   seed-mean rows.
+
+### Paper-comparison pack (D2)
+
+Export from a clean committed revision after restoring `runs/r1/` (release
+`runs-r1`), the v1 runs (`runs-v1`), `data/processed/v1` and `data/raw/v1`:
+
+```sh
+uv run --offline --no-sync python -m pitstop.dashboard_r1
+```
+
+`pitstop.dashboard_r1` only reads saved files and writes `demo/r1/`
+(1,294,855 bytes): `rows.parquet` (one row per R0 test lap: key, `y_next`
+(our next-lap label), `y_paper` (in-lap label, empty for the 216 rows without
+lap t−1), SC/VSC, special tyre rule, unscaled `position`, raw `lap_time_s`
+from `data/raw/v1/laps.parquet`, one float32 score column per arm and seed for
+R0–R3L), `metrics.json` (frozen thresholds, R0–R4 seed means and per-seed
+values, the step table) and `metadata.json` (source and payload SHA-256,
+export commit). The export checks that `runs/r1/test/result.json` equals
+`R1-test.json` and names the R1 freeze; the R1–R3L thresholds and their
+`threshold.json` files equal `R1-freeze.json` and the R0 thresholds come from
+the v1 GRU runs checked against `test-v1-freeze.json`; every arm and seed has
+the rows, positives and races of `R1-test.json` and its saved scores
+reproduce the reported precision and recall at the frozen threshold; every
+paper in-lap is an R0 next-lap change; the results and step tables equal the
+R1.md lines. A second export is byte-identical. If the report submodule
+pointer is moved locally, run the export with
+`GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=submodule.f1-pitstop-report.ignore
+GIT_CONFIG_VALUE_0=all` so the clean-tree check ignores it.
 
 The earlier packs (`demo/*.parquet` of T12b, `demo/v2/` of T13b, `demo/n1/`
 of the N1 view) were removed from `demo/` in D1; the app no longer reads

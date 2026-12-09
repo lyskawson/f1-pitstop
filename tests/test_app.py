@@ -142,9 +142,59 @@ def make_exp2(path):
     write_pack(path, make_rows(EXP2, ["1"]), make_episodes(EXP2, ["1"]), metrics, EXP2)
 
 
+R1_ARMS = ("R0", "R1", "R1L", "R2", "R3", "R3L")
+R1_MODELS = [f"{a}_s{s}" for a in R1_ARMS for s in SEEDS]
+
+
+def make_r1(path):
+    rows = make_rows(R1_MODELS, ["1", "44"]).drop(columns=["target_lap", "y", "tyre_age"])
+    rows["y_next"] = (rows.lap_number == 9).astype("int8")
+    rows["y_paper"] = pd.array((rows.lap_number == 10).astype("int8"), dtype="Int8")
+    rows.loc[rows.lap_number == 1, "y_paper"] = pd.NA
+    rows["position"] = (rows.lap_number % 5 + 1).astype("int16")
+    rows["lap_time_s"] = 80.0 + rows.lap_number
+    means = {"precision": 0.5, "recall": 0.5, "f1": 0.5, "auc_pr": 0.6}
+    arms = {
+        arm: {"rows": 40, "positives": 2, "races": 2, "seed_means": means}
+        for arm in (*R1_ARMS, "R4")
+    }
+    arms["R4"]["races"] = 74
+    steps = [
+        {"from": a, "to": b, "f1_change": 0.1, "auc_pr_change": -0.1}
+        for a, b in [
+            ("R0", "R1"),
+            ("R1", "R1L"),
+            ("R1", "R2"),
+            ("R2", "R3"),
+            ("R3", "R3L"),
+            ("R3L", "R4"),
+        ]
+    ]
+    metrics = {
+        "test": {"races": RACES, "rows": 80, "in_laps": 4, "drivers": 2},
+        "thresholds": {m: 0.5 for m in R1_MODELS},
+        "arms": arms,
+        "steps": steps,
+    }
+    path.mkdir(parents=True)
+    rows.to_parquet(path / "rows.parquet", index=False)
+    (path / "metrics.json").write_text(json.dumps(metrics))
+    meta = {
+        "arms": list(R1_ARMS),
+        "models": R1_MODELS,
+        "event_names": {RACES[0]: "Hungarian Grand Prix"},
+        "payload_sha256": {
+            n: hashlib.sha256((path / n).read_bytes()).hexdigest()
+            for n in ("rows.parquet", "metrics.json")
+        },
+    }
+    (path / "metadata.json").write_text(json.dumps(meta))
+
+
 def make_packs(root):
     make_exp1(root / "exp1")
     make_exp2(root / "exp2")
+    make_r1(root / "r1")
 
 
 def run_app(monkeypatch, root):
@@ -160,7 +210,7 @@ def spec(tab, index=0):
     return charts(tab)[index].proto.spec
 
 
-def test_three_tabs_render(tmp_path, monkeypatch):
+def test_four_tabs_render(tmp_path, monkeypatch):
     make_packs(tmp_path)
     at = run_app(monkeypatch, tmp_path)
     assert not at.exception
@@ -168,8 +218,10 @@ def test_three_tabs_render(tmp_path, monkeypatch):
         "Start",
         "Eksperyment 1 — cała stawka (baseline)",
         "Eksperyment 2 — Verstappen",
+        "Porównanie z artykułem",
     ]
-    start, exp1, exp2 = at.tabs
+    start, exp1, exp2, paper = at.tabs
+    assert len(charts(paper)) == 2 and len(paper.dataframe) == 2
     assert len(start.dataframe) == 1 and not charts(start)
     assert len(charts(exp1)) == 2 and len(exp1.dataframe) == 1
     assert len(charts(exp2)) == 1 and len(exp2.dataframe) == 2
@@ -277,7 +329,56 @@ def test_pack_without_a_model_shows_an_error(tmp_path, monkeypatch):
 def test_no_packs_shows_info_in_each_tab(tmp_path, monkeypatch):
     at = run_app(monkeypatch, tmp_path / "nope")
     assert not at.exception
-    assert [len(t.info) for t in at.tabs] == [1, 1, 1]
+    assert [len(t.info) for t in at.tabs] == [1, 1, 1, 1]
+
+
+def test_paper_tables_copy_the_pack(tmp_path, monkeypatch):
+    make_packs(tmp_path)
+    results, steps = run_app(monkeypatch, tmp_path).tabs[3].dataframe
+    assert list(results.value["ramię"]) == [*R1_ARMS, "R4"]
+    assert list(results.value.iloc[0][["wiersze testowe", "F1", "AUC-PR"]]) == [
+        40,
+        "0.500",
+        "0.600",
+    ]
+    assert list(steps.value["krok"])[-1] == "R3L → R4"
+    assert list(steps.value["zmiana AUC-PR"])[0] == "-0.100"
+
+
+def test_paper_controls_change_the_chart(tmp_path, monkeypatch):
+    make_packs(tmp_path)
+    at = run_app(monkeypatch, tmp_path)
+    assert at.selectbox(key="r1_arm").value == "R1" and at.radio(key="r1_seed").value == 42
+    assert not any(o.startswith("R4") for o in at.selectbox(key="r1_arm").options)
+    before = spec(at.tabs[3], 1)
+    for key, value in [("r1_race", RACES[1]), ("r1_driver", "44"), ("r1_arm", "R0")]:
+        at.selectbox(key=key).select(value).run()
+        assert not at.exception
+        after = spec(at.tabs[3], 1)
+        assert after != before
+        before = after
+    assert at.tabs[3].caption[-1].value.startswith("R0:")
+    at.radio(key="r1_seed").set_value(44).run()
+    assert spec(at.tabs[3], 1) != before
+
+
+def test_missing_r1_pack_only_affects_its_tab(tmp_path, monkeypatch):
+    make_exp1(tmp_path / "exp1")
+    make_exp2(tmp_path / "exp2")
+    at = run_app(monkeypatch, tmp_path)
+    assert not at.exception
+    assert len(at.tabs[3].info) == 1 and not charts(at.tabs[3])
+    assert not any(t.info or t.error for t in at.tabs[:3])
+
+
+def test_tampered_r1_pack_shows_an_error_in_its_tab(tmp_path, monkeypatch):
+    make_packs(tmp_path)
+    metrics = tmp_path / "r1" / "metrics.json"
+    metrics.write_text(metrics.read_text().replace("0.6", "0.7"))
+    at = run_app(monkeypatch, tmp_path)
+    assert not at.exception
+    assert len(at.tabs[3].error) == 1 and "metrics.json" in at.tabs[3].error[0].value
+    assert not any(t.error for t in at.tabs[:3]) and len(charts(at.tabs[2])) == 1
 
 
 def test_app_has_no_heavy_imports():
