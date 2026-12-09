@@ -542,7 +542,7 @@ def make_r1_bars(metrics):
         alt.Chart(data)
         .mark_bar()
         .encode(
-            x=alt.X("ramię:N", sort=list(R1_ARMS), title="Ramię"),
+            x=alt.X("ramię:N", sort=list(R1_ARMS), title="Ramię", axis=alt.Axis(labelAngle=0)),
             xOffset="miara:N",
             y=alt.Y("wartość:Q", scale=alt.Scale(domain=[0, 1]), title="Średnia z 3 ziaren"),
             color=alt.Color("miara:N", scale=alt.Scale(range=[SCORE, "#ff7f0e"]), title=None),
@@ -632,7 +632,7 @@ def make_r1_chart(rows, arm, name, threshold):
             "position:Q",
             title="Pozycja",
             scale=alt.Scale(reverse=True, zero=False),
-            axis=alt.Axis(titleColor=POSITION),
+            axis=alt.Axis(titleColor=POSITION, format="d", tickMinStep=1),
         ),
         tooltip=[
             alt.Tooltip("lap_number:Q", title="Okrążenie"),
@@ -666,7 +666,9 @@ def paper_tab():
         return
     rows, metrics, meta = pack
     arms = metrics["arms"]
-    r0, r1, r1l = (arms[a]["seed_means"]["f1"] for a in ("R0", "R1", "R1L"))
+    r0, r1, r1l = (
+        f"{arms[a]['seed_means']['f1']:.2f}".replace(".", ",") for a in ("R0", "R1", "R1L")
+    )
     st.markdown(
         "**Artykuł.** Sasikumar i in. (2025) uczyli sieć Bi-LSTM na danych FastF1 i podają "
         "dla okrążeń zjazdowych F1 0,81 i AUC-PR 0,88. Ich pytanie brzmi: *czy okrążenie t "
@@ -675,8 +677,8 @@ def paper_tab():
     st.markdown(
         "**Co zrobiliśmy.** Na naszym podziale (uczenie 2022–2024, test: 2025, rundy 13–24, "
         "oceniony jeden raz) dodawaliśmy elementy ich protokołu po jednym. "
-        f"**Wniosek:** sama zmiana pytania podnosi F1 tej samej sieci GRU z {r0:.2f} do "
-        f"{r1:.2f}, a surowy czas okrążenia do {r1l:.2f}. Na okrążeniu zjazdowym zjazd już "
+        f"**Wniosek:** sama zmiana pytania podnosi F1 tej samej sieci GRU z {r0} do "
+        f"{r1}, a surowy czas okrążenia do {r1l}. Na okrążeniu zjazdowym zjazd już "
         "widać w danych (utracone pozycje w alei, wolne okrążenie). Różnicę tworzy pytanie, "
         "a nie słabsze sieci."
     )
