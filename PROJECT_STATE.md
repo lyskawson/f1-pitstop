@@ -870,6 +870,8 @@ Tasks run one at a time, in this order:
 ## Next handoff
 
 N2, D1 and R1 are merged; the shared report covers them (report `ee218e6`).
-Orchestrator: review the report and move the submodule pointer. Next executor
-brief: [T13c](docs/handoff/prompts/T13c-race-replay.md) revised for experiment 2.
+The submodule pointer moves after the team accepts the report. Next executor
+brief: [D2](docs/handoff/prompts/D2-dashboard-paper-tab.md) (dashboard tab for
+R1, requested by arkregiel on 2026-12-09), then
+[T13c](docs/handoff/prompts/T13c-race-replay.md) revised for experiment 2.
 Open: team acceptance of the N1 historical D8 audit.
