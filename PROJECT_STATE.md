@@ -842,9 +842,8 @@ Tasks run one at a time, in this order:
 
 ## Next handoff
 
-N2 is complete: PR #56 merged as `3374293`; `n2a` and `n2b` freeze-checks
-passed on main; `runs-v2-n2b` and `runs-v2-n2-test` published (archive hashes
-checked). D1 merged as PR #60. R1 is tested and documented in PR #61 (see the R1 section above); after its merge: the shared report update (N2.md has a
-plain-words section), then [T13c](docs/handoff/prompts/T13c-race-replay.md) revised for
-experiment 2. Open: team acceptance of the N1 historical D8 audit.
-N2a merged as PR #54; `runs-v2-n2a` published (SHA-256 `34e9a1de…2995`).
+N2, D1 and R1 are merged (R1 as PR #61, `runs-r1` published, `r1
+freeze-check` passed on main). Next executor brief:
+[update-report-n2](docs/handoff/prompts/update-report-n2.md), then
+[T13c](docs/handoff/prompts/T13c-race-replay.md) revised for experiment 2.
+Open: team acceptance of the N1 historical D8 audit.
