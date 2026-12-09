@@ -1,0 +1,37 @@
+# N2a: experiment 2, Stage A (D13). The experiment 1 (v1) networks on all drivers with two
+# race-situation inputs at k = 2 and k = 3. Only the inputs change: architectures, training
+# settings, split, early stopping and threshold rules are those of the v1 final configs.
+v1:
+  raw: data/raw/v1
+  processed: data/processed/v1
+  splits: manifests/splits.json
+  roster: manifests/driver-team-v1.csv
+  validation: reports/validation-v1.json
+  final_runs: runs/final.json
+paths:
+  processed: data/processed/v2/n2
+  runs: runs/v2/n2
+reports: reports/experiment2-n2
+freeze: reports/experiment2-n2/N2a-freeze.json
+# Only these splits are read; the test split (2025 rounds 13-24) is never loaded or scored.
+splits: [train, val]
+radii: [2, 3]
+seeds: [42, 43, 44]
+networks:
+  mlp: configs/final/mlp.yaml
+  gru: configs/final/gru.yaml
+  tcn: configs/final/tcn.yaml
+# k is chosen by the mean validation AP over the 9 network runs of each variant (all drivers).
+# A tie keeps the smaller k.
+selection:
+  metric: mean_validation_average_precision
+  tie_break: smaller_radius
+# Race-level bootstrap as in v1 evaluation.
+bootstrap: {samples: 1000, seed: 42}
+# Seeded full-field truncation checks on training rows of every driver.
+cutoff_audit: {rows: 200, seed: 42}
+focal_driver: max-verstappen
+smoke:
+  model: gru_s42
+  radius: 2
+  max_epochs: 1

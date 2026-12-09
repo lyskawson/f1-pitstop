@@ -1,6 +1,6 @@
 # Project state
 
-Updated on 2026-12-09 (N1). Read on startup, verify live Git and PRs, and update
+Updated on 2026-12-09 (N2a). Read on startup, verify live Git and PRs, and update
 this file in each task PR before returning control or handing off work.
 
 ## Human direction
@@ -602,6 +602,55 @@ for the brief:
 - Checks: full offline suite with `OMP_NUM_THREADS=1`, Ruff and an AppTest
   run on the real packs (no exception; tables equal N1-test.json values).
 
+## N2a experiment 2 Stage A (2026-12-09, PR pending)
+
+- Branch `codex/n2a-all-drivers` from main `aa5564a`; no PR was open when work
+  started. Commits (branch SHAs): `8d6545f` code, config and tests
+  (`src/pitstop/n2_data.py`, `src/pitstop/n2a.py`, `configs/v2/n2a.yaml`,
+  `tests/test_n2a.py`), committed before any input or fit; `aaa4d3d` report and
+  byte copies; `52b799c` freeze. [N2a report](reports/experiment2-n2/N2a.md) ·
+  [Freeze](reports/experiment2-n2/N2a-freeze.json), SHA-256
+  `7b9d3c17b86f8687959e07e13660a7cf1dca156bafbb9c3b33f1267ba7c8129a`.
+- **Inputs.** v1 train/val rows and windows unchanged (test rows dropped at load,
+  never computed), plus `position_gain` and `nearby_rival_pits_2_k` for every
+  driver (S3 definitions, radius k). 200 seeded truncation checks (27 drivers,
+  51 races) passed at k = 2 and 3; Verstappen's 2,977 S3 rows reproduced exactly
+  at k = 2; every real window step covered; new-input scaling fitted on train.
+- **Models.** v1 final configs (`configs/final/*.yaml`; N1 used the D6 starting
+  configs), only `input_size` changed; seeds 42–44; 18 fits. Pipeline check:
+  v1 MLP s42 refit AP 0.1554 vs saved 0.1549.
+- **Selection.** Mean all-driver validation AP over 9 runs: k = 2 0.1442,
+  k = 3 0.1456, so **k = 3** is frozen. No D8 alarm.
+- **Validation vs v1** (same seed, paired race bootstrap 95%): all drivers, all
+  9 AP and lap F1 differences are ties (seed-mean AP MLP 0.151 vs 0.150, GRU
+  0.142 vs 0.147, TCN 0.143 vs 0.141). Verstappen (8 races, 15 changes, same
+  thresholds): seed-mean AP MLP 0.218 vs 0.195, GRU 0.187 vs 0.199, TCN 0.220
+  vs 0.177; every interval contains 0.
+- **Frozen for N2b.** The freeze binds `n2_data.py`, `n2a.py`, `s3_data.py`,
+  train/predict/metrics/evaluate, the three model files, final configs,
+  `uv.lock`, splits, roster, the raw manifest and v1 `preprocess.json`.
+  Changing any of them blocks `n2a freeze-check`. Stopping epochs (for N2b
+  folds) are in each run's `history.json`, hashed in the freeze.
+- **Resources.** CPU macOS arm64, `OMP_NUM_THREADS=1`: prepare 30.1 s / 571 MiB,
+  18 fits 3,328.4 s in total / 1,109 MiB peak (TCN 399–643 s each), evaluation 222.6 s.
+- **Archive (not published).** `~/f1-pitstop-releases/runs-v2-n2a.tar.gz` on
+  arkregiel's machine, SHA-256
+  `34e9a1defdb5354a8dc5879f47697b33310662e6eddaab9a6844b26c3e4b2995`, 119 files
+  (`runs/v2/n2/`, `data/processed/v2/n2/`). Publish it with
+  `gh release create runs-v2-n2a ~/f1-pitstop-releases/runs-v2-n2a.tar.gz ~/f1-pitstop-releases/runs-v2-n2a.tar.gz.sha256 --title "N2a runs" --notes "N2a Stage A inputs, 18 fits and validation results (test not read)"`.
+- **Checks passed locally.** Offline locked sync; 441 tests with
+  `OMP_NUM_THREADS=1` (22.2 s); Ruff lint and format; CLI help;
+  `git diff --check`; `n2a freeze-check`. PR
+  [#54](https://github.com/lyskawson/f1-pitstop/pull/54): CI
+  [run 48322652146](https://github.com/lyskawson/f1-pitstop/actions/runs/48322652146)
+  passed on `4d35d95`. Pending: CI on this state-only update, team review,
+  merge, and publishing the archive. After the squash merge rerun
+  `uv run python -m pitstop.n2a freeze-check` on main.
+- **Judgment calls.** Final rather than starting configs (above); the paired
+  same-seed comparison with v1 was added to the side-by-side tables; the
+  table renderer was a scratch script, so every table value is read from
+  `N2a-validation.json`.
+
 ## Plan after N1 (2026-12-09)
 
 Tasks run one at a time, in this order:
@@ -625,5 +674,6 @@ Tasks run one at a time, in this order:
 
 ## Next handoff
 
-Next executor brief: [N2a](docs/handoff/prompts/N2a-all-drivers-context.md).
-Open: team acceptance of the N1 historical D8 audit.
+Next executor brief: [N2b](docs/handoff/prompts/N2b-verstappen-fine-tuning.md)
+(after the N2a PR is merged; start from the k = 3 freeze).
+Open: team acceptance of the N1 historical D8 audit; publishing `runs-v2-n2a`.

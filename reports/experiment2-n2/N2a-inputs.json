@@ -1,0 +1,184 @@
+{
+  "producer_commit": "8d6545fef4470fb11df6275e4bb70e2f7f496abc",
+  "source_hashes": {
+    "configs/v2/n2a.yaml": "f395206693da10d9326cf6085c044339463822dbe5ea09917b500b55c65d4cd1",
+    "configs/final/mlp.yaml": "7b8b2fb0acf4e27bd50831871ac0b11047767fdd9014bf6bec6847dd50e3847a",
+    "configs/final/gru.yaml": "e110797cda1c643e0e15dc0a99fa2e907f8ef04aa0eab74116aef9391408a55f",
+    "configs/final/tcn.yaml": "1498ee7cab1b7bbfad7d92daf675928fe66eed05ef880a3b9c48105752dc1873",
+    "src/pitstop/n2a.py": "5999daaec4cd3edb86475321afbc61ff0577ab88357f98f1ae62791ea0ba7c94",
+    "src/pitstop/n2_data.py": "2e52618fa6b694d2c4fcae0f01fb0c0ece36dfed10d040ec71e4819d65659e7a",
+    "src/pitstop/s3_data.py": "a227f3c96fda7e42f01211b6e6621111e949eeafab67aab3568bf1e97b030e51",
+    "src/pitstop/train.py": "e9c2f5e9d91fc95f275166ed5c9a696f97dd204408f2f8fb37f06dca54fc7b65",
+    "src/pitstop/predict.py": "a1316e358a57fae12f5b6cf396e38eab4491ab2b28bb5c7f7568caafc5a3d989",
+    "src/pitstop/metrics.py": "8f95ad27c9ff087d024c512e92bedacacbc1f20bcf3938be3d7213f95a13911f",
+    "src/pitstop/evaluate.py": "f250c88d5ef281de859efcdb3c6d7a7e7bb45c1866d7ce7b4080c90d6243b8a1",
+    "src/pitstop/models/mlp.py": "08d4e3dc084230d88640ba65191588f6dfb5a80a12771e2847c43149589c92e7",
+    "src/pitstop/models/rnn.py": "a201b5ee7b1f7ac2dd5c73329904c43e7fd8ece9ad20187b8de5cb6cb51ab937",
+    "src/pitstop/models/tcn.py": "805d98126cc668f8e5924220288ed9a58ce8bacc867dc0d0ae40b2423086317b",
+    "uv.lock": "f5168604c9fc72b587fd83c2360fec5c39cfa8e1a12a653a5f6c12882dcfa9cf",
+    "manifests/splits.json": "05efbae6fd27b2aad08daa7da4ac70bc55f502556e91e1b2bd574e1afbeab6a6",
+    "manifests/driver-team-v1.csv": "307c6d754a9f8335d4f34d50443b442c828dda6073e706885803b5d806819fce",
+    "data/raw/v1/manifest.json": "36ee960d81516ad4c3a4b514686d13da667f393868d567b39c99557ea376f0f5",
+    "data/processed/v1/preprocess.json": "6cdd694471174d08e94eb21e03621465e60295e01fa315b3f79f768e7826a929"
+  },
+  "races": {
+    "train": [
+      "2022_01_R",
+      "2022_02_R",
+      "2022_03_R",
+      "2022_05_R",
+      "2022_06_R",
+      "2022_08_R",
+      "2022_09_R",
+      "2022_11_R",
+      "2022_12_R",
+      "2022_13_R",
+      "2022_14_R",
+      "2022_15_R",
+      "2022_16_R",
+      "2022_19_R",
+      "2022_20_R",
+      "2022_21_R",
+      "2022_22_R",
+      "2023_01_R",
+      "2023_02_R",
+      "2023_04_R",
+      "2023_05_R",
+      "2023_07_R",
+      "2023_08_R",
+      "2023_09_R",
+      "2023_10_R",
+      "2023_11_R",
+      "2023_12_R",
+      "2023_14_R",
+      "2023_15_R",
+      "2023_16_R",
+      "2023_17_R",
+      "2023_18_R",
+      "2023_21_R",
+      "2023_22_R",
+      "2024_01_R",
+      "2024_02_R",
+      "2024_03_R",
+      "2024_05_R",
+      "2024_06_R",
+      "2024_07_R",
+      "2024_10_R",
+      "2024_11_R",
+      "2024_13_R",
+      "2024_14_R",
+      "2024_15_R",
+      "2024_16_R",
+      "2024_17_R",
+      "2024_18_R",
+      "2024_19_R",
+      "2024_20_R",
+      "2024_22_R",
+      "2024_23_R",
+      "2024_24_R"
+    ],
+    "val": [
+      "2025_02_R",
+      "2025_03_R",
+      "2025_04_R",
+      "2025_05_R",
+      "2025_06_R",
+      "2025_07_R",
+      "2025_08_R",
+      "2025_09_R",
+      "2025_10_R",
+      "2025_11_R"
+    ]
+  },
+  "rows": {
+    "train": 55797,
+    "val": 10415
+  },
+  "positives": {
+    "train": 1706,
+    "val": 296
+  },
+  "feature_rows": 67606,
+  "windows": {
+    "k2": {
+      "shape": [
+        66212,
+        15,
+        18
+      ],
+      "padded_steps": 124426
+    },
+    "k3": {
+      "shape": [
+        66212,
+        15,
+        18
+      ],
+      "padded_steps": 124426
+    }
+  },
+  "coverage": {
+    "train": {
+      "rows": 55797,
+      "positives": 1706,
+      "gain_observed": 0.982113733713282,
+      "mean_position_gain": 0.011846515045611771,
+      "rows_with_unavailable_entry": 547,
+      "nearby_rival_pits_2_k2_nonzero": 0.14671039661630553,
+      "nearby_rival_pits_2_k2_positive_rate_when_nonzero": 0.05362814561446372,
+      "nearby_rival_pits_2_k3_nonzero": 0.1992401025144721,
+      "nearby_rival_pits_2_k3_positive_rate_when_nonzero": 0.05307187190788882
+    },
+    "val": {
+      "rows": 10415,
+      "positives": 296,
+      "gain_observed": 0.9829092654824771,
+      "mean_position_gain": 0.0061449831973115696,
+      "rows_with_unavailable_entry": 145,
+      "nearby_rival_pits_2_k2_nonzero": 0.12837253960633702,
+      "nearby_rival_pits_2_k2_positive_rate_when_nonzero": 0.041884816753926704,
+      "nearby_rival_pits_2_k3_nonzero": 0.17340374459913585,
+      "nearby_rival_pits_2_k3_positive_rate_when_nonzero": 0.03986710963455149
+    }
+  },
+  "s3_reproduction_verstappen_k2": {
+    "s3_features_sha256": "9e2775eb755c11e9b7f42fdf1030c178c0b50e4f9c34f405b19f679527581cf9",
+    "rows": 2977,
+    "equal": {
+      "position_gain": true,
+      "nearby_rival_pits_2_k2": true,
+      "gain_observed": true,
+      "nearby_candidates": true,
+      "nearby_unavailable": true
+    }
+  },
+  "cutoff_audit": {
+    "checked": 200,
+    "drivers": 27,
+    "races": 51,
+    "seed": 42,
+    "atol": 1e-06,
+    "inputs": [
+      "position_gain",
+      "nearby_rival_pits_2_k2",
+      "nearby_rival_pits_2_k3"
+    ],
+    "truncation": "all cars' laps with Time <= T; PitInTime > T set to missing"
+  },
+  "resources": {
+    "elapsed_seconds": 30.1,
+    "peak_rss_mib": 570.6,
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "processor": "arm64"
+  },
+  "payloads": {
+    "features.parquet": "4daefb50991bbcd071a813ec853d47c6a8d9db551af6ca7a900548170ce677d5",
+    "k2/preprocess.json": "1819549b763a5e28b6d7d5c18c6df9a8c05ffdbc565e83ab86ef8cab18687a46",
+    "k2/sequences.npz": "6cfa07cda926a38a4e33304968bb5f247b66fe8d35490fb4d2064b1f876d9e5f",
+    "k2/tabular.npz": "0218bb1877e1f9b00927056ca8a964a3fb687ed209d58f8f5109eb29ae204c8a",
+    "k3/preprocess.json": "e30e5a4e1c5a2b2e87f262d23f4e308a4b4c9c50f2868300b0aa30c74c21eae0",
+    "k3/sequences.npz": "c5ada31dc88589b32eb299b3202ee449867d9f80869d50b82878e3334d27268d",
+    "k3/tabular.npz": "6be381340b42c449fd339cafcd07f84010344d0e231e8694a371d68e1dba5b18",
+    "samples.parquet": "f81de46d1c8e1c221298a540c4516feaf1e5697df53beb4357ba27959a4267fc"
+  }
+}

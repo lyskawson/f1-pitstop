@@ -1,0 +1,24 @@
+{
+  "model": "gru_s42",
+  "radius": 2,
+  "max_epochs": 1,
+  "finite_scores": true,
+  "resources": {
+    "elapsed_seconds": 3.86,
+    "peak_rss_mib": 721.7,
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "processor": "arm64"
+  },
+  "v1_mlp_s42_refit": {
+    "validation_average_precision": 0.15537287161019397,
+    "validation_f1": 0.23941958887545345,
+    "saved_v1_average_precision": 0.15486009736587592,
+    "saved_v1_f1": 0.2395964691046658,
+    "resources": {
+      "elapsed_seconds": 1.18,
+      "peak_rss_mib": 728.6,
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "processor": "arm64"
+    }
+  }
+}
