@@ -1,0 +1,566 @@
+{
+  "task": "N2a",
+  "status": "FROZEN; the test split was not read",
+  "frozen_on": "2026-12-09",
+  "code_commit": "aaa4d3d6257a8bf70b704aecbe0e7bfee0c51690",
+  "config": {
+    "path": "configs/v2/n2a.yaml",
+    "sha256": "f395206693da10d9326cf6085c044339463822dbe5ea09917b500b55c65d4cd1"
+  },
+  "chosen_radius": 3,
+  "selection": {
+    "rule": {
+      "metric": "mean_validation_average_precision",
+      "tie_break": "smaller_radius"
+    },
+    "mean_validation_average_precision": {
+      "k2": 0.1441878906660215,
+      "k3": 0.14555505518899683
+    },
+    "chosen_radius": 3
+  },
+  "source_hashes": {
+    "configs/v2/n2a.yaml": "f395206693da10d9326cf6085c044339463822dbe5ea09917b500b55c65d4cd1",
+    "configs/final/mlp.yaml": "7b8b2fb0acf4e27bd50831871ac0b11047767fdd9014bf6bec6847dd50e3847a",
+    "configs/final/gru.yaml": "e110797cda1c643e0e15dc0a99fa2e907f8ef04aa0eab74116aef9391408a55f",
+    "configs/final/tcn.yaml": "1498ee7cab1b7bbfad7d92daf675928fe66eed05ef880a3b9c48105752dc1873",
+    "src/pitstop/n2a.py": "5999daaec4cd3edb86475321afbc61ff0577ab88357f98f1ae62791ea0ba7c94",
+    "src/pitstop/n2_data.py": "2e52618fa6b694d2c4fcae0f01fb0c0ece36dfed10d040ec71e4819d65659e7a",
+    "src/pitstop/s3_data.py": "a227f3c96fda7e42f01211b6e6621111e949eeafab67aab3568bf1e97b030e51",
+    "src/pitstop/train.py": "e9c2f5e9d91fc95f275166ed5c9a696f97dd204408f2f8fb37f06dca54fc7b65",
+    "src/pitstop/predict.py": "a1316e358a57fae12f5b6cf396e38eab4491ab2b28bb5c7f7568caafc5a3d989",
+    "src/pitstop/metrics.py": "8f95ad27c9ff087d024c512e92bedacacbc1f20bcf3938be3d7213f95a13911f",
+    "src/pitstop/evaluate.py": "f250c88d5ef281de859efcdb3c6d7a7e7bb45c1866d7ce7b4080c90d6243b8a1",
+    "src/pitstop/models/mlp.py": "08d4e3dc084230d88640ba65191588f6dfb5a80a12771e2847c43149589c92e7",
+    "src/pitstop/models/rnn.py": "a201b5ee7b1f7ac2dd5c73329904c43e7fd8ece9ad20187b8de5cb6cb51ab937",
+    "src/pitstop/models/tcn.py": "805d98126cc668f8e5924220288ed9a58ce8bacc867dc0d0ae40b2423086317b",
+    "uv.lock": "f5168604c9fc72b587fd83c2360fec5c39cfa8e1a12a653a5f6c12882dcfa9cf",
+    "manifests/splits.json": "05efbae6fd27b2aad08daa7da4ac70bc55f502556e91e1b2bd574e1afbeab6a6",
+    "manifests/driver-team-v1.csv": "307c6d754a9f8335d4f34d50443b442c828dda6073e706885803b5d806819fce",
+    "data/raw/v1/manifest.json": "36ee960d81516ad4c3a4b514686d13da667f393868d567b39c99557ea376f0f5",
+    "data/processed/v1/preprocess.json": "6cdd694471174d08e94eb21e03621465e60295e01fa315b3f79f768e7826a929"
+  },
+  "inputs": {
+    "processed_dir": "data/processed/v2/n2",
+    "inputs_sha256": "be6366a5ccef2ab0c13e74544bdc631dc396ae31ebd63854753516169ef228e2",
+    "payloads": {
+      "features.parquet": "4daefb50991bbcd071a813ec853d47c6a8d9db551af6ca7a900548170ce677d5",
+      "k3/preprocess.json": "e30e5a4e1c5a2b2e87f262d23f4e308a4b4c9c50f2868300b0aa30c74c21eae0",
+      "k3/sequences.npz": "c5ada31dc88589b32eb299b3202ee449867d9f80869d50b82878e3334d27268d",
+      "k3/tabular.npz": "6be381340b42c449fd339cafcd07f84010344d0e231e8694a371d68e1dba5b18",
+      "samples.parquet": "f81de46d1c8e1c221298a540c4516feaf1e5697df53beb4357ba27959a4267fc"
+    },
+    "feature_order": [
+      "tyre_age",
+      "compound_soft",
+      "compound_medium",
+      "compound_hard",
+      "stops_done",
+      "laps_remaining",
+      "mandatory_done",
+      "lap_time_rel",
+      "stint_deg",
+      "position",
+      "gap_ahead",
+      "gap_behind",
+      "sc",
+      "vsc",
+      "rival_pits_2",
+      "position_gain",
+      "nearby_rival_pits_2_k3"
+    ]
+  },
+  "scaler": {
+    "path": "data/processed/v2/n2/k3/preprocess.json",
+    "sha256": "e30e5a4e1c5a2b2e87f262d23f4e308a4b4c9c50f2868300b0aa30c74c21eae0",
+    "scaling": {
+      "columns": [
+        "position_gain",
+        "nearby_rival_pits_2_k3"
+      ],
+      "mean": [
+        0.011846515045611771,
+        0.2842984389841748
+      ],
+      "scale": [
+        0.9373359378504326,
+        0.6742915819226334
+      ],
+      "ddof": 0
+    }
+  },
+  "validation": {
+    "path": "runs/v2/n2/validation.json",
+    "sha256": "ad18ec4c969990f035182a2eee5baaea7ad4173b8fb71522891d61f438a0fac1"
+  },
+  "models": {
+    "mlp_s42": {
+      "model_dir": "runs/v2/n2/fits/k3/mlp_s42",
+      "threshold": 0.15048053860664368,
+      "threshold_chosen_on": "val",
+      "config": {
+        "model": "mlp",
+        "seed": 42,
+        "input": "tabular",
+        "architecture": {
+          "input_size": 17,
+          "hidden_sizes": [
+            64,
+            32
+          ],
+          "output_size": 1,
+          "activation": "relu",
+          "dropout": 0.2,
+          "output_bias": "train_log_odds"
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.002,
+          "weight_decay": 0.0001,
+          "loss": "bce_with_logits",
+          "pos_weight": 1.0,
+          "batch_size": 512,
+          "max_epochs": 50,
+          "patience": 8,
+          "gradient_clip_norm": null,
+          "device": "cpu"
+        },
+        "selection": {
+          "split": "val",
+          "metric": "average_precision"
+        },
+        "threshold": {
+          "split": "val",
+          "metric": "f1",
+          "tie_break": "largest"
+        },
+        "name": "mlp_s42"
+      },
+      "files_sha256": {
+        "config.json": "43441e9611bacd094d547835df67585a7edaad8ccf44cf052e202acc9796e2ee",
+        "model.pt": "053aa4fc093ead2eeb508f05ee21593caa8e6f817c0a95924c0829156094aaf9",
+        "history.json": "7f84df8010c4c9a7bde9fe4167f43465e72577bd7de853f4c71189ffd60d6c35",
+        "threshold.json": "b4de0784ff7adb32a4c6a218174f6da2f2b82cb0c3114a59bfd10e866027b022"
+      }
+    },
+    "mlp_s43": {
+      "model_dir": "runs/v2/n2/fits/k3/mlp_s43",
+      "threshold": 0.13896548748016357,
+      "threshold_chosen_on": "val",
+      "config": {
+        "model": "mlp",
+        "seed": 43,
+        "input": "tabular",
+        "architecture": {
+          "input_size": 17,
+          "hidden_sizes": [
+            64,
+            32
+          ],
+          "output_size": 1,
+          "activation": "relu",
+          "dropout": 0.2,
+          "output_bias": "train_log_odds"
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.002,
+          "weight_decay": 0.0001,
+          "loss": "bce_with_logits",
+          "pos_weight": 1.0,
+          "batch_size": 512,
+          "max_epochs": 50,
+          "patience": 8,
+          "gradient_clip_norm": null,
+          "device": "cpu"
+        },
+        "selection": {
+          "split": "val",
+          "metric": "average_precision"
+        },
+        "threshold": {
+          "split": "val",
+          "metric": "f1",
+          "tie_break": "largest"
+        },
+        "name": "mlp_s43"
+      },
+      "files_sha256": {
+        "config.json": "9183b3c6550839e8536cc7433c3e2c9374682c137d8d4b16a376c860b73b3a42",
+        "model.pt": "a057c1bf30fabbc645ba4b27915bb59b1de8993c9309a75b5e416c96e29af30d",
+        "history.json": "dfcabdaa2832958ad1b1aa8e835fe6e33192866d4ed044f7c8baefa92e88543c",
+        "threshold.json": "83df75cd7573ebd4ce9a50198983734fbc0498ebf8c69432dc530d390528057d"
+      }
+    },
+    "mlp_s44": {
+      "model_dir": "runs/v2/n2/fits/k3/mlp_s44",
+      "threshold": 0.1421133428812027,
+      "threshold_chosen_on": "val",
+      "config": {
+        "model": "mlp",
+        "seed": 44,
+        "input": "tabular",
+        "architecture": {
+          "input_size": 17,
+          "hidden_sizes": [
+            64,
+            32
+          ],
+          "output_size": 1,
+          "activation": "relu",
+          "dropout": 0.2,
+          "output_bias": "train_log_odds"
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.002,
+          "weight_decay": 0.0001,
+          "loss": "bce_with_logits",
+          "pos_weight": 1.0,
+          "batch_size": 512,
+          "max_epochs": 50,
+          "patience": 8,
+          "gradient_clip_norm": null,
+          "device": "cpu"
+        },
+        "selection": {
+          "split": "val",
+          "metric": "average_precision"
+        },
+        "threshold": {
+          "split": "val",
+          "metric": "f1",
+          "tie_break": "largest"
+        },
+        "name": "mlp_s44"
+      },
+      "files_sha256": {
+        "config.json": "20302f8ce3d4eebc92f3673946060a479579fa76f63bf102cf6fe6e5552e7bf6",
+        "model.pt": "eb0a75fb65366a7cd88b02da9f3f4df906225255c9d328aef5c71b99460fb318",
+        "history.json": "6288b3d61ea8dfe7f99d870bb9dda0d6abcb697bcd4a239c3a365a465263d259",
+        "threshold.json": "01c1c6f14c2eecc79a1f324be484ad8555f122d9d51d0639af2c982e9ca101d9"
+      }
+    },
+    "gru_s42": {
+      "model_dir": "runs/v2/n2/fits/k3/gru_s42",
+      "threshold": 0.1833215057849884,
+      "threshold_chosen_on": "val",
+      "config": {
+        "model": "gru",
+        "seed": 42,
+        "input": "sequences",
+        "architecture": {
+          "input_size": 18,
+          "window": 15,
+          "cell": "gru",
+          "hidden_size": 32,
+          "num_layers": 2,
+          "dropout": 0.2,
+          "bidirectional": false,
+          "head": "last_step",
+          "output_size": 1,
+          "output_bias": "train_log_odds"
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.002,
+          "weight_decay": 0.0001,
+          "loss": "bce_with_logits",
+          "pos_weight": 1.0,
+          "batch_size": 256,
+          "max_epochs": 40,
+          "patience": 8,
+          "gradient_clip_norm": 1.0,
+          "device": "cpu"
+        },
+        "selection": {
+          "split": "val",
+          "metric": "average_precision"
+        },
+        "threshold": {
+          "split": "val",
+          "metric": "f1",
+          "tie_break": "largest"
+        },
+        "name": "gru_s42"
+      },
+      "files_sha256": {
+        "config.json": "4e94e8196c520fcc0a287b6dde1dc1d2900b1b17e82c4ea6a56519c3cf1983b9",
+        "model.pt": "73c372146ff206b72f3e7e2e54cf59f22ccea0c789f666e9582bb128ba75756a",
+        "history.json": "71fa418385b428d9e6677a568e85976bdb0c4b368adad4c59736c47432b17989",
+        "threshold.json": "b392788ded360150db19df59b597283e82253eff92b875af5b9c7417eabf1af6"
+      }
+    },
+    "gru_s43": {
+      "model_dir": "runs/v2/n2/fits/k3/gru_s43",
+      "threshold": 0.11788110435009003,
+      "threshold_chosen_on": "val",
+      "config": {
+        "model": "gru",
+        "seed": 43,
+        "input": "sequences",
+        "architecture": {
+          "input_size": 18,
+          "window": 15,
+          "cell": "gru",
+          "hidden_size": 32,
+          "num_layers": 2,
+          "dropout": 0.2,
+          "bidirectional": false,
+          "head": "last_step",
+          "output_size": 1,
+          "output_bias": "train_log_odds"
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.002,
+          "weight_decay": 0.0001,
+          "loss": "bce_with_logits",
+          "pos_weight": 1.0,
+          "batch_size": 256,
+          "max_epochs": 40,
+          "patience": 8,
+          "gradient_clip_norm": 1.0,
+          "device": "cpu"
+        },
+        "selection": {
+          "split": "val",
+          "metric": "average_precision"
+        },
+        "threshold": {
+          "split": "val",
+          "metric": "f1",
+          "tie_break": "largest"
+        },
+        "name": "gru_s43"
+      },
+      "files_sha256": {
+        "config.json": "2e05190bef532e9d341c609332035e0139467341bbe0a07531cabf4bf26502da",
+        "model.pt": "9151bc0c61ebc44ee0ad01c7ae9a93a227eff30830b850e46a62de91be88e322",
+        "history.json": "2860998dc8de8d6ac711874d582a53df564afd380549441747ca25a763275dd9",
+        "threshold.json": "bca0e2cc25fb8452bea280099e12eb07247abacbcd1f57879936348dea311a15"
+      }
+    },
+    "gru_s44": {
+      "model_dir": "runs/v2/n2/fits/k3/gru_s44",
+      "threshold": 0.15567414462566376,
+      "threshold_chosen_on": "val",
+      "config": {
+        "model": "gru",
+        "seed": 44,
+        "input": "sequences",
+        "architecture": {
+          "input_size": 18,
+          "window": 15,
+          "cell": "gru",
+          "hidden_size": 32,
+          "num_layers": 2,
+          "dropout": 0.2,
+          "bidirectional": false,
+          "head": "last_step",
+          "output_size": 1,
+          "output_bias": "train_log_odds"
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.002,
+          "weight_decay": 0.0001,
+          "loss": "bce_with_logits",
+          "pos_weight": 1.0,
+          "batch_size": 256,
+          "max_epochs": 40,
+          "patience": 8,
+          "gradient_clip_norm": 1.0,
+          "device": "cpu"
+        },
+        "selection": {
+          "split": "val",
+          "metric": "average_precision"
+        },
+        "threshold": {
+          "split": "val",
+          "metric": "f1",
+          "tie_break": "largest"
+        },
+        "name": "gru_s44"
+      },
+      "files_sha256": {
+        "config.json": "5939bf4879602c2f36d03928ed546f675143b032606b82695828265b7fd4758e",
+        "model.pt": "52e169baabe6b63b2e2b5a0c04f0f44291fa2a169db9a758b794382a265605d9",
+        "history.json": "a1f28a016219630049c0bddc11459210ec0449d30ab133b7c79bf1ca187303f6",
+        "threshold.json": "a903d48a8669eb853625420999a013269d9230c3ef601dfcc6dbeacb0aca9d51"
+      }
+    },
+    "tcn_s42": {
+      "model_dir": "runs/v2/n2/fits/k3/tcn_s42",
+      "threshold": 0.1617830991744995,
+      "threshold_chosen_on": "val",
+      "config": {
+        "model": "tcn",
+        "seed": 42,
+        "input": "sequences",
+        "architecture": {
+          "input_size": 18,
+          "window": 15,
+          "blocks": 3,
+          "convolutions_per_block": 2,
+          "channels": 64,
+          "kernel_size": 3,
+          "dilations": [
+            1,
+            2,
+            4
+          ],
+          "causal": true,
+          "residual": true,
+          "dropout": 0.1,
+          "head": "last_step",
+          "output_size": 1,
+          "output_bias": "train_log_odds"
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.0005,
+          "weight_decay": 0.0001,
+          "loss": "bce_with_logits",
+          "pos_weight": 1.0,
+          "batch_size": 256,
+          "max_epochs": 40,
+          "patience": 8,
+          "gradient_clip_norm": null,
+          "device": "cpu"
+        },
+        "selection": {
+          "split": "val",
+          "metric": "average_precision"
+        },
+        "threshold": {
+          "split": "val",
+          "metric": "f1",
+          "tie_break": "largest"
+        },
+        "name": "tcn_s42"
+      },
+      "files_sha256": {
+        "config.json": "b59024edaf1834a85c34f4c6bbed030e72f7e7222437169bb385c25ad26c2c88",
+        "model.pt": "403fa5e624cfc8b9c91d2a573144a64e297b365ac1ae34bedc535687af191cf1",
+        "history.json": "4c36a192dcb43e160508bf95bf0a5523532912d172b2e94e24b8f7d0b813394f",
+        "threshold.json": "55ce25334d030dadf1da993badb1b8a45e7dc6706929cbbc8639e069d3b4f0b4"
+      }
+    },
+    "tcn_s43": {
+      "model_dir": "runs/v2/n2/fits/k3/tcn_s43",
+      "threshold": 0.1126074343919754,
+      "threshold_chosen_on": "val",
+      "config": {
+        "model": "tcn",
+        "seed": 43,
+        "input": "sequences",
+        "architecture": {
+          "input_size": 18,
+          "window": 15,
+          "blocks": 3,
+          "convolutions_per_block": 2,
+          "channels": 64,
+          "kernel_size": 3,
+          "dilations": [
+            1,
+            2,
+            4
+          ],
+          "causal": true,
+          "residual": true,
+          "dropout": 0.1,
+          "head": "last_step",
+          "output_size": 1,
+          "output_bias": "train_log_odds"
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.0005,
+          "weight_decay": 0.0001,
+          "loss": "bce_with_logits",
+          "pos_weight": 1.0,
+          "batch_size": 256,
+          "max_epochs": 40,
+          "patience": 8,
+          "gradient_clip_norm": null,
+          "device": "cpu"
+        },
+        "selection": {
+          "split": "val",
+          "metric": "average_precision"
+        },
+        "threshold": {
+          "split": "val",
+          "metric": "f1",
+          "tie_break": "largest"
+        },
+        "name": "tcn_s43"
+      },
+      "files_sha256": {
+        "config.json": "df6176683b7cab8184421978607da6d66600a63c50801ff9f4d5b7dfc4658682",
+        "model.pt": "93dc2855df49d88b913441c146b5b7305d2769a4c2449342c4d58627191c11c8",
+        "history.json": "63d28eaae97c176cd3fca3e9eca484f82d478178fdcdd892278f6749ea262e1b",
+        "threshold.json": "0a97746594e2c203df052499ce49350940c7f115148662d84cb6970a59de8c8b"
+      }
+    },
+    "tcn_s44": {
+      "model_dir": "runs/v2/n2/fits/k3/tcn_s44",
+      "threshold": 0.15177662670612335,
+      "threshold_chosen_on": "val",
+      "config": {
+        "model": "tcn",
+        "seed": 44,
+        "input": "sequences",
+        "architecture": {
+          "input_size": 18,
+          "window": 15,
+          "blocks": 3,
+          "convolutions_per_block": 2,
+          "channels": 64,
+          "kernel_size": 3,
+          "dilations": [
+            1,
+            2,
+            4
+          ],
+          "causal": true,
+          "residual": true,
+          "dropout": 0.1,
+          "head": "last_step",
+          "output_size": 1,
+          "output_bias": "train_log_odds"
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.0005,
+          "weight_decay": 0.0001,
+          "loss": "bce_with_logits",
+          "pos_weight": 1.0,
+          "batch_size": 256,
+          "max_epochs": 40,
+          "patience": 8,
+          "gradient_clip_norm": null,
+          "device": "cpu"
+        },
+        "selection": {
+          "split": "val",
+          "metric": "average_precision"
+        },
+        "threshold": {
+          "split": "val",
+          "metric": "f1",
+          "tie_break": "largest"
+        },
+        "name": "tcn_s44"
+      },
+      "files_sha256": {
+        "config.json": "9de4d35a3f59f8fcc5a99662ab81dee7eeeb1a399ff90847a7aad302e145e3b8",
+        "model.pt": "e73279b29a4f34c6179753e96cefc7aa77f06a18f6511acb44f81c5b23562902",
+        "history.json": "5317a1a5c0f9ce7e95e874679e2aa05beb5e0a18783b073f3e7ab603b321d509",
+        "threshold.json": "8fefb31520df6a050314e99a985ae593bca1aca5312f531738c20e35ca3176d4"
+      }
+    }
+  }
+}
