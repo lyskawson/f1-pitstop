@@ -19,7 +19,7 @@ this file in each task PR before returning control or handing off work.
 - On 2026-12-09 arkregiel directed that experiment 2 be corrected: it froze
   and tested only logistic regressions, which does not fit a neural-network
   project. The main Verstappen models must be the v1 network architectures
-  (MLP, GRU, TCN) using full-field race context; logistic regression,
+  (MLP, GRU, TCN) on the same race-context inputs; logistic regression,
   LightGBM and the constant are baselines only. Experiment 1 stays
   unchanged. [N1 brief](docs/handoff/prompts/N1-verstappen-networks.md)
 
@@ -482,7 +482,7 @@ for the brief:
 
 Next executor brief: [N1 Verstappen networks](docs/handoff/prompts/N1-verstappen-networks.md).
 It fits MLP, GRU and TCN (seeds 42–44) plus logistic, LightGBM and constant
-baselines on Verstappen with the 21 full-field context inputs, freezes them
+baselines on Verstappen with the frozen experiment 2 candidate inputs (traffic17), freezes them
 on 2024, scores 2025 rounds 1–12 descriptively and stops before the locked
 test for explicit human approval. Tasks run one at a time: if the
 [T13c race replay](docs/handoff/prompts/T13c-race-replay.md) executor is

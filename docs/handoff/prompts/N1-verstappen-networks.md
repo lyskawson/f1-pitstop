@@ -1,4 +1,4 @@
-TASK N1 — Neural networks for Verstappen with full-field race context
+TASK N1 — Repair experiment 2: neural networks for Verstappen
 
 Read AGENTS.md, PROJECT_STATE.md, decisions, contracts, the
 [single-driver plan](../../single-driver-v2.md) and the S2, S3, U1 and U4
@@ -27,18 +27,17 @@ history; N1 adds new paths only.
 - Same cohort, target, eligibility and race blocks as S2: Max Verstappen at
   Red Bull, tyre change on lap t+1 at cutoff `T = Time(t)`, D2/D3 rules.
   Fit 2022–2023, early stopping and thresholds on 2024.
-- One input bundle `context21` for every model, in this order: the 15 v1
-  inputs, the S2 teammate block (`teammate_pit_2`,
-  `teammate_history_available`), the S3 history block (`confirmed_changes`,
-  `laps_since_change`) and the S3 traffic block (`position_gain`,
-  `nearby_rival_pits_2`). Reuse the S2/S3 feature code; do not redefine any
-  input. Scale on the exact 2022–2023 focal training keys only.
+- This is a repair, not a new study: add no new inputs. Every model uses
+  the frozen experiment 2 candidate's input bundle `traffic17`: the 15 v1
+  inputs plus the S3 race-context block (`position_gain`,
+  `nearby_rival_pits_2`), built by the existing S3 code from the full
+  field. Reuse the frozen S3/U2 inputs and scaler where their hashes match;
+  do not redefine any input.
 - Sequence models get a window of W = 15 laps, t−14..t, of the same race
-  and driver built from the scaled `context21` rows, with left zero-padding
-  and an `is_pad` channel (22 channels), as in v1 `windows.py`. A window
-  never crosses a race or driver boundary. Repeat the 200 seeded real
-  full-field cutoff checks for all 21 inputs and check that each window's
-  last step equals the tabular row.
+  and driver built from the scaled `traffic17` rows, with left zero-padding
+  and an `is_pad` channel (18 channels), as in v1 `windows.py`. A window
+  never crosses a race or driver boundary. Check that each window's last
+  step equals the tabular row and that no window reads a lap after t.
 
 ## Models
 
@@ -70,9 +69,10 @@ size, with training rows restricted to Verstappen:
   missed, false alarms per race, signed and absolute lap error) and paired
   intervals for each network minus logistic regression and minus LightGBM.
   Apply the D8 leakage check first.
-- Write `reports/single-driver-v2/N1-protocol.md` (models, inputs, the U1
-  primary measure: timely rate under at most 0.5 false alarms per race,
-  comparisons at 97.5%, bootstrap draws and seed) and
+- Write `reports/single-driver-v2/N1-protocol.md` reusing the agreed U1
+  rules unchanged (primary measure: timely rate under at most 0.5 false
+  alarms per race, comparisons at 97.5%, bootstrap draws and seed); only
+  the model list changes and
   `reports/single-driver-v2/N1-freeze.json` with the hashes of configs,
   inputs, scalers, model files and thresholds, before any 2025 score is
   read.
