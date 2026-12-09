@@ -583,13 +583,23 @@ for the brief:
   with a `.sha256` file, to be published as release `runs-v2-n1-test`.
 - Open: team acceptance of the historical D8 audit.
 
+## Dashboard: experiment 2 networks view (2026-12-09, PR pending)
+
+- Branch `orchestrator/n1-dashboard`. `src/pitstop/demo_n1.py` exports
+  `demo/n1/` (about 100 KB) from the N1 test run; the totals, eligibility and
+  threshold checks passed. The "Verstappen (exp. 2)" tab now shows the nine
+  networks on the 11 test races (race, network and seed pickers; score,
+  threshold, real tyre changes, SC/VSC, alarm classes; per-race and overall
+  tables). The U4 logistic view moved to a collapsed section. A caption says
+  the top selectors apply to the experiment 1 tabs only.
+- Checks: full offline suite with `OMP_NUM_THREADS=1`, Ruff and an AppTest
+  run on the real packs (no exception; tables equal N1-test.json values).
+
 ## Next handoff
 
-Next: rebuild the dashboard's Verstappen tab around the N1 networks on the
-2025 test races (scores, thresholds, real tyre changes, SC/VSC, alert
-classes), without experiment 1 on the same chart and with the earlier
-logistic models out of the main view. The N1-versus-v1 comparison belongs
-in the shared report. The [T13c race replay](docs/handoff/prompts/T13c-race-replay.md)
+Next: add the N1 test and the N1-versus-v1 comparison to the shared report
+(see [N1.md](reports/single-driver-v2/N1.md#for-the-shared-report)), and
+record team acceptance of the N1 historical D8 audit. The [T13c race replay](docs/handoff/prompts/T13c-race-replay.md)
 brief predates N1 and must be revised before launch. Other open options:
 T14 reproduction, deployment verification and the U4 approval
 co-signatures.
