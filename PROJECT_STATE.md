@@ -1,6 +1,6 @@
 # Project state
 
-Updated on 2026-12-09 (N2b and the N2 test). Read on startup, verify live Git and PRs, and update
+Updated on 2026-12-09 (D1 dashboard). Read on startup, verify live Git and PRs, and update
 this file in each task PR before returning control or handing off work.
 
 ## Human direction
@@ -763,11 +763,37 @@ Tasks run one at a time, in this order:
 6. Race replay ([T13c](docs/handoff/prompts/T13c-race-replay.md)), revised
    for experiment 2.
 
+## D1 dashboard (2026-12-09, PR #60)
+
+- Branch `codex/d1-dashboard` from main `0ff3972`. The app has three Polish
+  tabs (Start, Eksperyment 1 — cała stawka (baseline), Eksperyment 2 —
+  Verstappen) with per-tab controls including seed (default 42), a two-panel
+  chart (score, threshold, changes, SC/VSC, alarm classes; unscaled tyre age
+  and `stint_deg`), the field heatmap and copied tables. The U4 and N1 views
+  are removed. [Runbook](docs/runbook.md#d1-dashboard) ·
+  screenshots in `app/screenshots/`.
+- New exporter `src/pitstop/dashboard_packs.py` wrote `demo/exp1/`
+  (1,102,185 bytes) and `demo/exp2/` (158,557 bytes) from export commit
+  `0cecfbf`; a second export was byte-identical. Episode totals equal
+  `N2-test.json` exactly for the nine v1 networks and the 18 N2 networks; the
+  v1 baselines have no reported episode totals (their lap alarms are checked
+  through precision and recall). Nothing was trained, scored or evaluated.
+- Old packs `demo/*.parquet|json`, `demo/v2/`, `demo/n1/` deleted (the reports
+  and old exporters keep them reproducible). Outside the allowed list:
+  `tests/test_demo.py` lost its one test that ran the app on the old T12b pack.
+- Checks: offline pytest (457 passed), Ruff lint/format and `git diff --check`
+  passed locally. [PR #60](https://github.com/lyskawson/f1-pitstop/pull/60):
+  the first CI run failed because a test fix was left uncommitted; CI passed on
+  `f00a5a1` ([run](https://github.com/lyskawson/f1-pitstop/actions/runs/48348807051)).
+  Pending: CI on this state update, team review and merge.
+
 ## Next handoff
 
 N2 is complete: PR #56 merged as `3374293`; `n2a` and `n2b` freeze-checks
 passed on main; `runs-v2-n2b` and `runs-v2-n2-test` published (archive hashes
-checked). Next executor brief: [D1](docs/handoff/prompts/D1-dashboard-rebuild.md),
-then the shared report update (N2.md has a plain-words section).
+checked). D1 merged as PR #60. Next executor brief:
+[R1](docs/handoff/prompts/R1-paper-protocol-replication.md), then the shared
+report update (N2.md has a plain-words section), then
+[T13c](docs/handoff/prompts/T13c-race-replay.md) revised for experiment 2.
 Open: team acceptance of the N1 historical D8 audit.
 N2a merged as PR #54; `runs-v2-n2a` published (SHA-256 `34e9a1de…2995`).

@@ -1,0 +1,580 @@
+{
+  "runs": {
+    "constant_s42": {
+      "average_precision": 0.02436457827424316,
+      "average_precision_95": [
+        0.021093258091028615,
+        0.027876200334262306
+      ],
+      "event_k1_f1": 0.0916042326407662,
+      "event_k1_false_alarms_per_race": 1069.1818181818182,
+      "event_k2_f1": 0.13355491766127814,
+      "f1": 0.04757013038324773,
+      "model": "constant",
+      "precision": 0.02436457827424316,
+      "prevalence": 0.02436457827424316,
+      "recall": 1.0,
+      "run_id": "20261125T232827Z_constant_s42_f9191476",
+      "seed": 42,
+      "threshold": 0.030575120526193166,
+      "timing": {
+        "alerts": 216,
+        "detected": 7,
+        "early": 0,
+        "false_alarms": 209,
+        "false_alarms_per_race": 19.0,
+        "late": 0,
+        "missed": 294,
+        "stops": 301,
+        "timely": 7,
+        "timely_rate": 0.023255813953488372
+      },
+      "timing_checked_against": null
+    },
+    "constant_s43": {
+      "average_precision": 0.02436457827424316,
+      "average_precision_95": [
+        0.021093258091028615,
+        0.027876200334262306
+      ],
+      "event_k1_f1": 0.0916042326407662,
+      "event_k1_false_alarms_per_race": 1069.1818181818182,
+      "event_k2_f1": 0.13355491766127814,
+      "f1": 0.04757013038324773,
+      "model": "constant",
+      "precision": 0.02436457827424316,
+      "prevalence": 0.02436457827424316,
+      "recall": 1.0,
+      "run_id": "20261125T232829Z_constant_s43_f9191476",
+      "seed": 43,
+      "threshold": 0.030575120526193166,
+      "timing": {
+        "alerts": 216,
+        "detected": 7,
+        "early": 0,
+        "false_alarms": 209,
+        "false_alarms_per_race": 19.0,
+        "late": 0,
+        "missed": 294,
+        "stops": 301,
+        "timely": 7,
+        "timely_rate": 0.023255813953488372
+      },
+      "timing_checked_against": null
+    },
+    "constant_s44": {
+      "average_precision": 0.02436457827424316,
+      "average_precision_95": [
+        0.021093258091028615,
+        0.027876200334262306
+      ],
+      "event_k1_f1": 0.0916042326407662,
+      "event_k1_false_alarms_per_race": 1069.1818181818182,
+      "event_k2_f1": 0.13355491766127814,
+      "f1": 0.04757013038324773,
+      "model": "constant",
+      "precision": 0.02436457827424316,
+      "prevalence": 0.02436457827424316,
+      "recall": 1.0,
+      "run_id": "20261125T232834Z_constant_s44_f9191476",
+      "seed": 44,
+      "threshold": 0.030575120526193166,
+      "timing": {
+        "alerts": 216,
+        "detected": 7,
+        "early": 0,
+        "false_alarms": 209,
+        "false_alarms_per_race": 19.0,
+        "late": 0,
+        "missed": 294,
+        "stops": 301,
+        "timely": 7,
+        "timely_rate": 0.023255813953488372
+      },
+      "timing_checked_against": null
+    },
+    "gru_s42": {
+      "average_precision": 0.11372734228628416,
+      "average_precision_95": [
+        0.09985320062314577,
+        0.14083089964827175
+      ],
+      "event_k1_f1": 0.2965309678441312,
+      "event_k1_false_alarms_per_race": 63.45454545454545,
+      "event_k2_f1": 0.3722694130952667,
+      "f1": 0.18558409279204638,
+      "model": "gru",
+      "precision": 0.12362030905077263,
+      "prevalence": 0.02436457827424316,
+      "recall": 0.37209302325581395,
+      "run_id": "20261125T232400Z_gru_s42_f9191476",
+      "seed": 42,
+      "threshold": 0.1290556788444519,
+      "timing": {
+        "alerts": 286,
+        "detected": 96,
+        "early": 53,
+        "false_alarms": 190,
+        "false_alarms_per_race": 17.272727272727273,
+        "late": 17,
+        "missed": 205,
+        "stops": 301,
+        "timely": 52,
+        "timely_rate": 0.17275747508305647
+      },
+      "timing_checked_against": "N2-test.json"
+    },
+    "gru_s43": {
+      "average_precision": 0.11191943924512167,
+      "average_precision_95": [
+        0.09349146470651845,
+        0.1429543641167092
+      ],
+      "event_k1_f1": 0.2736743896750117,
+      "event_k1_false_alarms_per_race": 28.0,
+      "event_k2_f1": 0.34642775097633816,
+      "f1": 0.18082191780821918,
+      "model": "gru",
+      "precision": 0.15384615384615385,
+      "prevalence": 0.02436457827424316,
+      "recall": 0.21926910299003322,
+      "run_id": "20261125T232519Z_gru_s43_f9191476",
+      "seed": 43,
+      "threshold": 0.15809223055839539,
+      "timing": {
+        "alerts": 201,
+        "detected": 83,
+        "early": 51,
+        "false_alarms": 118,
+        "false_alarms_per_race": 10.727272727272727,
+        "late": 12,
+        "missed": 218,
+        "stops": 301,
+        "timely": 42,
+        "timely_rate": 0.13953488372093023
+      },
+      "timing_checked_against": "N2-test.json"
+    },
+    "gru_s44": {
+      "average_precision": 0.11437302774604655,
+      "average_precision_95": [
+        0.10223545194164921,
+        0.1372193040246109
+      ],
+      "event_k1_f1": 0.3120903285829069,
+      "event_k1_false_alarms_per_race": 56.27272727272727,
+      "event_k2_f1": 0.39055957365816524,
+      "f1": 0.2008888888888889,
+      "model": "gru",
+      "precision": 0.13713592233009708,
+      "prevalence": 0.02436457827424316,
+      "recall": 0.3754152823920266,
+      "run_id": "20261125T232629Z_gru_s44_f9191476",
+      "seed": 44,
+      "threshold": 0.14547288417816162,
+      "timing": {
+        "alerts": 289,
+        "detected": 105,
+        "early": 59,
+        "false_alarms": 184,
+        "false_alarms_per_race": 16.727272727272727,
+        "late": 17,
+        "missed": 196,
+        "stops": 301,
+        "timely": 57,
+        "timely_rate": 0.1893687707641196
+      },
+      "timing_checked_against": "N2-test.json"
+    },
+    "lightgbm_s42": {
+      "average_precision": 0.11043124376509411,
+      "average_precision_95": [
+        0.09186569712038059,
+        0.14196597884360643
+      ],
+      "event_k1_f1": 0.24864071942216623,
+      "event_k1_false_alarms_per_race": 27.545454545454547,
+      "event_k2_f1": 0.297740931049064,
+      "f1": 0.1589958158995816,
+      "model": "lightgbm",
+      "precision": 0.13701923076923078,
+      "prevalence": 0.02436457827424316,
+      "recall": 0.1893687707641196,
+      "run_id": "20261125T232759Z_lightgbm_s42_f9191476",
+      "seed": 42,
+      "threshold": 0.13694703338644984,
+      "timing": {
+        "alerts": 146,
+        "detected": 63,
+        "early": 37,
+        "false_alarms": 83,
+        "false_alarms_per_race": 7.545454545454546,
+        "late": 14,
+        "missed": 238,
+        "stops": 301,
+        "timely": 30,
+        "timely_rate": 0.09966777408637874
+      },
+      "timing_checked_against": null
+    },
+    "lightgbm_s43": {
+      "average_precision": 0.11036688994947161,
+      "average_precision_95": [
+        0.09618480403824563,
+        0.13661567038031688
+      ],
+      "event_k1_f1": 0.29402018376261485,
+      "event_k1_false_alarms_per_race": 51.81818181818182,
+      "event_k2_f1": 0.35874800827823666,
+      "f1": 0.1859582542694497,
+      "model": "lightgbm",
+      "precision": 0.1301460823373174,
+      "prevalence": 0.02436457827424316,
+      "recall": 0.32558139534883723,
+      "run_id": "20261125T232759Z_lightgbm_s43_f9191476",
+      "seed": 43,
+      "threshold": 0.1207256240437586,
+      "timing": {
+        "alerts": 262,
+        "detected": 93,
+        "early": 45,
+        "false_alarms": 169,
+        "false_alarms_per_race": 15.363636363636363,
+        "late": 22,
+        "missed": 208,
+        "stops": 301,
+        "timely": 54,
+        "timely_rate": 0.17940199335548174
+      },
+      "timing_checked_against": null
+    },
+    "lightgbm_s44": {
+      "average_precision": 0.10737430529883508,
+      "average_precision_95": [
+        0.09135049102679059,
+        0.13736028868625236
+      ],
+      "event_k1_f1": 0.24555191333461882,
+      "event_k1_false_alarms_per_race": 25.454545454545453,
+      "event_k2_f1": 0.282626643863891,
+      "f1": 0.16666666666666666,
+      "model": "lightgbm",
+      "precision": 0.14882506527415143,
+      "prevalence": 0.02436457827424316,
+      "recall": 0.1893687707641196,
+      "run_id": "20261125T232815Z_lightgbm_s44_f9191476",
+      "seed": 44,
+      "threshold": 0.1261496102883123,
+      "timing": {
+        "alerts": 145,
+        "detected": 62,
+        "early": 29,
+        "false_alarms": 83,
+        "false_alarms_per_race": 7.545454545454546,
+        "late": 11,
+        "missed": 239,
+        "stops": 301,
+        "timely": 41,
+        "timely_rate": 0.1362126245847176
+      },
+      "timing_checked_against": null
+    },
+    "logreg_s42": {
+      "average_precision": 0.09522097622161353,
+      "average_precision_95": [
+        0.08613169482135814,
+        0.12000003810905575
+      ],
+      "event_k1_f1": 0.2613375696354026,
+      "event_k1_false_alarms_per_race": 105.27272727272727,
+      "event_k2_f1": 0.3343873065153356,
+      "f1": 0.1530373831775701,
+      "model": "logreg",
+      "precision": 0.09284195605953224,
+      "prevalence": 0.02436457827424316,
+      "recall": 0.43521594684385384,
+      "run_id": "20261125T232816Z_logreg_s42_f9191476",
+      "seed": 42,
+      "threshold": 0.08474785089492798,
+      "timing": {
+        "alerts": 339,
+        "detected": 88,
+        "early": 36,
+        "false_alarms": 251,
+        "false_alarms_per_race": 22.818181818181817,
+        "late": 32,
+        "missed": 213,
+        "stops": 301,
+        "timely": 39,
+        "timely_rate": 0.12956810631229235
+      },
+      "timing_checked_against": null
+    },
+    "logreg_s43": {
+      "average_precision": 0.09522097622161353,
+      "average_precision_95": [
+        0.08613169482135814,
+        0.12000003810905575
+      ],
+      "event_k1_f1": 0.2613375696354026,
+      "event_k1_false_alarms_per_race": 105.27272727272727,
+      "event_k2_f1": 0.3343873065153356,
+      "f1": 0.1530373831775701,
+      "model": "logreg",
+      "precision": 0.09284195605953224,
+      "prevalence": 0.02436457827424316,
+      "recall": 0.43521594684385384,
+      "run_id": "20261125T232816Z_logreg_s43_f9191476",
+      "seed": 43,
+      "threshold": 0.08474785089492798,
+      "timing": {
+        "alerts": 339,
+        "detected": 88,
+        "early": 36,
+        "false_alarms": 251,
+        "false_alarms_per_race": 22.818181818181817,
+        "late": 32,
+        "missed": 213,
+        "stops": 301,
+        "timely": 39,
+        "timely_rate": 0.12956810631229235
+      },
+      "timing_checked_against": null
+    },
+    "logreg_s44": {
+      "average_precision": 0.09522097622161353,
+      "average_precision_95": [
+        0.08613169482135814,
+        0.12000003810905575
+      ],
+      "event_k1_f1": 0.2613375696354026,
+      "event_k1_false_alarms_per_race": 105.27272727272727,
+      "event_k2_f1": 0.3343873065153356,
+      "f1": 0.1530373831775701,
+      "model": "logreg",
+      "precision": 0.09284195605953224,
+      "prevalence": 0.02436457827424316,
+      "recall": 0.43521594684385384,
+      "run_id": "20261125T232826Z_logreg_s44_f9191476",
+      "seed": 44,
+      "threshold": 0.08474785089492798,
+      "timing": {
+        "alerts": 339,
+        "detected": 88,
+        "early": 36,
+        "false_alarms": 251,
+        "false_alarms_per_race": 22.818181818181817,
+        "late": 32,
+        "missed": 213,
+        "stops": 301,
+        "timely": 39,
+        "timely_rate": 0.12956810631229235
+      },
+      "timing_checked_against": null
+    },
+    "mlp_s42": {
+      "average_precision": 0.11710062648671488,
+      "average_precision_95": [
+        0.10067754533677725,
+        0.14873642314570393
+      ],
+      "event_k1_f1": 0.27996750860635133,
+      "event_k1_false_alarms_per_race": 41.18181818181818,
+      "event_k2_f1": 0.34793407267096854,
+      "f1": 0.18502202643171803,
+      "model": "mlp",
+      "precision": 0.13838550247116968,
+      "prevalence": 0.02436457827424316,
+      "recall": 0.27906976744186046,
+      "run_id": "20261125T232702Z_mlp_s42_f9191476",
+      "seed": 42,
+      "threshold": 0.12249983102083206,
+      "timing": {
+        "alerts": 187,
+        "detected": 71,
+        "early": 40,
+        "false_alarms": 116,
+        "false_alarms_per_race": 10.545454545454545,
+        "late": 9,
+        "missed": 230,
+        "stops": 301,
+        "timely": 39,
+        "timely_rate": 0.12956810631229235
+      },
+      "timing_checked_against": "N2-test.json"
+    },
+    "mlp_s43": {
+      "average_precision": 0.11258719328878536,
+      "average_precision_95": [
+        0.09778279231261519,
+        0.1405650288286058
+      ],
+      "event_k1_f1": 0.2906054842021984,
+      "event_k1_false_alarms_per_race": 45.09090909090909,
+      "event_k2_f1": 0.35621260119676174,
+      "f1": 0.1889927310488058,
+      "model": "mlp",
+      "precision": 0.13746223564954682,
+      "prevalence": 0.02436457827424316,
+      "recall": 0.3023255813953488,
+      "run_id": "20261125T232738Z_mlp_s43_f9191476",
+      "seed": 43,
+      "threshold": 0.1571252942085266,
+      "timing": {
+        "alerts": 193,
+        "detected": 83,
+        "early": 43,
+        "false_alarms": 110,
+        "false_alarms_per_race": 10.0,
+        "late": 14,
+        "missed": 218,
+        "stops": 301,
+        "timely": 46,
+        "timely_rate": 0.15282392026578073
+      },
+      "timing_checked_against": "N2-test.json"
+    },
+    "mlp_s44": {
+      "average_precision": 0.11657076869046219,
+      "average_precision_95": [
+        0.09850707146305686,
+        0.14501912767241096
+      ],
+      "event_k1_f1": 0.28654789474643955,
+      "event_k1_false_alarms_per_race": 42.36363636363637,
+      "event_k2_f1": 0.35349567949725064,
+      "f1": 0.193756727664155,
+      "model": "mlp",
+      "precision": 0.14331210191082802,
+      "prevalence": 0.02436457827424316,
+      "recall": 0.29900332225913623,
+      "run_id": "20261125T232741Z_mlp_s44_f9191476",
+      "seed": 44,
+      "threshold": 0.1368063986301422,
+      "timing": {
+        "alerts": 197,
+        "detected": 76,
+        "early": 39,
+        "false_alarms": 121,
+        "false_alarms_per_race": 11.0,
+        "late": 14,
+        "missed": 225,
+        "stops": 301,
+        "timely": 43,
+        "timely_rate": 0.14285714285714285
+      },
+      "timing_checked_against": "N2-test.json"
+    },
+    "tcn_s42": {
+      "average_precision": 0.09887432617935486,
+      "average_precision_95": [
+        0.08858163237502809,
+        0.11561612740961397
+      ],
+      "event_k1_f1": 0.2893308801266972,
+      "event_k1_false_alarms_per_race": 63.63636363636363,
+      "event_k2_f1": 0.3673195625759417,
+      "f1": 0.17955112219451372,
+      "model": "tcn",
+      "precision": 0.1197339246119734,
+      "prevalence": 0.02436457827424316,
+      "recall": 0.3588039867109635,
+      "run_id": "20261125T231912Z_tcn_s42_f9191476",
+      "seed": 42,
+      "threshold": 0.12220201641321182,
+      "timing": {
+        "alerts": 330,
+        "detected": 95,
+        "early": 55,
+        "false_alarms": 235,
+        "false_alarms_per_race": 21.363636363636363,
+        "late": 12,
+        "missed": 206,
+        "stops": 301,
+        "timely": 54,
+        "timely_rate": 0.17940199335548174
+      },
+      "timing_checked_against": "N2-test.json"
+    },
+    "tcn_s43": {
+      "average_precision": 0.10255880120720451,
+      "average_precision_95": [
+        0.09005753270477927,
+        0.12243355345874352
+      ],
+      "event_k1_f1": 0.2861685214626391,
+      "event_k1_false_alarms_per_race": 68.72727272727273,
+      "event_k2_f1": 0.3702908661586347,
+      "f1": 0.18310970797158643,
+      "model": "tcn",
+      "precision": 0.12008281573498965,
+      "prevalence": 0.02436457827424316,
+      "recall": 0.3853820598006645,
+      "run_id": "20261125T231912Z_tcn_s43_f9191476",
+      "seed": 43,
+      "threshold": 0.11903485655784607,
+      "timing": {
+        "alerts": 321,
+        "detected": 95,
+        "early": 51,
+        "false_alarms": 226,
+        "false_alarms_per_race": 20.545454545454547,
+        "late": 15,
+        "missed": 206,
+        "stops": 301,
+        "timely": 52,
+        "timely_rate": 0.17275747508305647
+      },
+      "timing_checked_against": "N2-test.json"
+    },
+    "tcn_s44": {
+      "average_precision": 0.1121012347012817,
+      "average_precision_95": [
+        0.09895513724084867,
+        0.13566334077420844
+      ],
+      "event_k1_f1": 0.2806451612903226,
+      "event_k1_false_alarms_per_race": 33.45454545454545,
+      "event_k2_f1": 0.33698984018044764,
+      "f1": 0.1982651796778191,
+      "model": "tcn",
+      "precision": 0.15810276679841898,
+      "prevalence": 0.02436457827424316,
+      "recall": 0.26578073089701,
+      "run_id": "20261125T231912Z_tcn_s44_f9191476",
+      "seed": 44,
+      "threshold": 0.16449278593063354,
+      "timing": {
+        "alerts": 181,
+        "detected": 77,
+        "early": 35,
+        "false_alarms": 104,
+        "false_alarms_per_race": 9.454545454545455,
+        "late": 17,
+        "missed": 224,
+        "stops": 301,
+        "timely": 39,
+        "timely_rate": 0.12956810631229235
+      },
+      "timing_checked_against": "N2-test.json"
+    }
+  },
+  "test": {
+    "changes": 301,
+    "drivers": 20,
+    "races": [
+      "2025_14_R",
+      "2025_15_R",
+      "2025_16_R",
+      "2025_17_R",
+      "2025_18_R",
+      "2025_19_R",
+      "2025_20_R",
+      "2025_21_R",
+      "2025_22_R",
+      "2025_23_R",
+      "2025_24_R"
+    ],
+    "rows": 12354
+  }
+}

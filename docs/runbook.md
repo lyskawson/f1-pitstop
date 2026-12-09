@@ -379,10 +379,10 @@ revisions or a dirty tree. A val AP or F1 above 0.6 raises the D8 leak alarm and
 PITSTOP_DEMO_DIR=demo uv run --group app streamlit run app/streamlit_app.py
 ```
 
-The app reads a precomputed pack (`predictions.parquet`, `samples.parquet`,
-`thresholds.json`) from `demo/`, or from the directory in `PITSTOP_DEMO_DIR`. Without
-a pack it shows an info message. The real pack is exported in T12b and committed to
-`demo/`; tests use a synthetic pack.
+The app reads precomputed packs from `demo/`, or from the directory in
+`PITSTOP_DEMO_DIR`. Since D1 these are `demo/exp1/` and `demo/exp2/` (see
+"D1: dashboard" below); the T7–T13 sections describe earlier versions. Without
+a pack a tab shows an info message; tests use synthetic packs.
 
 ## T12b: demo pack
 
@@ -504,3 +504,74 @@ and a seed to see the score per lap, the frozen threshold, real tyre changes,
 SC/VSC laps and each alarm's class, then the per-race counts and a table over
 all test races. The earlier logistic-only U4 view stays below it in a
 collapsed section, reading `demo/v2/`.
+
+## D1: dashboard
+
+Run it locally from the repository root (`uv sync --locked --extra train --group app` once):
+
+```sh
+uv run --group app streamlit run app/streamlit_app.py
+```
+
+The app has three Polish tabs and no controls above them:
+
+1. **Start** — what is predicted, the two experiments, one legend for every
+   chart and the Verstappen seed-mean table (experiment 1 vs Stage A and
+   Stage B), copied from `reports/experiment2-n2/N2.md`.
+2. **Eksperyment 1 — cała stawka (baseline)** — race, driver, model and seed
+   (default 42). The chart's top panel shows the score at the target lap, the
+   frozen threshold, real changes, SC/VSC laps and alarm diamonds (on time,
+   late, early, false alarm); the bottom panel shows the unscaled tyre age and
+   `stint_deg` of that driver at lap t. Then the field heatmap and the test
+   table of all 18 v1 runs.
+3. **Eksperyment 2 — Verstappen** — race, stage (A or B), network and seed
+   (default 42): the same chart, the counts for that race and a table over
+   the 11 test races per network and seed for both stages.
+
+Each tab loads its own pack; a missing pack shows an info message and a pack
+whose payload hash differs from `metadata.json` shows an error, in that tab
+only. The app computes no metric.
+
+### Packs
+
+Export both packs from a clean committed revision, after restoring
+`runs/` (release `runs-v1`), `runs/v2/n2/test/` (release `runs-v2-n2-test`)
+and `data/processed/v1`, `data/raw/v1`:
+
+```sh
+uv run --offline --no-sync python -m pitstop.dashboard_packs both
+```
+
+`pitstop.dashboard_packs` only reads saved files. Each pack holds
+`rows.parquet` (one row per test lap: key, target lap, `y`, SC/VSC, special
+tyre rule, unscaled `tyre_age` and `stint_deg`, one float32 score column per
+model), `episodes.parquet` (one row per alert episode or missed stop from
+`s2_metrics.alert_timing` on the saved scores and frozen thresholds),
+`metrics.json` and `metadata.json` (source and payload SHA-256, export
+commit). Tyre age and `stint_deg` are the v1 inputs with the train-fitted
+scaling of `preprocess.json` inverted (tyre age rounded to whole laps,
+`stint_deg` to 4 decimals). A second export is byte-identical.
+
+- `demo/exp1/` (1,102,185 bytes): the 18 frozen v1 runs on all 11 test races,
+  all drivers (12,354 laps, 301 changes). The export checks the run files
+  against `reports/test-v1-freeze.json` (except `metrics.json`, which gained
+  the test split after the freeze), that the saved scores reproduce the test
+  AP, precision and recall of each run, that these equal
+  `reports/test-v1.json`, and that the episode totals of the nine networks
+  equal the v1 totals in `N2-test.json` exactly. The baselines have no
+  reported episode totals; `metrics.json` marks them with
+  `timing_checked_against: null`.
+- `demo/exp2/` (158,557 bytes): the nine Stage A and nine Stage B networks of
+  the single N2 test run on Verstappen's 660 test laps (16 changes). The
+  export checks that `runs/v2/n2/test/result.json` equals `N2-test.json`, the
+  thresholds equal both freezes, the episode totals and false alarms per race
+  equal `N2-test.json` exactly, and the start-page table equals the N2.md
+  seed-mean rows.
+
+The earlier packs (`demo/*.parquet` of T12b, `demo/v2/` of T13b, `demo/n1/`
+of the N1 view) were removed from `demo/` in D1; the app no longer reads
+them. Their numbers stay in `reports/test-v1.md`,
+`reports/single-driver-v2/U4-test.json` and `N1-test.json`; the old
+exporters (`pitstop export-demo`, `pitstop.demo_v2`, `pitstop.demo_n1`) can
+rebuild them from the releases, and Git history keeps the committed copies
+(last at `0ff3972`).
