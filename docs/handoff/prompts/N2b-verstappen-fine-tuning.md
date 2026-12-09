@@ -16,8 +16,10 @@ Verstappen's rows. Then, after approval, score Stage A and Stage B once on
 
 - Rows: Verstappen's v1 rows (race-specific roster identity, v1 eligibility),
   with the Stage A inputs, scaling and windows unchanged.
-- Settings: the D6 settings of each network except learning rate (one tenth
-  of the v1 value) and no early stopping inside a fit; every layer trains.
+- Settings: the configs Stage A used and froze (the v1 final configs
+  `configs/final/*.yaml`, as recorded in N2a-freeze.json), except learning
+  rate (one tenth of that config's value) and no early stopping inside a fit;
+  every layer trains. Fold pretraining (folds 1–3) uses the same configs.
   Seeds 42–44, each starting from the Stage A run with the same seed.
 - **Leave-one-season-out folds** (D13). In each fold neither the pretrained
   network nor the fine-tuning has seen the validated season:

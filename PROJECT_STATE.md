@@ -676,4 +676,6 @@ Tasks run one at a time, in this order:
 
 Next executor brief: [N2b](docs/handoff/prompts/N2b-verstappen-fine-tuning.md)
 (after the N2a PR is merged; start from the k = 3 freeze).
-Open: team acceptance of the N1 historical D8 audit; publishing `runs-v2-n2a`.
+Open: team acceptance of the N1 historical D8 audit.
+N2a merged as PR #54; `runs-v2-n2a` published (SHA-256 `34e9a1de…2995`);
+`n2a freeze-check` passed on main `e3e137e`.
