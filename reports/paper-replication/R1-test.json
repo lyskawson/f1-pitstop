@@ -1,0 +1,1341 @@
+{
+  "split": "test",
+  "r1_freeze_sha256": "90d2cdac5177abdb27a43ad86af60b217c8aa64d117d892a8e2e99b36e949ad3",
+  "code_commit": "0590afa1c7aa227feed79e2a47fa4c3c9081d370",
+  "targets": {
+    "ours_next_lap": {
+      "rows": 12354,
+      "positives": 301,
+      "positive_rate": 0.02436457827424316,
+      "mean_lap_time_rel_positive": -0.001755224890075624,
+      "mean_lap_time_rel_negative": -0.007078458089381456
+    },
+    "paper_in_lap": {
+      "rows": 12138,
+      "positives": 300,
+      "positive_rate": 0.024715768660405337,
+      "mean_lap_time_rel_positive": -0.0017211113590747118,
+      "mean_lap_time_rel_negative": -0.007206300739198923
+    },
+    "rows_dropped_without_lap_t_minus_1": 216
+  },
+  "arms": {
+    "R0": {
+      "per_seed": {
+        "s42": {
+          "threshold": 0.1290556788444519,
+          "rows": 12354,
+          "positives": 301,
+          "races": 11,
+          "point": {
+            "precision": 0.12362030905077263,
+            "recall": 0.37209302325581395,
+            "f1": 0.1855840927920464,
+            "roc_auc": 0.8235922571213022,
+            "auc_pr": 0.11215881148470212,
+            "average_precision": 0.11372734228628416
+          },
+          "bootstrap": {
+            "unit": "race",
+            "samples": 1000,
+            "seed": 42,
+            "intervals": {
+              "precision": {
+                "lower": 0.10705865009525538,
+                "upper": 0.1403204948427908
+              },
+              "recall": {
+                "lower": 0.2492373980553534,
+                "upper": 0.5115452755905512
+              },
+              "f1": {
+                "lower": 0.15901783417645546,
+                "upper": 0.20837220040144103
+              },
+              "roc_auc": {
+                "lower": 0.7925667454164745,
+                "upper": 0.865164014741782
+              },
+              "auc_pr": {
+                "lower": 0.0971467462079456,
+                "upper": 0.13495688513470078
+              },
+              "average_precision": {
+                "lower": 0.09985320062314577,
+                "upper": 0.14083089964827175
+              }
+            },
+            "undefined_draws": {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "roc_auc": 0,
+              "auc_pr": 0,
+              "average_precision": 0
+            }
+          }
+        },
+        "s43": {
+          "threshold": 0.15809223055839539,
+          "rows": 12354,
+          "positives": 301,
+          "races": 11,
+          "point": {
+            "precision": 0.15384615384615385,
+            "recall": 0.21926910299003322,
+            "f1": 0.18082191780821918,
+            "roc_auc": 0.8174827512925333,
+            "auc_pr": 0.11019103886290418,
+            "average_precision": 0.11191943924512167
+          },
+          "bootstrap": {
+            "unit": "race",
+            "samples": 1000,
+            "seed": 42,
+            "intervals": {
+              "precision": {
+                "lower": 0.13410623177842565,
+                "upper": 0.17021380688678853
+              },
+              "recall": {
+                "lower": 0.13396489995315533,
+                "upper": 0.314801912568306
+              },
+              "f1": {
+                "lower": 0.13573577946029897,
+                "upper": 0.21305930150999827
+              },
+              "roc_auc": {
+                "lower": 0.7849118435237408,
+                "upper": 0.863799283920039
+              },
+              "auc_pr": {
+                "lower": 0.09146242976920137,
+                "upper": 0.13751506897809262
+              },
+              "average_precision": {
+                "lower": 0.09349146470651845,
+                "upper": 0.1429543641167092
+              }
+            },
+            "undefined_draws": {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "roc_auc": 0,
+              "auc_pr": 0,
+              "average_precision": 0
+            }
+          }
+        },
+        "s44": {
+          "threshold": 0.14547288417816162,
+          "rows": 12354,
+          "positives": 301,
+          "races": 11,
+          "point": {
+            "precision": 0.13713592233009708,
+            "recall": 0.3754152823920266,
+            "f1": 0.2008888888888889,
+            "roc_auc": 0.8221426793566511,
+            "auc_pr": 0.11241083582240757,
+            "average_precision": 0.11437302774604655
+          },
+          "bootstrap": {
+            "unit": "race",
+            "samples": 1000,
+            "seed": 42,
+            "intervals": {
+              "precision": {
+                "lower": 0.12189934373026184,
+                "upper": 0.16250128600823047
+              },
+              "recall": {
+                "lower": 0.24526220558829254,
+                "upper": 0.520095238095238
+              },
+              "f1": {
+                "lower": 0.1744532752176637,
+                "upper": 0.22939595192915876
+              },
+              "roc_auc": {
+                "lower": 0.7852815356996363,
+                "upper": 0.869720514176257
+              },
+              "auc_pr": {
+                "lower": 0.09935751482857459,
+                "upper": 0.13310644272920988
+              },
+              "average_precision": {
+                "lower": 0.10223545194164921,
+                "upper": 0.1372193040246109
+              }
+            },
+            "undefined_draws": {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "roc_auc": 0,
+              "auc_pr": 0,
+              "average_precision": 0
+            }
+          }
+        }
+      },
+      "seed_means": {
+        "precision": 0.13820079507567454,
+        "recall": 0.3222591362126246,
+        "f1": 0.18909829982971815,
+        "roc_auc": 0.8210725625901624,
+        "auc_pr": 0.11158689539000462,
+        "average_precision": 0.11333993642581745
+      }
+    },
+    "R1": {
+      "per_seed": {
+        "s42": {
+          "threshold": 0.3525744080543518,
+          "rows": 12138,
+          "positives": 300,
+          "races": 11,
+          "point": {
+            "precision": 0.7573221757322176,
+            "recall": 0.6033333333333334,
+            "f1": 0.6716141001855288,
+            "roc_auc": 0.9592298811736216,
+            "auc_pr": 0.7056004628107883,
+            "average_precision": 0.7058399554634176
+          },
+          "bootstrap": {
+            "unit": "race",
+            "samples": 1000,
+            "seed": 42,
+            "intervals": {
+              "precision": {
+                "lower": 0.6926208098850013,
+                "upper": 0.8304474421347485
+              },
+              "recall": {
+                "lower": 0.4925839793281654,
+                "upper": 0.6902308960967564
+              },
+              "f1": {
+                "lower": 0.5964060883063125,
+                "upper": 0.7283719603427691
+              },
+              "roc_auc": {
+                "lower": 0.9530417552295701,
+                "upper": 0.9652086243320595
+              },
+              "auc_pr": {
+                "lower": 0.622137667736686,
+                "upper": 0.7659754958085604
+              },
+              "average_precision": {
+                "lower": 0.6229953161224043,
+                "upper": 0.766231184612416
+              }
+            },
+            "undefined_draws": {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "roc_auc": 0,
+              "auc_pr": 0,
+              "average_precision": 0
+            }
+          }
+        },
+        "s43": {
+          "threshold": 0.31110966205596924,
+          "rows": 12138,
+          "positives": 300,
+          "races": 11,
+          "point": {
+            "precision": 0.6530612244897959,
+            "recall": 0.64,
+            "f1": 0.6464646464646465,
+            "roc_auc": 0.9616244298023314,
+            "auc_pr": 0.6989003938244999,
+            "average_precision": 0.6991525651512955
+          },
+          "bootstrap": {
+            "unit": "race",
+            "samples": 1000,
+            "seed": 42,
+            "intervals": {
+              "precision": {
+                "lower": 0.5395526569398686,
+                "upper": 0.7869186046511627
+              },
+              "recall": {
+                "lower": 0.5328425409093078,
+                "upper": 0.7226654920714825
+              },
+              "f1": {
+                "lower": 0.5671627683886804,
+                "upper": 0.7250236880466472
+              },
+              "roc_auc": {
+                "lower": 0.94950658159822,
+                "upper": 0.9716360753107157
+              },
+              "auc_pr": {
+                "lower": 0.6068594906124488,
+                "upper": 0.7768671328728184
+              },
+              "average_precision": {
+                "lower": 0.6076777085644766,
+                "upper": 0.7771611664912016
+              }
+            },
+            "undefined_draws": {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "roc_auc": 0,
+              "auc_pr": 0,
+              "average_precision": 0
+            }
+          }
+        },
+        "s44": {
+          "threshold": 0.33154064416885376,
+          "rows": 12138,
+          "positives": 300,
+          "races": 11,
+          "point": {
+            "precision": 0.6838235294117647,
+            "recall": 0.62,
+            "f1": 0.6503496503496503,
+            "roc_auc": 0.961193895365208,
+            "auc_pr": 0.7069916812493784,
+            "average_precision": 0.7072256362115497
+          },
+          "bootstrap": {
+            "unit": "race",
+            "samples": 1000,
+            "seed": 42,
+            "intervals": {
+              "precision": {
+                "lower": 0.5895857130916892,
+                "upper": 0.7831768583769038
+              },
+              "recall": {
+                "lower": 0.5107472145027661,
+                "upper": 0.7074132521225545
+              },
+              "f1": {
+                "lower": 0.5661791988533015,
+                "upper": 0.723053710375908
+              },
+              "roc_auc": {
+                "lower": 0.949936924378404,
+                "upper": 0.9712236614284812
+              },
+              "auc_pr": {
+                "lower": 0.6120869202262972,
+                "upper": 0.7756369659279975
+              },
+              "average_precision": {
+                "lower": 0.6129938920959779,
+                "upper": 0.7760382934168903
+              }
+            },
+            "undefined_draws": {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "roc_auc": 0,
+              "auc_pr": 0,
+              "average_precision": 0
+            }
+          }
+        }
+      },
+      "seed_means": {
+        "precision": 0.6980689765445928,
+        "recall": 0.6211111111111111,
+        "f1": 0.6561427989999419,
+        "roc_auc": 0.9606827354470537,
+        "auc_pr": 0.7038308459615555,
+        "average_precision": 0.7040727189420876
+      }
+    },
+    "R1L": {
+      "per_seed": {
+        "s42": {
+          "threshold": 0.1746724545955658,
+          "rows": 12138,
+          "positives": 300,
+          "races": 11,
+          "point": {
+            "precision": 0.8662420382165605,
+            "recall": 0.9066666666666666,
+            "f1": 0.8859934853420195,
+            "roc_auc": 0.9964535112913218,
+            "auc_pr": 0.9504989896041173,
+            "average_precision": 0.9505401958356808
+          },
+          "bootstrap": {
+            "unit": "race",
+            "samples": 1000,
+            "seed": 42,
+            "intervals": {
+              "precision": {
+                "lower": 0.7842264169590355,
+                "upper": 0.9356356191349884
+              },
+              "recall": {
+                "lower": 0.8309352517985612,
+                "upper": 0.9630074786324785
+              },
+              "f1": {
+                "lower": 0.809311825283052,
+                "upper": 0.9473684210526315
+              },
+              "roc_auc": {
+                "lower": 0.9911829908981363,
+                "upper": 0.9991358721493439
+              },
+              "auc_pr": {
+                "lower": 0.8980445319155382,
+                "upper": 0.9840005643836272
+              },
+              "average_precision": {
+                "lower": 0.8982410588964457,
+                "upper": 0.9840448445326185
+              }
+            },
+            "undefined_draws": {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "roc_auc": 0,
+              "auc_pr": 0,
+              "average_precision": 0
+            }
+          }
+        },
+        "s43": {
+          "threshold": 0.27741801738739014,
+          "rows": 12138,
+          "positives": 300,
+          "races": 11,
+          "point": {
+            "precision": 0.9303135888501742,
+            "recall": 0.89,
+            "f1": 0.909710391822828,
+            "roc_auc": 0.9930965253139606,
+            "auc_pr": 0.9421737307412967,
+            "average_precision": 0.9422118095567795
+          },
+          "bootstrap": {
+            "unit": "race",
+            "samples": 1000,
+            "seed": 42,
+            "intervals": {
+              "precision": {
+                "lower": 0.8591046277665996,
+                "upper": 0.9851342116772359
+              },
+              "recall": {
+                "lower": 0.8117848976480836,
+                "upper": 0.956116736887321
+              },
+              "f1": {
+                "lower": 0.8395498931839834,
+                "upper": 0.9646375838243225
+              },
+              "roc_auc": {
+                "lower": 0.9853521893994179,
+                "upper": 0.998017350439508
+              },
+              "auc_pr": {
+                "lower": 0.8878399029060613,
+                "upper": 0.9791975532546084
+              },
+              "average_precision": {
+                "lower": 0.8880140598284687,
+                "upper": 0.9792271068829854
+              }
+            },
+            "undefined_draws": {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "roc_auc": 0,
+              "auc_pr": 0,
+              "average_precision": 0
+            }
+          }
+        },
+        "s44": {
+          "threshold": 0.253690630197525,
+          "rows": 12138,
+          "positives": 300,
+          "races": 11,
+          "point": {
+            "precision": 0.91,
+            "recall": 0.91,
+            "f1": 0.91,
+            "roc_auc": 0.9943146364813876,
+            "auc_pr": 0.9507976712076955,
+            "average_precision": 0.9508307944574544
+          },
+          "bootstrap": {
+            "unit": "race",
+            "samples": 1000,
+            "seed": 42,
+            "intervals": {
+              "precision": {
+                "lower": 0.8407774305167988,
+                "upper": 0.9751780376296817
+              },
+              "recall": {
+                "lower": 0.8528223836025519,
+                "upper": 0.9577571895249826
+              },
+              "f1": {
+                "lower": 0.84930312201338,
+                "upper": 0.9602664468795179
+              },
+              "roc_auc": {
+                "lower": 0.9861079537621553,
+                "upper": 0.9987679679113128
+              },
+              "auc_pr": {
+                "lower": 0.9058377561771273,
+                "upper": 0.9840868755546217
+              },
+              "average_precision": {
+                "lower": 0.9059657849853329,
+                "upper": 0.9841083257930067
+              }
+            },
+            "undefined_draws": {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "roc_auc": 0,
+              "auc_pr": 0,
+              "average_precision": 0
+            }
+          }
+        }
+      },
+      "seed_means": {
+        "precision": 0.902185209022245,
+        "recall": 0.9022222222222221,
+        "f1": 0.9019012923882825,
+        "roc_auc": 0.9946215576955567,
+        "auc_pr": 0.9478234638510367,
+        "average_precision": 0.9478609332833049
+      }
+    },
+    "R2": {
+      "per_seed": {
+        "s42": {
+          "threshold": 0.97471684217453,
+          "rows": 12138,
+          "positives": 300,
+          "races": 11,
+          "point": {
+            "precision": 0.49171270718232046,
+            "recall": 0.5933333333333334,
+            "f1": 0.5377643504531722,
+            "roc_auc": 0.9271766064087403,
+            "auc_pr": 0.5733718797633397,
+            "average_precision": 0.5738060701280141
+          },
+          "bootstrap": {
+            "unit": "race",
+            "samples": 1000,
+            "seed": 42,
+            "intervals": {
+              "precision": {
+                "lower": 0.4109552017771196,
+                "upper": 0.588699918471931
+              },
+              "recall": {
+                "lower": 0.5088235119153847,
+                "upper": 0.6578198064966309
+              },
+              "f1": {
+                "lower": 0.47737643596652957,
+                "upper": 0.5972954699121028
+              },
+              "roc_auc": {
+                "lower": 0.9116900816501587,
+                "upper": 0.9399483095246696
+              },
+              "auc_pr": {
+                "lower": 0.4751635114648823,
+                "upper": 0.6438861237315097
+              },
+              "average_precision": {
+                "lower": 0.47646143477270647,
+                "upper": 0.6447391674339285
+              }
+            },
+            "undefined_draws": {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "roc_auc": 0,
+              "auc_pr": 0,
+              "average_precision": 0
+            }
+          }
+        },
+        "s43": {
+          "threshold": 0.9833648800849915,
+          "rows": 12138,
+          "positives": 300,
+          "races": 11,
+          "point": {
+            "precision": 0.5328947368421053,
+            "recall": 0.54,
+            "f1": 0.5364238410596026,
+            "roc_auc": 0.9262671059300558,
+            "auc_pr": 0.5466535970273316,
+            "average_precision": 0.5472342208040027
+          },
+          "bootstrap": {
+            "unit": "race",
+            "samples": 1000,
+            "seed": 42,
+            "intervals": {
+              "precision": {
+                "lower": 0.453600458819531,
+                "upper": 0.6307288037166086
+              },
+              "recall": {
+                "lower": 0.4583333333333333,
+                "upper": 0.6178861788617886
+              },
+              "f1": {
+                "lower": 0.4789231349576177,
+                "upper": 0.5816231774060069
+              },
+              "roc_auc": {
+                "lower": 0.914739328086867,
+                "upper": 0.9421161678131221
+              },
+              "auc_pr": {
+                "lower": 0.47756706954351763,
+                "upper": 0.6061527341112539
+              },
+              "average_precision": {
+                "lower": 0.47955357092121753,
+                "upper": 0.6070982647766707
+              }
+            },
+            "undefined_draws": {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "roc_auc": 0,
+              "auc_pr": 0,
+              "average_precision": 0
+            }
+          }
+        },
+        "s44": {
+          "threshold": 0.9557698965072632,
+          "rows": 12138,
+          "positives": 300,
+          "races": 11,
+          "point": {
+            "precision": 0.46814404432132967,
+            "recall": 0.5633333333333334,
+            "f1": 0.5113464447806354,
+            "roc_auc": 0.943214225375908,
+            "auc_pr": 0.5246962635438371,
+            "average_precision": 0.5256509358992277
+          },
+          "bootstrap": {
+            "unit": "race",
+            "samples": 1000,
+            "seed": 42,
+            "intervals": {
+              "precision": {
+                "lower": 0.3799965675057208,
+                "upper": 0.5702746818983931
+              },
+              "recall": {
+                "lower": 0.4720272933588151,
+                "upper": 0.6534776864783253
+              },
+              "f1": {
+                "lower": 0.4475724790549093,
+                "upper": 0.5777276260467089
+              },
+              "roc_auc": {
+                "lower": 0.9278001403381525,
+                "upper": 0.9555406928858401
+              },
+              "auc_pr": {
+                "lower": 0.4507131311921803,
+                "upper": 0.6075833092031003
+              },
+              "average_precision": {
+                "lower": 0.4522858942481648,
+                "upper": 0.6091661282433678
+              }
+            },
+            "undefined_draws": {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "roc_auc": 0,
+              "auc_pr": 0,
+              "average_precision": 0
+            }
+          }
+        }
+      },
+      "seed_means": {
+        "precision": 0.4975838294485851,
+        "recall": 0.5655555555555556,
+        "f1": 0.5285115454311368,
+        "roc_auc": 0.9322193125715681,
+        "auc_pr": 0.5482405801115028,
+        "average_precision": 0.5488970756104149
+      }
+    },
+    "R3": {
+      "per_seed": {
+        "s42": {
+          "threshold": 0.7620580792427063,
+          "rows": 12138,
+          "positives": 300,
+          "races": 11,
+          "point": {
+            "precision": 0.45913461538461536,
+            "recall": 0.6366666666666667,
+            "f1": 0.5335195530726257,
+            "roc_auc": 0.9585414202849581,
+            "auc_pr": 0.628523405049343,
+            "average_precision": 0.628902413273372
+          },
+          "bootstrap": {
+            "unit": "race",
+            "samples": 1000,
+            "seed": 42,
+            "intervals": {
+              "precision": {
+                "lower": 0.38112451783992285,
+                "upper": 0.5589798488664988
+              },
+              "recall": {
+                "lower": 0.570012528188424,
+                "upper": 0.6956796421283943
+              },
+              "f1": {
+                "lower": 0.47173067676403413,
+                "upper": 0.5950866384289565
+              },
+              "roc_auc": {
+                "lower": 0.9491788959272023,
+                "upper": 0.9648922355768008
+              },
+              "auc_pr": {
+                "lower": 0.5558050268450764,
+                "upper": 0.6898165330016771
+              },
+              "average_precision": {
+                "lower": 0.5567330704018125,
+                "upper": 0.6904963268754449
+              }
+            },
+            "undefined_draws": {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "roc_auc": 0,
+              "auc_pr": 0,
+              "average_precision": 0
+            }
+          }
+        },
+        "s43": {
+          "threshold": 0.7771569490432739,
+          "rows": 12138,
+          "positives": 300,
+          "races": 11,
+          "point": {
+            "precision": 0.375968992248062,
+            "recall": 0.6466666666666666,
+            "f1": 0.47549019607843135,
+            "roc_auc": 0.9495704510897112,
+            "auc_pr": 0.5814313040638673,
+            "average_precision": 0.5818407325386038
+          },
+          "bootstrap": {
+            "unit": "race",
+            "samples": 1000,
+            "seed": 42,
+            "intervals": {
+              "precision": {
+                "lower": 0.29681907938247576,
+                "upper": 0.4895229056749453
+              },
+              "recall": {
+                "lower": 0.5642020059943211,
+                "upper": 0.7183098591549296
+              },
+              "f1": {
+                "lower": 0.4004733009708738,
+                "upper": 0.5604466465249338
+              },
+              "roc_auc": {
+                "lower": 0.9353792959677448,
+                "upper": 0.9615979358811048
+              },
+              "auc_pr": {
+                "lower": 0.4987763021589856,
+                "upper": 0.6599059896767836
+              },
+              "average_precision": {
+                "lower": 0.4998440294924298,
+                "upper": 0.6605591101882885
+              }
+            },
+            "undefined_draws": {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "roc_auc": 0,
+              "auc_pr": 0,
+              "average_precision": 0
+            }
+          }
+        },
+        "s44": {
+          "threshold": 0.9925812482833862,
+          "rows": 12138,
+          "positives": 300,
+          "races": 11,
+          "point": {
+            "precision": 0.6772727272727272,
+            "recall": 0.49666666666666665,
+            "f1": 0.573076923076923,
+            "roc_auc": 0.9420193444838655,
+            "auc_pr": 0.6157299246877989,
+            "average_precision": 0.6161485221417804
+          },
+          "bootstrap": {
+            "unit": "race",
+            "samples": 1000,
+            "seed": 42,
+            "intervals": {
+              "precision": {
+                "lower": 0.5975583918974783,
+                "upper": 0.771746170308628
+              },
+              "recall": {
+                "lower": 0.4085615153788447,
+                "upper": 0.5710290148448043
+              },
+              "f1": {
+                "lower": 0.4946973206539592,
+                "upper": 0.6311796855128514
+              },
+              "roc_auc": {
+                "lower": 0.9199326691713656,
+                "upper": 0.9591151852048324
+              },
+              "auc_pr": {
+                "lower": 0.5273069493168336,
+                "upper": 0.6856862972564506
+              },
+              "average_precision": {
+                "lower": 0.5282838642652491,
+                "upper": 0.6865354760760078
+              }
+            },
+            "undefined_draws": {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "roc_auc": 0,
+              "auc_pr": 0,
+              "average_precision": 0
+            }
+          }
+        }
+      },
+      "seed_means": {
+        "precision": 0.5041254449684682,
+        "recall": 0.5933333333333333,
+        "f1": 0.5273622240759933,
+        "roc_auc": 0.9500437386195116,
+        "auc_pr": 0.6085615446003364,
+        "average_precision": 0.6089638893179187
+      }
+    },
+    "R3L": {
+      "per_seed": {
+        "s42": {
+          "threshold": 0.9846585988998413,
+          "rows": 12138,
+          "positives": 300,
+          "races": 11,
+          "point": {
+            "precision": 0.9316546762589928,
+            "recall": 0.8633333333333333,
+            "f1": 0.8961937716262975,
+            "roc_auc": 0.9891791969364194,
+            "auc_pr": 0.9269668460263802,
+            "average_precision": 0.9270110289917551
+          },
+          "bootstrap": {
+            "unit": "race",
+            "samples": 1000,
+            "seed": 42,
+            "intervals": {
+              "precision": {
+                "lower": 0.8666560509554141,
+                "upper": 0.9881457664278656
+              },
+              "recall": {
+                "lower": 0.7266653726708074,
+                "upper": 0.9482308055911945
+              },
+              "f1": {
+                "lower": 0.8189271733987181,
+                "upper": 0.9585601118359739
+              },
+              "roc_auc": {
+                "lower": 0.9744327964036406,
+                "upper": 0.9979322467592809
+              },
+              "auc_pr": {
+                "lower": 0.8471101593813343,
+                "upper": 0.9768591077717518
+              },
+              "average_precision": {
+                "lower": 0.8473068762202061,
+                "upper": 0.9768978574199777
+              }
+            },
+            "undefined_draws": {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "roc_auc": 0,
+              "auc_pr": 0,
+              "average_precision": 0
+            }
+          }
+        },
+        "s43": {
+          "threshold": 0.9883865714073181,
+          "rows": 12138,
+          "positives": 300,
+          "races": 11,
+          "point": {
+            "precision": 0.9494584837545126,
+            "recall": 0.8766666666666667,
+            "f1": 0.9116117850953206,
+            "roc_auc": 0.9930067015824744,
+            "auc_pr": 0.9329605904878296,
+            "average_precision": 0.9330046508529255
+          },
+          "bootstrap": {
+            "unit": "race",
+            "samples": 1000,
+            "seed": 42,
+            "intervals": {
+              "precision": {
+                "lower": 0.8988707105982386,
+                "upper": 0.9867549668874173
+              },
+              "recall": {
+                "lower": 0.7848696330411529,
+                "upper": 0.950826714801444
+              },
+              "f1": {
+                "lower": 0.8397197841779502,
+                "upper": 0.968824444098896
+              },
+              "roc_auc": {
+                "lower": 0.9839048201707233,
+                "upper": 0.997731850882898
+              },
+              "auc_pr": {
+                "lower": 0.8632040117542392,
+                "upper": 0.9767808555018044
+              },
+              "average_precision": {
+                "lower": 0.8634107321948524,
+                "upper": 0.9768017043083106
+              }
+            },
+            "undefined_draws": {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "roc_auc": 0,
+              "auc_pr": 0,
+              "average_precision": 0
+            }
+          }
+        },
+        "s44": {
+          "threshold": 0.9126745462417603,
+          "rows": 12138,
+          "positives": 300,
+          "races": 11,
+          "point": {
+            "precision": 0.9047619047619048,
+            "recall": 0.8866666666666667,
+            "f1": 0.8956228956228957,
+            "roc_auc": 0.9940395337050177,
+            "auc_pr": 0.9348347065340313,
+            "average_precision": 0.9348793176970003
+          },
+          "bootstrap": {
+            "unit": "race",
+            "samples": 1000,
+            "seed": 42,
+            "intervals": {
+              "precision": {
+                "lower": 0.8398579504794619,
+                "upper": 0.9559322033898305
+              },
+              "recall": {
+                "lower": 0.785985269594219,
+                "upper": 0.9627243353551386
+              },
+              "f1": {
+                "lower": 0.8200067069081153,
+                "upper": 0.9492129544919884
+              },
+              "roc_auc": {
+                "lower": 0.9850288500086699,
+                "upper": 0.9986339442221276
+              },
+              "auc_pr": {
+                "lower": 0.8697639438851889,
+                "upper": 0.9806456794420505
+              },
+              "average_precision": {
+                "lower": 0.8699944293439161,
+                "upper": 0.9806640541097793
+              }
+            },
+            "undefined_draws": {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "roc_auc": 0,
+              "auc_pr": 0,
+              "average_precision": 0
+            }
+          }
+        }
+      },
+      "seed_means": {
+        "precision": 0.9286250215918034,
+        "recall": 0.8755555555555556,
+        "f1": 0.9011428174481714,
+        "roc_auc": 0.9920751440746373,
+        "auc_pr": 0.9315873810160804,
+        "average_precision": 0.931631665847227
+      }
+    },
+    "R4": {
+      "per_seed": {
+        "s42": {
+          "threshold": 0.9298508167266846,
+          "rows": 15418,
+          "positives": 453,
+          "races": 74,
+          "point": {
+            "precision": 0.9483568075117371,
+            "recall": 0.891832229580574,
+            "f1": 0.919226393629124,
+            "roc_auc": 0.991467508070708,
+            "auc_pr": 0.9507449763482164,
+            "average_precision": 0.9507659962075364
+          },
+          "bootstrap": {
+            "unit": "row",
+            "samples": 1000,
+            "seed": 42,
+            "intervals": {
+              "precision": {
+                "lower": 0.9282478210195602,
+                "upper": 0.9692671394799054
+              },
+              "recall": {
+                "lower": 0.864740969142646,
+                "upper": 0.9206886574074074
+              },
+              "f1": {
+                "lower": 0.9012128665846757,
+                "upper": 0.937429895300117
+              },
+              "roc_auc": {
+                "lower": 0.9865037540229465,
+                "upper": 0.9955253530673606
+              },
+              "auc_pr": {
+                "lower": 0.9342504783547805,
+                "upper": 0.9655418859408512
+              },
+              "average_precision": {
+                "lower": 0.9342976164418018,
+                "upper": 0.9655658889047204
+              }
+            },
+            "undefined_draws": {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "roc_auc": 0,
+              "auc_pr": 0,
+              "average_precision": 0
+            }
+          }
+        },
+        "s43": {
+          "threshold": 0.9866520166397095,
+          "rows": 15418,
+          "positives": 453,
+          "races": 74,
+          "point": {
+            "precision": 0.9625,
+            "recall": 0.8498896247240618,
+            "f1": 0.902696365767878,
+            "roc_auc": 0.9910314648823707,
+            "auc_pr": 0.9428560555224175,
+            "average_precision": 0.94288482477118
+          },
+          "bootstrap": {
+            "unit": "row",
+            "samples": 1000,
+            "seed": 42,
+            "intervals": {
+              "precision": {
+                "lower": 0.9430889277952186,
+                "upper": 0.9808713288437189
+              },
+              "recall": {
+                "lower": 0.8175816562190696,
+                "upper": 0.8825042542078748
+              },
+              "f1": {
+                "lower": 0.8815733719892952,
+                "upper": 0.9244613526570048
+              },
+              "roc_auc": {
+                "lower": 0.9851268037332183,
+                "upper": 0.9956849336626841
+              },
+              "auc_pr": {
+                "lower": 0.9253929587811534,
+                "upper": 0.9590158044162459
+              },
+              "average_precision": {
+                "lower": 0.9254804080757892,
+                "upper": 0.9590618252648729
+              }
+            },
+            "undefined_draws": {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "roc_auc": 0,
+              "auc_pr": 0,
+              "average_precision": 0
+            }
+          }
+        },
+        "s44": {
+          "threshold": 0.9904921650886536,
+          "rows": 15418,
+          "positives": 453,
+          "races": 74,
+          "point": {
+            "precision": 0.9565217391304348,
+            "recall": 0.8741721854304636,
+            "f1": 0.9134948096885813,
+            "roc_auc": 0.9926488517357277,
+            "auc_pr": 0.9477546649905921,
+            "average_precision": 0.9477745318195443
+          },
+          "bootstrap": {
+            "unit": "row",
+            "samples": 1000,
+            "seed": 42,
+            "intervals": {
+              "precision": {
+                "lower": 0.9355589344830241,
+                "upper": 0.9752264627264627
+              },
+              "recall": {
+                "lower": 0.8427473482351532,
+                "upper": 0.9050945881226053
+              },
+              "f1": {
+                "lower": 0.8944274154317726,
+                "upper": 0.9331744270589792
+              },
+              "roc_auc": {
+                "lower": 0.9881412053990768,
+                "upper": 0.9961760998977631
+              },
+              "auc_pr": {
+                "lower": 0.9301462976080985,
+                "upper": 0.9634716283147862
+              },
+              "average_precision": {
+                "lower": 0.9302034758589905,
+                "upper": 0.9634882318727062
+              }
+            },
+            "undefined_draws": {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "roc_auc": 0,
+              "auc_pr": 0,
+              "average_precision": 0
+            }
+          }
+        }
+      },
+      "seed_means": {
+        "precision": 0.955792848880724,
+        "recall": 0.8719646799116999,
+        "f1": 0.9118058563618611,
+        "roc_auc": 0.9917159415629354,
+        "auc_pr": 0.9471185656204087,
+        "average_precision": 0.947141784266087
+      }
+    }
+  },
+  "step_table": [
+    {
+      "from": "R0",
+      "to": "R1",
+      "f1_change": 0.4670444991702237,
+      "auc_pr_change": 0.5922439505715509,
+      "average_precision_change": 0.5907327825162701
+    },
+    {
+      "from": "R1",
+      "to": "R1L",
+      "f1_change": 0.24575849338834066,
+      "auc_pr_change": 0.24399261788948112,
+      "average_precision_change": 0.24378821434121734
+    },
+    {
+      "from": "R1",
+      "to": "R2",
+      "f1_change": -0.12763125356880511,
+      "auc_pr_change": -0.15559026585005276,
+      "average_precision_change": -0.15517564333167266
+    },
+    {
+      "from": "R2",
+      "to": "R3",
+      "f1_change": -0.0011493213551434511,
+      "auc_pr_change": 0.06032096448883362,
+      "average_precision_change": 0.060066813707503774
+    },
+    {
+      "from": "R3",
+      "to": "R3L",
+      "f1_change": 0.37378059337217806,
+      "auc_pr_change": 0.323025836415744,
+      "average_precision_change": 0.32266777652930834
+    },
+    {
+      "from": "R3L",
+      "to": "R4",
+      "f1_change": 0.010663038913689693,
+      "auc_pr_change": 0.01553118460432834,
+      "average_precision_change": 0.015510118418859964
+    }
+  ],
+  "r0_reported_in_test_v1": {
+    "average_precision": 0.11333993642581745,
+    "f1": 0.18909829982971815
+  },
+  "approval": {
+    "file": "reports/paper-replication/R1-approval.json",
+    "sha256": "51ccdd5b5e5ab60d05323f361be8d4b99fa882c54ea922b2c4082c1e8023ee6c",
+    "block": "test",
+    "reference": "arkregiel in the R1 executor chat, 2026-12-09: \"Zgadzam si\u0119 na jednorazowy test R1 na 2025 rundy 13\u201324 (wszystkie zamro\u017cone ramiona oraz R4 trenowane po zgodzie)\" (I agree to the one-time R1 test on 2025 rounds 13-24: all frozen arms and R4 trained after the approval)",
+    "approved_by": "arkregiel",
+    "approved_on": "2026-12-09",
+    "scope": "fit R4 (seeds 42-44) on 2022-2025 windows, then one scoring of R0, R1, R1L, R2, R3, R3L and R4 on their test rows",
+    "r1_freeze_sha256": "90d2cdac5177abdb27a43ad86af60b217c8aa64d117d892a8e2e99b36e949ad3"
+  },
+  "r4_fits": {
+    "s42": {
+      "train_windows": 95776,
+      "train_positives": 47888,
+      "validation_windows": 12335,
+      "validation_positives": 363,
+      "fit_seconds": 991.8086925000025,
+      "torch_threads": 1,
+      "real_train_windows": 49338,
+      "real_train_positives": 1450,
+      "arm": "R4",
+      "files_sha256": {
+        "config.json": "fceee05502892424c37b8dd83fe0aa9f0833d85f0fe62deef253b0f903fc0e49",
+        "model.pt": "0e7bd7f2de8e059334ce28ca945880a753f5ad12ba1266bea6681612c9948f4a",
+        "history.json": "ba4cb032c206490fd5891f25b22a0604eebc10ac476e9e11ab8554cadc9094e1",
+        "threshold.json": "9f303419357354857628f9e163e18b788a963e34d9752492ba642564fdc0f890",
+        "validation.parquet": "cf9980a4c02ecaa13559cb0eb32baa626e2b0b8ad383670c4eebffe92fa598a1",
+        "lap_inputs.json": "de2fc77b5103f94cae753f9a77e88f60c39a640bcecc521d25de809f5cc31d6b",
+        "test_keys.parquet": "89619a84c2d34e715f06ab636209c87cc289d38a6faa938ac48dd582857e15c9"
+      }
+    },
+    "s43": {
+      "train_windows": 95776,
+      "train_positives": 47888,
+      "validation_windows": 12335,
+      "validation_positives": 363,
+      "fit_seconds": 654.9108110410016,
+      "torch_threads": 1,
+      "real_train_windows": 49338,
+      "real_train_positives": 1450,
+      "arm": "R4",
+      "files_sha256": {
+        "config.json": "4d22e826bf2f524d1f692c6adfba3c3107a22e78abcafe04863582dc2909a591",
+        "model.pt": "32fda803b250e1900dd21f49a0678aed6de8c5bb01d90c769dd33ba578605c09",
+        "history.json": "94813487a7ee83dfca97ec2f95d80d7699bffa3b7d443e7815090c979b8e2efb",
+        "threshold.json": "817dd8933ca824988b859266276f433acb442e2fa62fbb888062ea519d6c9811",
+        "validation.parquet": "f84a7a046f3f374b49ad8e0a580b4f777076df1a55a01df972a82258bc33fb7c",
+        "lap_inputs.json": "a9efa0df3cba6ac331eda750f6d58a3629af445bc12083c8d96ae2c03a00b272",
+        "test_keys.parquet": "89619a84c2d34e715f06ab636209c87cc289d38a6faa938ac48dd582857e15c9"
+      }
+    },
+    "s44": {
+      "train_windows": 95776,
+      "train_positives": 47888,
+      "validation_windows": 12335,
+      "validation_positives": 363,
+      "fit_seconds": 866.6372875000015,
+      "torch_threads": 1,
+      "real_train_windows": 49338,
+      "real_train_positives": 1450,
+      "arm": "R4",
+      "files_sha256": {
+        "config.json": "9e72093f402ceb15df33a6e93982bd309f39345b5a2511b5359ca6a6bccdbc18",
+        "model.pt": "22a6a7754cb21bf91f71942ff9c1570fcca55f5d5eb75d47237df75eb96468a7",
+        "history.json": "8a29e189778277618bd199d30a43771fab864c2f42562f5ab6214290c4137c2f",
+        "threshold.json": "22615a5f39fda45361b321b29b292609c2693d02b265cada0be3b309eeaa2fe9",
+        "validation.parquet": "f0e18acca1dad147b9458f7236e41bc810dffe04dc862c720518ec072d1c568a",
+        "lap_inputs.json": "830098a139987461f943c52519d548a736d529bee4f2f1a5f44d46aaaa0f37e6",
+        "test_keys.parquet": "89619a84c2d34e715f06ab636209c87cc289d38a6faa938ac48dd582857e15c9"
+      }
+    }
+  }
+}

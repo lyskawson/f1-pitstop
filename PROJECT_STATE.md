@@ -1,6 +1,6 @@
 # Project state
 
-Updated on 2026-12-09 (D1 dashboard). Read on startup, verify live Git and PRs, and update
+Updated on 2026-12-09 (R1 paper protocol: tested once, PR pending). Read on startup, verify live Git and PRs, and update
 this file in each task PR before returning control or handing off work.
 
 ## Human direction
@@ -787,13 +787,64 @@ Tasks run one at a time, in this order:
   `f00a5a1` ([run](https://github.com/lyskawson/f1-pitstop/actions/runs/48348807051)).
   Pending: CI on this state update, team review and merge.
 
+## R1 paper protocol (2026-12-09, PR #61 pending; test scored once)
+
+- Branch `codex/r1-paper-protocol` from main `e2fe299`. Brief:
+  [R1](docs/handoff/prompts/R1-paper-protocol-replication.md). Code `src/pitstop/r1.py`,
+  config `configs/v2/r1.yaml` (moved from the brief's `configs/r1.yaml` because the contract
+  test `test_all_configs_load` allows only the v1 configs at the top level), tests
+  `tests/test_r1.py`, report [R1.md](reports/paper-replication/R1.md).
+- Amendment approved by arkregiel on 2026-12-09, before any test read: arms R1L and R3L
+  (R1 and R3 plus the raw FastF1 lap time of lap t and its change from lap t-1, missing
+  values filled with the training median, scaling on training rows), and R4 built on R3L.
+  Reason: v1 `lap_time_rel` masks in-laps, so the paper's suspected main signal was untested.
+- Fitted R1, R1L, R2, R3, R3L × seeds 42-44 (15 fits, 0.5-21 min each, one CPU thread) on
+  2022-2024 with validation on 2025 rounds 1-12 (R1, R1L) or random 2022-2024 windows
+  (R2, R3, R3L). Validation seed-mean F1: R1 0.708, R1L 0.950, R2 0.558, R3 0.595, R3L 0.892
+  ([R1-validation.json](reports/paper-replication/R1-validation.json)). Above 0.6 is
+  expected here and is not a D8 stop for this task.
+- Frozen: [R1-freeze.json](reports/paper-replication/R1-freeze.json), SHA-256
+  `90d2cdac5177abdb27a43ad86af60b217c8aa64d117d892a8e2e99b36e949ad3`, code commit
+  `6aebaa4` (pre-gate fits from `cdbd2a8` for R1-R3 and `46f6642` for R1L/R3L; the freeze
+  checks every fit config against the current config). A first freeze bound the old config
+  path and was dropped before any test read. `r1 freeze-check`, `n2a freeze-check` and
+  `n2b freeze-check` pass. Dry run on 2025 rounds 1-12 passed
+  ([R1-dry-run.json](reports/paper-replication/R1-dry-run.json)); no marker
+  `runs/r1/test.started.json` and no `runs/r1/test/` exist.
+- Checks: offline pytest 475 passed (`OMP_NUM_THREADS=1`), Ruff lint and format, `git diff
+  --check` passed locally; a full-result write of the scoring code on 2025 rounds 1-12 passed
+  (scratch, not tracked). [PR #61](https://github.com/lyskawson/f1-pitstop/pull/61) (draft):
+  CI passed on `9cfcf46` ([run](https://github.com/lyskawson/f1-pitstop/actions/runs/48360491019)).
+- Local archive of the frozen fits (not yet a release): `~/f1-pitstop-releases/runs-r1-pregate.tar.gz`,
+  SHA-256 `608a853dcc44dbf86202607e189ec747b35e74bd03d9556e4ee9ae19f8d74712` (on the
+  executor's machine; the final `runs-r1` release follows the test).
+- Approval: arkregiel in the R1 executor chat on 2026-12-09 ("Zgadzam się na jednorazowy test
+  R1 na 2025 rundy 13–24 …"), recorded in
+  [R1-approval.json](reports/paper-replication/R1-approval.json) bound to the freeze. R4
+  (on R3L) fitted after it for seeds 42-44 (11-17 min each); one scoring of R0-R4 on
+  2025 rounds 13-24; marker `runs/r1/test.started.json` claimed (a second run is refused,
+  checked). R0 reproduced `test-v1` (AP 0.113, F1 0.189).
+- Test seed-mean F1 / AUC-PR ([R1-test.json](reports/paper-replication/R1-test.json)):
+  R0 0.189/0.112, R1 0.656/0.704, R1L 0.902/0.948, R2 0.529/0.548, R3 0.527/0.609,
+  R3L 0.901/0.932, R4 0.912/0.947 (R4: random 20% of 2022-2025 windows, row bootstrap).
+  Main reading: the paper's target (in-lap t) with inputs of lap t explains most of the gap;
+  the raw lap time adds about +0.25-0.37 F1; SMOTE/1:3/random validation lowered F1; the
+  random test (R4) added only 0.011 F1. Plain words in
+  [R1.md](reports/paper-replication/R1.md).
+- At arkregiel's request, a validation-only check of the R1 inputs
+  (`src/pitstop/r1_inputs.py`, [R1-input-signal.json](reports/paper-replication/R1-input-signal.json)):
+  on the in-lap the driver loses 1.4 places and 2.3 s to the car ahead; shuffling lap t's
+  `position` drops R1 validation AP by 0.69.
+- Release [runs-r1](https://github.com/lyskawson/f1-pitstop/releases/tag/runs-r1):
+  `runs-r1.tar.gz` (all of `runs/r1`), SHA-256
+  `6dc96848a989307826562d44645942cde60a02456d851c3624473e0de5a4180e` (download checked).
+- Pending: CI on the final PR state, team review and merge. Experiments 1 and 2 unchanged.
+
 ## Next handoff
 
 N2 is complete: PR #56 merged as `3374293`; `n2a` and `n2b` freeze-checks
 passed on main; `runs-v2-n2b` and `runs-v2-n2-test` published (archive hashes
-checked). D1 merged as PR #60. Next executor brief:
-[R1](docs/handoff/prompts/R1-paper-protocol-replication.md), then the shared
-report update (N2.md has a plain-words section), then
-[T13c](docs/handoff/prompts/T13c-race-replay.md) revised for experiment 2.
-Open: team acceptance of the N1 historical D8 audit.
+checked). D1 merged as PR #60. R1 is tested and documented in PR #61 (see the R1 section above); after its merge: the shared report update (N2.md has a
+plain-words section), then [T13c](docs/handoff/prompts/T13c-race-replay.md) revised for
+experiment 2. Open: team acceptance of the N1 historical D8 audit.
 N2a merged as PR #54; `runs-v2-n2a` published (SHA-256 `34e9a1de…2995`).

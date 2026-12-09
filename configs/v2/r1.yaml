@@ -1,0 +1,64 @@
+# R1: the protocol of Sasikumar et al. (2025, doi:10.3389/frai.2025.1673148) added one element
+# at a time on our v1 split. A protocol study, not a candidate model: experiments 1 and 2 are
+# unchanged. Train 2022-2024, validation 2025 rounds 1-12, test 2025 rounds 13-24 after a gate.
+v1:
+  raw: data/raw/v1
+  processed: data/processed/v1
+  splits: manifests/splits.json
+  test_freeze: reports/test-v1-freeze.json
+  test_report: reports/test-v1.json
+  gru: configs/final/gru.yaml
+paths:
+  runs: runs/r1
+  test: runs/r1/test
+  # Created once, before any test lap is scored, and never removed.
+  test_marker: runs/r1/test.started.json
+reports: reports/paper-replication
+freeze: reports/paper-replication/R1-freeze.json
+seeds: [42, 43, 44]
+# R0: experiment 1's frozen GRU, scored from its saved test predictions (not refitted).
+# R1: paper target (lap t is the in-lap); v1 GRU, v1 training, chronological validation.
+# R2: as R1 with a stratified random 20% validation of 2022-2024 windows, SMOTE 1.0 on the
+#     other training windows, class weights {0: 1, 1: 3}, threshold on the validation windows.
+# R3: as R2 with the paper Bi-LSTM, W = 10 and the paper optimizer settings.
+# R1L, R3L: R1 and R3 plus two paper inputs, the raw lap time of lap t in seconds (in-laps and
+#     out-laps not masked) and its change from lap t-1 (amendment approved by arkregiel on
+#     2026-12-09, before any test read).
+# R4: as R3L on all 2022-2025 windows: a stratified random 20% of the real windows is the test.
+arms:
+  R1: {target: paper, validation: chronological, smote: false, model: gru, lap_time: false}
+  R1L: {target: paper, validation: chronological, smote: false, model: gru, lap_time: true}
+  R2: {target: paper, validation: random, smote: true, model: gru, lap_time: false}
+  R3: {target: paper, validation: random, smote: true, model: bilstm, lap_time: false}
+  R3L: {target: paper, validation: random, smote: true, model: bilstm, lap_time: true}
+  R4: {target: paper, validation: random, smote: true, model: bilstm, lap_time: true, test: random}
+# Steps of the step table (change of seed means from the first arm to the second).
+steps: [[R0, R1], [R1, R1L], [R1, R2], [R2, R3], [R3, R3L], [R3L, R4]]
+# Raw lap inputs: FastF1Generated rows are not used; a lap with no lap time (or no lap t-1 for
+# the change) takes the median of the arm's real training rows (lap t of each row, before
+# SMOTE); then mean and scale from the same rows. Padded window steps stay zero.
+lap_inputs: [lap_time_s, delta_lap_time_s]
+random_validation:
+  fraction: 0.2
+  # The split and SMOTE draw use the fit seed.
+smote:
+  sampling_strategy: 1.0
+  k_neighbors: 5
+class_weights: {"0": 1.0, "1": 3.0}
+# Paper Table 1 and section 4.4.3. PyTorch has no recurrent dropout: it is not used; the dropout
+# after each recurrent layer is kept. The paper does not say whether early stopping restores the
+# best weights; we restore them (lowest validation loss).
+bilstm:
+  window: 10
+  hidden: [256, 128, 64]
+  dropout: [0.2, 0.3, 0.3]
+  recurrent_dropout_used: false
+  learning_rate: 0.0005
+  batch_size: 32
+  max_epochs: 50
+  early_stopping: {monitor: val_loss, patience: 5, restore_best_weights: true}
+  reduce_lr_on_plateau: {monitor: val_loss, patience: 3, factor: 0.5, min_lr: 0.000001}
+# R4 test rows: one stratified random draw shared by the three seeds.
+r4_test: {fraction: 0.2, seed: 42}
+torch_threads: 1
+bootstrap: {samples: 1000, seed: 42}
