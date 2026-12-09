@@ -234,3 +234,20 @@ def test_post_gate_phases_need_an_approval(tmp_path, monkeypatch):
         r1.fit_r4(config, 42, None)
     with pytest.raises(ValueError):
         r1.score_test(config, None)
+
+
+def test_permutation_drops_find_the_informative_input():
+    from pitstop import r1_inputs
+
+    rng = np.random.default_rng(0)
+    x = rng.normal(size=(400, 3, len(SEQ_CHANNELS))).astype("float32")
+    x[..., -1] = 0
+    y = (x[:, -1, 0] > 1).astype(int)  # only input 0 at lap t matters
+
+    def score(data):
+        return 1 / (1 + np.exp(-5 * (data[:, -1, 0] - 1)))
+
+    base, drops = r1_inputs.permutation_drops(score, x, y, 2, 0)
+    assert base == 1.0
+    assert max(drops, key=drops.get) == r1_inputs.FEATURES[0]
+    assert all(abs(v) < 1e-12 for k, v in drops.items() if k != r1_inputs.FEATURES[0])

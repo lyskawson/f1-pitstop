@@ -1,0 +1,212 @@
+{
+  "note": "R1 GRU seeds on 2025 rounds 1-12 (validation, paper target); test not read",
+  "r1_freeze_sha256": "90d2cdac5177abdb27a43ad86af60b217c8aa64d117d892a8e2e99b36e949ad3",
+  "rows": 10219,
+  "in_laps": 291,
+  "permutation": {
+    "repeats": 5,
+    "seed": 42,
+    "shuffled": "lap t (last step)"
+  },
+  "inputs_at_lap_t": {
+    "tyre_age": {
+      "mean_in_lap": 21.422680424691986,
+      "mean_other": 14.738013708801269,
+      "difference_in_training_sd": 0.7241158910057068,
+      "mean_change_in_lap": 1.0000000058084704,
+      "mean_change_other": 0.3935334415956394,
+      "change_difference_in_training_sd": 0.06569543332148427
+    },
+    "compound_soft": {
+      "mean_in_lap": 0.2027491408934708,
+      "mean_other": 0.10505640612409348,
+      "difference_in_training_sd": 0.09769273476937732,
+      "mean_change_in_lap": 0.0,
+      "mean_change_other": -0.0014101531023368251,
+      "change_difference_in_training_sd": 0.0014101531023368251
+    },
+    "compound_medium": {
+      "mean_in_lap": 0.5051546391752577,
+      "mean_other": 0.3661361804995971,
+      "difference_in_training_sd": 0.1390184586756606,
+      "mean_change_in_lap": 0.0,
+      "mean_change_other": -0.005439161966156326,
+      "change_difference_in_training_sd": 0.005439161966156326
+    },
+    "compound_hard": {
+      "mean_in_lap": 0.2920962199312715,
+      "mean_other": 0.5288074133763094,
+      "difference_in_training_sd": -0.23671119344503794,
+      "mean_change_in_lap": 0.0,
+      "mean_change_other": 0.00684931506849315,
+      "change_difference_in_training_sd": -0.00684931506849315
+    },
+    "stops_done": {
+      "mean_in_lap": 0.5017182325716719,
+      "mean_other": 0.9623287740659774,
+      "difference_in_training_sd": -0.5289038596981592,
+      "mean_change_in_lap": 0.0,
+      "mean_change_other": 0.030016115270558644,
+      "change_difference_in_training_sd": -0.03446651300736588
+    },
+    "laps_remaining": {
+      "mean_in_lap": 34.422680389087006,
+      "mean_other": 31.977336848869196,
+      "difference_in_training_sd": 0.1391824062909989,
+      "mean_change_in_lap": -1.0000000140380056,
+      "mean_change_other": -1.000000011827664,
+      "change_difference_in_training_sd": -1.2580673010811084e-10
+    },
+    "mandatory_done": {
+      "mean_in_lap": 0.3745704467353952,
+      "mean_other": 0.6511885576148267,
+      "difference_in_training_sd": -0.27661811087943156,
+      "mean_change_in_lap": 0.0,
+      "mean_change_other": 0.01742546333601934,
+      "change_difference_in_training_sd": -0.01742546333601934
+    },
+    "lap_time_rel": {
+      "mean_in_lap": -0.0027431491856757615,
+      "mean_other": -0.007219559996935397,
+      "difference_in_training_sd": 0.3497744996100033,
+      "mean_change_in_lap": 0.0,
+      "mean_change_other": -0.00021657655970236953,
+      "change_difference_in_training_sd": 0.016922700125423892
+    },
+    "stint_deg": {
+      "mean_in_lap": 0.8999977082141821,
+      "mean_other": 0.6027846310995751,
+      "difference_in_training_sd": 0.5275156485878737,
+      "mean_change_in_lap": 0.0,
+      "mean_change_other": 0.014276289568441567,
+      "change_difference_in_training_sd": -0.025338609674367615
+    },
+    "position": {
+      "mean_in_lap": 9.567010311465213,
+      "mean_other": 9.922139405356992,
+      "difference_in_training_sd": -0.06504924461894286,
+      "mean_change_in_lap": 1.4329897036362584,
+      "mean_change_other": -0.04854955722478851,
+      "change_difference_in_training_sd": 0.271374583073969
+    },
+    "gap_ahead": {
+      "mean_in_lap": 8.318869398772094,
+      "mean_other": 7.094799024237171,
+      "difference_in_training_sd": 0.0875999567348928,
+      "mean_change_in_lap": -2.3486425845274823,
+      "mean_change_other": 0.14928766996114223,
+      "change_difference_in_training_sd": -0.17876307340835842
+    },
+    "gap_behind": {
+      "mean_in_lap": 5.411433000903164,
+      "mean_other": 7.183356753851871,
+      "difference_in_training_sd": -0.11530433439553177,
+      "mean_change_in_lap": -0.06151543538558341,
+      "mean_change_other": -0.9126037439792237,
+      "change_difference_in_training_sd": 0.055382840695543986
+    },
+    "sc": {
+      "mean_in_lap": 0.13058419243986255,
+      "mean_other": 0.038275584206285254,
+      "difference_in_training_sd": 0.0923086082335773,
+      "mean_change_in_lap": 0.09621993127147767,
+      "mean_change_other": -0.006345688960515713,
+      "change_difference_in_training_sd": 0.10256562023199338
+    },
+    "vsc": {
+      "mean_in_lap": 0.05154639175257732,
+      "mean_other": 0.011784850926672039,
+      "difference_in_training_sd": 0.03976154082590528,
+      "mean_change_in_lap": 0.044673539518900345,
+      "mean_change_other": -0.00201450443190975,
+      "change_difference_in_training_sd": 0.046688043950810096
+    },
+    "rival_pits_2": {
+      "mean_in_lap": 2.6151202733726913,
+      "mean_other": 0.9544721941319693,
+      "difference_in_training_sd": 0.9142349412293089,
+      "mean_change_in_lap": 1.2920962279524928,
+      "mean_change_other": -0.035354553019738555,
+      "change_difference_in_training_sd": 0.7308001628387326
+    }
+  },
+  "per_seed": {
+    "s42": {
+      "validation_ap": 0.7747767748004138,
+      "ap_drop": {
+        "tyre_age": 0.6388947884265936,
+        "compound_soft": 0.010211324313919712,
+        "compound_medium": 0.007007874168780281,
+        "compound_hard": 0.10049619477935343,
+        "stops_done": 0.5565614885706076,
+        "laps_remaining": 0.1594027417704038,
+        "mandatory_done": 0.2591367392036609,
+        "lap_time_rel": 0.042447850878533575,
+        "stint_deg": 0.19711503288188328,
+        "position": 0.711723348863531,
+        "gap_ahead": 0.34890560256920705,
+        "gap_behind": 0.10969330621092237,
+        "sc": 0.2478219654261335,
+        "vsc": 0.013290993763303893,
+        "rival_pits_2": 0.06864675964040697
+      }
+    },
+    "s43": {
+      "validation_ap": 0.7752603259709978,
+      "ap_drop": {
+        "tyre_age": 0.6399395884687165,
+        "compound_soft": 0.06847666158798256,
+        "compound_medium": 0.0167410035132195,
+        "compound_hard": 0.14578878564977962,
+        "stops_done": 0.587922083313748,
+        "laps_remaining": 0.04975827846435492,
+        "mandatory_done": 0.22966065535709995,
+        "lap_time_rel": 0.053136947718825954,
+        "stint_deg": 0.23486855950485105,
+        "position": 0.7018025119136848,
+        "gap_ahead": 0.3789212142248399,
+        "gap_behind": 0.13705046345328337,
+        "sc": 0.2234633148572831,
+        "vsc": 0.01470281939898752,
+        "rival_pits_2": 0.08702496817222294
+      }
+    },
+    "s44": {
+      "validation_ap": 0.7551786240475402,
+      "ap_drop": {
+        "tyre_age": 0.6567352634807955,
+        "compound_soft": 0.10102707082004139,
+        "compound_medium": 0.009053140745579924,
+        "compound_hard": 0.081022404171613,
+        "stops_done": 0.6239484757803354,
+        "laps_remaining": 0.24912187071537054,
+        "mandatory_done": 0.15932108449218793,
+        "lap_time_rel": 0.045391586693492435,
+        "stint_deg": 0.2254861987918159,
+        "position": 0.6694605501681202,
+        "gap_ahead": 0.36206719499516027,
+        "gap_behind": 0.12264245143475253,
+        "sc": 0.2639253053497584,
+        "vsc": 0.01507451005216438,
+        "rival_pits_2": 0.07499228714183355
+      }
+    }
+  },
+  "mean_ap_drop": {
+    "position": 0.6943288036484453,
+    "tyre_age": 0.6451898801253685,
+    "stops_done": 0.5894773492215637,
+    "gap_ahead": 0.3632980039297357,
+    "sc": 0.24507019521105833,
+    "stint_deg": 0.21915659705951673,
+    "mandatory_done": 0.2160394930176496,
+    "laps_remaining": 0.1527609636500431,
+    "gap_behind": 0.12312874036631942,
+    "compound_hard": 0.10910246153358201,
+    "rival_pits_2": 0.07688800498482114,
+    "compound_soft": 0.059905018907314554,
+    "lap_time_rel": 0.04699212843028399,
+    "vsc": 0.01435610773815193,
+    "compound_medium": 0.010934006142526568
+  }
+}
