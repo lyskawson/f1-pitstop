@@ -640,7 +640,10 @@ for the brief:
   `gh release create runs-v2-n2a ~/f1-pitstop-releases/runs-v2-n2a.tar.gz ~/f1-pitstop-releases/runs-v2-n2a.tar.gz.sha256 --title "N2a runs" --notes "N2a Stage A inputs, 18 fits and validation results (test not read)"`.
 - **Checks passed locally.** Offline locked sync; 441 tests with
   `OMP_NUM_THREADS=1` (22.2 s); Ruff lint and format; CLI help;
-  `git diff --check`; `n2a freeze-check`. Pending: CI on the PR, team review,
+  `git diff --check`; `n2a freeze-check`. PR
+  [#54](https://github.com/lyskawson/f1-pitstop/pull/54): CI
+  [run 48322652146](https://github.com/lyskawson/f1-pitstop/actions/runs/48322652146)
+  passed on `4d35d95`. Pending: CI on this state-only update, team review,
   merge, and publishing the archive. After the squash merge rerun
   `uv run python -m pitstop.n2a freeze-check` on main.
 - **Judgment calls.** Final rather than starting configs (above); the paired
