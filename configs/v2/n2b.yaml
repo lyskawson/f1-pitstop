@@ -1,0 +1,41 @@
+# N2b: experiment 2, Stage B (D13). The frozen Stage A networks (N2a, k = 3) fine-tuned on
+# Max Verstappen's rows. Settings are the Stage A configs (v1 final configs) except the
+# learning rate (one tenth) and no early stopping inside a fit. Epoch count and threshold come
+# from four leave-one-season-out folds on Verstappen's rows.
+n2a_config: configs/v2/n2a.yaml
+n2a_freeze: reports/experiment2-n2/N2a-freeze.json
+u2_freeze: reports/single-driver-v2/U2-freeze.json
+v1_test_freeze: reports/test-v1-freeze.json
+protocol: reports/experiment2-n2/N2-test-protocol.md
+freeze: reports/experiment2-n2/N2b-freeze.json
+paths:
+  processed: data/processed/v2/n2/n2b
+  runs: runs/v2/n2/n2b
+  test: runs/v2/n2/test
+  # Created once, before any test lap is read, and never removed.
+  test_marker: runs/v2/n2/test.started.json
+focal_driver: max-verstappen
+# Season blocks: 2022, 2023 and 2024 are v1 train seasons; 2025 is 2025 rounds 1-12 (v1 val).
+# Each fold validates one block on Verstappen. Folds 1-3 pretrain new all-driver networks on
+# the other three blocks for the Stage A stopping epoch of the same seed, with scaling fitted
+# on those rows. Fold 4 starts from the Stage A network (trained on 2022-2024).
+folds:
+  fold1: {validate: "2022", pretrain: new}
+  fold2: {validate: "2023", pretrain: new}
+  fold3: {validate: "2024", pretrain: new}
+  fold4: {validate: "2025", pretrain: stage_a}
+fine_tuning:
+  learning_rate_factor: 0.1
+  max_epochs: 30
+# E: highest AP on the pooled out-of-fold rows over epochs 0..30, ties to the smaller E.
+# Threshold: maximum pooled lap F1 at E, ties to the larger threshold (v1 rule).
+selection:
+  epochs: pooled_out_of_fold_average_precision
+  epoch_tie_break: smaller
+  threshold: pooled_out_of_fold_lap_f1
+  threshold_tie_break: larger
+bootstrap: {samples: 1000, seed: 42}
+# Stage A runs refitted with the fixed-epoch loop; their weights must equal the frozen ones.
+smoke:
+  reproduce: [mlp_s42, gru_s42, tcn_s42]
+  fine_tune: gru_s42

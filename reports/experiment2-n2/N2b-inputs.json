@@ -1,0 +1,260 @@
+{
+  "producer_commit": "c9331a9650487244fbf43b32b3c29dae0aade64d",
+  "source_hashes": {
+    "configs/v2/n2a.yaml": "f395206693da10d9326cf6085c044339463822dbe5ea09917b500b55c65d4cd1",
+    "configs/final/mlp.yaml": "7b8b2fb0acf4e27bd50831871ac0b11047767fdd9014bf6bec6847dd50e3847a",
+    "configs/final/gru.yaml": "e110797cda1c643e0e15dc0a99fa2e907f8ef04aa0eab74116aef9391408a55f",
+    "configs/final/tcn.yaml": "1498ee7cab1b7bbfad7d92daf675928fe66eed05ef880a3b9c48105752dc1873",
+    "src/pitstop/n2a.py": "5999daaec4cd3edb86475321afbc61ff0577ab88357f98f1ae62791ea0ba7c94",
+    "src/pitstop/n2_data.py": "2e52618fa6b694d2c4fcae0f01fb0c0ece36dfed10d040ec71e4819d65659e7a",
+    "src/pitstop/s3_data.py": "a227f3c96fda7e42f01211b6e6621111e949eeafab67aab3568bf1e97b030e51",
+    "src/pitstop/train.py": "e9c2f5e9d91fc95f275166ed5c9a696f97dd204408f2f8fb37f06dca54fc7b65",
+    "src/pitstop/predict.py": "a1316e358a57fae12f5b6cf396e38eab4491ab2b28bb5c7f7568caafc5a3d989",
+    "src/pitstop/metrics.py": "8f95ad27c9ff087d024c512e92bedacacbc1f20bcf3938be3d7213f95a13911f",
+    "src/pitstop/evaluate.py": "f250c88d5ef281de859efcdb3c6d7a7e7bb45c1866d7ce7b4080c90d6243b8a1",
+    "src/pitstop/models/mlp.py": "08d4e3dc084230d88640ba65191588f6dfb5a80a12771e2847c43149589c92e7",
+    "src/pitstop/models/rnn.py": "a201b5ee7b1f7ac2dd5c73329904c43e7fd8ece9ad20187b8de5cb6cb51ab937",
+    "src/pitstop/models/tcn.py": "805d98126cc668f8e5924220288ed9a58ce8bacc867dc0d0ae40b2423086317b",
+    "uv.lock": "f5168604c9fc72b587fd83c2360fec5c39cfa8e1a12a653a5f6c12882dcfa9cf",
+    "manifests/splits.json": "05efbae6fd27b2aad08daa7da4ac70bc55f502556e91e1b2bd574e1afbeab6a6",
+    "manifests/driver-team-v1.csv": "307c6d754a9f8335d4f34d50443b442c828dda6073e706885803b5d806819fce",
+    "data/raw/v1/manifest.json": "36ee960d81516ad4c3a4b514686d13da667f393868d567b39c99557ea376f0f5",
+    "data/processed/v1/preprocess.json": "6cdd694471174d08e94eb21e03621465e60295e01fa315b3f79f768e7826a929",
+    "configs/v2/n2b.yaml": "624c97bce291affb512dd4dcf2d7a4e5c36b19c05f3553a9c3172de92b943c5d",
+    "reports/experiment2-n2/N2a-freeze.json": "7b9d3c17b86f8687959e07e13660a7cf1dca156bafbb9c3b33f1267ba7c8129a",
+    "reports/single-driver-v2/U2-freeze.json": "814814b37d690d829dc55b5cc0602d08a5e38fb928a2445d201dbd6fc99b4dbc",
+    "reports/test-v1-freeze.json": "cd6592000e86ddce3b4bd28a74e34fcb83d4bd55e1716172bb61d99649ab2d1d",
+    "src/pitstop/n2b.py": "6be9ac6ba4f28c895082de6ee122e8394332f1ed9c3e0177f9ac79defa58974e",
+    "src/pitstop/n1_v1.py": "4b03db20b976dfd6885d3a967cf8e9908c90f7ad9181a10f3a99d158e87fddb9",
+    "src/pitstop/u3_metrics.py": "cb787206364fda75729a0eb14689dd2de20991016a8df70119c52c2dab20e677",
+    "src/pitstop/s2_metrics.py": "9d37427eed64d92cc4114addc03c875188e66968c516fb27874dd3fa77fd215e",
+    "src/pitstop/dataset.py": "769e8df60c49237b706dd6500fe162451db22da38ca6a81e8edebdfd1daf9f85"
+  },
+  "chosen_radius": 3,
+  "stage_a_inputs_sha256": "be6366a5ccef2ab0c13e74544bdc631dc396ae31ebd63854753516169ef228e2",
+  "verstappen_rows": 3401,
+  "verstappen_positives": 103,
+  "verstappen_races": 60,
+  "folds": {
+    "fold1": {
+      "validate": {
+        "rows": 916,
+        "positives": 30,
+        "races": 16
+      },
+      "pretrain": {
+        "rows": 48761,
+        "positives": 1445,
+        "races": 46
+      },
+      "fine_tune": {
+        "rows": 2485,
+        "positives": 73,
+        "races": 44
+      },
+      "scaling": {
+        "columns": [
+          "tyre_age",
+          "stops_done",
+          "laps_remaining",
+          "lap_time_rel",
+          "stint_deg",
+          "position",
+          "gap_ahead",
+          "gap_behind",
+          "rival_pits_2",
+          "position_gain",
+          "nearby_rival_pits_2_k3"
+        ],
+        "mean": [
+          13.905580288124849,
+          0.9908738615087371,
+          30.679108328346825,
+          -0.006186553927820668,
+          0.5383276471788379,
+          9.897520561748902,
+          7.318294983232215,
+          8.147517446490898,
+          1.0891901241722801,
+          0.007670059823594917,
+          0.272984553334653
+        ],
+        "scale": [
+          9.631398333649674,
+          0.8484920943471834,
+          17.660672294117536,
+          0.012906332053966284,
+          0.5945414738661294,
+          5.465022361886911,
+          13.90949507694537,
+          15.311919192740406,
+          1.7864217670111289,
+          0.9461098235328914,
+          0.662775361419502
+        ],
+        "ddof": 0,
+        "fit_rows": 48761
+      }
+    },
+    "fold2": {
+      "validate": {
+        "rows": 957,
+        "positives": 30,
+        "races": 17
+      },
+      "pretrain": {
+        "rows": 48513,
+        "positives": 1434,
+        "races": 46
+      },
+      "fine_tune": {
+        "rows": 2444,
+        "positives": 73,
+        "races": 43
+      },
+      "scaling": {
+        "columns": [
+          "tyre_age",
+          "stops_done",
+          "laps_remaining",
+          "lap_time_rel",
+          "stint_deg",
+          "position",
+          "gap_ahead",
+          "gap_behind",
+          "rival_pits_2",
+          "position_gain",
+          "nearby_rival_pits_2_k3"
+        ],
+        "mean": [
+          13.888957608178874,
+          0.9512501886200575,
+          31.366644019421646,
+          -0.005970565034230682,
+          0.5494658559147553,
+          9.895821739951872,
+          7.59123325065272,
+          8.45219873409245,
+          1.07385648459615,
+          0.011914328094172545,
+          0.27102013511934536
+        ],
+        "scale": [
+          9.639676196216678,
+          0.8494306805268061,
+          17.976660941471117,
+          0.013136739695447533,
+          0.5761288532079073,
+          5.460829246360411,
+          14.080000504382017,
+          15.515577828685654,
+          1.7753257237029902,
+          0.9002471343109301,
+          0.6610043384655615
+        ],
+        "ddof": 0,
+        "fit_rows": 48513
+      }
+    },
+    "fold3": {
+      "validate": {
+        "rows": 1046,
+        "positives": 28,
+        "races": 19
+      },
+      "pretrain": {
+        "rows": 45565,
+        "positives": 1421,
+        "races": 44
+      },
+      "fine_tune": {
+        "rows": 2355,
+        "positives": 75,
+        "races": 41
+      },
+      "scaling": {
+        "columns": [
+          "tyre_age",
+          "stops_done",
+          "laps_remaining",
+          "lap_time_rel",
+          "stint_deg",
+          "position",
+          "gap_ahead",
+          "gap_behind",
+          "rival_pits_2",
+          "position_gain",
+          "nearby_rival_pits_2_k3"
+        ],
+        "mean": [
+          13.453396257138555,
+          1.019027770183721,
+          31.04668059183828,
+          -0.006322573756358236,
+          0.5395042848424927,
+          9.842971580537549,
+          7.37228282184718,
+          8.229029984321897,
+          1.1385932109745136,
+          0.012334023969186099,
+          0.2850652871821367
+        ],
+        "scale": [
+          9.384546292924213,
+          0.8791137773387561,
+          17.814632362097107,
+          0.013343522305802187,
+          0.6107969092181731,
+          5.431458867750771,
+          13.988158766636234,
+          15.425008805414864,
+          1.8894486241665485,
+          0.9551683109787793,
+          0.6809519217459582
+        ],
+        "ddof": 0,
+        "fit_rows": 45565
+      }
+    },
+    "fold4": {
+      "validate": {
+        "rows": 482,
+        "positives": 15,
+        "races": 8
+      },
+      "pretrain": {
+        "rows": 55797,
+        "positives": 1706,
+        "races": 53
+      },
+      "fine_tune": {
+        "rows": 2919,
+        "positives": 88,
+        "races": 52
+      }
+    }
+  },
+  "checks": {
+    "test_time_construction_reproduces_stage_a": true,
+    "rescaling_round_trip_max_abs": 0.0,
+    "no_test_rows": true,
+    "validated_season_unseen": true
+  },
+  "resources": {
+    "elapsed_seconds": 3.25,
+    "peak_rss_mib": 1016.7,
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "processor": "arm64"
+  },
+  "payloads": {
+    "fold1/scaling.json": "cb42fcfbafd740e1113fa1defcb155cd7a79c8f903b207c9f647051cd2ec7160",
+    "fold1/sequences.npz": "932470d50d194647be6588697f058a7be31f3c925fcf8b80971eb880fc296bf4",
+    "fold1/tabular.npz": "c4e5466afaf048e32e12ae6b01dd8aa615571bd7d29fa92b987cc5caa4191d4d",
+    "fold2/scaling.json": "b8ceeed8c516af59b35ce7384061bb434b2f58799645f99bd1bae931296a4a6b",
+    "fold2/sequences.npz": "2d789690900e72a73facbd9b54c24eeb0787313b6aec5c34e12d33103f570bd0",
+    "fold2/tabular.npz": "6e5de013f51d1cc1fa4debbe11664d8cb3d3754bf598d3d8bc2c729cc9b39d15",
+    "fold3/scaling.json": "916c107173cf88734b45ce852afa237ea6b47f80dda91986014ee434b5bef421",
+    "fold3/sequences.npz": "3d299274201cd3daca80ea1074ee1f1067993baf376f353bc8839420ba4cc43b",
+    "fold3/tabular.npz": "242c8a0e0a76f69ed1ebaa7b1d785062082d4b012f9045cecc0880b6320d5f01"
+  }
+}

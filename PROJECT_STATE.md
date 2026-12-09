@@ -1,6 +1,6 @@
 # Project state
 
-Updated on 2026-12-09 (N2a). Read on startup, verify live Git and PRs, and update
+Updated on 2026-12-09 (N2b and the N2 test). Read on startup, verify live Git and PRs, and update
 this file in each task PR before returning control or handing off work.
 
 ## Human direction
@@ -651,6 +651,83 @@ for the brief:
   table renderer was a scratch script, so every table value is read from
   `N2a-validation.json`.
 
+## N2b experiment 2 Stage B (2026-12-09, PR pending; test scored once)
+
+- Branch `codex/n2b-fine-tuning` from main `24b10dc`; N2a merged (`e3e137e`),
+  no open PR at start, `n2a freeze-check` passed before work. Commits (branch
+  SHAs): `c9331a9` code, config and tests (`src/pitstop/n2b.py`,
+  `configs/v2/n2b.yaml`, `tests/test_n2b.py`) before any run; `04037ff` report,
+  copies and [test protocol](reports/experiment2-n2/N2-test-protocol.md);
+  `c703386` [freeze](reports/experiment2-n2/N2b-freeze.json), SHA-256
+  `bbc23d722b4ca2c2627e5fdccb9c235c21273918d351f1db29a1d5d60d3a9637`.
+  [N2b report](reports/experiment2-n2/N2b.md).
+- **Method.** Stage A k = 3 networks fine-tuned on Verstappen's 3,401 v1 rows
+  (60 races, 103 changes) at lr/10, no early stopping; four
+  leave-one-season-out folds (folds 1–3 pretrain new all-driver networks for
+  the Stage A stopping epoch with fold-fitted scaling; fold 4 starts from Stage
+  A). E = best pooled out-of-fold AP over epochs 0–30 (ties smaller), threshold
+  = best pooled lap F1 at E (ties larger). Fixed-epoch loop reproduces Stage A
+  weights exactly (MLP/GRU/TCN s42).
+- **Chosen.** E: MLP 0/4/5, GRU 10/0/2, TCN 0/0/0 (seeds 42/43/44): five of nine
+  runs gain nothing from fine-tuning; largest pooled AP gain +0.009 (GRU s42).
+  Thresholds MLP 0.1165/0.1023/0.1547, GRU 0.1736/0.1749/0.1124, TCN
+  0.0906/0.1274/0.1412. Pooled U1 false alarms 0.38–0.95 per race (only MLP
+  s44 ≤ 0.5). No D8 alarm. Fold 4 seed-mean AP v1 / Stage A / Stage B: MLP
+  0.195/0.218/0.223, GRU 0.199/0.187/0.199, TCN 0.177/0.220/0.220.
+- **Test gate (state before approval).** 2025 rounds 13–24 were not read until
+  the approval below. The protocol and both freezes
+  are committed; `n2b dry-run` ran the scoring path on 2025 rounds 1–12 in a
+  temporary folder (36 comparisons, no marker, no v1 test file); its Stage A and
+  v1 values equal N2a-validation.json exactly (`N2b-dry-run-check.json`).
+  **Blocks the test:** any merge that changes a file bound by the N2b freeze
+  (`n2b.py`, `n1_v1.py`, `u3_metrics.py`, `s2_metrics.py`, `dataset.py`,
+  configs, freezes, and everything N2a binds, including `uv.lock`), e.g. in D1. Next step
+  needs explicit human approval: commit `reports/experiment2-n2/N2-approval.json`
+  (`block: test`, human `reference`, `n2a_freeze_sha256`, `n2b_freeze_sha256`),
+  then `uv run python -m pitstop.n2b test --approval reports/experiment2-n2/N2-approval.json`,
+  then write `N2.md`.
+- **Resources.** CPU macOS arm64, `OMP_NUM_THREADS=1`: 36 fold fits 2,762 s
+  (TCN 2,584 s), peak 670 MiB; selection 146 s; dry run 178 s / 1,160 MiB.
+- **Archive (not published).** `~/f1-pitstop-releases/runs-v2-n2b.tar.gz`,
+  SHA-256 `387b8632d9eab60172679eb18fe609984e07a91226bfbf0ee6c20887443b530a`,
+  140 files (`runs/v2/n2/n2b/`, `data/processed/v2/n2/n2b/`). Publish with
+  `gh release create runs-v2-n2b ~/f1-pitstop-releases/runs-v2-n2b.tar.gz ~/f1-pitstop-releases/runs-v2-n2b.tar.gz.sha256 --title "N2b runs" --notes "N2b fold fits, selection and final Stage B models (test not read)"`.
+- **Checks passed locally.** Offline locked sync; 451 tests with
+  `OMP_NUM_THREADS=1` (22.4 s); Ruff lint and format; CLI help;
+  `git diff --check`; `n2a freeze-check` and `n2b freeze-check`. PR
+  [#56](https://github.com/lyskawson/f1-pitstop/pull/56): CI
+  [run 48337139987](https://github.com/lyskawson/f1-pitstop/actions/runs/48337139987)
+  passed on `c3be0e3`. Pending: CI on this state-only update, team review,
+  merge, the test approval.
+- **Judgment calls.** Fold 1–3 scaling refits all 11 standardized inputs (not
+  only the two new ones); v1 appears only next to fold 4 (v1 trained on
+  2022–2024); the protocol keeps the all-driver Stage A thresholds on
+  Verstappen's keys. A protocol draft compared lap-event false alarms with the
+  U1 limit; it was corrected to U1 episode false alarms before the freeze.
+
+## N2 test (2026-12-09, scored once, same PR #56)
+
+- arkregiel approved one scoring in the executor chat ("Zgadzam się na
+  jednorazowy test N2 na 2025 rundy 13–24"), recorded in
+  [N2-approval.json](reports/experiment2-n2/N2-approval.json) (`f8a4e63`), bound
+  to both freeze hashes. `n2b test` ran once from that clean commit; the
+  marker `runs/v2/n2/test.started.json` exists, so it cannot run again.
+  [N2 report](reports/experiment2-n2/N2.md) ·
+  [N2-test.json](reports/experiment2-n2/N2-test.json).
+- 11 races (rounds 14–24), 12,354 laps / 301 changes all drivers; Verstappen 660
+  laps / 16 changes. No D8 alarm.
+- **Verstappen, U1:** 27 of 27 comparisons (Stage B − v1, Stage A − v1, Stage B
+  − Stage A per seed) are failures: every candidate exceeds 0.5 false alarms
+  per race (Stage B 0.91–2.09, Stage A 1.00–1.82; v1 0.82–1.55); no interval
+  has a lower bound above 0. Seed-mean timely rate v1 / A / B: MLP
+  0.000/0.083/0.125, GRU 0.083/0.062/0.125, TCN 0.125/0.146/0.062.
+- **All drivers, Stage A − v1 AP (95%):** 7 ties, TCN s42 higher (+0.015), TCN
+  s44 lower (−0.008).
+- **Archive (not published).** `~/f1-pitstop-releases/runs-v2-n2-test.tar.gz`,
+  SHA-256 `33602626cd25727ae63ff4b9ee12d6130b9f4031f26c35365cdb3e19e4d92774`,
+  48 files (`runs/v2/n2/test/`, marker). Publish with
+  `gh release create runs-v2-n2-test ~/f1-pitstop-releases/runs-v2-n2-test.tar.gz ~/f1-pitstop-releases/runs-v2-n2-test.tar.gz.sha256 --title "N2 test" --notes "One N2 scoring of Stage A and Stage B on 2025 rounds 13-24"`.
+
 ## Plan after N1 (2026-12-09)
 
 Tasks run one at a time, in this order:
@@ -674,8 +751,9 @@ Tasks run one at a time, in this order:
 
 ## Next handoff
 
-Next executor brief: [N2b](docs/handoff/prompts/N2b-verstappen-fine-tuning.md)
-(after the N2a PR is merged; start from the k = 3 freeze).
-Open: team acceptance of the N1 historical D8 audit.
-N2a merged as PR #54; `runs-v2-n2a` published (SHA-256 `34e9a1de…2995`);
-`n2a freeze-check` passed on main `e3e137e`.
+N2 is complete in PR #56 (pending CI, team review and merge). Next executor
+brief: [D1](docs/handoff/prompts/D1-dashboard-rebuild.md), then the shared
+report update (N2.md has a plain-words section).
+Open: team acceptance of the N1 historical D8 audit; publishing `runs-v2-n2b`
+and `runs-v2-n2-test`.
+N2a merged as PR #54; `runs-v2-n2a` published (SHA-256 `34e9a1de…2995`).
