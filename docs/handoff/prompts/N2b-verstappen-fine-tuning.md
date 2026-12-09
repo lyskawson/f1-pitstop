@@ -19,19 +19,22 @@ Verstappen's rows. Then, after approval, score Stage A and Stage B once on
 - Settings: the D6 settings of each network except learning rate (one tenth
   of the v1 value) and no early stopping inside a fit; every layer trains.
   Seeds 42–44, each starting from the Stage A run with the same seed.
-- **Forward folds** (D13). In each fold the pretrained network must not have
-  seen the validated season:
+- **Leave-one-season-out folds** (D13). In each fold neither the pretrained
+  network nor the fine-tuning has seen the validated season:
 
   | Fold | Pretraining (all drivers, fixed epochs) | Fine-tune on Verstappen | Validate on Verstappen |
   | --- | --- | --- | --- |
-  | 1 | 2022 | 2022 | 2023 |
-  | 2 | 2022–2023 | 2022–2023 | 2024 |
-  | 3 | Stage A model (2022–2024) | 2022–2024 | 2025 rounds 1–12 |
+  | 1 | 2023, 2024, 2025 r1–12 | 2023, 2024, 2025 r1–12 | 2022 |
+  | 2 | 2022, 2024, 2025 r1–12 | 2022, 2024, 2025 r1–12 | 2023 |
+  | 3 | 2022, 2023, 2025 r1–12 | 2022, 2023, 2025 r1–12 | 2024 |
+  | 4 | Stage A model (2022–2024) | 2022–2024 | 2025 rounds 1–12 |
 
-  Folds 1 and 2 pretrain new all-driver networks with the Stage A settings
-  for the stopping epoch of the Stage A run with the same seed. Record that
-  fold 3's Stage A stopping point was chosen on all-driver 2025 rounds 1–12,
-  which include Verstappen's validation races.
+  Folds 1–3 pretrain new all-driver networks with the Stage A settings and
+  inputs (scaling fitted on that fold's pretraining rows) for the stopping
+  epoch of the Stage A run with the same seed. Record that fold 4's Stage A
+  stopping point was chosen on all-driver 2025 rounds 1–12, which include
+  Verstappen's validation races. Never use test rows (2025 rounds 13–24) in
+  any fold.
 - Score every fold's validation rows after each fine-tuning epoch, 0 (no
   fine-tuning) to 30. For each network and seed choose the epoch count E with
   the highest AP on the pooled out-of-fold rows, then the threshold with the

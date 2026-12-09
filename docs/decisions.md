@@ -204,11 +204,11 @@ other data block.
   validation before the test. Against v1 this changes only those inputs.
 - **Stage B — fine-tuning for Verstappen.** Each Stage A network continues
   training on Verstappen's rows only, at one tenth of the v1 learning rate.
-  The number of fine-tuning epochs and the threshold are chosen with three
-  forward-in-time folds on Verstappen's rows: fine-tune on 2022, validate on
-  2023; on 2022–2023, validate on 2024; on 2022–2024, validate on 2025
-  rounds 1–12. In each fold the pretrained network has seen only seasons
-  before the validated one. The final model is fine-tuned on 2022 to 2025
+  The number of fine-tuning epochs and the threshold are chosen with four
+  leave-one-season-out folds on Verstappen's rows: each of 2022, 2023, 2024
+  and 2025 rounds 1–12 is validated once, after pretraining (all drivers)
+  and fine-tuning (Verstappen) on the other three. No fold's networks have
+  seen the validated season. The final model is fine-tuned on 2022 to 2025
   rounds 1–12 with the chosen epoch count and threshold.
 - **Why cross-validation here and not in experiment 1.** Experiment 1 uses a
   single chronological split, which mirrors real use (fit on the past,
@@ -216,8 +216,12 @@ other data block.
   laps and hundreds of tyre changes, so one split gives stable stopping
   points and thresholds at a fraction of the cost. One driver has only 8
   races and 15 changes in 2025 rounds 1–12, too few for a stable threshold.
-  Forward folds give about 45 validation races and 70 changes without ever
-  validating on a season earlier than the training data.
+  Leave-one-season-out folds use all about 60 of his races and about 100
+  changes, and every fold trains on about three seasons, so the fold models
+  stay close to the final one. Training on later seasons to validate an
+  earlier one is acceptable because 2022–2025 share one set of technical
+  regulations. Forward-in-time folds are the alternative if this variant
+  disappoints; both are then compared on validation, never on the test.
 - **Test.** 2025 rounds 13–24, scored once after Stage A and Stage B are
   frozen and a human approves. The team has seen v1, U4 and N1 results on
   these races; the report states this.
@@ -246,4 +250,4 @@ other data block.
 - 2026-11-24: Alek approved the revised D2 in the T3 Codex chat, referring to the “Decision pending” section of the T3 report. The same rule applies to all splits. Confirmations require reproducible documented inputs. Omit and count visits the verified v1 snapshot cannot resolve.
 - 2026-11-25: D5 clarified, approved by michalklamecki. `lap_time_rel` is 0 (neutral field-median pace) while no accurate observation allows a causal value (lap 1 is never IsAccurate in the v1 snapshot); afterwards it is forward-filled without a lap limit, while raw inputs use the 3-lap limit of D3. A rival pit entry counts once the rival's in-lap has finished by T. Gaps use same-lap crossings by session time, missing = 60 s. Remaining interpretations are listed in `docs/contracts.md`. No row is removed; D2 and the leakage rules are unchanged.
 - 2026-12-02: Alek approved direct squash merges after verified acceptance and green CI without separate collaborator approval. D12 records the new merge procedure. D4 test-evaluation authorization remains in force.
-- 2026-12-09: arkregiel approved D13 (experiment 2 design N2: Stage A on all drivers with race-situation inputs, k = 2 or 3 chosen on validation; Stage B fine-tuning for Verstappen with three forward-in-time folds; final fine-tuning on 2022 to 2025 rounds 1–12; one test on 2025 rounds 13–24 after approval). For Stage B only, this replaces D4's "no cross-validation and no refit on train + validation"; experiment 1 and D4 are otherwise unchanged. The 2025 season is the last data block.
+- 2026-12-09: arkregiel approved D13 (experiment 2 design N2: Stage A on all drivers with race-situation inputs, k = 2 or 3 chosen on validation; Stage B fine-tuning for Verstappen with four leave-one-season-out folds; final fine-tuning on 2022 to 2025 rounds 1–12; one test on 2025 rounds 13–24 after approval). For Stage B only, this replaces D4's "no cross-validation and no refit on train + validation"; experiment 1 and D4 are otherwise unchanged. The 2025 season is the last data block.

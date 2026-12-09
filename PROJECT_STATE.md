@@ -25,7 +25,7 @@ this file in each task PR before returning control or handing off work.
 - On 2026-12-09 arkregiel approved [D13](docs/decisions.md#d13--experiment-2-design-n2):
   experiment 1 is the baseline; experiment 2 seeks the best networks for
   Verstappen in two stages (A: all drivers with race-situation inputs, k = 2
-  or 3; B: fine-tuning for Verstappen with forward-in-time folds), tested
+  or 3; B: fine-tuning for Verstappen with leave-one-season-out folds), tested
   once on 2025 rounds 13–24. The 2025 season is the last data block; 2026
   is out of scope. The experiment comes first, then the dashboard (D1),
   and the race replay last.
@@ -610,8 +610,10 @@ Tasks run one at a time, in this order:
    networks on all drivers with the two race-situation inputs at k = 2 and
    k = 3; k chosen on validation; frozen. No test read.
 2. [N2b](docs/handoff/prompts/N2b-verstappen-fine-tuning.md): Stage B
-   fine-tuning with three forward folds; test protocol; stop for approval;
-   then one test of Stage A and Stage B against experiment 1.
+   fine-tuning with four leave-one-season-out folds; test protocol; stop
+   for approval; then one test of Stage A and Stage B against experiment 1.
+   If the results disappoint, a later variant may use forward-in-time folds,
+   compared with this one on validation only (arkregiel, 2026-12-09).
 3. [D1](docs/handoff/prompts/D1-dashboard-rebuild.md): dashboard in Polish
    with three tabs (Start, Eksperyment 1, Eksperyment 2), per-tab controls,
    seed control, tyre-degradation panel, all 11 test races.
