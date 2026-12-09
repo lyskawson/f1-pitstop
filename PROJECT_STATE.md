@@ -523,6 +523,20 @@ for the brief:
 - **Locked test.** 2025 rounds 13–24 were **not read or scored**. `n1.test`
   needs a tracked approval file bound to the freeze, plus a single-use
   marker at `runs/v2/n1/test.started.json`.
+- **Dry run of the test path.** It ran in a scratch directory on 2025
+  rounds 1–12, with a stubbed approval and the race list redirected. All 12
+  score arrays equalled the saved historical scores. No marker or test
+  output was created in the repository.
+- **Frozen until the N1 test runs.**
+  - The freeze's `source_hashes` bind `src/pitstop/n1.py`,
+    `configs/v2/n1.yaml`, the six v1 model configs, `configs/v2/u3.yaml`,
+    `configs/v2/s3-u2.yaml` and `U2-freeze.json`.
+  - They also bind every file in `s3.CODE_FILES`, including `uv.lock`, and
+    the protocol and freeze files.
+  - A merge that changes any of these files, such as a dependency bump in
+    T13c, blocks the N1 test.
+  - The commit SHAs above are branch SHAs; the durable binding is
+    `source_hashes`. After the merge, rerun `n1.freeze_check` on main.
 - **Resources.** CPU, macOS arm64: prepare 23.5 s, smoke 2.6 s / 475 MiB,
   all fits 78.2 s / 503 MiB, 2025 scoring 33.1 s / 395 MiB.
 - **Archive (not published).** `~/f1-pitstop-releases/runs-v2-n1.tar.gz`
