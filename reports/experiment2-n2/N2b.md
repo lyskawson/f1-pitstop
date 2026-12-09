@@ -1,7 +1,11 @@
 # N2b — Experiment 2, Stage B: fine-tuning the Stage A networks for Verstappen
 
-Folds and selection only. The test split (2025 rounds 13–24) was not read:
-no test lap, label, input or v1 test prediction was loaded. Design:
+Folds and selection only. Test split (2025 rounds 13–24): `prepare` and the
+dry run read the v1 files, which hold all splits, and dropped the test rows by
+`row_id` right after reading; no test lap, input, label, score or v1 test
+prediction was used, and the race-situation inputs were not computed for those
+races. The freeze `status` says "the test split was not read"; this sentence is
+the precise statement. Design:
 [D13](../../docs/decisions.md#d13--experiment-2-design-n2). Brief:
 [N2b](../../docs/handoff/prompts/N2b-verstappen-fine-tuning.md). Test
 protocol: [N2-test-protocol.md](N2-test-protocol.md).
@@ -241,7 +245,12 @@ After the freeze, the test scoring code ran once on 2025 rounds 1–12 in a
 temporary folder (`n2b dry-run`), with no approval, no marker and no v1 test
 file ([N2b-dry-run.json](N2b-dry-run.json)): 10,415 all-driver laps, 482
 Verstappen laps in 8 races, 36 comparisons (27 Verstappen U1, 9 all-driver
-AP), 178.5 s. It checks the mechanics only; Stage B trained on these rows.
+AP), 178.5 s. Stage B values there mean nothing, because Stage B trained on
+these rows. A second run of the same function, read by a scratch script
+([N2b-dry-run-check.json](N2b-dry-run-check.json)), compared its values with
+N2a-validation.json: the Stage A and v1 summaries (all drivers and Verstappen,
+all nine runs) are identical (maximum difference 0.0), the five E = 0 Stage B
+models have exactly the Stage A Verstappen AP, and no outcome is undefined.
 
 ## Next
 

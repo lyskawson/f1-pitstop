@@ -676,7 +676,11 @@ for the brief:
   0.195/0.218/0.223, GRU 0.199/0.187/0.199, TCN 0.177/0.220/0.220.
 - **Test gate.** 2025 rounds 13–24 **not read**. The protocol and both freezes
   are committed; `n2b dry-run` ran the scoring path on 2025 rounds 1–12 in a
-  temporary folder (36 comparisons, no marker, no v1 test file). Next step
+  temporary folder (36 comparisons, no marker, no v1 test file); its Stage A and
+  v1 values equal N2a-validation.json exactly (`N2b-dry-run-check.json`).
+  **Blocks the test:** any merge that changes a file bound by the N2b freeze
+  (`n2b.py`, `n1_v1.py`, `u3_metrics.py`, `s2_metrics.py`, `dataset.py`,
+  configs, freezes, and everything N2a binds, including `uv.lock`), e.g. in D1. Next step
   needs explicit human approval: commit `reports/experiment2-n2/N2-approval.json`
   (`block: test`, human `reference`, `n2a_freeze_sha256`, `n2b_freeze_sha256`),
   then `uv run python -m pitstop.n2b test --approval reports/experiment2-n2/N2-approval.json`,
@@ -684,8 +688,8 @@ for the brief:
 - **Resources.** CPU macOS arm64, `OMP_NUM_THREADS=1`: 36 fold fits 2,762 s
   (TCN 2,584 s), peak 670 MiB; selection 146 s; dry run 178 s / 1,160 MiB.
 - **Archive (not published).** `~/f1-pitstop-releases/runs-v2-n2b.tar.gz`,
-  SHA-256 `d9146135034cdda8bd511d46c5f4ac2f73774189b3f086248f6d31b439cbbe52`,
-  139 files (`runs/v2/n2/n2b/`, `data/processed/v2/n2/n2b/`). Publish with
+  SHA-256 `387b8632d9eab60172679eb18fe609984e07a91226bfbf0ee6c20887443b530a`,
+  140 files (`runs/v2/n2/n2b/`, `data/processed/v2/n2/n2b/`). Publish with
   `gh release create runs-v2-n2b ~/f1-pitstop-releases/runs-v2-n2b.tar.gz ~/f1-pitstop-releases/runs-v2-n2b.tar.gz.sha256 --title "N2b runs" --notes "N2b fold fits, selection and final Stage B models (test not read)"`.
 - **Checks passed locally.** Offline locked sync; 451 tests with
   `OMP_NUM_THREADS=1` (22.4 s); Ruff lint and format; CLI help;
