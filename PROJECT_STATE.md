@@ -1,6 +1,6 @@
 # Project state
 
-Updated on 2026-12-09 (R1 paper protocol: frozen, waiting for the test approval). Read on startup, verify live Git and PRs, and update
+Updated on 2026-12-09 (R1 paper protocol: tested once, PR pending). Read on startup, verify live Git and PRs, and update
 this file in each task PR before returning control or handing off work.
 
 ## Human direction
@@ -787,7 +787,7 @@ Tasks run one at a time, in this order:
   `f00a5a1` ([run](https://github.com/lyskawson/f1-pitstop/actions/runs/48348807051)).
   Pending: CI on this state update, team review and merge.
 
-## R1 paper protocol (2026-12-09, PR pending; test NOT read)
+## R1 paper protocol (2026-12-09, PR #61 pending; test scored once)
 
 - Branch `codex/r1-paper-protocol` from main `e2fe299`. Brief:
   [R1](docs/handoff/prompts/R1-paper-protocol-replication.md). Code `src/pitstop/r1.py`,
@@ -818,20 +818,33 @@ Tasks run one at a time, in this order:
 - Local archive of the frozen fits (not yet a release): `~/f1-pitstop-releases/runs-r1-pregate.tar.gz`,
   SHA-256 `608a853dcc44dbf86202607e189ec747b35e74bd03d9556e4ee9ae19f8d74712` (on the
   executor's machine; the final `runs-r1` release follows the test).
-- Next (only after a human writes the approval): commit
-  `reports/paper-replication/R1-approval.json` with `block: test`, the human reference and
-  `r1_freeze_sha256`; run `uv run python -m pitstop.r1 fit-r4 --seed S --approval
-  reports/paper-replication/R1-approval.json` for seeds 42-44; then `uv run python -m
-  pitstop.r1 score --approval reports/paper-replication/R1-approval.json` once; copy the
-  result, finish R1.md (step table, plain-words section), publish a `runs-r1` release with a
-  `.sha256` file and record it here.
+- Approval: arkregiel in the R1 executor chat on 2026-12-09 ("Zgadzam się na jednorazowy test
+  R1 na 2025 rundy 13–24 …"), recorded in
+  [R1-approval.json](reports/paper-replication/R1-approval.json) bound to the freeze. R4
+  (on R3L) fitted after it for seeds 42-44 (11-17 min each); one scoring of R0-R4 on
+  2025 rounds 13-24; marker `runs/r1/test.started.json` claimed (a second run is refused,
+  checked). R0 reproduced `test-v1` (AP 0.113, F1 0.189).
+- Test seed-mean F1 / AUC-PR ([R1-test.json](reports/paper-replication/R1-test.json)):
+  R0 0.189/0.112, R1 0.656/0.704, R1L 0.902/0.948, R2 0.529/0.548, R3 0.527/0.609,
+  R3L 0.901/0.932, R4 0.912/0.947 (R4: random 20% of 2022-2025 windows, row bootstrap).
+  Main reading: the paper's target (in-lap t) with inputs of lap t explains most of the gap;
+  the raw lap time adds about +0.25-0.37 F1; SMOTE/1:3/random validation lowered F1; the
+  random test (R4) added only 0.011 F1. Plain words in
+  [R1.md](reports/paper-replication/R1.md).
+- At arkregiel's request, a validation-only check of the R1 inputs
+  (`src/pitstop/r1_inputs.py`, [R1-input-signal.json](reports/paper-replication/R1-input-signal.json)):
+  on the in-lap the driver loses 1.4 places and 2.3 s to the car ahead; shuffling lap t's
+  `position` drops R1 validation AP by 0.69.
+- Release [runs-r1](https://github.com/lyskawson/f1-pitstop/releases/tag/runs-r1):
+  `runs-r1.tar.gz` (all of `runs/r1`), SHA-256
+  `6dc96848a989307826562d44645942cde60a02456d851c3624473e0de5a4180e` (download checked).
+- Pending: CI on the final PR state, team review and merge. Experiments 1 and 2 unchanged.
 
 ## Next handoff
 
 N2 is complete: PR #56 merged as `3374293`; `n2a` and `n2b` freeze-checks
 passed on main; `runs-v2-n2b` and `runs-v2-n2-test` published (archive hashes
-checked). D1 merged as PR #60. R1 is frozen and waits for a human approval of one test scoring (see the R1 section above);
-continue in the same branch and PR. After R1: the shared report update (N2.md has a
+checked). D1 merged as PR #60. R1 is tested and documented in PR #61 (see the R1 section above); after its merge: the shared report update (N2.md has a
 plain-words section), then [T13c](docs/handoff/prompts/T13c-race-replay.md) revised for
 experiment 2. Open: team acceptance of the N1 historical D8 audit.
 N2a merged as PR #54; `runs-v2-n2a` published (SHA-256 `34e9a1de…2995`).
