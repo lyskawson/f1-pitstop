@@ -45,10 +45,10 @@ def _sha256(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def episodes(result):
+def episodes(result, models=MODELS):
     """One row per alert episode and per labelled stop, copied from U4 per-race timing."""
     rows = []
-    for model in MODELS:
+    for model in models:
         races = result["secondary"]["models"][model]["races"]
         for race, record in sorted(races.items()):
             timing = record["alert_timing"]
@@ -100,10 +100,10 @@ def episode_totals(frame):
     return totals
 
 
-def check_totals(frame, result):
+def check_totals(frame, result, models=MODELS):
     """Fail unless every episode total equals the U4 aggregate exactly."""
     found = episode_totals(frame)
-    for model in MODELS:
+    for model in models:
         expected = result["secondary"]["models"][model]["alert_timing"]
         if found.get(model) != {key: expected[key] for key in TOTALS}:
             raise ValueError(f"Episode totals differ from U4-test.json for {model}")
@@ -113,10 +113,10 @@ def _interval(record):
     return {"lower": record["lower"], "upper": record["upper"]}
 
 
-def metrics(result):
+def metrics(result, names=MODELS):
     """Copy the displayed values from U4-test.json; nothing is recomputed."""
     models = {}
-    for model in MODELS:
+    for model in names:
         record = result["secondary"]["models"][model]
         overall = record["groups"]["overall"]
         ci = overall["confidence_intervals"]
