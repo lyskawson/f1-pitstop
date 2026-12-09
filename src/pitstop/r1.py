@@ -1,6 +1,6 @@
 """R1: the protocol of Sasikumar et al. (2025) added one element at a time on our v1 split.
 
-Arms (each adds one element to the previous one; see configs/r1.yaml):
+Arms (each adds one element to the previous one; see configs/v2/r1.yaml):
 - R0 experiment 1's frozen GRU on our target (lap t+1), scored from its saved test predictions;
 - R1 the paper target (lap t is the in-lap), v1 GRU and v1 training;
 - R2 random stratified validation windows, SMOTE 1.0 and class weights 1:3;
@@ -41,7 +41,7 @@ from pitstop.ingest import ROOT, read_json, write_json
 from pitstop.metrics import select_threshold
 from pitstop.s2_data import digest, verify_hashes
 
-CONFIG = "configs/r1.yaml"
+CONFIG = "configs/v2/r1.yaml"
 PRE_GATE = ("R1", "R1L", "R2", "R3", "R3L")
 CODE_FILES = (
     "src/pitstop/r1.py",
@@ -595,7 +595,7 @@ def freeze(config):
             if read_json(folder / "config.json") != model_config(
                 config, arm, seed, input_size(config, arm)
             ):
-                raise ValueError(f"{arm} s{seed} config differs from configs/r1.yaml")
+                raise ValueError(f"{arm} s{seed} config differs from configs/v2/r1.yaml")
             models[f"{arm}_s{seed}"] = {
                 "model_dir": str(folder.relative_to(ROOT)),
                 "threshold": read_json(folder / "threshold.json")["threshold"],
@@ -834,7 +834,7 @@ def score_test(config, approval_path):
         if read_json(folder / "config.json") != model_config(
             config, "R4", seed, input_size(config, "R4")
         ):
-            raise ValueError(f"R4 s{seed} config differs from configs/r1.yaml")
+            raise ValueError(f"R4 s{seed} config differs from configs/v2/r1.yaml")
     claim_test_run(config, approval)
     with n2a.publish_dir(ROOT / config["paths"]["test"]) as stage:
         result = score_arms(config, "test", r4, stage)
