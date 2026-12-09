@@ -689,8 +689,11 @@ for the brief:
   `gh release create runs-v2-n2b ~/f1-pitstop-releases/runs-v2-n2b.tar.gz ~/f1-pitstop-releases/runs-v2-n2b.tar.gz.sha256 --title "N2b runs" --notes "N2b fold fits, selection and final Stage B models (test not read)"`.
 - **Checks passed locally.** Offline locked sync; 451 tests with
   `OMP_NUM_THREADS=1` (22.4 s); Ruff lint and format; CLI help;
-  `git diff --check`; `n2a freeze-check` and `n2b freeze-check`. Pending: CI,
-  team review, merge, the test approval.
+  `git diff --check`; `n2a freeze-check` and `n2b freeze-check`. PR
+  [#56](https://github.com/lyskawson/f1-pitstop/pull/56): CI
+  [run 48337139987](https://github.com/lyskawson/f1-pitstop/actions/runs/48337139987)
+  passed on `c3be0e3`. Pending: CI on this state-only update, team review,
+  merge, the test approval.
 - **Judgment calls.** Fold 1–3 scaling refits all 11 standardized inputs (not
   only the two new ones); v1 appears only next to fold 4 (v1 trained on
   2022–2024); the protocol keeps the all-driver Stage A thresholds on
