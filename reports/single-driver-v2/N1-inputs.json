@@ -1,0 +1,299 @@
+{
+  "producer_commit": "cc5112c5b670d866daa2a24b603b8e718f87b45e",
+  "source_hashes": {
+    "configs/v2/n1.yaml": "cdb1675b85b04aa7fc77aa8cb21d1d6f9b36f1a3f1b13bbae9046e549b3f4c9e",
+    "configs/v2/u3.yaml": "e26bec2e4d6bb09485563b898cd82e5a98099294c0d9e1f7f76138a9074020bb",
+    "configs/v2/s3-u2.yaml": "67142ab4bde5a464e3978c782fe4a37fa912956cc3cd57e22230b55a05816342",
+    "reports/single-driver-v2/U2-freeze.json": "814814b37d690d829dc55b5cc0602d08a5e38fb928a2445d201dbd6fc99b4dbc",
+    "configs/mlp.yaml": "edf6d9d17fee1176e479c5545504f97d9636b03bafe3ab8df4db6c953d5ac2cb",
+    "configs/gru.yaml": "933e59fec073409e48686b79a6f6f0fa414533bb91d07a1e27be68870373a2e0",
+    "configs/tcn.yaml": "c7b6b9a019f64b6b29c3491a74cf0154ae0d6f1bbc0241a2ae993d39ccd708e4",
+    "configs/logreg.yaml": "945ced7681a83b2ce4994458a8e229eb54e6cb598ffffa9f42b2fffa25abef5a",
+    "configs/lightgbm.yaml": "c157ebde5c3217f03329081ca670b5eef7fbad14122a902819d92fba0ef8573b",
+    "configs/constant.yaml": "94764b290fda17db2288fc23fa9fe2d052b4fcf8c87daa7fcf9783cb22e76ba9",
+    "src/pitstop/n1.py": "2c555268a23afa7178227009d544e10112cac850f28291752280803ef05404ef",
+    "src/pitstop/u3.py": "9cfdbc41d772f6d1f7075fdfea1f573c6a11f01c32abe38c525cc067a947ddc8",
+    "src/pitstop/u3_metrics.py": "cb787206364fda75729a0eb14689dd2de20991016a8df70119c52c2dab20e677",
+    "src/pitstop/models/rnn.py": "a201b5ee7b1f7ac2dd5c73329904c43e7fd8ece9ad20187b8de5cb6cb51ab937",
+    "src/pitstop/models/tcn.py": "805d98126cc668f8e5924220288ed9a58ce8bacc867dc0d0ae40b2423086317b",
+    "src/pitstop/s3.py": "483da9dffd869d42106d32521b7dabaaec60586b89e85ce336d2d36045342fd2",
+    "src/pitstop/s3_data.py": "a227f3c96fda7e42f01211b6e6621111e949eeafab67aab3568bf1e97b030e51",
+    "src/pitstop/s2.py": "6afb041f0543a1568c770cc98c00bbfbe4fe644d104003b516b6a86e819d627e",
+    "src/pitstop/s2_data.py": "e4f2ca74780865fcdf8130dc22a80be462377c18279e62a082805130bc7bbd94",
+    "src/pitstop/s2_metrics.py": "9d37427eed64d92cc4114addc03c875188e66968c516fb27874dd3fa77fd215e",
+    "src/pitstop/train.py": "e9c2f5e9d91fc95f275166ed5c9a696f97dd204408f2f8fb37f06dca54fc7b65",
+    "src/pitstop/predict.py": "a1316e358a57fae12f5b6cf396e38eab4491ab2b28bb5c7f7568caafc5a3d989",
+    "src/pitstop/models/baselines.py": "d27b3e60843ca51080713dfd7cad7d6090456c3428534be7a404bf8cf1e2a057",
+    "src/pitstop/models/mlp.py": "08d4e3dc084230d88640ba65191588f6dfb5a80a12771e2847c43149589c92e7",
+    "src/pitstop/metrics.py": "8f95ad27c9ff087d024c512e92bedacacbc1f20bcf3938be3d7213f95a13911f",
+    "src/pitstop/splits.py": "84afa57208e6a101e89918d3b22be46e9de2831984e438e4fde063a9355dd1b2",
+    "src/pitstop/labels.py": "42426d7fed3fae3438484df9b3384983886d6d928abb74df49bf7b3e54f2030f",
+    "src/pitstop/features.py": "a85e0953e661a38a8d070b449cc98a40ba37e538712db4fc1c6a71abf1cbcb34",
+    "src/pitstop/contracts.py": "3a8b86566a3a26fa1822c33b45c6271de594d8f6e60c7969798f396fbe5abcf5",
+    "src/pitstop/dataset.py": "769e8df60c49237b706dd6500fe162451db22da38ca6a81e8edebdfd1daf9f85",
+    "src/pitstop/ingest.py": "c406c8247b7b5d7a60f6c361bceb45ca688453de4226dc15a9d1c81408cb401e",
+    "uv.lock": "f5168604c9fc72b587fd83c2360fec5c39cfa8e1a12a653a5f6c12882dcfa9cf"
+  },
+  "payloads": {
+    "samples.parquet": "1ee1302b208c6c6900b1f569192fbbf6e7901163d0c5205fde3e7deccd027f2b",
+    "sequences.npz": "f0fb4046f96a47ae6a1629a028435f74b1969a44d12dd554dc0b0cf0a85ec436",
+    "tabular.npz": "762b5d1464acd0b636ee18e0b9620e8ffc744a2f130f6d5336c52c6c409e13da"
+  },
+  "feature_order": [
+    "tyre_age",
+    "compound_soft",
+    "compound_medium",
+    "compound_hard",
+    "stops_done",
+    "laps_remaining",
+    "mandatory_done",
+    "lap_time_rel",
+    "stint_deg",
+    "position",
+    "gap_ahead",
+    "gap_behind",
+    "sc",
+    "vsc",
+    "rival_pits_2",
+    "position_gain",
+    "nearby_rival_pits_2"
+  ],
+  "sequence_channels": [
+    "tyre_age",
+    "compound_soft",
+    "compound_medium",
+    "compound_hard",
+    "stops_done",
+    "laps_remaining",
+    "mandatory_done",
+    "lap_time_rel",
+    "stint_deg",
+    "position",
+    "gap_ahead",
+    "gap_behind",
+    "sc",
+    "vsc",
+    "rival_pits_2",
+    "position_gain",
+    "nearby_rival_pits_2",
+    "is_pad"
+  ],
+  "window": 15,
+  "scaler": {
+    "path": "data/processed/v2/s3/traffic17/preprocess.json",
+    "sha256": "07c7dddc1d181a357e9ef4ab676fcf328c7313ef9e50b53787b7f7c6b0fc1683"
+  },
+  "blocks": {
+    "fit": {
+      "rows": 1873,
+      "positives": 60,
+      "races": [
+        "2022_01_R",
+        "2022_02_R",
+        "2022_03_R",
+        "2022_05_R",
+        "2022_06_R",
+        "2022_08_R",
+        "2022_09_R",
+        "2022_12_R",
+        "2022_13_R",
+        "2022_14_R",
+        "2022_15_R",
+        "2022_16_R",
+        "2022_19_R",
+        "2022_20_R",
+        "2022_21_R",
+        "2022_22_R",
+        "2023_01_R",
+        "2023_02_R",
+        "2023_04_R",
+        "2023_05_R",
+        "2023_07_R",
+        "2023_08_R",
+        "2023_09_R",
+        "2023_10_R",
+        "2023_11_R",
+        "2023_12_R",
+        "2023_14_R",
+        "2023_15_R",
+        "2023_16_R",
+        "2023_17_R",
+        "2023_18_R",
+        "2023_21_R",
+        "2023_22_R"
+      ]
+    },
+    "selection": {
+      "rows": 1046,
+      "positives": 28,
+      "races": [
+        "2024_01_R",
+        "2024_02_R",
+        "2024_03_R",
+        "2024_05_R",
+        "2024_06_R",
+        "2024_07_R",
+        "2024_10_R",
+        "2024_11_R",
+        "2024_13_R",
+        "2024_14_R",
+        "2024_15_R",
+        "2024_16_R",
+        "2024_17_R",
+        "2024_18_R",
+        "2024_19_R",
+        "2024_20_R",
+        "2024_22_R",
+        "2024_23_R",
+        "2024_24_R"
+      ]
+    },
+    "historical": {
+      "rows": 482,
+      "positives": 15,
+      "races": [
+        "2025_02_R",
+        "2025_03_R",
+        "2025_04_R",
+        "2025_05_R",
+        "2025_07_R",
+        "2025_08_R",
+        "2025_09_R",
+        "2025_10_R"
+      ]
+    }
+  },
+  "windows": {
+    "fit": {
+      "windows": 1873,
+      "full": 1397,
+      "padded": 476,
+      "padded_after_a_missing_row": 28
+    },
+    "selection": {
+      "windows": 1046,
+      "full": 778,
+      "padded": 268,
+      "padded_after_a_missing_row": 14
+    },
+    "historical": {
+      "windows": 482,
+      "full": 369,
+      "padded": 113,
+      "padded_after_a_missing_row": 1
+    },
+    "all": {
+      "windows": 3401,
+      "full": 2544,
+      "padded": 857,
+      "padded_after_a_missing_row": 43
+    }
+  },
+  "historical_eligibility": {
+    "races": [
+      "2025_01_R",
+      "2025_02_R",
+      "2025_03_R",
+      "2025_04_R",
+      "2025_05_R",
+      "2025_06_R",
+      "2025_07_R",
+      "2025_08_R",
+      "2025_09_R",
+      "2025_10_R",
+      "2025_11_R",
+      "2025_12_R"
+    ],
+    "grid_entries": 12,
+    "eligible_races": [
+      "2025_02_R",
+      "2025_03_R",
+      "2025_04_R",
+      "2025_05_R",
+      "2025_07_R",
+      "2025_08_R",
+      "2025_09_R",
+      "2025_10_R"
+    ],
+    "grid_entries_without_scored_laps": {
+      "2025_01_R": [
+        "wet"
+      ],
+      "2025_06_R": [
+        "missing_Compound",
+        "missing_TyreLife"
+      ],
+      "2025_11_R": [
+        "no_labelled_laps"
+      ],
+      "2025_12_R": [
+        "wet"
+      ]
+    },
+    "scored_laps": 482,
+    "labelled_changes": 15,
+    "special_tyre_rule_races": [
+      "2025_08_R"
+    ],
+    "per_race": {
+      "2025_02_R": {
+        "scored_laps": 55,
+        "labelled_changes": 1
+      },
+      "2025_03_R": {
+        "scored_laps": 52,
+        "labelled_changes": 1
+      },
+      "2025_04_R": {
+        "scored_laps": 56,
+        "labelled_changes": 2
+      },
+      "2025_05_R": {
+        "scored_laps": 49,
+        "labelled_changes": 1
+      },
+      "2025_07_R": {
+        "scored_laps": 62,
+        "labelled_changes": 2
+      },
+      "2025_08_R": {
+        "scored_laps": 77,
+        "labelled_changes": 2
+      },
+      "2025_09_R": {
+        "scored_laps": 65,
+        "labelled_changes": 4
+      },
+      "2025_10_R": {
+        "scored_laps": 66,
+        "labelled_changes": 2
+      }
+    }
+  },
+  "historical_cutoff_audit": {
+    "checked": 200,
+    "samples": 200,
+    "seed": 42,
+    "atol": 1e-06,
+    "feature_order": [
+      "tyre_age",
+      "compound_soft",
+      "compound_medium",
+      "compound_hard",
+      "stops_done",
+      "laps_remaining",
+      "mandatory_done",
+      "lap_time_rel",
+      "stint_deg",
+      "position",
+      "gap_ahead",
+      "gap_behind",
+      "sc",
+      "vsc",
+      "rival_pits_2",
+      "position_gain",
+      "nearby_rival_pits_2"
+    ]
+  },
+  "historical_equals_frozen_s2_focal15": true
+}
