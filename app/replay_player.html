@@ -105,9 +105,9 @@ el("path", { d: loopPath, fill: "none", stroke: "#c9ccd3", "stroke-width": 22 },
 el("path", { d: `M ${PIT_X0 - 30} ${CY + R + 8} L ${PIT_X0} ${PIT_Y} H ${PIT_X1} L ${PIT_X1 + 30} ${CY + R + 8}`,
   fill: "none", stroke: "#e3e5ea", "stroke-width": 10 }, track);
 el("line", { x1: CX, y1: CY + R - 13, x2: CX, y2: CY + R + 13, stroke: "#262730", "stroke-width": 3 }, track);
-el("text", { x: CX, y: PIT_Y + 24, "text-anchor": "middle", fill: "#777", "font-size": 12 }, track)
+el("text", { x: PIT_X0 - 42, y: PIT_Y + 4, "text-anchor": "end", fill: "#777", "font-size": 12 }, track)
   .textContent = "aleja serwisowa";
-el("text", { x: CX, y: CY - R + 34, "text-anchor": "middle", fill: "#777", "font-size": 12 }, track)
+el("text", { x: CX, y: CY + 4, "text-anchor": "middle", fill: "#777", "font-size": 12 }, track)
   .textContent = "schemat toru — nie prawdziwy kształt";
 const cars = DATA.cars.map(car => {
   const g = el("g", {}, track);

@@ -1,6 +1,6 @@
 # Project state
 
-Updated on 2026-12-09 (D2 paper-comparison tab, PR pending). Read on startup, verify live Git and PRs, and update
+Updated on 2026-12-10 (T13c race replay tab, PR pending). Read on startup, verify live Git and PRs, and update
 this file in each task PR before returning control or handing off work.
 
 ## Human direction
@@ -890,12 +890,44 @@ Tasks run one at a time, in this order:
   `f71f3cc` ([run](https://github.com/lyskawson/f1-pitstop/actions/runs/48387547068)).
   Pending: CI on this state update, team review and merge.
 
+## T13c race replay (2026-12-10, PR pending)
+
+- Branch `codex/t13c-race-replay` from main `d005bf5`
+  ([brief](docs/handoff/prompts/T13c-race-replay.md)). New fifth tab
+  **Odtworzenie wyścigu**; the four existing tabs are unchanged (two app
+  tests that listed four tabs now list five, as in D2).
+  [Runbook](docs/runbook.md#d1-dashboard) · screenshots
+  `app/screenshots/replay-start.png`, `replay-stop.png`, `replay-late.png`
+  and `replay-stop.gif` (Azerbaijan Grand Prix, Stage A, MLP, seed 42:
+  Verstappen's only change on lap 40 and its timely alarm).
+- New exporter `src/pitstop/dashboard_replay.py` wrote `demo/replay/`
+  (`laps.parquet` 255,105 bytes, `metadata.json` 10,518 bytes) from export
+  commit `b3b4f42`; a second export was byte-identical. Source checks:
+  `laps.parquet` equals the data-v1 manifest hash; only the 11 races of
+  `demo/exp2/metadata.json`. 60 missing lap times filled from the previous
+  lap end, 9 FastF1-generated laps dropped, no label clash (all listed in
+  `metadata.json`). Nothing was trained, scored or evaluated; the tab uses
+  only `demo/exp2/` scores, frozen thresholds and episodes.
+- Player: `st.iframe` with `app/replay_player.html` (plain JavaScript on
+  SVG, data embedded as JSON, no network request). The brief named
+  `streamlit.components.v1.html`; Streamlit 1.67 marks it deprecated and
+  points to `st.iframe`, which renders the same iframe. Interpolation of
+  positions happens in the browser only; the exporter computes the lap
+  starts and pit-lane stays it uses, and its tests cover them. `TrackStatus`
+  SC/VSC (4; 6/7) equals the `sc`/`vsc` columns of `demo/exp2/` on all 660
+  Verstappen test laps.
+- Checks: offline pytest 500 passed (`OMP_NUM_THREADS=1`), Ruff lint and
+  format, `git diff --check`; `n2a`, `n2b` and `r1` freeze-checks pass.
+  Playback, speed and scrubber checked in headless Chromium against the
+  real packs (no page errors). Pending: CI, team review and merge.
+
 ## Next handoff
 
 N2, D1, R1 and D2 are merged. The team accepted the shared report on
 2026-12-10 (arkregiel); the submodule points to report `1ac48de` (D2 tab,
 Polish author conjunction, non-breaking spaces after single-letter words;
 20 pages rebuilt, no lone letter at a line end).
-Next executor brief: [T13c](docs/handoff/prompts/T13c-race-replay.md),
-revised on 2026-12-10 for experiment 2 (fifth tab, N2 predictions).
+T13c (race replay, fifth tab) is in its PR; after its merge the remaining
+gaps are T14 (README/Colab), an unverified deployment and the report's
+mention of the replay tab. No next executor brief is tracked yet.
 Open: team acceptance of the N1 historical D8 audit.

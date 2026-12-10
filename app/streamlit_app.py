@@ -933,7 +933,7 @@ def replay_tab():
         record["threshold"],
         title,
     )
-    st.iframe(player_html(data), height=700)
+    st.iframe(player_html(data), height=560)
     st.caption(
         "Pozycje są interpolowane liniowo z czasów końca okrążeń (FastF1), a nie z prawdziwej "
         "telemetrii; pętla to ten sam schemat dla każdego toru, nie prawdziwy kształt toru. "
