@@ -930,8 +930,10 @@ Tasks run one at a time, in this order:
 
 N2, D1, R1, D2 and T13c are merged (T13c as PR #68). The team accepted the
 shared report on 2026-12-10 (arkregiel); the submodule points to report
-`e9d3fd3`, which describes all five dashboard tabs (20 pages, no lone letter
-at a line end). Remaining gaps: T14 (README/Colab), an unverified deployment,
-and, optionally, real circuit outlines in the replay. No next executor brief
-is tracked yet.
+`9411853`, which describes all five dashboard tabs (20 pages, no lone letter
+at a line end). Remaining gaps: T14 (final English README; the Colab
+notebook was dropped by arkregiel on 2026-12-10, D10), an unverified
+deployment, and, optionally, real circuit outlines in the replay. Report
+`9411853` no longer lists Colab. Next executor brief:
+[T14](docs/handoff/prompts/T14-readme.md).
 Open: team acceptance of the N1 historical D8 audit.

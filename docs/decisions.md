@@ -166,7 +166,7 @@ Key K = (race_id: str `YYYY_RR_R`, driver_number: str, lap_number: int). Times a
 - ruff (lint and format) and pytest.
 - GitHub Actions on every PR: `ruff check`, `ruff format --check`, pytest on fixtures and a short training run on fixtures. No network in CI.
 - Experiment tracking: JSON per run plus `reports/results.csv`. No MLflow, W&B or DVC.
-- Colab: a notebook installs uv, creates a Python 3.12 environment, unpacks the data snapshot and calls the same CLI.
+- Colab: dropped on 2026-12-10 (see the change log); the README documents local reproduction.
 
 ## D11 — Dashboard
 
@@ -251,3 +251,4 @@ other data block.
 - 2026-11-25: D5 clarified, approved by michalklamecki. `lap_time_rel` is 0 (neutral field-median pace) while no accurate observation allows a causal value (lap 1 is never IsAccurate in the v1 snapshot); afterwards it is forward-filled without a lap limit, while raw inputs use the 3-lap limit of D3. A rival pit entry counts once the rival's in-lap has finished by T. Gaps use same-lap crossings by session time, missing = 60 s. Remaining interpretations are listed in `docs/contracts.md`. No row is removed; D2 and the leakage rules are unchanged.
 - 2026-12-02: Alek approved direct squash merges after verified acceptance and green CI without separate collaborator approval. D12 records the new merge procedure. D4 test-evaluation authorization remains in force.
 - 2026-12-09: arkregiel approved D13 (experiment 2 design N2: Stage A on all drivers with race-situation inputs, k = 2 or 3 chosen on validation; Stage B fine-tuning for Verstappen with four leave-one-season-out folds; final fine-tuning on 2022 to 2025 rounds 1–12; one test on 2025 rounds 13–24 after approval). For Stage B only, this replaces D4's "no cross-validation and no refit on train + validation"; experiment 1 and D4 are otherwise unchanged. The 2025 season is the last data block.
+- 2026-12-10: arkregiel dropped the D10 Colab notebook: the course supervisor asked for the GitHub repository, so the final English README (T14) documents setup, the dashboard and reproduction instead.
