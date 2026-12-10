@@ -543,13 +543,17 @@ The app has five Polish tabs and no controls above them:
    JavaScript on SVG, no network request): play/pause, speed 1×/5×/20×/60×,
    a scrubber over race time with SC/VSC bands, race time and lap. Every car
    is a dot in its team colour with a three-letter label (Verstappen ringed
-   in black) on one fixed stadium-shaped loop and a running order beside it.
-   Position model: race distance is completed laps plus the fraction of the
-   current lap, linear between the previous and the current lap end (lap 1
-   starts at the race start); a car between pit-lane entry and exit sits on
-   the pit-lane segment under the start/finish straight; it disappears after
-   its last recorded lap; lapped cars trail. Not real telemetry, not the
-   real circuit (the caption says so). Beside the track, Verstappen's
+   in black) on the real circuit outline of that race (T13d) and a running
+   order beside it. Position model: race distance is completed laps plus the
+   fraction of the current lap, linear between the previous and the current
+   lap end (lap 1 starts at the race start); a car at fraction f of its lap
+   is drawn at arc length f × outline length from the start/finish line, so
+   it moves at a constant speed along the lap and its spot can differ from
+   reality in corners, while order and gaps follow the lap times (the
+   caption says so); a car between pit-lane entry and exit sits on a
+   schematic pit-lane segment beside the start/finish straight; it
+   disappears after its last recorded lap; lapped cars trail. Not real
+   telemetry. Beside the track, Verstappen's
    experiment 2 score for lap t+1 appears when his lap t ends, with the
    frozen threshold, an alarm badge when the score is at or above it, the
    real change at his pit entry, SC/VSC laps of the winner (`TrackStatus` 4
@@ -638,10 +642,11 @@ uv run --offline --no-sync python -m pitstop.dashboard_replay
 
 `pitstop.dashboard_replay` reads `data/raw/v1/laps.parquet` (refused unless
 its SHA-256 equals `data/raw/v1/manifest.json`) with a filter on the 11
-races of `demo/exp2/metadata.json` (any other race is refused) and
-`manifests/driver-team-v1.csv`, and writes `demo/replay/` (`laps.parquet`
-255,105 bytes, `metadata.json` 10,518 bytes; the export refuses more than
-3 MB). One row per driver and real lap: key, `driver_id`, `team_id`, label,
+races of `demo/exp2/metadata.json` (any other race is refused),
+`manifests/driver-team-v1.csv` and the circuit outlines in
+`assets/circuits/`, and writes `demo/replay/` (`laps.parquet` 255,105
+bytes, `circuits.json` 203,869 bytes, `metadata.json` 12,260 bytes; the
+export refuses a payload over 3 MB). One row per driver and real lap: key, `driver_id`, `team_id`, label,
 lap end `time_s`, `lap_time_s`, `lap_start_s` (previous lap end, race start
 on lap 1), position, `pit_in_s`, `pit_out_s`, the pit-lane stay
 `pit_lane_from_s`/`pit_lane_to_s` (on the entry lap; a pit-lane start opens
@@ -654,6 +659,27 @@ last real lap), the label rule (family name without `jr`/`sr`, three
 upper-case letters; a clash within a race would append the driver number;
 there is none), source and payload SHA-256 and the export commit. A second
 export is byte-identical.
+
+Circuit outlines (T13d): `assets/circuits/` holds the 11 GeoJSON outlines of
+[bacinger/f1-circuits](https://github.com/bacinger/f1-circuits) at `fda4a2f`
+(MIT, `LICENSE.md`), the race → circuit map and their SHA-256 in
+`manifest.json` (the export refuses a changed file), and
+`start_finish.json`: per circuit the index of the outline point at the
+start/finish line and the driving direction (`as_listed` or `reversed`;
+only Singapore is reversed), each with its basis. These entries were placed
+offline from the known layout of each circuit, not from a map, so
+`confirmed_against` stays null until a human checks them with the images in
+`app/screenshots/circuits/`. `circuits.json` holds, per race, the outline
+projected equirectangularly at its mean latitude, started at the
+start/finish point and turned to the driving direction, rotated so its long
+axis is horizontal (a rotation, never a mirror), fitted into the player's
+800×400 SVG box and resampled to 400 points evenly spaced by arc length,
+plus a schematic pit-lane segment beside the start/finish line (0.04 lap
+before to 0.01 lap after it, 18 units off the track, away from the centre).
+Regenerate the check images with
+`uv run --offline --no-sync python -m pitstop.dashboard_replay --previews <dir>`
+(one SVG per circuit; the PNGs in `app/screenshots/circuits/` are their
+headless-Chromium renders).
 
 The earlier packs (`demo/*.parquet` of T12b, `demo/v2/` of T13b, `demo/n1/`
 of the N1 view) were removed from `demo/` in D1; the app no longer reads
