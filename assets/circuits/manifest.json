@@ -1,0 +1,34 @@
+{
+  "source": "https://github.com/bacinger/f1-circuits",
+  "commit": "fda4a2f74728fa033c81ba8d3b628966a4a095d2",
+  "license": "MIT (LICENSE.md, copied unchanged)",
+  "downloaded_on": "2026-12-10",
+  "downloaded_by": "orchestrator at arkregiel's request",
+  "races": {
+    "2025_14_R": "hu-1986",
+    "2025_15_R": "nl-1948",
+    "2025_16_R": "it-1922",
+    "2025_17_R": "az-2016",
+    "2025_18_R": "sg-2008",
+    "2025_19_R": "us-2012",
+    "2025_20_R": "mx-1962",
+    "2025_21_R": "br-1940",
+    "2025_22_R": "us-2023",
+    "2025_23_R": "qa-2004",
+    "2025_24_R": "ae-2009"
+  },
+  "sha256": {
+    "ae-2009.geojson": "91ea23fc8bdcdbc1e23b007f99910c84fc0ff595663b3bf5c9954f54f882caa3",
+    "az-2016.geojson": "e69ab7bc79b943c20460f1596ab3a427bb26594f5ded0d28b603f015d37aaf44",
+    "br-1940.geojson": "c2e4698e58c82fbb10c70c213a755f67daaf15aed600af5b666fcb19420f3920",
+    "hu-1986.geojson": "f822ff317874776d37d15970723f6007b463ab04c25ef5ce8ecb651c5478ee0d",
+    "it-1922.geojson": "8b0758ef5a52bb9360c7673d45e0fbea6f29f7349486c5acbb2fe9aa340cb495",
+    "mx-1962.geojson": "c552fb24debdb6f8381b70da1eec02c6595d870a4abf9f87b582dbd3bac2eb06",
+    "nl-1948.geojson": "4f639dad939d1fd87514695a91f3d0926feb0a72ec90af557a3b1209023c0215",
+    "qa-2004.geojson": "961a8c50ce500ed83446ce32e5947ce594706a7d8d7ae4fcffc60b78a38f822b",
+    "sg-2008.geojson": "aa9584b50acffaabed7a06b5c0baa37fab38f0c70ad3c5ebba27706f3371bf9c",
+    "us-2012.geojson": "199621d61cf0b50429fc9fcf1a8dabf016df453e33bf64299a651e1acad7e158",
+    "us-2023.geojson": "bebd86828c5016ede9d6b1133f3f8fbb8301e357018bb551d2514a621803d29d",
+    "LICENSE.md": "f093960027c8ebcc3220000b8316ec29cc6f9149b7625ebad02524bf44ebf2f3"
+  }
+}

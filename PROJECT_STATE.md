@@ -594,7 +594,7 @@ for the brief:
   2022–2023, 2024 thresholds, race-situation inputs), not the inputs alone.
 - Test outputs are packaged as `~/f1-pitstop-releases/runs-v2-n1-test.tar.gz`
   with a `.sha256` file, to be published as release `runs-v2-n1-test`.
-- Open: team acceptance of the historical D8 audit.
+- The historical D8 audit was accepted by arkregiel on 2026-12-10.
 
 ## Dashboard: experiment 2 networks view (2026-12-09, PR pending)
 
@@ -953,7 +953,8 @@ Tasks run one at a time, in this order:
 N2, D1, R1, D2, T13c and T14 are merged (T14, the final English README, as
 PR #72). The team accepted the shared report on 2026-12-10 (arkregiel); the
 submodule points to report `09f4bf1` (five dashboard tabs, README done, Colab
-dropped per D10). Remaining: an unverified deployment and, optionally, real
-circuit outlines in the replay (GeoJSON outlines mapped by lap fraction from
-the start/finish line). No next executor brief is tracked.
-Open: team acceptance of the N1 historical D8 audit.
+dropped per D10). The N1 historical D8 audit was accepted by arkregiel on
+2026-12-10. The dashboard is not deployed: arkregiel decided on 2026-12-10
+not to publish it. Circuit outlines for the 11 test races are in
+`assets/circuits/` (bacinger/f1-circuits `fda4a2f`, MIT). Next executor
+brief: [T13d](docs/handoff/prompts/T13d-circuit-outlines.md).
