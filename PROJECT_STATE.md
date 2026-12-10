@@ -892,8 +892,9 @@ Tasks run one at a time, in this order:
 
 ## Next handoff
 
-N2, D1 and R1 are merged; the shared report covers them (report `ee218e6`).
-The submodule pointer moves after the team accepts the report. D2 (dashboard tab
-for R1) is in review. Next executor brief:
-[T13c](docs/handoff/prompts/T13c-race-replay.md) revised for experiment 2.
+N2, D1, R1 and D2 are merged. The team accepted the shared report on
+2026-12-10 (arkregiel); the submodule points to report `c6059a9` (adds the
+D2 tab and the Polish author conjunction; 20 pages rebuilt and checked).
+Next executor brief: [T13c](docs/handoff/prompts/T13c-race-replay.md),
+revised for experiment 2 before launch.
 Open: team acceptance of the N1 historical D8 audit.
