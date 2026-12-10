@@ -5,7 +5,17 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pitstop.dashboard_replay import export_replay, label, labels
+from pitstop.dashboard_replay import (
+    circuit_outlines,
+    export_replay,
+    fit,
+    label,
+    labels,
+    orient,
+    point_at,
+    project,
+    resample,
+)
 
 RACES = ["2025_14_R", "2025_15_R"]
 DRIVERS = {"1": "max-verstappen", "44": "lewis-hamilton", "55": "carlos-sainz-jr"}
@@ -57,6 +67,25 @@ def make_laps():
     return pd.DataFrame(rows)
 
 
+# A square of side 0.01 degrees at the equator: points 0-3 counter-clockwise, closed.
+SQUARE = [[0.0, 0.0], [0.01, 0.0], [0.01, 0.01], [0.0, 0.01], [0.0, 0.0]]
+
+
+def make_circuits(folder):
+    folder.mkdir(parents=True, exist_ok=True)
+    hashes = {}
+    for race in RACES:
+        feature = {"properties": {"Name": f"Ring {race}"}, "geometry": {"coordinates": SQUARE}}
+        path = folder / f"c-{race}.geojson"
+        path.write_text(json.dumps({"type": "FeatureCollection", "features": [feature]}))
+        hashes[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
+    manifest = {"races": {race: f"c-{race}" for race in RACES}, "sha256": hashes}
+    (folder / "manifest.json").write_text(json.dumps(manifest))
+    entries = {f"c-{race}": {"start_index": 1, "direction": "as_listed"} for race in RACES}
+    (folder / "start_finish.json").write_text(json.dumps({"circuits": entries}))
+    return folder
+
+
 def make_sources(tmp_path, laps=None):
     raw = tmp_path / "laps.parquet"
     (make_laps() if laps is None else laps).to_parquet(raw, index=False)
@@ -74,7 +103,9 @@ def make_sources(tmp_path, laps=None):
     teams.to_csv(tmp_path / "driver-team.csv", index=False)
     meta = tmp_path / "exp2-metadata.json"
     meta.write_text(json.dumps({"event_names": {r: f"GP {r}" for r in RACES}}))
+    circuits = make_circuits(tmp_path / "circuits")
     return {
+        "circuits": circuits,
         "exp2_meta": meta,
         "raw_laps": raw,
         "manifest": manifest,
@@ -160,9 +191,10 @@ def test_export_is_reproducible_and_recorded(tmp_path):
     assert (a / "laps.parquet").read_bytes() == (b / "laps.parquet").read_bytes()
     assert (a / "metadata.json").read_bytes() == (b / "metadata.json").read_bytes()
     digest = hashlib.sha256((a / "laps.parquet").read_bytes()).hexdigest()
-    assert first["payload_sha256"] == {"laps.parquet": digest}
+    assert first["payload_sha256"]["laps.parquet"] == digest
     assert first["payload_bytes"]["laps.parquet"] == (a / "laps.parquet").stat().st_size
-    assert set(first["source_sha256"]) == {"laps.parquet", "driver-team.csv", "exp2/metadata.json"}
+    assert {"laps.parquet", "driver-team.csv", "exp2/metadata.json"} < set(first["source_sha256"])
+    assert set(first["payload_sha256"]) == {"laps.parquet", "circuits.json"}
 
 
 def test_refuses_a_race_outside_the_test_block(tmp_path):
@@ -176,3 +208,60 @@ def test_refuses_a_changed_source(tmp_path):
     make_laps().iloc[:-1].to_parquet(sources["raw_laps"], index=False)
     with pytest.raises(ValueError, match="data-v1 manifest"):
         export_replay(output_dir=tmp_path / "out", **sources)
+
+
+def test_projection_and_rotation_start_at_the_start_point():
+    flat = project(SQUARE)
+    assert flat[1] == pytest.approx([0.01, 0.0])  # cos(0) = 1 at the equator
+    ring = orient(flat, 1)
+    assert len(ring) == 4 and ring[0] == pytest.approx([0.01, 0.0])
+    assert ring[1] == pytest.approx([0.01, 0.01])  # as listed
+    back = orient(flat, 1, reverse=True)
+    assert back[0] == pytest.approx([0.01, 0.0]) and back[1] == pytest.approx([0.0, 0.0])
+    with pytest.raises(ValueError, match="outside the outline"):
+        orient(flat, 4)
+
+
+def test_projection_uses_the_mean_latitude():
+    flat = project([[10.0, 60.0], [11.0, 60.0]])
+    assert flat[1, 0] - flat[0, 0] == pytest.approx(0.5)  # cos(60 degrees)
+
+
+def test_fit_keeps_the_aspect_ratio_and_flips_y():
+    box = fit(np.array([[0.0, 0.0], [2.0, 0.0], [2.0, 1.0], [0.0, 1.0]]), (800, 400), 0)
+    assert box[0] == pytest.approx([0, 400]) and box[2] == pytest.approx([800, 0])
+
+
+def test_arc_length_placement():
+    ring = orient(project(SQUARE), 0)
+    assert point_at(ring, 0) == pytest.approx(ring[0])
+    assert point_at(ring, 0.5) == pytest.approx([0.01, 0.01])  # half of the perimeter
+    assert point_at(ring, 0.125) == pytest.approx([0.005, 0.0])
+    loop = resample(ring, 8)
+    assert loop[0] == pytest.approx(ring[0]) and loop[4] == pytest.approx([0.01, 0.01])
+
+
+def test_outlines_follow_the_start_finish_entries(tmp_path):
+    outlines, hashes = circuit_outlines(RACES, make_circuits(tmp_path))
+    first = outlines[RACES[0]]
+    assert first["name"] == f"Ring {RACES[0]}" and len(first["points"]) == 400
+    assert len(first["pit"]) == 2 and "start_finish.json" in hashes
+
+
+def test_refuses_a_changed_outline(tmp_path):
+    folder = make_circuits(tmp_path)
+    path = folder / f"c-{RACES[0]}.geojson"
+    path.write_text(path.read_text().replace("0.01", "0.02", 1))
+    with pytest.raises(ValueError, match="circuit manifest"):
+        circuit_outlines(RACES, folder)
+
+
+def test_every_test_race_has_an_outline_and_a_start_finish_entry():
+    races = json.loads(open("demo/exp2/metadata.json").read())["event_names"]
+    entries = json.loads(open("assets/circuits/start_finish.json").read())["circuits"]
+    manifest = json.loads(open("assets/circuits/manifest.json").read())
+    assert sorted(manifest["races"]) == sorted(races)
+    for circuit in manifest["races"].values():
+        assert entries[circuit]["direction"] in ("as_listed", "reversed")
+    outlines, _ = circuit_outlines(sorted(races), "assets/circuits")  # checks every hash
+    assert len(outlines) == 11

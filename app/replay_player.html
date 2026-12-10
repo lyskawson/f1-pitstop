@@ -34,7 +34,7 @@
   <div class="strip" id="strip"></div>
 </div>
 <div class="grid">
-  <svg id="track" viewBox="0 0 800 400" role="img" aria-label="Tor (schemat)"></svg>
+  <svg id="track" viewBox="0 0 800 400" role="img" aria-label="Tor"></svg>
   <div>
     <div><b id="focus-title"></b></div>
     <div style="margin:4px 0"><span class="badge" id="badge"></span></div>
@@ -47,9 +47,9 @@
 const DATA = __DATA__;
 const SPEEDS = [1, 5, 20, 60];
 const SVGNS = "http://www.w3.org/2000/svg";
-const CX = 400, CY = 190, HALF = 250, R = 130;  // stadium loop: two straights, two half circles
-const PERIM = 4 * HALF + 2 * Math.PI * R;
-const PIT_Y = CY + R + 34, PIT_X0 = CX - 170, PIT_X1 = CX + 170;
+const P = DATA.track.points;  // the real outline, evenly spaced by arc length, P[0] at the start/finish line
+const N = P.length;
+const [PIT_A, PIT_B] = DATA.track.pit;  // schematic pit lane beside the start/finish straight
 const SC_COLOUR = { SC: "rgba(255,165,0,0.45)", VSC: "rgba(255,165,0,0.22)" };
 const end = DATA.end;
 let t = 0, playing = false, speed = 20, last = null;
@@ -61,18 +61,11 @@ function el(name, attrs, parent) {
   return node;
 }
 
-// Point on the loop for a race distance in laps (only the fraction counts).
+// Point on the outline for a race distance in laps: fraction f of a lap is f x outline length.
 function loopPoint(distance) {
-  let s = (distance - Math.floor(distance)) * PERIM;
-  if (s < HALF) return [CX + s, CY + R];
-  s -= HALF;
-  if (s < Math.PI * R) { const a = Math.PI / 2 - s / R; return [CX + HALF + R * Math.cos(a), CY + R * Math.sin(a)]; }
-  s -= Math.PI * R;
-  if (s < 2 * HALF) return [CX + HALF - s, CY - R];
-  s -= 2 * HALF;
-  if (s < Math.PI * R) { const a = -Math.PI / 2 - s / R; return [CX - HALF + R * Math.cos(a), CY + R * Math.sin(a)]; }
-  s -= Math.PI * R;
-  return [CX - HALF + s, CY + R];
+  const s = (distance - Math.floor(distance)) * N;
+  const i = Math.floor(s) % N, j = (i + 1) % N, f = s - Math.floor(s);
+  return [P[i][0] + f * (P[j][0] - P[i][0]), P[i][1] + f * (P[j][1] - P[i][1])];
 }
 
 // Completed laps plus the fraction of the current lap, linear between lap end times.
@@ -99,16 +92,16 @@ function clock(seconds) {
 
 // Track ----------------------------------------------------------------------------------
 const track = document.getElementById("track");
-const loopPath = `M ${CX} ${CY + R} H ${CX + HALF} A ${R} ${R} 0 0 0 ${CX + HALF} ${CY - R} ` +
-  `H ${CX - HALF} A ${R} ${R} 0 0 0 ${CX - HALF} ${CY + R} Z`;
-el("path", { d: loopPath, fill: "none", stroke: "#c9ccd3", "stroke-width": 22 }, track);
-el("path", { d: `M ${PIT_X0 - 30} ${CY + R + 8} L ${PIT_X0} ${PIT_Y} H ${PIT_X1} L ${PIT_X1 + 30} ${CY + R + 8}`,
-  fill: "none", stroke: "#e3e5ea", "stroke-width": 10 }, track);
-el("line", { x1: CX, y1: CY + R - 13, x2: CX, y2: CY + R + 13, stroke: "#262730", "stroke-width": 3 }, track);
-el("text", { x: PIT_X0 - 42, y: PIT_Y + 4, "text-anchor": "end", fill: "#777", "font-size": 12 }, track)
-  .textContent = "aleja serwisowa";
-el("text", { x: CX, y: CY + 4, "text-anchor": "middle", fill: "#777", "font-size": 12 }, track)
-  .textContent = "schemat toru — nie prawdziwy kształt";
+el("polygon", { points: P.map(p => p.join(",")).join(" "), fill: "none", stroke: "#c9ccd3",
+  "stroke-width": 16, "stroke-linejoin": "round" }, track);
+const [inX, inY] = loopPoint(-0.045), [outX, outY] = loopPoint(0.045);
+el("path", { d: `M ${inX} ${inY} L ${PIT_A[0]} ${PIT_A[1]} L ${PIT_B[0]} ${PIT_B[1]} L ${outX} ${outY}`,
+  fill: "none", stroke: "#e3e5ea", "stroke-width": 8 }, track);
+const tx = P[1][0] - P[N - 1][0], ty = P[1][1] - P[N - 1][1], tn = Math.hypot(tx, ty);
+el("line", { x1: P[0][0] - 12 * ty / tn, y1: P[0][1] + 12 * tx / tn, x2: P[0][0] + 12 * ty / tn,
+  y2: P[0][1] - 12 * tx / tn, stroke: "#262730", "stroke-width": 3 }, track);
+el("text", { x: 8, y: 396, fill: "#777", "font-size": 12 }, track).textContent =
+  `${DATA.track.name} — kontur toru; kreska: start/meta, jasny odcinek: aleja serwisowa (schemat)`;
 const cars = DATA.cars.map(car => {
   const g = el("g", {}, track);
   const dot = el("circle", { r: car.focus ? 9 : 6, fill: car.colour, stroke: car.focus ? "#000" : "#fff",
@@ -220,14 +213,11 @@ function render() {
     c.g.style.display = "";
     const pit = pitFraction(car, t);
     let x, y;
-    if (pit !== null) { x = PIT_X0 + pit * (PIT_X1 - PIT_X0); y = PIT_Y; }
+    if (pit !== null) { x = PIT_A[0] + pit * (PIT_B[0] - PIT_A[0]); y = PIT_A[1] + pit * (PIT_B[1] - PIT_A[1]); }
     else [x, y] = loopPoint(d);
     c.dot.setAttribute("cx", x); c.dot.setAttribute("cy", y);
-    // Labels sit inside the loop (below the car in the pit lane).
-    const dx = x - Math.min(Math.max(x, CX - HALF), CX + HALF), dy = y - CY;
-    const n = Math.hypot(dx, dy) || 1, inward = pit !== null ? -1 : 18;
-    c.text.setAttribute("x", x - inward * dx / n);
-    c.text.setAttribute("y", pit !== null ? y + 20 : y - inward * dy / n + 4);
+    c.text.setAttribute("x", x);
+    c.text.setAttribute("y", y - (car.focus ? 13 : 10));
     rows.push({ car, d, lastEnd, status: pit !== null ? "aleja" : "" });
   }
   const lap = Math.min(Math.floor(leader) + 1, DATA.laps);
