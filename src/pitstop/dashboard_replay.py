@@ -229,7 +229,7 @@ def export_replay(
 def main():
     argparse.ArgumentParser(description=__doc__).parse_args()
     meta = export_replay()
-    print(json.dumps(meta["payload_sha256"] | meta["payload_bytes"], indent=2))
+    print(json.dumps({k: meta[k] for k in ("payload_sha256", "payload_bytes")}, indent=2))
 
 
 if __name__ == "__main__":
