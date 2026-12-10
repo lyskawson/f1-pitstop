@@ -929,7 +929,7 @@ Tasks run one at a time, in this order:
 ## Next handoff
 
 N2, D1, R1 and D2 are merged. The team accepted the shared report on
-2026-12-10 (arkregiel); the submodule points to report `1ac48de` (D2 tab,
+2026-12-10 (arkregiel); the submodule points to report `e9d3fd3` (adds the T13c tab) (D2 tab,
 Polish author conjunction, non-breaking spaces after single-letter words;
 20 pages rebuilt, no lone letter at a line end).
 T13c (race replay, fifth tab) is in its PR; after its merge the remaining
