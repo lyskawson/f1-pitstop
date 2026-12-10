@@ -1,6 +1,6 @@
 # Project state
 
-Updated on 2026-12-10 (T13d circuit outlines, PR pending). Read on startup, verify live Git and PRs, and update
+Updated on 2026-12-10 (T13d circuit outlines, PR #75 merged). Read on startup, verify live Git and PRs, and update
 this file in each task PR before returning control or handing off work.
 
 ## Human direction
@@ -948,7 +948,7 @@ Tasks run one at a time, in this order:
 - Checks: pytest, Ruff and `git diff --check` pass locally. Pending: CI,
   team review and merge.
 
-## T13d circuit outlines (2026-12-10, PR pending)
+## T13d circuit outlines (2026-12-10, PR #75)
 
 - Branch `codex/t13d-circuit-outlines` from main `b629ca3`
   ([brief](docs/handoff/prompts/T13d-circuit-outlines.md)). The replay tab
@@ -984,4 +984,4 @@ submodule points to report `09f4bf1` (five dashboard tabs, README done, Colab
 dropped per D10). The N1 historical D8 audit was accepted by arkregiel on
 2026-12-10. The dashboard is not deployed: arkregiel decided on 2026-12-10
 not to publish it. Circuit outlines for the 11 test races are in
-`assets/circuits/` (bacinger/f1-circuits `fda4a2f`, MIT). T13d is in its PR, waiting for the start/finish confirmation.
+`assets/circuits/` (bacinger/f1-circuits `fda4a2f`, MIT). T13d is merged as PR #75; arkregiel confirmed the start/finish points and directions visually on 2026-12-10. No next executor brief is tracked; all planned work is done.
