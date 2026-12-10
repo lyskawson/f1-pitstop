@@ -919,7 +919,9 @@ Tasks run one at a time, in this order:
 - Checks: offline pytest 500 passed (`OMP_NUM_THREADS=1`), Ruff lint and
   format, `git diff --check`; `n2a`, `n2b` and `r1` freeze-checks pass.
   Playback, speed and scrubber checked in headless Chromium against the
-  real packs (no page errors). Pending: CI, team review and merge.
+  real packs (no page errors). [PR #68](https://github.com/lyskawson/f1-pitstop/pull/68):
+  CI passed on `f177420` ([run](https://github.com/lyskawson/f1-pitstop/actions/runs/48530413140)).
+  Pending: CI on this state update, team review and merge.
 
 ## Next handoff
 
