@@ -60,7 +60,7 @@
     "2025_23_R": "Qatar Grand Prix",
     "2025_24_R": "Abu Dhabi Grand Prix"
   },
-  "export_git_commit": "771b8434b9d1dda64cca8b0e7fda390bd8b492c5",
+  "export_git_commit": "022504b5e92a01a1cbb27debc7bdd49db8399f59",
   "label_clashes": {},
   "label_rule": "family name from driver_id without jr/sr, first three letters upper-case; a clash within a race appends the driver number",
   "lap_time_fallbacks": [
@@ -427,11 +427,11 @@
   ],
   "pack": "race replay: raw v1 laps of the experiment 2 test races, all drivers",
   "payload_bytes": {
-    "circuits.json": 203868,
+    "circuits.json": 203869,
     "laps.parquet": 255105
   },
   "payload_sha256": {
-    "circuits.json": "586e2f72683959e091d5ff020f63ccaf7bd72c9e4fc9c43c7392dd2817afd99a",
+    "circuits.json": "154273de65a47de4446d5bba4c8f08bc56db8d39ddec02b3ec2afadf49559086",
     "laps.parquet": "5f081f3a1954bc2ce19481a5d7e2079d978305f66f0e718d01309fd83f7f1b33"
   },
   "race_start_s": {
