@@ -1,4 +1,5 @@
 {
+  "circuits": "circuits.json: per race, the bacinger/f1-circuits outline projected (equirectangular at the mean latitude), started at the start/finish point and turned to the driving direction of assets/circuits/start_finish.json, rotated so its long axis is horizontal, fitted into a 800x400 SVG box and resampled to 400 points evenly spaced by arc length; pit is a schematic straight segment beside the start/finish line",
   "dropped_generated_laps": [
     {
       "driver_number": "44",
@@ -59,7 +60,7 @@
     "2025_23_R": "Qatar Grand Prix",
     "2025_24_R": "Abu Dhabi Grand Prix"
   },
-  "export_git_commit": "b3b4f4236f00d84d13da1c443c4167680d8750c4",
+  "export_git_commit": "022504b5e92a01a1cbb27debc7bdd49db8399f59",
   "label_clashes": {},
   "label_rule": "family name from driver_id without jr/sr, first three letters upper-case; a clash within a race appends the driver number",
   "lap_time_fallbacks": [
@@ -426,9 +427,11 @@
   ],
   "pack": "race replay: raw v1 laps of the experiment 2 test races, all drivers",
   "payload_bytes": {
+    "circuits.json": 203869,
     "laps.parquet": 255105
   },
   "payload_sha256": {
+    "circuits.json": "154273de65a47de4446d5bba4c8f08bc56db8d39ddec02b3ec2afadf49559086",
     "laps.parquet": "5f081f3a1954bc2ce19481a5d7e2079d978305f66f0e718d01309fd83f7f1b33"
   },
   "race_start_s": {
@@ -458,9 +461,22 @@
     "2025_24_R"
   ],
   "source_sha256": {
+    "ae-2009.geojson": "91ea23fc8bdcdbc1e23b007f99910c84fc0ff595663b3bf5c9954f54f882caa3",
+    "az-2016.geojson": "e69ab7bc79b943c20460f1596ab3a427bb26594f5ded0d28b603f015d37aaf44",
+    "br-1940.geojson": "c2e4698e58c82fbb10c70c213a755f67daaf15aed600af5b666fcb19420f3920",
+    "circuits/manifest.json": "df0a0ff4de34367143927ae18355cb7263915112ef443ef459e0f651c8149da1",
     "driver-team-v1.csv": "307c6d754a9f8335d4f34d50443b442c828dda6073e706885803b5d806819fce",
     "exp2/metadata.json": "e40c3eb0972ab5e237de3bdc34f41c8c97af62bcbf95f506b3bf0ca382147731",
-    "laps.parquet": "2c15f6fcf9fb669f5b1f452ba8dd53671b86b20df6b593123f66303f9659f417"
+    "hu-1986.geojson": "f822ff317874776d37d15970723f6007b463ab04c25ef5ce8ecb651c5478ee0d",
+    "it-1922.geojson": "8b0758ef5a52bb9360c7673d45e0fbea6f29f7349486c5acbb2fe9aa340cb495",
+    "laps.parquet": "2c15f6fcf9fb669f5b1f452ba8dd53671b86b20df6b593123f66303f9659f417",
+    "mx-1962.geojson": "c552fb24debdb6f8381b70da1eec02c6595d870a4abf9f87b582dbd3bac2eb06",
+    "nl-1948.geojson": "4f639dad939d1fd87514695a91f3d0926feb0a72ec90af557a3b1209023c0215",
+    "qa-2004.geojson": "961a8c50ce500ed83446ce32e5947ce594706a7d8d7ae4fcffc60b78a38f822b",
+    "sg-2008.geojson": "aa9584b50acffaabed7a06b5c0baa37fab38f0c70ad3c5ebba27706f3371bf9c",
+    "start_finish.json": "0bfc56bc9fb1aba34d57db627744eb585c0231fff3f107f01084230b8c851632",
+    "us-2012.geojson": "199621d61cf0b50429fc9fcf1a8dabf016df453e33bf64299a651e1acad7e158",
+    "us-2023.geojson": "bebd86828c5016ede9d6b1133f3f8fbb8301e357018bb551d2514a621803d29d"
   },
-  "timing": "seconds of session time; race_start_s is the earliest lap-1 start (Time - LapTime); lap_start_s is the previous lap end (race start on lap 1); a missing LapTime is filled with lap end minus lap start and listed in lap_time_fallbacks; FastF1-generated laps are dropped, so a car disappears after its last real lap; pit_lane_from_s/pit_lane_to_s is a pit-lane stay, stored on the lap the car leaves the pit lane (or its last lap if it never leaves)"
+  "timing": "seconds of session time; race_start_s is the earliest lap-1 start (Time - LapTime); lap_start_s is the previous lap end (race start on lap 1); a missing LapTime is filled with lap end minus lap start and listed in lap_time_fallbacks; FastF1-generated laps are dropped, so a car disappears after its last real lap; pit_lane_from_s/pit_lane_to_s is a pit-lane stay, stored on the lap the car enters the pit lane (the lap it leaves it for a pit-lane start)"
 }

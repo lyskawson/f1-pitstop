@@ -1,0 +1,71 @@
+{
+  "note": "start_index is the index of the outline point at the start/finish line in the GeoJSON coordinates as stored (bacinger/f1-circuits fda4a2f); direction says whether the cars drive in the order of the points (as_listed) or against it (reversed). Placed offline by the T13d executor from the known layout of each circuit (which straight leads into turn 1, which way turn 1 bends, clockwise or anticlockwise); no map was consulted in that task, so a human must confirm each entry against the official Formula 1 circuit map (formula1.com, 2025 race page) using app/screenshots/circuits/ before merging.",
+  "circuits": {
+    "hu-1986": {
+      "start_index": 0,
+      "direction": "as_listed",
+      "basis": "Main straight between the final corner and turn 1, a right-hand hairpin; clockwise.",
+      "confirmed_against": "checked visually from app/screenshots/circuits/ by arkregiel on 2026-12-10 (no official map compared)"
+    },
+    "nl-1948": {
+      "start_index": 0,
+      "direction": "as_listed",
+      "basis": "Main straight leading north into turn 1 (Tarzanbocht, right-hand hairpin); clockwise.",
+      "confirmed_against": "checked visually from app/screenshots/circuits/ by arkregiel on 2026-12-10 (no official map compared)"
+    },
+    "it-1922": {
+      "start_index": 0,
+      "direction": "as_listed",
+      "basis": "Main straight leading north into the first chicane (Rettifilo); clockwise.",
+      "confirmed_against": "checked visually from app/screenshots/circuits/ by arkregiel on 2026-12-10 (no official map compared)"
+    },
+    "az-2016": {
+      "start_index": 0,
+      "direction": "as_listed",
+      "basis": "Seafront main straight leading into turn 1, a 90-degree left-hander; anticlockwise.",
+      "confirmed_against": "checked visually from app/screenshots/circuits/ by arkregiel on 2026-12-10 (no official map compared)"
+    },
+    "sg-2008": {
+      "start_index": 0,
+      "direction": "reversed",
+      "basis": "Pit straight leading into the turn 1-3 complex (turn 1 left); anticlockwise, so against the order of the points, which run clockwise.",
+      "confirmed_against": "checked visually from app/screenshots/circuits/ by arkregiel on 2026-12-10 (no official map compared)"
+    },
+    "us-2012": {
+      "start_index": 0,
+      "direction": "as_listed",
+      "basis": "Main straight leading uphill into turn 1, a left-hand hairpin; anticlockwise.",
+      "confirmed_against": "checked visually from app/screenshots/circuits/ by arkregiel on 2026-12-10 (no official map compared)"
+    },
+    "mx-1962": {
+      "start_index": 0,
+      "direction": "as_listed",
+      "basis": "Main straight from the stadium section leading east into the turn 1-3 chicane (turn 1 right); clockwise. The position along this long straight is the least certain entry.",
+      "confirmed_against": "checked visually from app/screenshots/circuits/ by arkregiel on 2026-12-10 (no official map compared)"
+    },
+    "br-1940": {
+      "start_index": 0,
+      "direction": "as_listed",
+      "basis": "Main straight leading downhill into the Senna S (turn 1 left); anticlockwise.",
+      "confirmed_against": "checked visually from app/screenshots/circuits/ by arkregiel on 2026-12-10 (no official map compared)"
+    },
+    "us-2023": {
+      "start_index": 0,
+      "direction": "as_listed",
+      "basis": "Pit straight leading into turn 1, a left-hander before Koval Lane; anticlockwise.",
+      "confirmed_against": "checked visually from app/screenshots/circuits/ by arkregiel on 2026-12-10 (no official map compared)"
+    },
+    "qa-2004": {
+      "start_index": 0,
+      "direction": "as_listed",
+      "basis": "Main straight leading into turn 1, a right-hander; clockwise.",
+      "confirmed_against": "checked visually from app/screenshots/circuits/ by arkregiel on 2026-12-10 (no official map compared)"
+    },
+    "ae-2009": {
+      "start_index": 0,
+      "direction": "as_listed",
+      "basis": "Main straight leading into turn 1, a left-hander; anticlockwise.",
+      "confirmed_against": "checked visually from app/screenshots/circuits/ by arkregiel on 2026-12-10 (no official map compared)"
+    }
+  }
+}

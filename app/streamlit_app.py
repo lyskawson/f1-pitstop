@@ -768,16 +768,20 @@ TEAM_COLOURS = {  # a small fixed palette; teammates share a colour and differ b
 
 @st.cache_data
 def load_replay_pack(folder):
-    """Return (laps, metadata) of demo/replay/; raise if the pack is inconsistent."""
+    """Return (laps, circuits, metadata) of demo/replay/; raise if the pack is inconsistent."""
     folder = Path(folder)
     meta = json.loads((folder / "metadata.json").read_text())
-    digest = hashlib.sha256((folder / "laps.parquet").read_bytes()).hexdigest()
-    if digest != meta["payload_sha256"]["laps.parquet"]:
-        raise ValueError("laps.parquet does not match the hash in metadata.json")
+    for name in ("laps.parquet", "circuits.json"):
+        digest = hashlib.sha256((folder / name).read_bytes()).hexdigest()
+        if digest != meta["payload_sha256"][name]:
+            raise ValueError(f"{name} does not match the hash in metadata.json")
     laps = pd.read_parquet(folder / "laps.parquet")
+    circuits = json.loads((folder / "circuits.json").read_text())
     if sorted(laps.race_id.unique()) != meta["races"]:
         raise ValueError("races differ between laps.parquet and metadata.json")
-    return laps, meta
+    if sorted(circuits) != meta["races"]:
+        raise ValueError("races differ between circuits.json and metadata.json")
+    return laps, circuits, meta
 
 
 def race_winner(laps):
@@ -900,9 +904,9 @@ def player_html(data):
 
 def replay_tab():
     st.markdown(
-        "Odtworzenie jednego z 11 wyścigów testowych: każdy samochód to kropka na schemacie "
-        "toru, a obok pojawiają się prognozy sieci z eksperymentu 2 dla Maxa Verstappena — "
-        "dopiero wtedy, gdy byłyby znane, czyli po końcu jego okrążenia *t*."
+        "Odtworzenie jednego z 11 wyścigów testowych: każdy samochód to kropka na konturze "
+        "prawdziwego toru, a obok pojawiają się prognozy sieci z eksperymentu 2 dla Maxa "
+        "Verstappena — dopiero wtedy, gdy byłyby znane, czyli po końcu jego okrążenia *t*."
     )
     replay = open_pack("replay", load_replay_pack)
     if replay is None:
@@ -910,7 +914,7 @@ def replay_tab():
     pack = open_pack("exp2")
     if pack is None:
         return
-    laps, replay_meta = replay
+    laps, circuits, replay_meta = replay
     rows, episodes, metrics, meta = pack
     left, middle, right, last = st.columns([3, 3, 2, 2])
     race = left.selectbox(
@@ -940,13 +944,17 @@ def replay_tab():
         record["threshold"],
         title,
     )
+    data["track"] = circuits[race]
     st.iframe(player_html(data), height=560)
     st.caption(
-        "Pozycje są interpolowane liniowo z czasów końca okrążeń (FastF1), a nie z prawdziwej "
-        "telemetrii; pętla to ten sam schemat dla każdego toru, nie prawdziwy kształt toru. "
-        "Samochód w alei serwisowej stoi na odcinku pod prostą start/meta między czasem wjazdu "
-        "i wyjazdu; po ostatnim zapisanym okrążeniu znika (meta lub DNF). Kolor kropki to "
-        "zespół, czarna obwódka to Verstappen."
+        "Tor to prawdziwy kontur (bacinger/f1-circuits, licencja MIT), obrócony tak, by "
+        "zmieścił się w ramce. Pozycje są interpolowane liniowo z czasów końca okrążeń "
+        "(FastF1), a nie z telemetrii: kropka jedzie wzdłuż okrążenia ze stałą prędkością, więc "
+        "jej miejsce na torze może odbiegać od rzeczywistego (np. w zakrętach), ale kolejność i "
+        "odstępy wynikają z czasów okrążeń. Aleja serwisowa to schematyczny odcinek obok prostej "
+        "start/meta; samochód stoi na nim między czasem wjazdu i wyjazdu. Po ostatnim zapisanym "
+        "okrążeniu samochód znika (meta lub DNF). Kolor kropki to zespół, czarna obwódka to "
+        "Verstappen."
     )
     st.caption(
         "Wykres obok: wynik sieci dla okrążenia t+1 pojawia się dopiero po końcu okrążenia t "

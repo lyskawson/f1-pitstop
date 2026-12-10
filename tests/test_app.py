@@ -220,12 +220,20 @@ def make_replay(path):
                 )
     path.mkdir(parents=True)
     pd.DataFrame(rows).to_parquet(path / "laps.parquet", index=False)
+    pit = [[90, 90], [200, 90]]
+    square = [[100 + 6 * i, 100] for i in range(100)] + [[700, 100 + 3 * i] for i in range(100)]
+    circuits = {
+        race: {"circuit": f"c{i}", "name": f"Ring {i}", "points": square, "pit": pit}
+        for i, race in enumerate(RACES)
+    }
+    (path / "circuits.json").write_text(json.dumps(circuits))
     meta = {
         "races": RACES,
         "event_names": {RACES[0]: "Hungarian Grand Prix"},
         "race_start_s": {race: 100.0 for race in RACES},
         "payload_sha256": {
-            "laps.parquet": hashlib.sha256((path / "laps.parquet").read_bytes()).hexdigest()
+            name: hashlib.sha256((path / name).read_bytes()).hexdigest()
+            for name in ("laps.parquet", "circuits.json")
         },
     }
     (path / "metadata.json").write_text(json.dumps(meta))
@@ -480,6 +488,7 @@ def test_replay_shows_predictions_only_when_known(tmp_path, monkeypatch):
     assert (timely["t"], timely["label"], timely["reveal"]) == (810.0, "na czas", 895.0)
     assert (false_alarm["t"], false_alarm["reveal"]) == (1260.0, data["end"])
     assert data["neutral"][0] == {"lap": 5, "kind": "SC", "from": 360.0, "to": 450.0}
+    assert data["track"]["name"] == "Ring 0" and data["track"]["points"][0] == [100, 100]
 
 
 def test_player_makes_no_network_request(tmp_path, monkeypatch):
@@ -509,3 +518,13 @@ def test_tampered_replay_pack_shows_an_error_in_its_tab(tmp_path, monkeypatch):
     assert len(at.tabs[4].error) == 1 and "laps.parquet" in at.tabs[4].error[0].value
     assert player(at) is None
     assert not any(t.error for t in at.tabs[:4]) and len(charts(at.tabs[2])) == 1
+
+
+def test_tampered_circuit_outline_shows_an_error_in_its_tab(tmp_path, monkeypatch):
+    make_packs(tmp_path)
+    circuits = tmp_path / "replay" / "circuits.json"
+    circuits.write_text(circuits.read_text().replace("Ring 1", "Ring 2"))
+    at = run_app(monkeypatch, tmp_path)
+    assert not at.exception
+    assert len(at.tabs[4].error) == 1 and "circuits.json" in at.tabs[4].error[0].value
+    assert player(at) is None and not any(t.error for t in at.tabs[:4])

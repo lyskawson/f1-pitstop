@@ -1,6 +1,6 @@
 # Project state
 
-Updated on 2026-12-10 (T14 README, PR pending). Read on startup, verify live Git and PRs, and update
+Updated on 2026-12-10 (T13d circuit outlines, PR #75 merged). Read on startup, verify live Git and PRs, and update
 this file in each task PR before returning control or handing off work.
 
 ## Human direction
@@ -948,6 +948,34 @@ Tasks run one at a time, in this order:
 - Checks: pytest, Ruff and `git diff --check` pass locally. Pending: CI,
   team review and merge.
 
+## T13d circuit outlines (2026-12-10, PR #75)
+
+- Branch `codex/t13d-circuit-outlines` from main `b629ca3`
+  ([brief](docs/handoff/prompts/T13d-circuit-outlines.md)). The replay tab
+  draws each test race on its real outline (bacinger/f1-circuits `fda4a2f`,
+  MIT); controls, predictions and the causal display are unchanged; the
+  other four tabs do not change. [Runbook](docs/runbook.md#replay-pack-t13c).
+- New tracked `assets/circuits/start_finish.json`: start/finish point index
+  0 on all 11 outlines; direction as listed except Singapore (reversed: the
+  points run clockwise, Marina Bay anticlockwise). Placed offline from the
+  known layout of each circuit (main straight into turn 1, the direction of
+  turn 1, clockwise or anticlockwise; the orientation of the points matched
+  the known direction on the other 10). **No map was consulted**:
+  `confirmed_against` is null and a human must confirm the 11 images in
+  `app/screenshots/circuits/` before merging. Least certain: the position
+  of the line along Mexico City's long main straight.
+- The exporter checks every GeoJSON hash against `assets/circuits/manifest.json`
+  and writes `demo/replay/circuits.json` (203,869 bytes) beside the
+  unchanged `laps.parquet`; export commit `022504b`, a second export was
+  byte-identical. GeoJSON files and the licence are unchanged.
+- Replay screenshots (`app/screenshots/replay-{start,stop,late}.png` and
+  `replay-stop.gif`) were retaken on the outline (Azerbaijan GP, Stage A,
+  MLP, seed 42).
+- Checks: offline pytest 508 passed (`OMP_NUM_THREADS=1`), Ruff lint and
+  format, `git diff --check`; `n2a`, `n2b` and `r1` freeze-checks pass.
+  Playback checked in headless Chromium (no page errors). Pending: human
+  confirmation of the start/finish images, CI, team review and merge.
+
 ## Next handoff
 
 N2, D1, R1, D2, T13c and T14 are merged (T14, the final English README, as
@@ -956,5 +984,4 @@ submodule points to report `09f4bf1` (five dashboard tabs, README done, Colab
 dropped per D10). The N1 historical D8 audit was accepted by arkregiel on
 2026-12-10. The dashboard is not deployed: arkregiel decided on 2026-12-10
 not to publish it. Circuit outlines for the 11 test races are in
-`assets/circuits/` (bacinger/f1-circuits `fda4a2f`, MIT). Next executor
-brief: [T13d](docs/handoff/prompts/T13d-circuit-outlines.md).
+`assets/circuits/` (bacinger/f1-circuits `fda4a2f`, MIT). T13d is merged as PR #75; arkregiel confirmed the start/finish points and directions visually on 2026-12-10. No next executor brief is tracked; all planned work is done.
