@@ -1,0 +1,466 @@
+{
+  "dropped_generated_laps": [
+    {
+      "driver_number": "44",
+      "lap_number": 23,
+      "race_id": "2025_15_R"
+    },
+    {
+      "driver_number": "4",
+      "lap_number": 65,
+      "race_id": "2025_15_R"
+    },
+    {
+      "driver_number": "81",
+      "lap_number": 1,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "55",
+      "lap_number": 6,
+      "race_id": "2025_19_R"
+    },
+    {
+      "driver_number": "55",
+      "lap_number": 68,
+      "race_id": "2025_20_R"
+    },
+    {
+      "driver_number": "5",
+      "lap_number": 1,
+      "race_id": "2025_21_R"
+    },
+    {
+      "driver_number": "16",
+      "lap_number": 6,
+      "race_id": "2025_21_R"
+    },
+    {
+      "driver_number": "18",
+      "lap_number": 1,
+      "race_id": "2025_22_R"
+    },
+    {
+      "driver_number": "27",
+      "lap_number": 7,
+      "race_id": "2025_23_R"
+    }
+  ],
+  "event_names": {
+    "2025_14_R": "Hungarian Grand Prix",
+    "2025_15_R": "Dutch Grand Prix",
+    "2025_16_R": "Italian Grand Prix",
+    "2025_17_R": "Azerbaijan Grand Prix",
+    "2025_18_R": "Singapore Grand Prix",
+    "2025_19_R": "United States Grand Prix",
+    "2025_20_R": "Mexico City Grand Prix",
+    "2025_21_R": "S\u00e3o Paulo Grand Prix",
+    "2025_22_R": "Las Vegas Grand Prix",
+    "2025_23_R": "Qatar Grand Prix",
+    "2025_24_R": "Abu Dhabi Grand Prix"
+  },
+  "export_git_commit": "b3b4f4236f00d84d13da1c443c4167680d8750c4",
+  "label_clashes": {},
+  "label_rule": "family name from driver_id without jr/sr, first three letters upper-case; a clash within a race appends the driver number",
+  "lap_time_fallbacks": [
+    {
+      "driver_number": "1",
+      "lap_number": 2,
+      "lap_time_s": 164.243,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "1",
+      "lap_number": 3,
+      "lap_time_s": 159.106,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "1",
+      "lap_number": 4,
+      "lap_time_s": 192.167,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "63",
+      "lap_number": 2,
+      "lap_time_s": 163.088,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "63",
+      "lap_number": 3,
+      "lap_time_s": 158.989,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "63",
+      "lap_number": 4,
+      "lap_time_s": 188.806,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "55",
+      "lap_number": 2,
+      "lap_time_s": 164.413,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "55",
+      "lap_number": 3,
+      "lap_time_s": 158.984,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "55",
+      "lap_number": 4,
+      "lap_time_s": 192.027,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "12",
+      "lap_number": 2,
+      "lap_time_s": 163.899,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "12",
+      "lap_number": 3,
+      "lap_time_s": 158.649,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "12",
+      "lap_number": 4,
+      "lap_time_s": 190.196,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "30",
+      "lap_number": 2,
+      "lap_time_s": 164.043,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "30",
+      "lap_number": 3,
+      "lap_time_s": 159.565,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "30",
+      "lap_number": 4,
+      "lap_time_s": 190.158,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "22",
+      "lap_number": 2,
+      "lap_time_s": 162.343,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "22",
+      "lap_number": 3,
+      "lap_time_s": 158.576,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "22",
+      "lap_number": 4,
+      "lap_time_s": 186.96,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "4",
+      "lap_number": 2,
+      "lap_time_s": 161.442,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "4",
+      "lap_number": 3,
+      "lap_time_s": 159.283,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "4",
+      "lap_number": 4,
+      "lap_time_s": 185.07,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "44",
+      "lap_number": 2,
+      "lap_time_s": 162.258,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "44",
+      "lap_number": 3,
+      "lap_time_s": 157.413,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "44",
+      "lap_number": 4,
+      "lap_time_s": 182.458,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "16",
+      "lap_number": 2,
+      "lap_time_s": 161.268,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "16",
+      "lap_number": 3,
+      "lap_time_s": 158.396,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "16",
+      "lap_number": 4,
+      "lap_time_s": 183.799,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "6",
+      "lap_number": 2,
+      "lap_time_s": 160.971,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "6",
+      "lap_number": 3,
+      "lap_time_s": 159.11,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "6",
+      "lap_number": 4,
+      "lap_time_s": 185.325,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "5",
+      "lap_number": 2,
+      "lap_time_s": 163.832,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "5",
+      "lap_number": 3,
+      "lap_time_s": 156.803,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "5",
+      "lap_number": 4,
+      "lap_time_s": 180.266,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "87",
+      "lap_number": 2,
+      "lap_time_s": 164.417,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "87",
+      "lap_number": 3,
+      "lap_time_s": 156.557,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "87",
+      "lap_number": 4,
+      "lap_time_s": 177.185,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "23",
+      "lap_number": 2,
+      "lap_time_s": 161.782,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "23",
+      "lap_number": 3,
+      "lap_time_s": 156.267,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "23",
+      "lap_number": 4,
+      "lap_time_s": 174.299,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "31",
+      "lap_number": 2,
+      "lap_time_s": 166.81,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "31",
+      "lap_number": 3,
+      "lap_time_s": 156.07,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "31",
+      "lap_number": 4,
+      "lap_time_s": 173.234,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "14",
+      "lap_number": 2,
+      "lap_time_s": 162.977,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "14",
+      "lap_number": 3,
+      "lap_time_s": 156.948,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "14",
+      "lap_number": 4,
+      "lap_time_s": 181.267,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "27",
+      "lap_number": 2,
+      "lap_time_s": 164.033,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "27",
+      "lap_number": 3,
+      "lap_time_s": 156.314,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "27",
+      "lap_number": 4,
+      "lap_time_s": 175.379,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "18",
+      "lap_number": 2,
+      "lap_time_s": 163.456,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "18",
+      "lap_number": 3,
+      "lap_time_s": 157.157,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "18",
+      "lap_number": 4,
+      "lap_time_s": 179.846,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "10",
+      "lap_number": 2,
+      "lap_time_s": 164.117,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "10",
+      "lap_number": 3,
+      "lap_time_s": 156.751,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "10",
+      "lap_number": 4,
+      "lap_time_s": 175.541,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "43",
+      "lap_number": 2,
+      "lap_time_s": 164.028,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "43",
+      "lap_number": 3,
+      "lap_time_s": 156.744,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "43",
+      "lap_number": 4,
+      "lap_time_s": 178.263,
+      "race_id": "2025_17_R"
+    },
+    {
+      "driver_number": "5",
+      "lap_number": 2,
+      "lap_time_s": 161.61,
+      "race_id": "2025_22_R"
+    },
+    {
+      "driver_number": "31",
+      "lap_number": 9,
+      "lap_time_s": 160.701,
+      "race_id": "2025_23_R"
+    },
+    {
+      "driver_number": "6",
+      "lap_number": 55,
+      "lap_time_s": 159.045,
+      "race_id": "2025_23_R"
+    }
+  ],
+  "pack": "race replay: raw v1 laps of the experiment 2 test races, all drivers",
+  "payload_bytes": {
+    "laps.parquet": 255105
+  },
+  "payload_sha256": {
+    "laps.parquet": "5f081f3a1954bc2ce19481a5d7e2079d978305f66f0e718d01309fd83f7f1b33"
+  },
+  "race_start_s": {
+    "2025_14_R": 3468.22,
+    "2025_15_R": 3394.302,
+    "2025_16_R": 3470.112,
+    "2025_17_R": 3447.704,
+    "2025_18_R": 3297.936,
+    "2025_19_R": 3404.544,
+    "2025_20_R": 3427.364,
+    "2025_21_R": 3414.672,
+    "2025_22_R": 3461.897,
+    "2025_23_R": 3521.777,
+    "2025_24_R": 3500.734
+  },
+  "races": [
+    "2025_14_R",
+    "2025_15_R",
+    "2025_16_R",
+    "2025_17_R",
+    "2025_18_R",
+    "2025_19_R",
+    "2025_20_R",
+    "2025_21_R",
+    "2025_22_R",
+    "2025_23_R",
+    "2025_24_R"
+  ],
+  "source_sha256": {
+    "driver-team-v1.csv": "307c6d754a9f8335d4f34d50443b442c828dda6073e706885803b5d806819fce",
+    "exp2/metadata.json": "e40c3eb0972ab5e237de3bdc34f41c8c97af62bcbf95f506b3bf0ca382147731",
+    "laps.parquet": "2c15f6fcf9fb669f5b1f452ba8dd53671b86b20df6b593123f66303f9659f417"
+  },
+  "timing": "seconds of session time; race_start_s is the earliest lap-1 start (Time - LapTime); lap_start_s is the previous lap end (race start on lap 1); a missing LapTime is filled with lap end minus lap start and listed in lap_time_fallbacks; FastF1-generated laps are dropped, so a car disappears after its last real lap; pit_lane_from_s/pit_lane_to_s is a pit-lane stay, stored on the lap the car leaves the pit lane (or its last lap if it never leaves)"
+}
