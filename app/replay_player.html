@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; font-family: "Source Sans Pro", sans-serif; font-size: 14px; color: #262730; }
+  .bar { display: flex; gap: 12px; align-items: center; margin: 4px 0 6px; flex-wrap: wrap; }
+  .bar button { font: inherit; padding: 3px 12px; border: 1px solid #bbb; border-radius: 6px;
+    background: #fff; cursor: pointer; min-width: 70px; }
+  .bar select { font: inherit; }
+  .clock { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) 118px; gap: 12px; }
+  .scrub { position: relative; margin-bottom: 6px; }
+  .scrub input { width: 100%; margin: 0; }
+  .strip { position: relative; height: 10px; background: #f0f2f6; border-radius: 3px; }
+  .strip div { position: absolute; top: 0; height: 10px; }
+  svg text { font-family: inherit; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-weight: 600; }
+  .order { font-size: 12px; line-height: 17px; font-variant-numeric: tabular-nums; }
+  .order span.sw { display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+    margin-right: 4px; }
+  .note { font-size: 12px; color: #555; margin-top: 4px; }
+  .events { font-size: 13px; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <button id="play">Odtwórz</button>
+  <label>Prędkość <select id="speed"></select></label>
+  <span class="clock" id="clock"></span>
+</div>
+<div class="scrub">
+  <input type="range" id="scrubber" min="0" step="1" value="0" aria-label="Czas wyścigu">
+  <div class="strip" id="strip"></div>
+</div>
+<div class="grid">
+  <svg id="track" viewBox="0 0 800 400" role="img" aria-label="Tor (schemat)"></svg>
+  <div>
+    <div><b id="focus-title"></b></div>
+    <div style="margin:4px 0"><span class="badge" id="badge"></span></div>
+    <svg id="chart" viewBox="0 0 460 250"></svg>
+    <div class="events" id="events"></div>
+  </div>
+  <div class="order" id="order"></div>
+</div>
+<script>
+const DATA = __DATA__;
+const SPEEDS = [1, 5, 20, 60];
+const SVGNS = "http://www.w3.org/2000/svg";
+const CX = 400, CY = 190, HALF = 250, R = 130;  // stadium loop: two straights, two half circles
+const PERIM = 4 * HALF + 2 * Math.PI * R;
+const PIT_Y = CY + R + 34, PIT_X0 = CX - 170, PIT_X1 = CX + 170;
+const SC_COLOUR = { SC: "rgba(255,165,0,0.45)", VSC: "rgba(255,165,0,0.22)" };
+const end = DATA.end;
+let t = 0, playing = false, speed = 20, last = null;
+
+function el(name, attrs, parent) {
+  const node = document.createElementNS(SVGNS, name);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  if (parent) parent.appendChild(node);
+  return node;
+}
+
+// Point on the loop for a race distance in laps (only the fraction counts).
+function loopPoint(distance) {
+  let s = (distance - Math.floor(distance)) * PERIM;
+  if (s < HALF) return [CX + s, CY + R];
+  s -= HALF;
+  if (s < Math.PI * R) { const a = Math.PI / 2 - s / R; return [CX + HALF + R * Math.cos(a), CY + R * Math.sin(a)]; }
+  s -= Math.PI * R;
+  if (s < 2 * HALF) return [CX + HALF - s, CY - R];
+  s -= 2 * HALF;
+  if (s < Math.PI * R) { const a = -Math.PI / 2 - s / R; return [CX - HALF + R * Math.cos(a), CY + R * Math.sin(a)]; }
+  s -= Math.PI * R;
+  return [CX - HALF + s, CY + R];
+}
+
+// Completed laps plus the fraction of the current lap, linear between lap end times.
+function distance(car, time) {
+  const ends = car.ends;
+  if (time <= 0) return 0;
+  if (time > ends[ends.length - 1]) return null;  // after its last recorded lap
+  let k = 0;
+  while (ends[k] < time) k++;
+  const from = k === 0 ? 0 : ends[k - 1];
+  return k + (time - from) / (ends[k] - from);
+}
+
+function pitFraction(car, time) {
+  for (const [a, b] of car.pits) if (time >= a && time <= b) return b > a ? (time - a) / (b - a) : 0;
+  return null;
+}
+
+function clock(seconds) {
+  const s = Math.max(0, Math.round(seconds));
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+  return `${h}:${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+}
+
+// Track ----------------------------------------------------------------------------------
+const track = document.getElementById("track");
+const loopPath = `M ${CX} ${CY + R} H ${CX + HALF} A ${R} ${R} 0 0 0 ${CX + HALF} ${CY - R} ` +
+  `H ${CX - HALF} A ${R} ${R} 0 0 0 ${CX - HALF} ${CY + R} Z`;
+el("path", { d: loopPath, fill: "none", stroke: "#c9ccd3", "stroke-width": 22 }, track);
+el("path", { d: `M ${PIT_X0 - 30} ${CY + R + 8} L ${PIT_X0} ${PIT_Y} H ${PIT_X1} L ${PIT_X1 + 30} ${CY + R + 8}`,
+  fill: "none", stroke: "#e3e5ea", "stroke-width": 10 }, track);
+el("line", { x1: CX, y1: CY + R - 13, x2: CX, y2: CY + R + 13, stroke: "#262730", "stroke-width": 3 }, track);
+el("text", { x: PIT_X0 - 42, y: PIT_Y + 4, "text-anchor": "end", fill: "#777", "font-size": 12 }, track)
+  .textContent = "aleja serwisowa";
+el("text", { x: CX, y: CY + 4, "text-anchor": "middle", fill: "#777", "font-size": 12 }, track)
+  .textContent = "schemat toru — nie prawdziwy kształt";
+const cars = DATA.cars.map(car => {
+  const g = el("g", {}, track);
+  const dot = el("circle", { r: car.focus ? 9 : 6, fill: car.colour, stroke: car.focus ? "#000" : "#fff",
+    "stroke-width": car.focus ? 3 : 1.5 }, g);
+  const text = el("text", { "font-size": car.focus ? 13 : 10, "font-weight": car.focus ? 700 : 400,
+    "text-anchor": "middle", fill: "#262730" }, g);
+  text.textContent = car.label;
+  return { car, g, dot, text };
+});
+cars.sort((a, b) => a.car.focus - b.car.focus);  // the focus car is drawn last, on top
+for (const c of cars) track.appendChild(c.g);
+
+// Score chart -------------------------------------------------------------------------------
+const F = DATA.focus;
+const chart = document.getElementById("chart");
+const PL = 38, PR = 452, PT = 10, PB = 215;
+const [LAP0, LAP1] = DATA.lap_domain;
+const xLap = lap => PL + (lap - LAP0) / (LAP1 - LAP0) * (PR - PL);
+const yScore = s => PB - s * (PB - PT);
+const bandLayer = el("g", {}, chart);
+el("rect", { x: PL, y: PT, width: PR - PL, height: PB - PT, fill: "none", stroke: "#ddd" }, chart);
+for (const v of [0, 0.25, 0.5, 0.75, 1]) {
+  el("text", { x: PL - 4, y: yScore(v) + 4, "text-anchor": "end", "font-size": 10, fill: "#555" }, chart)
+    .textContent = v.toFixed(2);
+}
+for (let lap = Math.ceil(LAP0 / 10) * 10; lap <= LAP1; lap += 10) {
+  el("text", { x: xLap(lap), y: PB + 14, "text-anchor": "middle", "font-size": 10, fill: "#555" }, chart)
+    .textContent = lap;
+}
+el("text", { x: (PL + PR) / 2, y: PB + 30, "text-anchor": "middle", "font-size": 11, fill: "#555" }, chart)
+  .textContent = "okrążenie, którego dotyczy wynik (t+1)";
+el("line", { x1: PL, x2: PR, y1: yScore(F.threshold), y2: yScore(F.threshold), stroke: "#555",
+  "stroke-dasharray": "6 4" }, chart);
+const changeLayer = el("g", {}, chart);
+const line = el("polyline", { fill: "none", stroke: "#1f77b4", "stroke-width": 2 }, chart);
+const alarmLayer = el("g", {}, chart);
+
+function drawChart(time) {
+  bandLayer.replaceChildren();
+  for (const b of DATA.neutral) {
+    if (b.from > time) continue;
+    el("rect", { x: xLap(b.lap - 0.5), width: xLap(1) - xLap(0), y: PT, height: PB - PT,
+      fill: SC_COLOUR[b.kind] }, bandLayer);
+  }
+  changeLayer.replaceChildren();
+  for (const c of F.changes) {
+    if (c.t > time) continue;
+    el("line", { x1: xLap(c.lap), x2: xLap(c.lap), y1: PT, y2: PB, stroke: "#d62728", "stroke-width": 2 },
+      changeLayer);
+  }
+  const shown = F.scores.filter(p => p.t <= time);
+  line.setAttribute("points", shown.map(p => `${xLap(p.lap)},${yScore(p.score)}`).join(" "));
+  alarmLayer.replaceChildren();
+  for (const a of F.alarms) {
+    if (a.t > time) continue;
+    const known = a.reveal <= time;
+    const x = xLap(a.lap), y = yScore(a.score);
+    el("path", { d: `M ${x} ${y - 7} L ${x + 7} ${y} L ${x} ${y + 7} L ${x - 7} ${y} Z`,
+      fill: known ? a.colour : "#fff", stroke: known ? a.colour : "#262730", "stroke-width": 1.5 }, alarmLayer);
+  }
+  return shown.length ? shown[shown.length - 1] : null;
+}
+
+function drawEvents(time, current) {
+  const badge = document.getElementById("badge");
+  if (current && current.score >= F.threshold) {
+    badge.textContent = `ALARM: zmiana opon na okrążeniu ${current.lap}?`;
+    badge.style.background = "#d62728"; badge.style.color = "#fff";
+  } else {
+    badge.textContent = current ? `brak alarmu (wynik ${current.score.toFixed(3)})` : "czeka na koniec 1. okrążenia";
+    badge.style.background = "#f0f2f6"; badge.style.color = "#262730";
+  }
+  const lines = [];
+  for (const c of F.changes) if (c.t <= time) lines.push(`<span style="color:#d62728">┃</span> zmiana opon na okrążeniu ${c.lap}`);
+  for (const a of F.alarms) {
+    if (a.t > time) continue;
+    const verdict = a.reveal <= time ? `<b style="color:${a.colour}">${a.label}</b>` : "<i>ocena po zmianie lub po wyścigu</i>";
+    lines.push(`◆ alarm na okrążenie ${a.lap}: ${verdict}`);
+  }
+  for (const m of F.missed) if (m.reveal <= time) lines.push(`<b>przegapiona</b> zmiana na okrążeniu ${m.lap}`);
+  document.getElementById("events").innerHTML = lines.join("<br>");
+}
+
+// Order list -----------------------------------------------------------------------------------
+function drawOrder(rows) {
+  rows.sort((a, b) => b.d - a.d || a.lastEnd - b.lastEnd);
+  document.getElementById("order").innerHTML = "<b>Kolejność</b><br>" + rows.map((r, i) => {
+    const tag = r.status ? ` <span style="color:#888">${r.status}</span>` : "";
+    const name = r.car.focus ? `<b>${r.car.label}</b>` : r.car.label;
+    return `${String(i + 1).padStart(2, " ")}. <span class="sw" style="background:${r.car.colour}"></span>${name}${tag}`;
+  }).join("<br>");
+}
+
+// Frame ---------------------------------------------------------------------------------------
+function render() {
+  const rows = [];
+  let leader = 0;
+  for (const c of cars) {
+    const car = c.car;
+    const d = distance(car, t);
+    const lastEnd = car.ends[car.ends.length - 1];
+    if (d === null) {
+      c.g.style.display = "none";
+      if (t > 0) leader = Math.max(leader, car.ends.length - 1e-9);
+      rows.push({ car, d: car.ends.length, lastEnd, status: car.retired ? "DNF" : "meta" });
+      continue;
+    }
+    leader = Math.max(leader, d);
+    c.g.style.display = "";
+    const pit = pitFraction(car, t);
+    let x, y;
+    if (pit !== null) { x = PIT_X0 + pit * (PIT_X1 - PIT_X0); y = PIT_Y; }
+    else [x, y] = loopPoint(d);
+    c.dot.setAttribute("cx", x); c.dot.setAttribute("cy", y);
+    // Labels sit inside the loop (below the car in the pit lane).
+    const dx = x - Math.min(Math.max(x, CX - HALF), CX + HALF), dy = y - CY;
+    const n = Math.hypot(dx, dy) || 1, inward = pit !== null ? -1 : 18;
+    c.text.setAttribute("x", x - inward * dx / n);
+    c.text.setAttribute("y", pit !== null ? y + 20 : y - inward * dy / n + 4);
+    rows.push({ car, d, lastEnd, status: pit !== null ? "aleja" : "" });
+  }
+  const lap = Math.min(Math.floor(leader) + 1, DATA.laps);
+  document.getElementById("clock").textContent =
+    `Czas wyścigu ${clock(t)} · okrążenie ${t >= end ? DATA.laps : lap}/${DATA.laps}`;
+  document.getElementById("scrubber").value = t;
+  drawOrder(rows);
+  drawEvents(t, drawChart(t));
+}
+
+function tick(now) {
+  if (playing) {
+    if (last !== null) t = Math.min(end, t + (now - last) / 1000 * speed);
+    if (t >= end) { playing = false; document.getElementById("play").textContent = "Odtwórz"; }
+    render();
+  }
+  last = now;
+  requestAnimationFrame(tick);
+}
+
+// Controls ------------------------------------------------------------------------------------
+document.getElementById("focus-title").textContent = F.title;
+const select = document.getElementById("speed");
+for (const s of SPEEDS) {
+  const o = document.createElement("option");
+  o.value = s; o.textContent = `${s}×`; o.selected = s === speed;
+  select.appendChild(o);
+}
+select.addEventListener("change", e => { speed = Number(e.target.value); });
+const scrubber = document.getElementById("scrubber");
+scrubber.max = Math.ceil(end);
+scrubber.addEventListener("input", e => { t = Number(e.target.value); render(); });
+document.getElementById("play").addEventListener("click", e => {
+  if (t >= end) t = 0;
+  playing = !playing;
+  e.target.textContent = playing ? "Pauza" : "Odtwórz";
+});
+const strip = document.getElementById("strip");
+for (const b of DATA.neutral) {
+  const band = document.createElement("div");
+  band.style.left = `${b.from / end * 100}%`;
+  band.style.width = `${Math.max(0.2, (b.to - b.from) / end * 100)}%`;
+  band.style.background = SC_COLOUR[b.kind];
+  band.title = `${b.kind}, okrążenie ${b.lap}`;
+  strip.appendChild(band);
+}
+render();
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

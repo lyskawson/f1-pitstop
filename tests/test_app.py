@@ -191,10 +191,51 @@ def make_r1(path):
     (path / "metadata.json").write_text(json.dumps(meta))
 
 
+def make_replay(path):
+    """Two drivers, 21 laps each; driver 1 (Verstappen) pits on lap 10; SC on laps 5-6."""
+    rows = []
+    for pace, race in zip((90, 92), RACES, strict=True):
+        for driver, driver_id, team in [("1", "max-verstappen", "red-bull"), ("44", "x-ham", "")]:
+            for lap in range(1, 22 - (driver == "44")):  # 44 finishes one lap down
+                end = 100.0 + pace * lap + (driver == "44") * (1 + lap * 5)
+                rows.append(
+                    {
+                        "race_id": race,
+                        "driver_number": driver,
+                        "driver_id": driver_id,
+                        "team_id": team,
+                        "label": driver_id.split("-")[-1][:3].upper(),
+                        "lap_number": lap,
+                        "time_s": end,
+                        "lap_time_s": float(pace),
+                        "lap_start_s": end - pace,
+                        "position": 1 if driver == "1" else 2,
+                        "pit_in_s": end - 5 if driver == "1" and lap == 10 else None,
+                        "pit_out_s": end - 70 if driver == "1" and lap == 11 else None,
+                        "pit_lane_from_s": end - 5 if driver == "1" and lap == 10 else None,
+                        "pit_lane_to_s": end + 20 if driver == "1" and lap == 10 else None,
+                        "compound": "SOFT",
+                        "track_status": "4" if lap in (5, 6) else "1",
+                    }
+                )
+    path.mkdir(parents=True)
+    pd.DataFrame(rows).to_parquet(path / "laps.parquet", index=False)
+    meta = {
+        "races": RACES,
+        "event_names": {RACES[0]: "Hungarian Grand Prix"},
+        "race_start_s": {race: 100.0 for race in RACES},
+        "payload_sha256": {
+            "laps.parquet": hashlib.sha256((path / "laps.parquet").read_bytes()).hexdigest()
+        },
+    }
+    (path / "metadata.json").write_text(json.dumps(meta))
+
+
 def make_packs(root):
     make_exp1(root / "exp1")
     make_exp2(root / "exp2")
     make_r1(root / "r1")
+    make_replay(root / "replay")
 
 
 def run_app(monkeypatch, root):
@@ -210,7 +251,17 @@ def spec(tab, index=0):
     return charts(tab)[index].proto.spec
 
 
-def test_four_tabs_render(tmp_path, monkeypatch):
+def player(at):
+    frames = at.tabs[4].get("iframe")
+    return frames[0].proto.srcdoc if frames else None
+
+
+def player_data(at):
+    page = player(at)
+    return json.loads(page.split("const DATA = ", 1)[1].split(";\nconst SPEEDS", 1)[0])
+
+
+def test_five_tabs_render(tmp_path, monkeypatch):
     make_packs(tmp_path)
     at = run_app(monkeypatch, tmp_path)
     assert not at.exception
@@ -219,8 +270,10 @@ def test_four_tabs_render(tmp_path, monkeypatch):
         "Eksperyment 1 — cała stawka (baseline)",
         "Eksperyment 2 — Verstappen",
         "Porównanie z artykułem",
+        "Odtworzenie wyścigu",
     ]
-    start, exp1, exp2, paper = at.tabs
+    start, exp1, exp2, paper, replay = at.tabs
+    assert player(at) and not replay.error and not replay.info
     assert len(charts(paper)) == 2 and len(paper.dataframe) == 2
     assert len(start.dataframe) == 1 and not charts(start)
     assert len(charts(exp1)) == 2 and len(exp1.dataframe) == 1
@@ -329,7 +382,7 @@ def test_pack_without_a_model_shows_an_error(tmp_path, monkeypatch):
 def test_no_packs_shows_info_in_each_tab(tmp_path, monkeypatch):
     at = run_app(monkeypatch, tmp_path / "nope")
     assert not at.exception
-    assert [len(t.info) for t in at.tabs] == [1, 1, 1, 1]
+    assert [len(t.info) for t in at.tabs] == [1, 1, 1, 1, 1]
 
 
 def test_paper_tables_copy_the_pack(tmp_path, monkeypatch):
@@ -390,3 +443,69 @@ def test_app_has_no_heavy_imports():
         elif isinstance(node, ast.ImportFrom):
             imported.add((node.module or "").split(".")[0])
     assert not imported & banned
+
+
+def test_replay_controls_change_the_player(tmp_path, monkeypatch):
+    make_packs(tmp_path)
+    at = run_app(monkeypatch, tmp_path)
+    assert at.radio(key="replay_seed").value == 42
+    before = player(at)
+    for key, value in [("replay_stage", "B"), ("replay_network", "tcn"), ("replay_seed", 44)]:
+        at.radio(key=key).set_value(value).run()
+        assert not at.exception
+        after = player(at)
+        assert after != before
+        before = after
+    at.selectbox(key="replay_race").select(RACES[1]).run()
+    assert player(at) != before
+    assert player_data(at)["focus"]["title"] == "Verstappen — TCN, etap B, ziarno 44"
+
+
+def test_replay_shows_predictions_only_when_known(tmp_path, monkeypatch):
+    make_packs(tmp_path)
+    data = player_data(run_app(monkeypatch, tmp_path))
+    assert data["laps"] == 21 and data["end"] == 1901.0  # the lapped car ends last
+    ver = next(car for car in data["cars"] if car["focus"])
+    assert ver["label"] == "VER" and ver["ends"][:2] == [90.0, 180.0]
+    assert ver["pits"] == [[895.0, 920.0]] and not ver["retired"]
+    lapped = next(car for car in data["cars"] if not car["focus"])
+    assert len(lapped["ends"]) == 20 and lapped["ends"][-1] > ver["ends"][-1]
+    assert not lapped["retired"]  # one lap down but finished after the winner
+    focus = data["focus"]
+    assert focus["threshold"] == 0.4  # A_mlp_s42 in the synthetic exp2 pack
+    # The score for lap t+1 appears when Verstappen's lap t ends.
+    assert [(p["lap"], p["t"]) for p in focus["scores"][:2]] == [(2, 90.0), (3, 180.0)]
+    assert focus["changes"] == [{"t": 895.0, "lap": 10}]  # his pit entry on lap 10
+    timely, false_alarm = focus["alarms"]
+    assert (timely["t"], timely["label"], timely["reveal"]) == (810.0, "na czas", 895.0)
+    assert (false_alarm["t"], false_alarm["reveal"]) == (1260.0, data["end"])
+    assert data["neutral"][0] == {"lap": 5, "kind": "SC", "from": 360.0, "to": 450.0}
+
+
+def test_player_makes_no_network_request(tmp_path, monkeypatch):
+    make_packs(tmp_path)
+    page = player(run_app(monkeypatch, tmp_path))
+    assert "<script src" not in page and "<link" not in page
+    assert page.count("http") == page.count("http://www.w3.org/2000/svg")
+
+
+def test_missing_replay_pack_only_affects_its_tab(tmp_path, monkeypatch):
+    make_exp1(tmp_path / "exp1")
+    make_exp2(tmp_path / "exp2")
+    make_r1(tmp_path / "r1")
+    at = run_app(monkeypatch, tmp_path)
+    assert not at.exception
+    assert len(at.tabs[4].info) == 1 and player(at) is None
+    assert not any(t.info or t.error for t in at.tabs[:4])
+    assert len(charts(at.tabs[1])) == 2 and len(charts(at.tabs[3])) == 2
+
+
+def test_tampered_replay_pack_shows_an_error_in_its_tab(tmp_path, monkeypatch):
+    make_packs(tmp_path)
+    laps = tmp_path / "replay" / "laps.parquet"
+    pd.read_parquet(laps).iloc[:-1].to_parquet(laps, index=False)
+    at = run_app(monkeypatch, tmp_path)
+    assert not at.exception
+    assert len(at.tabs[4].error) == 1 and "laps.parquet" in at.tabs[4].error[0].value
+    assert player(at) is None
+    assert not any(t.error for t in at.tabs[:4]) and len(charts(at.tabs[2])) == 1

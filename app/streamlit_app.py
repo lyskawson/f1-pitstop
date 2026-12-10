@@ -1,6 +1,8 @@
-"""D1/D2 dashboard: start page, experiment 1, experiment 2 and the paper comparison (R1).
+"""D1/D2 dashboard: start page, experiment 1, experiment 2, the paper comparison (R1) and
+the race replay (T13c).
 
-Reads the precomputed packs demo/exp1/, demo/exp2/ and demo/r1/ only; it computes no metric.
+Reads the precomputed packs demo/exp1/, demo/exp2/, demo/r1/ and demo/replay/ only; it
+computes no metric.
 User-facing text is Polish; code stays English.
 """
 
@@ -746,15 +748,227 @@ def paper_tab():
     )
 
 
+# Race replay ----------------------------------------------------------------------------------
+
+PLAYER = Path(__file__).with_name("replay_player.html")
+FOCUS = "max-verstappen"
+TEAM_COLOURS = {  # a small fixed palette; teammates share a colour and differ by label
+    "red-bull": "#1e3d8f",
+    "ferrari": "#dc0000",
+    "mercedes": "#00a19c",
+    "mclaren": "#ff8000",
+    "aston-martin": "#006f62",
+    "alpine": "#ff7eb9",
+    "williams": "#3a8dde",
+    "racing-bulls": "#6c98ff",
+    "sauber": "#2fbf2f",
+    "haas": "#9a9a9a",
+}
+
+
+@st.cache_data
+def load_replay_pack(folder):
+    """Return (laps, metadata) of demo/replay/; raise if the pack is inconsistent."""
+    folder = Path(folder)
+    meta = json.loads((folder / "metadata.json").read_text())
+    digest = hashlib.sha256((folder / "laps.parquet").read_bytes()).hexdigest()
+    if digest != meta["payload_sha256"]["laps.parquet"]:
+        raise ValueError("laps.parquet does not match the hash in metadata.json")
+    laps = pd.read_parquet(folder / "laps.parquet")
+    if sorted(laps.race_id.unique()) != meta["races"]:
+        raise ValueError("races differ between laps.parquet and metadata.json")
+    return laps, meta
+
+
+def race_winner(laps):
+    """(driver number, laps, finish time) of the car with most laps, first to finish them."""
+    finish = laps.groupby("driver_number").agg(n=("lap_number", "max"), end=("time_s", "max"))
+    winner = finish.sort_values(["n", "end"], ascending=[False, True]).iloc[[0]]
+    return winner.index[0], int(winner.n.iloc[0]), float(winner.end.iloc[0])
+
+
+def neutral_periods(laps, start, winner):
+    """SC/VSC laps of the race winner, with their race times (TrackStatus 4 = SC, 6/7 = VSC)."""
+    periods = []
+    for lap in laps[laps.driver_number == winner].itertuples():
+        status = lap.track_status if isinstance(lap.track_status, str) else ""
+        kind = "SC" if "4" in status else "VSC" if "6" in status or "7" in status else None
+        if kind:
+            periods.append(
+                {
+                    "lap": int(lap.lap_number),
+                    "kind": kind,
+                    "from": round(lap.lap_start_s - start, 3),
+                    "to": round(lap.time_s - start, 3),
+                }
+            )
+    return periods
+
+
+def focus_data(focus_laps, rows, alerts, threshold, start, race_end):
+    """Verstappen's scores, changes and alarm classes, each with the race time it is shown.
+
+    A score for lap t+1 is shown when his lap t ends. A change is shown at his pit entry on
+    the change lap (or that lap's end). An alarm's class is shown after the change it matched
+    (false alarms at the end of the race); a missed change after the lap a late alarm could
+    still have named it.
+    """
+    ends = (focus_laps.set_index("lap_number").time_s - start).to_dict()
+    pit_in = (focus_laps.set_index("lap_number").pit_in_s - start).to_dict()
+
+    def lap_end(lap):
+        return ends.get(int(lap), race_end)
+
+    def change_time(lap):
+        entry = pit_in.get(int(lap))
+        return lap_end(lap) if entry is None or pd.isna(entry) else entry
+
+    scores = [
+        {"t": lap_end(r.lap_number), "lap": int(r.target_lap), "score": round(float(r.score), 4)}
+        for r in rows.itertuples()
+        if int(r.lap_number) in ends
+    ]
+    changes = [{"t": change_time(lap), "lap": int(lap)} for lap in rows.target_lap[rows.y == 1]]
+    alarms, missed = [], []
+    for a in alerts.rename(columns={"class": "kind"}).itertuples():
+        if a.kind == "missed":
+            missed.append({"lap": int(a.stop_lap), "reveal": lap_end(a.stop_lap)})
+            continue
+        label, colour = ALARMS[a.kind]
+        shown = lap_end(a.alert_lap)
+        reveal = race_end if pd.isna(a.stop_lap) else max(shown, change_time(a.stop_lap))
+        alarms.append(
+            {
+                "t": shown,
+                "lap": int(a.forecast_lap),
+                "score": round(float(a.alert_score), 4),
+                "label": label,
+                "colour": colour,
+                "reveal": reveal,
+            }
+        )
+    return {
+        "threshold": threshold,
+        "scores": scores,
+        "changes": changes,
+        "alarms": alarms,
+        "missed": missed,
+    }
+
+
+def replay_data(laps, start, rows, alerts, threshold, title):
+    """Everything the player draws for one race and one model, times relative to the start."""
+    winner, total, finish = race_winner(laps)
+    periods = neutral_periods(laps, start, winner)
+    race_end = round(float(laps.time_s.max()) - start, 3)
+    cars = []
+    for driver, group in laps.groupby("driver_number", sort=False):
+        group = group.sort_values("lap_number")
+        first = group.iloc[0]
+        pits = group.dropna(subset=["pit_lane_from_s", "pit_lane_to_s"])
+        pits = pits[["pit_lane_from_s", "pit_lane_to_s"]] - start
+        cars.append(
+            {
+                "number": driver,
+                "label": first.label,
+                "colour": TEAM_COLOURS.get(first.team_id, "#999999"),
+                "focus": first.driver_id == FOCUS,
+                "ends": (group.time_s - start).round(3).tolist(),
+                "pits": pits.round(3).values.tolist(),
+                # Lapped finishers end after the winner; a car that stops earlier retired.
+                "retired": bool(group.time_s.max() < finish),
+            }
+        )
+    focus_laps = laps[laps.driver_id == FOCUS]
+    focus = focus_data(focus_laps, rows, alerts, threshold, start, race_end)
+    focus["title"] = title
+    first_lap = int(rows.lap_number.min()) if len(rows) else 1
+    return {
+        "end": race_end,
+        "laps": total,
+        "cars": cars,
+        "neutral": periods,
+        "focus": focus,
+        "lap_domain": [first_lap, max(total, int(rows.target_lap.max()) if len(rows) else total)],
+    }
+
+
+def player_html(data):
+    payload = json.dumps(data, allow_nan=False, ensure_ascii=False).replace("</", "<\\/")
+    return PLAYER.read_text().replace("__DATA__", payload)
+
+
+def replay_tab():
+    st.markdown(
+        "Odtworzenie jednego z 11 wyścigów testowych: każdy samochód to kropka na schemacie "
+        "toru, a obok pojawiają się prognozy sieci z eksperymentu 2 dla Maxa Verstappena — "
+        "dopiero wtedy, gdy byłyby znane, czyli po końcu jego okrążenia *t*."
+    )
+    replay = open_pack("replay", load_replay_pack)
+    if replay is None:
+        return
+    pack = open_pack("exp2")
+    if pack is None:
+        return
+    laps, replay_meta = replay
+    rows, episodes, metrics, meta = pack
+    left, middle, right, last = st.columns([3, 3, 2, 2])
+    race = left.selectbox(
+        "Wyścig", replay_meta["races"], format_func=race_name(replay_meta), key="replay_race"
+    )
+    stage = middle.radio("Etap", list(STAGES), format_func=STAGES.get, key="replay_stage")
+    network = right.radio("Sieć", NETWORKS, format_func=MODELS.get, key="replay_network")
+    seed = last.radio("Ziarno", SEEDS, horizontal=True, key="replay_seed")
+    name = f"{stage}_{network}_s{seed}"
+    record = metrics["models"].get(name)
+    race_laps = laps[laps.race_id == race]
+    if record is None or race not in metrics["test"]["races"]:
+        st.error(f"Paczki demo/replay/ i demo/exp2/ nie pasują do siebie: {race}, {name}.")
+        return
+    focus = race_laps.loc[race_laps.driver_id == FOCUS, "driver_number"].unique()
+    race_rows = rows[rows.race_id == race].sort_values("lap_number")
+    if list(focus) != list(race_rows.driver_number.unique()):
+        st.error("Paczki demo/replay/ i demo/exp2/ różnią się numerem Verstappena.")
+        return
+    alerts = episodes[(episodes.model == name) & (episodes.race_id == race)]
+    title = f"Verstappen — {MODELS[network]}, etap {stage}, ziarno {seed}"
+    data = replay_data(
+        race_laps,
+        replay_meta["race_start_s"][race],
+        race_rows.assign(score=race_rows[name]),
+        alerts,
+        record["threshold"],
+        title,
+    )
+    st.iframe(player_html(data), height=560)
+    st.caption(
+        "Pozycje są interpolowane liniowo z czasów końca okrążeń (FastF1), a nie z prawdziwej "
+        "telemetrii; pętla to ten sam schemat dla każdego toru, nie prawdziwy kształt toru. "
+        "Samochód w alei serwisowej stoi na odcinku pod prostą start/meta między czasem wjazdu "
+        "i wyjazdu; po ostatnim zapisanym okrążeniu znika (meta lub DNF). Kolor kropki to "
+        "zespół, czarna obwódka to Verstappen."
+    )
+    st.caption(
+        "Wykres obok: wynik sieci dla okrążenia t+1 pojawia się dopiero po końcu okrążenia t "
+        "Verstappena; przerywana linia to zamrożony próg, czerwona plakietka — wynik na progu "
+        "lub wyżej. Czerwona linia: prawdziwa zmiana opon, pokazana w chwili wjazdu do alei. "
+        "Romb to alarm; jego klasa (na czas, spóźniony, za wcześnie, fałszywy alarm, "
+        "przegapiony) pojawia się dopiero po zmianie albo po końcu wyścigu. Pomarańczowe pasy: "
+        "SC (ciemniejsze) i VSC z TrackStatus zwycięzcy. Nic nie jest tu liczone ani oceniane "
+        "na nowo: wyniki i progi pochodzą z demo/exp2/."
+    )
+
+
 def main():
     st.set_page_config(page_title="Zmiany opon w F1", layout="wide")
     st.title("Przewidywanie zmian opon w F1")
-    start, exp1, exp2, paper = st.tabs(
+    start, exp1, exp2, paper, replay = st.tabs(
         [
             "Start",
             "Eksperyment 1 — cała stawka (baseline)",
             "Eksperyment 2 — Verstappen",
             "Porównanie z artykułem",
+            "Odtworzenie wyścigu",
         ]
     )
     with start:
@@ -765,6 +979,8 @@ def main():
         exp2_tab()
     with paper:
         paper_tab()
+    with replay:
+        replay_tab()
 
 
 main()

@@ -513,7 +513,7 @@ Run it locally from the repository root (`uv sync --locked --extra train --group
 uv run --group app streamlit run app/streamlit_app.py
 ```
 
-The app has four Polish tabs and no controls above them:
+The app has five Polish tabs and no controls above them:
 
 1. **Start** — what is predicted, the two experiments, one legend for every
    chart and the Verstappen seed-mean table (experiment 1 vs Stage A and
@@ -537,10 +537,32 @@ The app has four Polish tabs and no controls above them:
    in-lap lines, SC/VSC bands and alarm diamonds (green on an in-lap, black
    otherwise); the bottom panel shows position and raw lap time in seconds.
    R4 is not in the race view: its test rows are random windows of 74 races.
+5. **Odtworzenie wyścigu** (T13c) — race, stage, network and seed (default
+   42), the same choices as tab 3. One self-contained player (`st.iframe`
+   with `app/replay_player.html`, the race embedded as JSON, plain
+   JavaScript on SVG, no network request): play/pause, speed 1×/5×/20×/60×,
+   a scrubber over race time with SC/VSC bands, race time and lap. Every car
+   is a dot in its team colour with a three-letter label (Verstappen ringed
+   in black) on one fixed stadium-shaped loop and a running order beside it.
+   Position model: race distance is completed laps plus the fraction of the
+   current lap, linear between the previous and the current lap end (lap 1
+   starts at the race start); a car between pit-lane entry and exit sits on
+   the pit-lane segment under the start/finish straight; it disappears after
+   its last recorded lap; lapped cars trail. Not real telemetry, not the
+   real circuit (the caption says so). Beside the track, Verstappen's
+   experiment 2 score for lap t+1 appears when his lap t ends, with the
+   frozen threshold, an alarm badge when the score is at or above it, the
+   real change at his pit entry, SC/VSC laps of the winner (`TrackStatus` 4
+   = SC, 6/7 = VSC; equal to the `sc`/`vsc` of `demo/exp2/` on all 660 of
+   his laps), alarm diamonds when announced and their class only after the
+   matched change (false alarms after the race end, missed changes after
+   the change lap). Playback runs in the browser; only the four controls
+   rerun Streamlit. Scores, thresholds and episodes come from `demo/exp2/`.
 
 Each tab loads its own pack; a missing pack shows an info message and a pack
 whose payload hash differs from `metadata.json` shows an error, in that tab
-only. The app computes no metric.
+only (the replay tab needs both `demo/replay/` and `demo/exp2/`). The app
+computes no metric.
 
 ### Packs
 
@@ -605,6 +627,33 @@ R1.md lines. A second export is byte-identical. If the report submodule
 pointer is moved locally, run the export with
 `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=submodule.f1-pitstop-report.ignore
 GIT_CONFIG_VALUE_0=all` so the clean-tree check ignores it.
+
+### Replay pack (T13c)
+
+Export from a clean committed revision with `data/raw/v1` restored:
+
+```sh
+uv run --offline --no-sync python -m pitstop.dashboard_replay
+```
+
+`pitstop.dashboard_replay` reads `data/raw/v1/laps.parquet` (refused unless
+its SHA-256 equals `data/raw/v1/manifest.json`) with a filter on the 11
+races of `demo/exp2/metadata.json` (any other race is refused) and
+`manifests/driver-team-v1.csv`, and writes `demo/replay/` (`laps.parquet`
+255,105 bytes, `metadata.json` 10,518 bytes; the export refuses more than
+3 MB). One row per driver and real lap: key, `driver_id`, `team_id`, label,
+lap end `time_s`, `lap_time_s`, `lap_start_s` (previous lap end, race start
+on lap 1), position, `pit_in_s`, `pit_out_s`, the pit-lane stay
+`pit_lane_from_s`/`pit_lane_to_s` (on the entry lap; a pit-lane start opens
+at the race start, a car retiring in the pit lane stays there until its last
+lap end), compound and track status; seconds of session time.
+`metadata.json` holds each race start (earliest lap-1 `Time − LapTime`),
+the 60 laps whose missing `LapTime` was filled with lap end minus lap start,
+the 9 FastF1-generated laps that were dropped (a car disappears after its
+last real lap), the label rule (family name without `jr`/`sr`, three
+upper-case letters; a clash within a race would append the driver number;
+there is none), source and payload SHA-256 and the export commit. A second
+export is byte-identical.
 
 The earlier packs (`demo/*.parquet` of T12b, `demo/v2/` of T13b, `demo/n1/`
 of the N1 view) were removed from `demo/` in D1; the app no longer reads
