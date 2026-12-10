@@ -1,6 +1,6 @@
 # Project state
 
-Updated on 2026-12-10 (T13c race replay tab, PR pending). Read on startup, verify live Git and PRs, and update
+Updated on 2026-12-10 (T14 README, PR pending). Read on startup, verify live Git and PRs, and update
 this file in each task PR before returning control or handing off work.
 
 ## Human direction
@@ -926,13 +926,35 @@ Tasks run one at a time, in this order:
   (one AppTest covers a lapped finisher). Pending: CI on this fix, team
   review and merge.
 
+## T14 README (2026-12-10, PR pending)
+
+- Branch `codex/t14-readme` from main `a71d384`
+  ([brief](docs/handoff/prompts/T14-readme.md)). Only `README.md` and this
+  file change. The README covers the prediction task, results in brief
+  (experiment 1, experiment 2 and R1), the dashboard (two screenshots, five
+  tabs, run command), reproduction, a repository map with the report build,
+  the team and course, and links for working on the project at the end.
+- Every number in the README was found in `reports/test-v1.md`,
+  `reports/experiment2-n2/N2.md`, `reports/paper-replication/R1.md` or D3
+  (script check). The relative links resolve, and the four external links
+  returned HTTP 200.
+- Commands were copied from the runbook (T2, T4, T5, T8, D1) or, for the
+  data-v1 download, from the runbook's runs-v1 pattern with the release
+  asset names. Checked offline: `--help` of `verify-data`, `build-dataset`,
+  `train` and `evaluate`; `verify-data` on the local snapshot (exit 0); the
+  dashboard command starts with five tabs and no error. The data download,
+  training, evaluation and LaTeX build were not run (no training, no
+  evaluation, submodule untouched).
+- Checks: pytest, Ruff and `git diff --check` pass locally. Pending: CI,
+  team review and merge.
+
 ## Next handoff
 
 N2, D1, R1, D2 and T13c are merged (T13c as PR #68). The team accepted the
 shared report on 2026-12-10 (arkregiel); the submodule points to report
 `9411853`, which describes all five dashboard tabs (20 pages, no lone letter
-at a line end). Remaining gaps: T14 (final English README; the Colab
-notebook was dropped by arkregiel on 2026-12-10, D10), an unverified
+at a line end). Remaining gaps: T14 (final English README, in its PR; the
+Colab notebook was dropped by arkregiel on 2026-12-10, D10), an unverified
 deployment, and, optionally, real circuit outlines in the replay. Report
 `9411853` no longer lists Colab. Next executor brief:
 [T14](docs/handoff/prompts/T14-readme.md).
