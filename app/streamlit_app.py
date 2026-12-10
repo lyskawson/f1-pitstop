@@ -780,10 +780,15 @@ def load_replay_pack(folder):
     return laps, meta
 
 
-def neutral_periods(laps, start):
-    """SC/VSC laps of the race winner, with their race times (TrackStatus 4 = SC, 6/7 = VSC)."""
+def race_winner(laps):
+    """(driver number, laps, finish time) of the car with most laps, first to finish them."""
     finish = laps.groupby("driver_number").agg(n=("lap_number", "max"), end=("time_s", "max"))
-    winner = finish.sort_values(["n", "end"], ascending=[False, True]).index[0]
+    winner = finish.sort_values(["n", "end"], ascending=[False, True]).iloc[[0]]
+    return winner.index[0], int(winner.n.iloc[0]), float(winner.end.iloc[0])
+
+
+def neutral_periods(laps, start, winner):
+    """SC/VSC laps of the race winner, with their race times (TrackStatus 4 = SC, 6/7 = VSC)."""
     periods = []
     for lap in laps[laps.driver_number == winner].itertuples():
         status = lap.track_status if isinstance(lap.track_status, str) else ""
@@ -797,7 +802,7 @@ def neutral_periods(laps, start):
                     "to": round(lap.time_s - start, 3),
                 }
             )
-    return periods, int(finish.n.max())
+    return periods
 
 
 def focus_data(focus_laps, rows, alerts, threshold, start, race_end):
@@ -853,7 +858,8 @@ def focus_data(focus_laps, rows, alerts, threshold, start, race_end):
 
 def replay_data(laps, start, rows, alerts, threshold, title):
     """Everything the player draws for one race and one model, times relative to the start."""
-    periods, total = neutral_periods(laps, start)
+    winner, total, finish = race_winner(laps)
+    periods = neutral_periods(laps, start, winner)
     race_end = round(float(laps.time_s.max()) - start, 3)
     cars = []
     for driver, group in laps.groupby("driver_number", sort=False):
@@ -869,7 +875,8 @@ def replay_data(laps, start, rows, alerts, threshold, title):
                 "focus": first.driver_id == FOCUS,
                 "ends": (group.time_s - start).round(3).tolist(),
                 "pits": pits.round(3).values.tolist(),
-                "retired": bool(group.lap_number.max() < total),
+                # Lapped finishers end after the winner; a car that stops earlier retired.
+                "retired": bool(group.time_s.max() < finish),
             }
         )
     focus_laps = laps[laps.driver_id == FOCUS]

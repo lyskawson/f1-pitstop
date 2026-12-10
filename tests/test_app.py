@@ -196,8 +196,8 @@ def make_replay(path):
     rows = []
     for pace, race in zip((90, 92), RACES, strict=True):
         for driver, driver_id, team in [("1", "max-verstappen", "red-bull"), ("44", "x-ham", "")]:
-            for lap in range(1, 22):
-                end = 100.0 + pace * lap + (driver == "44")
+            for lap in range(1, 22 - (driver == "44")):  # 44 finishes one lap down
+                end = 100.0 + pace * lap + (driver == "44") * (1 + lap * 5)
                 rows.append(
                     {
                         "race_id": race,
@@ -464,10 +464,13 @@ def test_replay_controls_change_the_player(tmp_path, monkeypatch):
 def test_replay_shows_predictions_only_when_known(tmp_path, monkeypatch):
     make_packs(tmp_path)
     data = player_data(run_app(monkeypatch, tmp_path))
-    assert data["laps"] == 21 and data["end"] == 1891.0  # times relative to the race start
+    assert data["laps"] == 21 and data["end"] == 1901.0  # the lapped car ends last
     ver = next(car for car in data["cars"] if car["focus"])
     assert ver["label"] == "VER" and ver["ends"][:2] == [90.0, 180.0]
     assert ver["pits"] == [[895.0, 920.0]] and not ver["retired"]
+    lapped = next(car for car in data["cars"] if not car["focus"])
+    assert len(lapped["ends"]) == 20 and lapped["ends"][-1] > ver["ends"][-1]
+    assert not lapped["retired"]  # one lap down but finished after the winner
     focus = data["focus"]
     assert focus["threshold"] == 0.4  # A_mlp_s42 in the synthetic exp2 pack
     # The score for lap t+1 appears when Verstappen's lap t ends.

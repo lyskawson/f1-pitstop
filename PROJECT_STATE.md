@@ -921,7 +921,10 @@ Tasks run one at a time, in this order:
   Playback, speed and scrubber checked in headless Chromium against the
   real packs (no page errors). [PR #68](https://github.com/lyskawson/f1-pitstop/pull/68):
   CI passed on `f177420` ([run](https://github.com/lyskawson/f1-pitstop/actions/runs/48530413140)).
-  Pending: CI on this state update, team review and merge.
+- Fix after review: the order list marked lapped finishers as DNF; a car now
+  counts as retired only if its last lap ends before the winner's finish
+  (one AppTest covers a lapped finisher). Pending: CI on this fix, team
+  review and merge.
 
 ## Next handoff
 
