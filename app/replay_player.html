@@ -94,9 +94,8 @@ function clock(seconds) {
 const track = document.getElementById("track");
 el("polygon", { points: P.map(p => p.join(",")).join(" "), fill: "none", stroke: "#c9ccd3",
   "stroke-width": 16, "stroke-linejoin": "round" }, track);
-const [inX, inY] = loopPoint(-0.045), [outX, outY] = loopPoint(0.045);
-el("path", { d: `M ${inX} ${inY} L ${PIT_A[0]} ${PIT_A[1]} L ${PIT_B[0]} ${PIT_B[1]} L ${outX} ${outY}`,
-  fill: "none", stroke: "#e3e5ea", "stroke-width": 8 }, track);
+el("line", { x1: PIT_A[0], y1: PIT_A[1], x2: PIT_B[0], y2: PIT_B[1], stroke: "#e3e5ea",
+  "stroke-width": 8 }, track);
 const tx = P[1][0] - P[N - 1][0], ty = P[1][1] - P[N - 1][1], tn = Math.hypot(tx, ty);
 el("line", { x1: P[0][0] - 12 * ty / tn, y1: P[0][1] + 12 * tx / tn, x2: P[0][0] + 12 * ty / tn,
   y2: P[0][1] - 12 * tx / tn, stroke: "#262730", "stroke-width": 3 }, track);

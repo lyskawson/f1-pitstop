@@ -904,9 +904,9 @@ def player_html(data):
 
 def replay_tab():
     st.markdown(
-        "Odtworzenie jednego z 11 wyścigów testowych: każdy samochód to kropka na schemacie "
-        "toru, a obok pojawiają się prognozy sieci z eksperymentu 2 dla Maxa Verstappena — "
-        "dopiero wtedy, gdy byłyby znane, czyli po końcu jego okrążenia *t*."
+        "Odtworzenie jednego z 11 wyścigów testowych: każdy samochód to kropka na konturze "
+        "prawdziwego toru, a obok pojawiają się prognozy sieci z eksperymentu 2 dla Maxa "
+        "Verstappena — dopiero wtedy, gdy byłyby znane, czyli po końcu jego okrążenia *t*."
     )
     replay = open_pack("replay", load_replay_pack)
     if replay is None:

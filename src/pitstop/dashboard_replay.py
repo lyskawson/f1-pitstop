@@ -176,7 +176,7 @@ def replay_rows(laps, teams):
 BOX = (800.0, 400.0)  # SVG view box of the player's track
 MARGIN = 30.0
 SAMPLES = 400  # points per lap, evenly spaced by arc length
-PIT_HALF = 0.03  # half length of the schematic pit lane, as a fraction of the lap
+PIT_SPAN = (-0.04, 0.01)  # schematic pit lane, in laps before/after the start/finish line
 PIT_OFFSET = 18.0  # distance of the pit lane from the start/finish straight (SVG units)
 
 
@@ -231,16 +231,19 @@ def resample(ring, n=SAMPLES):
 
 
 def pit_lane(loop):
-    """A straight segment beside the start/finish line, on the side away from the centre."""
+    """A straight segment beside the start/finish line, on the side away from the centre.
+
+    It runs mostly before the line, so it stays beside the straight even where turn 1 is close.
+    """
     start = loop[0]
     tangent = loop[1] - loop[-1]
     tangent /= np.hypot(*tangent)
     normal = np.array([-tangent[1], tangent[0]])
     if np.dot(normal, start - loop.mean(axis=0)) < 0:
         normal = -normal
-    half = PIT_HALF * np.hypot(*np.diff(np.concatenate([loop, loop[:1]]), axis=0).T).sum()
+    length = np.hypot(*np.diff(np.concatenate([loop, loop[:1]]), axis=0).T).sum()
     middle = start + PIT_OFFSET * normal
-    return np.array([middle - half * tangent, middle + half * tangent])
+    return np.array([middle + span * length * tangent for span in PIT_SPAN])
 
 
 def circuit_outlines(races, folder):
